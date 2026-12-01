@@ -1,0 +1,38 @@
+{
+  "runtime": {
+    "device": "cpu",
+    "real_models": false,
+    "chunk_size": 500,
+    "chunk_overlap": 50
+  },
+  "baseline": {
+    "version": "synthetic-baseline-v1",
+    "dimension": 128,
+    "dense_k": 4,
+    "sparse_k": 4,
+    "dense_weight": 0.7,
+    "fusion_constant": 60,
+    "context_limit": 8,
+    "context_chars": 4000
+  },
+  "historical": {
+    "normalization": "NFKC",
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "chunk_unit": "characters",
+    "embedding_model_id": "dbmdz/bert-base-turkish-cased",
+    "dense": "FAISS",
+    "sparse": "BM25",
+    "dense_top_k": 4,
+    "sparse_top_k": 4,
+    "dense_weight": 0.7,
+    "sparse_weight": 0.3,
+    "llm_model_id": "deepseek-ai/deepseek-llm-7b-chat",
+    "cuda_bits": 4,
+    "cuda_compute_dtype": "float16",
+    "max_new_tokens": 150,
+    "temperature": 0.3,
+    "do_sample": false,
+    "ui": "Gradio"
+  }
+}

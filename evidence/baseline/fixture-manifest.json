@@ -1,0 +1,82 @@
+{
+  "version": "synthetic-v1",
+  "documents": [
+    {
+      "path": "library.txt",
+      "title": "Kurgusal Kütüphane",
+      "articles": [
+        "1",
+        "2"
+      ],
+      "version": "1.0",
+      "published_at": "2026-01-01",
+      "purpose": "Known question, similar article headings and subparagraph",
+      "document_id": "0ed8f7b09ae30cdc15a666bd91acc930ecca0ddbcc6b2738364c59da2c333a0f",
+      "sha256": "e4180ac288b215140a8ee4525f660b80552b24c0924516152c972af0f95ee20e",
+      "chunk_ids": [
+        "5fa7192931712155919c55fa13aa4a579e7a8acbf4fa10fc08ad02053238f79e",
+        "db729de046bcd338fc4f1370a9c4c2e81b1b392a52f4a4c88416f35d02720ae4",
+        "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832"
+      ]
+    },
+    {
+      "path": "workshop.txt",
+      "title": "Kurgusal Atölye",
+      "articles": [
+        "1",
+        "2"
+      ],
+      "version": "2.0",
+      "published_at": "2026-02-01",
+      "purpose": "Second source and similar terminology",
+      "document_id": "175ce693804e65551e7ae84186fa9ad1f52a1b63aa336a79da7a64805389676c",
+      "sha256": "09123f1c16b9bc6fcc229ef10c7a38a0846cfb5a1e94de5639f84eb42ec2f576",
+      "chunk_ids": [
+        "a78d39ab64a1fb6a5ab6883f3c10a0b2b65bfb5263444323fd2238cc23d54c1a",
+        "67fa8c099b9dd3e2955576517476debffbd3a8b2a18c608385bdbaa396a3e47e",
+        "bbdc30525b6b9e7296a4d880402ae5e01f4631f610e71f3e1cac42bf5ae56e92"
+      ]
+    },
+    {
+      "path": "duplicate.txt",
+      "title": "Kurgusal Kopya A",
+      "articles": [
+        "3"
+      ],
+      "purpose": "Duplicate bytes across distinct document identities and long article",
+      "document_id": "4cd5119c848e4b7f7cd275bfd5f03a84c4f44cec32005231c887ada9262a3bef",
+      "sha256": "071209a3b9ec89ddd411d6b12b07518a1b12b440818a04b53a64f79b2cca1232",
+      "chunk_ids": [
+        "a1c95290ee3872e996d0e7a114efc617f318c1dc38d91186239db3e0329b0af7",
+        "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+        "f36bc3add9c56cf7c96209289c396e877e8c347f0541ff27598ebd5af74f0d10",
+        "cee44771bb9a25768d731b1305f75f9c1ad39b6da53720cb7e5ac92c35ab079f"
+      ]
+    },
+    {
+      "path": "duplicate-copy.txt",
+      "title": "Kurgusal Kopya B",
+      "articles": [
+        "3"
+      ],
+      "purpose": "Independent provenance for identical content",
+      "document_id": "5596d1de7659de3ba1a861bf9bf3a50f45d8765d8546ec3b01e88f17e5d18266",
+      "sha256": "071209a3b9ec89ddd411d6b12b07518a1b12b440818a04b53a64f79b2cca1232",
+      "chunk_ids": [
+        "ee1b3c8c1ae748cbe2cf1125ed82992993b876f246f310974ab6c03afb392fae",
+        "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+        "d8f6971469baa29d9c4d6c2b9afc1f9e2b274ff7b5268dc0b1a2692a142502ae",
+        "0d0bf017ebfea08ee61e046745bf21d0c0eb9cc296410d1111f970af2e20a9d8"
+      ]
+    },
+    {
+      "path": "empty.txt",
+      "title": "Kurgusal Boş Belge",
+      "articles": [],
+      "purpose": "Empty source yields zero chunks",
+      "document_id": "9e39cb0db35bc0e934d5a1f90319ca2a0f50c8504e94b620bbfe0828949886fe",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "chunk_ids": []
+    }
+  ]
+}

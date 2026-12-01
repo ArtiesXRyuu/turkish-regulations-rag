@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Document registry v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "as_of",
+    "source_scope",
+    "allowed_hosts",
+    "documents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "document-registry-v1"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_scope": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "allowed_hosts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "const": "oidb.kku.edu.tr"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "review": {
+      "type": "object",
+      "required": [
+        "institution",
+        "title",
+        "status",
+        "source_verification_status",
+        "rights_status",
+        "redistribution_status",
+        "personal_data_status",
+        "family_id",
+        "version",
+        "published_at",
+        "effective_from",
+        "effective_to",
+        "source_url",
+        "effective_evidence",
+        "supersedes_document_id",
+        "institution_verified",
+        "synthetic"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "institution": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "source_verification_status": {
+          "type": "string"
+        },
+        "rights_status": {
+          "type": "string"
+        },
+        "redistribution_status": {
+          "type": "string"
+        },
+        "personal_data_status": {
+          "type": "string"
+        },
+        "family_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supersedes_document_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "institution_verified": {
+          "type": "boolean"
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "institution",
+        "title",
+        "status",
+        "source_verification_status",
+        "rights_status",
+        "redistribution_status",
+        "personal_data_status",
+        "family_id",
+        "version",
+        "published_at",
+        "effective_from",
+        "effective_to",
+        "source_url",
+        "effective_evidence",
+        "supersedes_document_id",
+        "institution_verified",
+        "synthetic",
+        "document_id",
+        "source_path",
+        "review",
+        "sha256",
+        "content_id",
+        "version_id",
+        "media_type",
+        "document_type",
+        "file_size",
+        "language",
+        "retrieved_at",
+        "extraction_timestamp",
+        "ingestion_status",
+        "parser_name",
+        "parser_version",
+        "parser_summary",
+        "risk_flags",
+        "duplicate_of",
+        "conflicts",
+        "eligibility_status",
+        "exclusion_reasons"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "institution": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "source_verification_status": {
+          "type": "string"
+        },
+        "rights_status": {
+          "type": "string"
+        },
+        "redistribution_status": {
+          "type": "string"
+        },
+        "personal_data_status": {
+          "type": "string"
+        },
+        "family_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effective_evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supersedes_document_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "institution_verified": {
+          "type": "boolean"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "document_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_path": {
+          "type": "string"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "content_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "version_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "media_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_type": {
+          "type": "string"
+        },
+        "file_size": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extraction_timestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ingestion_status": {
+          "enum": [
+            "SUCCESS",
+            "PARTIAL",
+            "EMPTY",
+            "UNSUPPORTED",
+            "CORRUPT",
+            "PASSWORD_PROTECTED",
+            "LIMIT_EXCEEDED",
+            "DEPENDENCY_UNAVAILABLE",
+            "OCR_REQUIRED"
+          ]
+        },
+        "parser_name": {
+          "type": "string"
+        },
+        "parser_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parser_summary": {
+          "type": "object"
+        },
+        "risk_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "duplicate_of": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "eligibility_status": {
+          "enum": [
+            "TEST_ONLY",
+            "ELIGIBLE",
+            "EXCLUDED"
+          ]
+        },
+        "exclusion_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

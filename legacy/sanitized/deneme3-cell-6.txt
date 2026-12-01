@@ -1,0 +1,39 @@
+# Cell 7 – RAG Zinciri (map_reduce + k=4)
+
+
+from langchain.chains import RetrievalQA
+from langchain.prompts import PromptTemplate
+from langchain.retrievers import BM25Retriever, EnsembleRetriever
+
+prompt_template = PromptTemplate(
+    input_variables=["context", "question"],
+    template="""Aşağıdaki bağlama dayanarak soruyu Türkçe ve akademik bir dille, kısa ve net şekilde yanıtla.Bağlamda bilgi yoksa "Bilmiyorum" de. Konu dışına çıkma.
+
+
+BAĞLAM:
+{context}
+
+SORU:
+{question}
+
+CEVAP:"""
+)
+
+
+faiss_retriever = vector_store.as_retriever(search_kwargs={"k": 4})
+bm25_retriever = BM25Retriever.from_documents(chunks)
+bm25_retriever.k = 4
+retriever = EnsembleRetriever(
+    retrievers=[faiss_retriever, bm25_retriever],
+    weights=[0.7, 0.3]
+)
+
+qa_chain = RetrievalQA.from_chain_type(
+    llm=llm,
+    chain_type="stuff",
+    retriever=retriever,
+    return_source_documents=True,
+    chain_type_kwargs={"prompt": prompt_template}
+)
+
+

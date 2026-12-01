@@ -1,0 +1,92 @@
+{
+  "bm25": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "dense": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 23
+  },
+  "equal_weights": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "expanded": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "final4": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 23
+  },
+  "final6": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "hybrid": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "original_query": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "pool20": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "pool50": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "pool8": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "reranker_test_double": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "rrf_c100": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "rrf_c20": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  },
+  "sparse_weighted": {
+    "actual": 4,
+    "answerable": 30,
+    "expected": 4,
+    "false_abstention": 22
+  }
+}

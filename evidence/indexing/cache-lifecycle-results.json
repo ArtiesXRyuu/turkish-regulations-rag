@@ -1,0 +1,13 @@
+{
+  "first": {
+    "hits": 0,
+    "misses": 16,
+    "rejected": 0
+  },
+  "second": {
+    "hits": 16,
+    "misses": 0,
+    "rejected": 0
+  },
+  "status": "PASS"
+}

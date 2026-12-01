@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "criterion": "I03",
+  "models_executed": 0,
+  "blocker": "HTTPS proxy denied CONNECT to huggingface.co with HTTP 403 under enforced restricted egress",
+  "controlled_primary_chunking": "Frozen article 500/50 with identical corpus and targets",
+  "comparative_pretrained_metrics": null
+}

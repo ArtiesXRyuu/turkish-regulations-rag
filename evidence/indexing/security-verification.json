@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "text_files_scanned": 112,
+  "binary_fixtures_verified_by_hash": 11,
+  "historical_ingestion_hash_matches": 17,
+  "legacy_snapshot_hash_matches": 3,
+  "credential_pattern_matches": 0,
+  "unsafe_application_pattern_matches": 0,
+  "reparse_entries": 0,
+  "real_junction_creation": "BLOCKED (access denied)",
+  "project_artifacts_excluded": [
+    ".venv",
+    "build",
+    "turkish_regulations_rag.egg-info",
+    "__pycache__",
+    ".rag-vector-cache",
+    ".rag-index",
+    ".rag-models"
+  ],
+  "source_files_matching_approved_manifest": 953,
+  "note": "Pattern scan excludes binary contents and generated artifacts. Credential revocation is not verified."
+}

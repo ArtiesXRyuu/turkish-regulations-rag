@@ -1,0 +1,14 @@
+{
+  "python": "Python 3.12.14",
+  "packages": [
+    "pip==25.0.1",
+    "turkish-regulations-rag==0.2.0"
+  ],
+  "platform": "Windows x64",
+  "native_faiss": "BLOCKED",
+  "native_faiss_cli_exit": 2,
+  "pypi_dns_exit": 1,
+  "pypi_download_exit": 1,
+  "real_model": "NOT RUN",
+  "cross_process_index_equal": true
+}

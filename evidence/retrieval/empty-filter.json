@@ -1,0 +1,82 @@
+{
+  "abstention_reason": "NO_ELIGIBLE_CANDIDATES",
+  "context": [],
+  "counts": {
+    "context_chars": 0,
+    "dense": 0,
+    "dense_capacity": 0,
+    "eligible": 0,
+    "final": 0,
+    "requested_dense": 4,
+    "requested_rerank": 0,
+    "requested_sparse": 4,
+    "reranked": 0,
+    "selected_before_gate": 0,
+    "sparse": 0,
+    "sparse_capacity": 0,
+    "unique_pool": 0
+  },
+  "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+  "dense_score_type": "inner_product",
+  "embedding": {
+    "device": "cpu",
+    "dimension": 128,
+    "document_instruction": "",
+    "max_length": null,
+    "metric": "inner-product",
+    "model_id": "sha256-token-count",
+    "normalization": "l2-or-zero",
+    "pooling": "bucket-count",
+    "provider": "HASH_TEST_DOUBLE",
+    "query_instruction": "",
+    "revision": "1",
+    "runtime_version": "1",
+    "tokenizer_id": "turkish-lexical-regex",
+    "tokenizer_revision": "1"
+  },
+  "evidence": [],
+  "expansion_enabled": false,
+  "filters": {
+    "institution": "Other"
+  },
+  "fusion_method": "weighted_rrf",
+  "index_id": "9d130185716a8dc22a1000f3f10effa806264e5c3b6cbaaa801a4fd3f6731a33",
+  "latency_ms": {
+    "dense_ms": 0.000100000761449337,
+    "filter_ms": 0.02020000829361379,
+    "fusion_ms": 0.009000010322779417,
+    "query_analysis_ms": 0.3902999742422253,
+    "rerank_ms": 0.000200001522898674,
+    "selection_ms": 0.01200000406242907,
+    "sparse_ms": 0.000100000761449337,
+    "total_ms": 0.4358999722171575
+  },
+  "mode": "hybrid",
+  "model_load_status": null,
+  "pool": [],
+  "pre_rerank_ids": [],
+  "processed_query": "pirin\u00e7 pul",
+  "query": {
+    "articles": [],
+    "clauses": [],
+    "contains_negation": false,
+    "document_type_mention": null,
+    "expanded": "pirin\u00e7 pul",
+    "expansions": [],
+    "institution": null,
+    "normalized": "pirin\u00e7 pul",
+    "original": "Pirin\u00e7 pul",
+    "paragraphs": []
+  },
+  "query_profile": "normalized",
+  "reranker": null,
+  "reranker_mode": "DISABLED",
+  "reranker_status": "DISABLED",
+  "selected_ids": [],
+  "sparse_backend": "stdlib-bm25-positive-idf-v1",
+  "sparse_score_type": "bm25",
+  "status": "INSUFFICIENT_EVIDENCE",
+  "warnings": [
+    "Synthetic retrieval. Scores are not answer probabilities."
+  ]
+}

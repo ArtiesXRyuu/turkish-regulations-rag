@@ -1,0 +1,39 @@
+{
+  "dataset": "turkish-development-v1",
+  "dataset_sha256": "517f48fd3032924b1184facee09c69860070149542eda2d7b63c96f670445fca",
+  "evaluation_config_sha256": "cfabe4f8bbdec9d0c7129585e5a48fee62503175c12c9fde9cb701695650dfd9",
+  "source_count": 7,
+  "part04_records_excluded": 14,
+  "sources": [
+    {
+      "path": "duplicate.docx",
+      "sha256": "c2f682218706ac0c5b9e4187f1eb5bb1cb3d39ddc1dad804ba9635a63d74505d"
+    },
+    {
+      "path": "sample.pdf",
+      "sha256": "797160a5e9e9b0ae82bbbe49d6ff99af113f55eb144f1fc3741a017b638d784f"
+    },
+    {
+      "path": "sample.xlsx",
+      "sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9"
+    },
+    {
+      "path": "academic-calendar.txt",
+      "sha256": "066f538fe588f70bbbbef7718ce15812f80d35787ed04b4dff865081530da148"
+    },
+    {
+      "path": "graduation.txt",
+      "sha256": "042bfec66ac7fe7bbcf4dfdf02acd5ca95ec8542035e7aa93e4221e5c49249e0"
+    },
+    {
+      "path": "practice.txt",
+      "sha256": "1c02f5718f337faefda7d8f6acc03150375cd73e2cfc995fb142875fcd646818"
+    },
+    {
+      "path": "transfer.txt",
+      "sha256": "abcb7b433156eb1b06d7246a0855fbc31b44e15f8ce2b4c2290097aeaf7f9fdf"
+    }
+  ],
+  "answerable": 30,
+  "excluded": 4
+}

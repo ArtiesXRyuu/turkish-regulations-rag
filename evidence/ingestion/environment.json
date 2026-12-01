@@ -1,0 +1,24 @@
+{
+  "python": "3.12.14",
+  "pip": "25.0.1",
+  "project": "0.3.0",
+  "parser_runtime": "Bundled Windows CPython with installed project wheel on explicit import path",
+  "pdfplumber": "0.11.9",
+  "python_docx": "1.2.0",
+  "openpyxl": "3.1.5",
+  "reportlab_fixture_authoring": "4.4.9",
+  "venv_pdf_status": "DEPENDENCY_UNAVAILABLE",
+  "pypi_dns": "BLOCKED (11001)",
+  "tesseract": "NOT FOUND",
+  "ocr": "NOT RUN",
+  "actual_faiss": "BLOCKED",
+  "coverage": "NOT RUN",
+  "manifest_reproducible": true,
+  "part03_manifest_match": true,
+  "cli_validated": {
+    "documents": 17,
+    "schema": "document-registry-v1",
+    "status": "PASS"
+  },
+  "cli_list_count": 17
+}

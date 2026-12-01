@@ -1,0 +1,8 @@
+{
+  "dataset": "data/evaluation/control.part-06.5.json",
+  "sha256": "38addb7e0f115667bc07d245f7bd6f31d67b8df305ee4a7b01b3b259c85b6023",
+  "questions": 18,
+  "answerable": 11,
+  "frozen_before_gate_implementation_and_control_evaluation": true,
+  "benchmark_scope": "Author-created synthetic control set on the frozen development corpus; no independent human validation."
+}

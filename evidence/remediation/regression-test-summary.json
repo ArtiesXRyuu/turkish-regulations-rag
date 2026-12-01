@@ -1,0 +1,110 @@
+{
+  "historical_windows": {
+    "selected": 60,
+    "passed": 58,
+    "skipped": 2,
+    "failed": 0
+  },
+  "migration_commit_cloud_full": {
+    "suites": {
+      "unit": {
+        "selected": 41,
+        "passed": 41,
+        "failed": 0,
+        "skipped": 0,
+        "native_faiss_passed": [],
+        "skip_reasons": []
+      },
+      "integration": {
+        "selected": 19,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "native_faiss_passed": [
+          "test_native_empty_index_and_dimension_validation",
+          "test_native_package_index_mapping_and_reproducibility"
+        ],
+        "skip_reasons": []
+      }
+    },
+    "selected": 60,
+    "passed": 60,
+    "failed": 0,
+    "skipped": 0
+  },
+  "remediation_cloud_hashed_documents_and_vector": {
+    "suites": {
+      "unit": {
+        "selected": 45,
+        "passed": 45,
+        "failed": 0,
+        "skipped": 0,
+        "native_faiss_passed": [
+          "test_native_result_identity_errors_fail_closed"
+        ],
+        "skip_reasons": []
+      },
+      "integration": {
+        "selected": 21,
+        "passed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "native_faiss_passed": [
+          "test_filtered_native_index_parity_and_manifest",
+          "test_native_cli_builds_and_retrieves",
+          "test_native_empty_index_and_dimension_validation",
+          "test_native_package_index_mapping_and_reproducibility"
+        ],
+        "skip_reasons": []
+      }
+    },
+    "selected": 66,
+    "passed": 66,
+    "failed": 0,
+    "skipped": 0
+  },
+  "remediation_cloud_model_free_core_only": {
+    "suites": {
+      "unit": {
+        "selected": 45,
+        "passed": 45,
+        "failed": 0,
+        "skipped": 0,
+        "native_faiss_passed": [
+          "test_native_result_identity_errors_fail_closed"
+        ],
+        "skip_reasons": []
+      },
+      "integration": {
+        "selected": 21,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 12,
+        "native_faiss_passed": [],
+        "skip_reasons": [
+          "test_approved_manifest_and_reproducible_index (test_indexing_flow.CorpusIndexIntegration.test_approved_manifest_and_reproducible_index) ... skipped 'Bundled document parsers required'",
+          "test_cli_approved_sources_and_fixed_development_set (test_indexing_flow.CorpusIndexIntegration.test_cli_approved_sources_and_fixed_development_set) ... skipped 'Bundled document parsers required'",
+          "test_docx_body_order_structure_table_and_errors (test_ingestion.ActualParserTests.test_docx_body_order_structure_table_and_errors) ... skipped 'DOCX parser optional dependency unavailable'",
+          "test_pdf_scan_password_corruption_and_limit (test_ingestion.ActualParserTests.test_pdf_scan_password_corruption_and_limit) ... skipped 'PDF parser optional dependency unavailable'",
+          "test_pdf_text_pages_and_table (test_ingestion.ActualParserTests.test_pdf_text_pages_and_table) ... skipped 'PDF parser optional dependency unavailable'",
+          "test_xlsx_sheets_numeric_date_cells_merge_cache_and_errors (test_ingestion.ActualParserTests.test_xlsx_sheets_numeric_date_cells_merge_cache_and_errors) ... skipped 'XLSX parser optional dependency unavailable'",
+          "test_filtered_native_index_parity_and_manifest (test_native_remediation.NativeRemediationTests.test_filtered_native_index_parity_and_manifest) ... skipped 'Native remediation requires the document and FAISS profiles'",
+          "test_native_cli_builds_and_retrieves (test_native_remediation.NativeRemediationTests.test_native_cli_builds_and_retrieves) ... skipped 'Native remediation requires the document and FAISS profiles'",
+          "test_native_empty_index_and_dimension_validation (test_pipeline.NativeFaissIntegration.test_native_empty_index_and_dimension_validation) ... skipped 'BLOCKED: native faiss-cpu and NumPy are unavailable'",
+          "test_native_package_index_mapping_and_reproducibility (test_pipeline.NativeFaissIntegration.test_native_package_index_mapping_and_reproducibility) ... skipped 'BLOCKED: native faiss-cpu and NumPy are unavailable'",
+          "test_frozen_ablation_counts_and_pretrained_blocker (test_retrieval_stage_flow.RetrievalFlow.test_frozen_ablation_counts_and_pretrained_blocker) ... skipped 'Bundled document parsers required'",
+          "test_source_identity_and_no_fallback_for_empty_authorized_set (test_retrieval_stage_flow.RetrievalFlow.test_source_identity_and_no_fallback_for_empty_authorized_set) ... skipped 'Bundled document parsers required'"
+        ]
+      }
+    },
+    "selected": 66,
+    "passed": 54,
+    "failed": 0,
+    "skipped": 12
+  },
+  "commands": [
+    "python -IB -m unittest discover -s tests/unit -v",
+    "python -IB -m unittest discover -s tests/integration -v"
+  ],
+  "pretrained_compatibility_tests": "BLOCKED: no verified model snapshot in the task"
+}

@@ -1,0 +1,12 @@
+{
+  "version": "embedding-evaluation-v1",
+  "dataset": "turkish-development-v1",
+  "cutoffs": [
+    1,
+    4,
+    8
+  ],
+  "backend": "python-test-double",
+  "provider": "hash-test-double",
+  "actual_inference": "BLOCKED"
+}

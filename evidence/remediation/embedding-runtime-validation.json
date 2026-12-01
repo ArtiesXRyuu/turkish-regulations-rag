@@ -1,0 +1,62 @@
+{
+  "status": "BLOCKED",
+  "model_initializations": 0,
+  "weights_downloaded": 0,
+  "blocker": "HTTPS proxy denied CONNECT to huggingface.co with HTTP 403 under enforced restricted egress",
+  "package_smoke": {
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "transformers": "5.25.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    },
+    "cuda": false,
+    "safetensors_roundtrip": true,
+    "in_memory_tokenizer": true,
+    "pretrained_weights_loaded": 0
+  },
+  "research_only_pinned_candidates": [
+    {
+      "id": "dbmdz/bert-base-turkish-cased",
+      "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+      "license": "MIT",
+      "dimension": 768,
+      "max_tokens": 512,
+      "parameter_count": null,
+      "artifact": "model.safetensors",
+      "published_size": "445 MB",
+      "sha256": "18e29c6c61a046ab18fa48aeec3dce1285b09c5648d9ba68da1474940b9a9fcd",
+      "pooling": "Proposed masked mean + L2 for new comparison. Not historical.",
+      "query_instruction": null,
+      "documentation": "https://huggingface.co/dbmdz/bert-base-turkish-cased"
+    },
+    {
+      "id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "license": "MIT",
+      "dimension": 1024,
+      "max_tokens": 8192,
+      "parameter_count": null,
+      "artifact": "pytorch_model.bin (excluded by loader); ONNX files available, engine not verified",
+      "published_size": "2.27 GB (pytorch_model.bin)",
+      "pooling": "CLS + L2 for dense",
+      "query_instruction": null,
+      "documentation": "https://huggingface.co/BAAI/bge-m3"
+    },
+    {
+      "id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license": "Apache-2.0",
+      "dimension": 1024,
+      "max_tokens": 32768,
+      "parameter_count": 595776512,
+      "artifact": "model.safetensors",
+      "published_size": "1.19 GB",
+      "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "pooling": "last non-padding token + L2",
+      "query_instruction": "Instruct: Retrieve Turkish regulation passages that answer the query\nQuery: ",
+      "documentation": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B"
+    }
+  ],
+  "pretrained_inference_checks": "BLOCKED at artifact acquisition"
+}

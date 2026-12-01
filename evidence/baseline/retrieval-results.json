@@ -1,0 +1,123 @@
+[
+  {
+    "method": "dense",
+    "question": "Kehribar",
+    "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+    "hits": [
+      {
+        "chunk_id": "d8f6971469baa29d9c4d6c2b9afc1f9e2b274ff7b5268dc0b1a2692a142502ae",
+        "score": 0.35582999744274424,
+        "ranks": [
+          [
+            "dense",
+            1
+          ]
+        ]
+      },
+      {
+        "chunk_id": "f36bc3add9c56cf7c96209289c396e877e8c347f0541ff27598ebd5af74f0d10",
+        "score": 0.35582999744274424,
+        "ranks": [
+          [
+            "dense",
+            2
+          ]
+        ]
+      },
+      {
+        "chunk_id": "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+        "score": 0.31889640207164033,
+        "ranks": [
+          [
+            "dense",
+            3
+          ]
+        ]
+      },
+      {
+        "chunk_id": "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+        "score": 0.31889640207164033,
+        "ranks": [
+          [
+            "dense",
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "method": "sparse",
+    "question": "Kehribar",
+    "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+    "hits": [
+      {
+        "chunk_id": "bbdc30525b6b9e7296a4d880402ae5e01f4631f610e71f3e1cac42bf5ae56e92",
+        "score": 2.6931108625580737,
+        "ranks": [
+          [
+            "sparse",
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "method": "hybrid",
+    "question": "Kehribar",
+    "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+    "hits": [
+      {
+        "chunk_id": "d8f6971469baa29d9c4d6c2b9afc1f9e2b274ff7b5268dc0b1a2692a142502ae",
+        "score": 0.011475409836065573,
+        "ranks": [
+          [
+            "dense",
+            1
+          ]
+        ]
+      },
+      {
+        "chunk_id": "f36bc3add9c56cf7c96209289c396e877e8c347f0541ff27598ebd5af74f0d10",
+        "score": 0.01129032258064516,
+        "ranks": [
+          [
+            "dense",
+            2
+          ]
+        ]
+      },
+      {
+        "chunk_id": "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+        "score": 0.01111111111111111,
+        "ranks": [
+          [
+            "dense",
+            3
+          ]
+        ]
+      },
+      {
+        "chunk_id": "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+        "score": 0.0109375,
+        "ranks": [
+          [
+            "dense",
+            4
+          ]
+        ]
+      },
+      {
+        "chunk_id": "bbdc30525b6b9e7296a4d880402ae5e01f4631f610e71f3e1cac42bf5ae56e92",
+        "score": 0.004918032786885246,
+        "ranks": [
+          [
+            "sparse",
+            1
+          ]
+        ]
+      }
+    ]
+  }
+]

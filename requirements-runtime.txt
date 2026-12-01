@@ -1,0 +1,4 @@
+# Core profile runtime and unittest dependency lock.
+# Resolved graph: standard library only, no third-party packages.
+# The optional native FAISS profile has no resolved lock in this environment.
+# Optional document parser versions are recorded in requirements-documents.txt.

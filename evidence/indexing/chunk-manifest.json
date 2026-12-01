@@ -1,0 +1,2144 @@
+{
+  "chunks": [
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "816a75115648c2c4ab64a8eb56d4112ab049962ccd143c382cf6f222cec1ffd1",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "b2930bf892b3432832b3349e1fd04716ca85c4aa7389a50c3a0677d80f22669f",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+      "document_sha256": "066f538fe588f70bbbbef7718ce15812f80d35787ed04b4dff865081530da148",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "9836924d5624306bf2aa4be13c14a6284d7178b1c78d399476badc605be1ea83",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            0,
+            49
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            50,
+            73
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "academic-calendar.txt",
+      "source_record_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+      "source_span": [
+        0,
+        74
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "KURGUSAL TEST BELGES\u0130 \u2014 Resm\u00ee d\u00fczenleme de\u011fildir.\nB\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim\n",
+      "title": "Fictional academic-calendar.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": "1",
+      "bounding_box": null,
+      "chunk_id": "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "813ad0fc43c69936af2750b8a94c5278a74362ba114068dc4e5c0c6a41244253",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+      "document_sha256": "066f538fe588f70bbbbef7718ce15812f80d35787ed04b4dff865081530da148",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "9836924d5624306bf2aa4be13c14a6284d7178b1c78d399476badc605be1ea83",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            74,
+            89
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            90,
+            158
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            159,
+            200
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+      "source_path": "academic-calendar.txt",
+      "source_record_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+      "source_span": [
+        74,
+        201
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "MADDE 1 \u2014 Kay\u0131t\n(1) Kurgusal kay\u0131t haftas\u0131 Ekim ay\u0131n\u0131n ikinci pazartesi g\u00fcn\u00fc ba\u015flar.\n(2) Yenileme i\u00e7in mercan belgesi sunulur.\n",
+      "title": "Fictional academic-calendar.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "a75a1efb14f9e350fe3e07be5d87098877537043db35be1af62aa4983af00d71",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+      "document_sha256": "066f538fe588f70bbbbef7718ce15812f80d35787ed04b4dff865081530da148",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "9836924d5624306bf2aa4be13c14a6284d7178b1c78d399476badc605be1ea83",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            201,
+            216
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            217,
+            253
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            254,
+            300
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": "b",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            301,
+            349
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 3",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            350,
+            372
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 3",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            373,
+            422
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 4",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            423,
+            442
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 4",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            443,
+            486
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+      "source_path": "academic-calendar.txt",
+      "source_record_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+      "source_span": [
+        201,
+        486
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "MADDE 2 \u2014 S\u0131nav\n(1) Telafi s\u0131nav\u0131 cuma g\u00fcn\u00fc yap\u0131l\u0131r.\na) Sa\u011fl\u0131k mazereti i\u00e7in g\u00fcm\u00fc\u015f zarf kullan\u0131l\u0131r.\nb) Ula\u015f\u0131m mazereti i\u00e7in turuncu form kullan\u0131l\u0131r.\nGE\u00c7\u0130C\u0130 MADDE 3 \u2014 Ge\u00e7i\u015f\n(1) Ge\u00e7i\u015f d\u00f6neminde ba\u015fvuru s\u00fcresi on bir g\u00fcnd\u00fcr.\nEK MADDE 4 \u2014 Takvim\n(1) Kurgusal sonu\u00e7 panosu sal\u0131 g\u00fcn\u00fc a\u00e7\u0131l\u0131r.",
+      "title": "Fictional academic-calendar.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "12ff19f32d30d590af00e51206359b6cb0d66c7683672f0ff3182f1d125252a4",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "2f6241460aa86b7e2cf5308c675f998a47523b3388645ebc95432a15a1d9d5ea",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "ceea2fa55b0af52d4bf0a30c7ea250ca0a80d59a6b1ab452484d4ede861de1c8",
+      "document_sha256": "c2f682218706ac0c5b9e4187f1eb5bb1cb3d39ddc1dad804ba9635a63d74505d",
+      "document_status": "UNKNOWN",
+      "document_type": "docx",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "KURGUSAL TEST BELGES\u0130",
+          "span": [
+            0,
+            21
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            22,
+            52
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "duplicate.docx",
+      "source_record_id": "ceea2fa55b0af52d4bf0a30c7ea250ca0a80d59a6b1ab452484d4ede861de1c8",
+      "source_span": [
+        0,
+        53
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "KURGUSAL TEST BELGES\u0130\nB\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler\n",
+      "title": "Fictional duplicate.docx",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "bac20429df3a928ad77ec853c5d0d650705d9d818bdfccbd6aa8bb160b3771d6",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "ceea2fa55b0af52d4bf0a30c7ea250ca0a80d59a6b1ab452484d4ede861de1c8",
+      "document_sha256": "c2f682218706ac0c5b9e4187f1eb5bb1cb3d39ddc1dad804ba9635a63d74505d",
+      "document_status": "UNKNOWN",
+      "document_type": "docx",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            53,
+            70
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            71,
+            135
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            136,
+            162
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": 1,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            163,
+            169
+          ],
+          "table_id": "docx:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": 1,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            170,
+            175
+          ],
+          "table_id": "docx:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": 2,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            176,
+            181
+          ],
+          "table_id": "docx:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": 2,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            182,
+            183
+          ],
+          "table_id": "docx:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 2",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            184,
+            204
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+      "source_path": "duplicate.docx",
+      "source_record_id": "ceea2fa55b0af52d4bf0a30c7ea250ca0a80d59a6b1ab452484d4ede861de1c8",
+      "source_span": [
+        53,
+        204
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "MADDE 1 \u2014 Ba\u015fvuru\n(1) Bu Y\u00f6netmeli\u011fin 7 nci maddesinin ikinci f\u0131kras\u0131 kurgusald\u0131r.\na) \u0130pek ve I\u015f\u0131k \u00f6rnekleri.\nBa\u015fl\u0131k\nDe\u011fer\n\u00d6l\u00e7\u00fcm\n2\nGE\u00c7\u0130C\u0130 MADDE 2 \u2014 Son",
+      "title": "Fictional duplicate.docx",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "e0502d7dd774b05e43ff2a79c1aba4bc3416ecea1136bd1fcd6ee81ad3cdffc5",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "04f861ce04920cc7f1cb56d51dccf8a6d9b76a67a054fe171f8fcd925ce61cb0",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "document_sha256": "042bfec66ac7fe7bbcf4dfdf02acd5ca95ec8542035e7aa93e4221e5c49249e0",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "e4386038eb62dac8d4800960a3d3297154c35633cd90d6cde92bb2fd1f1dd055",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            0,
+            49
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "graduation.txt",
+      "source_record_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "source_span": [
+        0,
+        50
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "KURGUSAL TEST BELGES\u0130 \u2014 Resm\u00ee d\u00fczenleme de\u011fildir.\n",
+      "title": "Fictional graduation.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": "8",
+      "bounding_box": null,
+      "chunk_id": "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "a8017564b4addbd5168eab003689ed11a8458f5d129c4cb2920d758b34dd039b",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "document_sha256": "042bfec66ac7fe7bbcf4dfdf02acd5ca95ec8542035e7aa93e4221e5c49249e0",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "e4386038eb62dac8d4800960a3d3297154c35633cd90d6cde92bb2fd1f1dd055",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            50,
+            69
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            70,
+            665
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "graduation.txt",
+      "source_record_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "source_span": [
+        50,
+        537
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "MADDE 8 \u2014 Mezuniyet\n(1) Bitirme sunumu \u0131hlamur salonunda yap\u0131l\u0131r. Sunumdan \u00f6nce kurgusal komisyon, teslim edilen dosyan\u0131n yaln\u0131zca okunabilirli\u011fini ve ba\u015fl\u0131k d\u00fczenini g\u00f6zden ge\u00e7irir. Bu inceleme bir notland\u0131rma i\u015flemi de\u011fildir. Aday\u0131n \u00f6rnek \u00e7al\u0131\u015fmas\u0131n\u0131n farkl\u0131 k\u0131s\u0131mlar\u0131 ayr\u0131 klas\u00f6rlerde saklan\u0131r. Her klas\u00f6re i\u00e7erik listesi konulur. \u0130nceleyenler listeyi s\u0131rayla okur ve son b\u00f6l\u00fcmde bulunan eklerin tamamland\u0131\u011f\u0131n\u0131 kontrol eder. Bu kay\u0131t, deneme program\u0131n\u0131n idari haz\u0131rl\u0131\u011f\u0131n\u0131 \u00f6l\u00e7mek i\u00e7in ",
+      "title": "Fictional graduation.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "9501bbc2793230c0e060235c69242d9f402ce000fa27d4beaeb90e91fad9108f",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "document_sha256": "042bfec66ac7fe7bbcf4dfdf02acd5ca95ec8542035e7aa93e4221e5c49249e0",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "e4386038eb62dac8d4800960a3d3297154c35633cd90d6cde92bb2fd1f1dd055",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            70,
+            665
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            666,
+            715
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            716,
+            757
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": "b",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            758,
+            802
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 9",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            803,
+            821
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 9",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            822,
+            869
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "graduation.txt",
+      "source_record_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "source_span": [
+        487,
+        869
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": " deneme program\u0131n\u0131n idari haz\u0131rl\u0131\u011f\u0131n\u0131 \u00f6l\u00e7mek i\u00e7in haz\u0131rlanm\u0131\u015ft\u0131r. Tutanak n\u00fcshas\u0131ndaki kurmaca kontrol \u00e7izelgesi yaln\u0131zca g\u00f6zlem amac\u0131 ta\u015f\u0131r. Son ad\u0131mda pirin\u00e7 pul teslim edilir.\n(2) Bitirme tutana\u011f\u0131 i\u00e7in lacivert kapak se\u00e7ilir.\na) \u0130kinci n\u00fcsha ar\u015fiv dolab\u0131nda saklan\u0131r.\nb) Teslim al\u0131nd\u0131s\u0131 \u00e7ar\u015famba g\u00fcn\u00fc d\u00fczenlenir.\nEK MADDE 9 \u2014 T\u00f6ren\n(1) Deneme t\u00f6reninde ada\u00e7ay\u0131 rozeti kullan\u0131l\u0131r.",
+      "title": "Fictional graduation.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "723132ef07f2accc163281dbab8a3ff4742e80d66e7572f197355e300d101086",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "04b49d822fd0e1b780e974e5db6a2d369e8e718bbbbd159b5a469efa1ddd0177",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f",
+      "document_sha256": "1c02f5718f337faefda7d8f6acc03150375cd73e2cfc995fb142875fcd646818",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "902b81ce6d9624c1096e76552960655a33c1a7b2c5d8353301ed4bf8003ac2de",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            0,
+            49
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            50,
+            73
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "practice.txt",
+      "source_record_id": "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f",
+      "source_span": [
+        0,
+        74
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "KURGUSAL TEST BELGES\u0130 \u2014 Resm\u00ee d\u00fczenleme de\u011fildir.\n\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama\n",
+      "title": "Fictional practice.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": "1",
+      "bounding_box": null,
+      "chunk_id": "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "52c11cef338545dec1a5e250b783b9dc4c2e965956631e8312af6b95f6694f27",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f",
+      "document_sha256": "1c02f5718f337faefda7d8f6acc03150375cd73e2cfc995fb142875fcd646818",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "902b81ce6d9624c1096e76552960655a33c1a7b2c5d8353301ed4bf8003ac2de",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            74,
+            89
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            90,
+            134
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            135,
+            179
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+      "source_path": "practice.txt",
+      "source_record_id": "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f",
+      "source_span": [
+        74,
+        180
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "MADDE 1 \u2014 Kay\u0131t\n(1) At\u00f6lye kayd\u0131 i\u00e7in kehribar kart gerekir.\n(2) Ba\u015fvuru menek\u015fe masas\u0131nda teslim edilir.\n",
+      "title": "Fictional practice.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "1caee9431598c46e0731ef24f502aa0f7ae789ef32f2a0dcdfa1f07527dfcfd6",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f",
+      "document_sha256": "1c02f5718f337faefda7d8f6acc03150375cd73e2cfc995fb142875fcd646818",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "902b81ce6d9624c1096e76552960655a33c1a7b2c5d8353301ed4bf8003ac2de",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            180,
+            194
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            195,
+            232
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            233,
+            269
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": "b",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            270,
+            305
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 3",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            306,
+            328
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 3",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+          "span": [
+            329,
+            375
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": "\u0130K\u0130NC\u0130 B\u00d6L\u00dcM \u2014 Uygulama",
+      "source_path": "practice.txt",
+      "source_record_id": "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f",
+      "source_span": [
+        180,
+        375
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "MADDE 2 \u2014 Staj\n(1) G\u00f6zlem staj\u0131 yirmi i\u015f g\u00fcn\u00fc s\u00fcrer.\na) Sabah seans\u0131 saat dokuzda ba\u015flar.\nb) Koruyucu mavi g\u00f6zl\u00fck zorunludur.\nEK MADDE 3 \u2014 Belgeleme\n(1) Staj g\u00fcnl\u00fckleri \u00e7\u0131nar dosyas\u0131nda saklan\u0131r.",
+      "title": "Fictional practice.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": [
+        60.0,
+        72.41519040000003,
+        214.710936,
+        84.41519040000003
+      ],
+      "chunk_id": "1b6e34c702c0ba27360d4b1e4814a615850a361259fd6613ccdabfd8466c0fdb",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "899095b4d28e4b8c01ae68a43bbc4c818fcd4cbc92e112d4a196cf5babf4bc25",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "0080a0735cc0c69c178278553fc816cb5241de1989ec531bc9c78a6468a68441",
+      "document_sha256": "797160a5e9e9b0ae82bbbe49d6ff99af113f55eb144f1fc3741a017b638d784f",
+      "document_status": "UNKNOWN",
+      "document_type": "pdf",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": [
+            60.0,
+            72.41519040000003,
+            214.710936,
+            84.41519040000003
+          ],
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": 1,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            0,
+            21
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": 1,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "sample.pdf",
+      "source_record_id": "0080a0735cc0c69c178278553fc816cb5241de1989ec531bc9c78a6468a68441",
+      "source_span": [
+        0,
+        22
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "KURGUSAL TEST BELGES\u0130\n",
+      "title": "Fictional sample.pdf",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "fc6b2d201ecb752fbe0ad739e24a7d1141e43a1141145c6d2ca1ccb7e1ab0a2b",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "d56fb9fb36e00688f8bca864a531c757525f211689697c323c2e6b18ca03db32",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "0080a0735cc0c69c178278553fc816cb5241de1989ec531bc9c78a6468a68441",
+      "document_sha256": "797160a5e9e9b0ae82bbbe49d6ff99af113f55eb144f1fc3741a017b638d784f",
+      "document_status": "UNKNOWN",
+      "document_type": "pdf",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "1",
+          "bounding_box": [
+            60.0,
+            97.41519040000003,
+            231.38085360000002,
+            109.41519040000003
+          ],
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": 1,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            22,
+            51
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": [
+            65.0,
+            152.41519040000003,
+            222.68359239999998,
+            164.41519040000003
+          ],
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": 1,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            52,
+            64
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": [
+            65.0,
+            182.41519040000003,
+            196.6738276,
+            194.41519040000003
+          ],
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": 1,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            65,
+            74
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": [
+            60.0,
+            141.88980000000004,
+            185.0,
+            171.88980000000004
+          ],
+          "clause": null,
+          "column": 1,
+          "header": true,
+          "page": 1,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            75,
+            81
+          ],
+          "table_id": "pdf:1:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": [
+            185.0,
+            141.88980000000004,
+            310.0,
+            171.88980000000004
+          ],
+          "clause": null,
+          "column": 2,
+          "header": true,
+          "page": 1,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            82,
+            87
+          ],
+          "table_id": "pdf:1:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": [
+            60.0,
+            171.88980000000004,
+            185.0,
+            201.88980000000004
+          ],
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": 1,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            88,
+            95
+          ],
+          "table_id": "pdf:1:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": [
+            185.0,
+            171.88980000000004,
+            310.0,
+            201.88980000000004
+          ],
+          "clause": null,
+          "column": 2,
+          "header": false,
+          "page": 1,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            96,
+            97
+          ],
+          "table_id": "pdf:1:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 2",
+          "bounding_box": [
+            60.0,
+            92.41519040000003,
+            236.7187452,
+            104.41519040000003
+          ],
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": 3,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            98,
+            125
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "sample.pdf",
+      "source_record_id": "0080a0735cc0c69c178278553fc816cb5241de1989ec531bc9c78a6468a68441",
+      "source_span": [
+        22,
+        125
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "MADDE 1 \u2014 \u0130pek, I\u015f\u0131k ve \u00f6l\u00e7\u00fcm\nBa\u015fl\u0131k De\u011fer\n\u00c7izelge 2\nBa\u015fl\u0131k\nDe\u011fer\n\u00c7izelge\n2\nEK MADDE 2 \u2014 \u00d6rnek h\u00fck\u00fcmler",
+      "title": "Fictional sample.pdf",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "ce7ba39e56ed4663cec927bf46135ab74648b6401653b699a64adcf33523ed8e",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "document_sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+      "document_status": "UNKNOWN",
+      "document_type": "xlsx",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            0,
+            6
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            7,
+            12
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 3,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            13,
+            18
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 4,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            19,
+            24
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            25,
+            29
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            30,
+            31
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 3,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            32,
+            51
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 4,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            52,
+            53
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 3,
+          "section": null,
+          "span": [
+            54,
+            61
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 4,
+          "section": null,
+          "span": [
+            62,
+            79
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            80,
+            95
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            96,
+            100
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            101,
+            105
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            106,
+            107
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "sample.xlsx",
+      "source_record_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "source_span": [
+        0,
+        107
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "Ba\u015fl\u0131k\nDe\u011fer\nTarih\n\u0130\u015flem\n\u0130pek\n2\n2026-01-01T00:00:00\n5\n\u00c7izelge\nKurgusal birle\u015fim\nKurgusal ba\u015fl\u0131k\nSay\u0131\nI\u015f\u0131k\n6",
+      "title": "Fictional sample.xlsx",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "3b6d4bc59dba87cb38c4d6545bccda62b09e1d3673b80c622cba0340378d1f28",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "04f861ce04920cc7f1cb56d51dccf8a6d9b76a67a054fe171f8fcd925ce61cb0",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15",
+      "document_sha256": "abcb7b433156eb1b06d7246a0855fbc31b44e15f8ce2b4c2290097aeaf7f9fdf",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "bf589592a2147ee1b150ecc9633b74a92fe9a50182c50d06e383415a6d18fc4d",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            0,
+            49
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "transfer.txt",
+      "source_record_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15",
+      "source_span": [
+        0,
+        50
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "KURGUSAL TEST BELGES\u0130 \u2014 Resm\u00ee d\u00fczenleme de\u011fildir.\n",
+      "title": "Fictional transfer.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": "5",
+      "bounding_box": null,
+      "chunk_id": "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "3bf96a1fbb5d352556200e9c7a5c0b5770945f726cb8798f5266bde9c2c6edb5",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15",
+      "document_sha256": "abcb7b433156eb1b06d7246a0855fbc31b44e15f8ce2b4c2290097aeaf7f9fdf",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "bf589592a2147ee1b150ecc9633b74a92fe9a50182c50d06e383415a6d18fc4d",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "5",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            50,
+            67
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "5",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            68,
+            126
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "5",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            127,
+            173
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "5",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            174,
+            206
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "transfer.txt",
+      "source_record_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15",
+      "source_span": [
+        50,
+        207
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "MADDE 5 \u2014 \u0130ntibak\n(1) Ders e\u015fle\u015ftirme kurulunun toplant\u0131s\u0131 per\u015fembe g\u00fcn\u00fcd\u00fcr.\na) Eksik dersler i\u00e7in sar\u0131 \u00e7izelge d\u00fczenlenir.\n(2) \u0130tiraz s\u00fcresi \u00fc\u00e7 i\u015f g\u00fcn\u00fcd\u00fcr.\n",
+      "title": "Fictional transfer.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "f7ed2ab6b59bdc790030cc5666b229bcea3c7652daf0055651cff7828942cc24",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15",
+      "document_sha256": "abcb7b433156eb1b06d7246a0855fbc31b44e15f8ce2b4c2290097aeaf7f9fdf",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "bf589592a2147ee1b150ecc9633b74a92fe9a50182c50d06e383415a6d18fc4d",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "6",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            207,
+            228
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "6",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            229,
+            282
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "6",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            283,
+            333
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 7",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            334,
+            356
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 7",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            357,
+            408
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "transfer.txt",
+      "source_record_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15",
+      "source_span": [
+        207,
+        408
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": "MADDE 6 \u2014 Yatay ge\u00e7i\u015f\n(1) Bahar ge\u00e7i\u015finde ba\u015fvuru zeytin kap\u0131s\u0131ndan al\u0131n\u0131r.\n(2) De\u011ferlendirmede mor puan \u00e7izelgesi kullan\u0131l\u0131r.\nGE\u00c7\u0130C\u0130 MADDE 7 \u2014 S\u00fcr\u00fcm\n(1) \u0130kinci deneme s\u00fcr\u00fcm\u00fc 2026 g\u00fcz d\u00f6neminde ba\u015flar.",
+      "title": "Fictional transfer.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    }
+  ],
+  "parents": [],
+  "strategy": {
+    "name": "article",
+    "overlap": 50,
+    "size": 500,
+    "version": "chunking-v1"
+  },
+  "tokenizer": null
+}

@@ -1,0 +1,18 @@
+{
+  "environment": "Relocated Windows checkout, CPython 3.12.14",
+  "historical_baselines_rewritten": false,
+  "selected": 60,
+  "passed": 58,
+  "failed": 0,
+  "skipped": 2,
+  "skip_reason": "Native FAISS is unavailable in the inspected Windows runtimes.",
+  "commands": [
+    {"command": "python -I -m venv .venv; build wheel with bundled setuptools; pip install --no-index --no-deps; pip check", "exit": 0},
+    {"command": "python -IB -m unittest discover -s tests/unit -v", "exit": 0, "passed": 41},
+    {"command": "python -IB -m unittest discover -s tests/integration -p test_pipeline.py -v", "exit": 0, "passed": 5, "skipped": 2},
+    {"command": "unittest discover test_ingestion.py, test_indexing_flow.py and test_retrieval_stage_flow.py with bundled document parsers and installed wheel", "exit": 0, "passed": 12},
+    {"command": "Git Bash -n scripts/setup_cloud.sh on Windows", "exit": 0}
+  ],
+  "cloud_execution": "NOT RUN",
+  "linux_execution": "NOT RUN"
+}

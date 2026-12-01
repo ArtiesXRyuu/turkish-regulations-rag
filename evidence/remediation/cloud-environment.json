@@ -1,0 +1,39 @@
+{
+  "platform": "Codex Cloud",
+  "distribution": "Debian GNU/Linux 13.7 (trixie)",
+  "architecture": "x86_64",
+  "cpython": "3.12.14",
+  "system_pip": "26.2.2",
+  "verified_venv_pip": "25.0.1",
+  "affinity_cpus": 5,
+  "cpu_quota_us": 400000,
+  "cpu_period_us": 100000,
+  "memory_initial_bytes": {
+    "reported_total": 35743723520,
+    "reported_available": 34975932416
+  },
+  "memory_reporting_scope": "Cloud machine /proc; cgroup caps the task separately",
+  "memory_final_bytes": {
+    "MemTotal": 35743723520,
+    "MemAvailable": 34728165376
+  },
+  "cgroup_memory_limit_bytes": 34359738368,
+  "virtual_memory_ulimit": "unlimited",
+  "disk_available_bytes": 61097607168,
+  "network": {
+    "runtime": "restricted, enforced",
+    "preset": "package_managers",
+    "custom_hosts_applied": [],
+    "official_pypi_index": "HTTP 200",
+    "official_pypi_wheels": "verified install and hash-locked reinstall",
+    "official_pytorch_cpu": "HTTP 200 package index; CPU wheel installed and reinstalled with hashes",
+    "official_hugging_face": "curl exit 56; CONNECT failed with HTTP 403",
+    "model_cdn": "NOT RUN",
+    "draft_change": {
+      "host": "huggingface.co",
+      "status": "saved for review, not observed in the active runtime"
+    }
+  },
+  "setup_stage": "Provider provisioning had no repository package setup script for the initial checkout; network probe NOT RUN there. Agent-stage execution of scripts/setup_cloud.sh: PASS.",
+  "git_baseline": "f9f0abaa06f3b5bde34cf4cdd7c79b14f5b5f64f"
+}

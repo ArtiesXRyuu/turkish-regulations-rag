@@ -1,0 +1,1 @@
+{"interpreter": "3.12.14", "platform": "win32", "project": "0.4.0", "bundled_numpy": "2.3.5", "bundled_parsers": {"pdfplumber": "0.11.9", "python-docx": "1.2.0", "openpyxl": "3.1.5"}, "pipeline": "HASH_TEST_DOUBLE", "embedding_count": 680, "elapsed_ms": 45.15329998685047, "vectors_per_second": 15059.807371732064, "faiss": "BLOCKED", "real_embedding": "BLOCKED", "ram": "NOT RUN"}

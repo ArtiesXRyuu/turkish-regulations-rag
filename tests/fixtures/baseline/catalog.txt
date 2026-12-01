@@ -1,0 +1,49 @@
+{
+  "version": "synthetic-v1",
+  "documents": [
+    {
+      "path": "library.txt",
+      "title": "Kurgusal Kütüphane",
+      "articles": [
+        "1",
+        "2"
+      ],
+      "version": "1.0",
+      "published_at": "2026-01-01",
+      "purpose": "Known question, similar article headings and subparagraph"
+    },
+    {
+      "path": "workshop.txt",
+      "title": "Kurgusal Atölye",
+      "articles": [
+        "1",
+        "2"
+      ],
+      "version": "2.0",
+      "published_at": "2026-02-01",
+      "purpose": "Second source and similar terminology"
+    },
+    {
+      "path": "duplicate.txt",
+      "title": "Kurgusal Kopya A",
+      "articles": [
+        "3"
+      ],
+      "purpose": "Duplicate bytes across distinct document identities and long article"
+    },
+    {
+      "path": "duplicate-copy.txt",
+      "title": "Kurgusal Kopya B",
+      "articles": [
+        "3"
+      ],
+      "purpose": "Independent provenance for identical content"
+    },
+    {
+      "path": "empty.txt",
+      "title": "Kurgusal Boş Belge",
+      "articles": [],
+      "purpose": "Empty source yields zero chunks"
+    }
+  ]
+}

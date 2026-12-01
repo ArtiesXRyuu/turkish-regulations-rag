@@ -1,0 +1,398 @@
+[
+  {
+    "question": "MADDE 2 Zümrüt kartı nedir?",
+    "retrieval_method": "hybrid",
+    "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+    "generation_mode": "TEST_DOUBLE",
+    "sources": [
+      {
+        "document_id": "0ed8f7b09ae30cdc15a666bd91acc930ecca0ddbcc6b2738364c59da2c333a0f",
+        "institution": "Kurgusal kurum",
+        "title": "Kurgusal Kütüphane",
+        "sha256": "e4180ac288b215140a8ee4525f660b80552b24c0924516152c972af0f95ee20e",
+        "document_type": "txt",
+        "status": "synthetic",
+        "source_url": null,
+        "version": "1.0",
+        "published_at": "2026-01-01",
+        "effective_from": null,
+        "effective_to": null,
+        "retrieved_at": null,
+        "chunk_id": "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832",
+        "article": "2",
+        "page": null,
+        "section": null,
+        "ranks": {
+          "dense": 1,
+          "sparse": 1
+        },
+        "quote": "MADDE 2 — Başvuru\n(1) Zümrüt kartı ödünç işlemi için kullanılır.\n(a) İpek ayraç yalnızca işaretleme içindir."
+      }
+    ],
+    "answer": "MADDE 2 — Başvuru\n(1) Zümrüt kartı ödünç işlemi için kullanılır.\n(a) İpek ayraç yalnızca işaretleme içindir.",
+    "status": "ANSWERED",
+    "abstention_reason": null,
+    "warnings": [
+      "Sentetik test çıktısı. Gerçek bir dil modeli kullanılmadı."
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832",
+        "score": 0.01639344262295082,
+        "ranks": [
+          [
+            "dense",
+            1
+          ],
+          [
+            "sparse",
+            1
+          ]
+        ]
+      },
+      {
+        "chunk_id": "bbdc30525b6b9e7296a4d880402ae5e01f4631f610e71f3e1cac42bf5ae56e92",
+        "score": 0.016129032258064516,
+        "ranks": [
+          [
+            "dense",
+            2
+          ],
+          [
+            "sparse",
+            2
+          ]
+        ]
+      },
+      {
+        "chunk_id": "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+        "score": 0.01111111111111111,
+        "ranks": [
+          [
+            "dense",
+            3
+          ]
+        ]
+      },
+      {
+        "chunk_id": "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+        "score": 0.0109375,
+        "ranks": [
+          [
+            "dense",
+            4
+          ]
+        ]
+      },
+      {
+        "chunk_id": "67fa8c099b9dd3e2955576517476debffbd3a8b2a18c608385bdbaa396a3e47e",
+        "score": 0.004761904761904762,
+        "ranks": [
+          [
+            "sparse",
+            3
+          ]
+        ]
+      },
+      {
+        "chunk_id": "db729de046bcd338fc4f1370a9c4c2e81b1b392a52f4a4c88416f35d02720ae4",
+        "score": 0.004687500000000001,
+        "ranks": [
+          [
+            "sparse",
+            4
+          ]
+        ]
+      }
+    ],
+    "context_chunk_ids": [
+      "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832",
+      "bbdc30525b6b9e7296a4d880402ae5e01f4631f610e71f3e1cac42bf5ae56e92",
+      "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+      "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+      "67fa8c099b9dd3e2955576517476debffbd3a8b2a18c608385bdbaa396a3e47e",
+      "db729de046bcd338fc4f1370a9c4c2e81b1b392a52f4a4c88416f35d02720ae4"
+    ]
+  },
+  {
+    "question": "Zümrüt ve Kehribar",
+    "retrieval_method": "hybrid",
+    "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+    "generation_mode": "TEST_DOUBLE",
+    "sources": [
+      {
+        "document_id": "175ce693804e65551e7ae84186fa9ad1f52a1b63aa336a79da7a64805389676c",
+        "institution": "Kurgusal kurum",
+        "title": "Kurgusal Atölye",
+        "sha256": "09123f1c16b9bc6fcc229ef10c7a38a0846cfb5a1e94de5639f84eb42ec2f576",
+        "document_type": "txt",
+        "status": "synthetic",
+        "source_url": null,
+        "version": "2.0",
+        "published_at": "2026-02-01",
+        "effective_from": null,
+        "effective_to": null,
+        "retrieved_at": null,
+        "chunk_id": "bbdc30525b6b9e7296a4d880402ae5e01f4631f610e71f3e1cac42bf5ae56e92",
+        "article": "2",
+        "page": null,
+        "section": null,
+        "ranks": {
+          "sparse": 1
+        },
+        "quote": "MADDE 2 — Başvuru\n(1) Kehribar fişi atölye kaydı için kullanılır.\n(a) Işık kutusu araç dolabında saklanır."
+      },
+      {
+        "document_id": "0ed8f7b09ae30cdc15a666bd91acc930ecca0ddbcc6b2738364c59da2c333a0f",
+        "institution": "Kurgusal kurum",
+        "title": "Kurgusal Kütüphane",
+        "sha256": "e4180ac288b215140a8ee4525f660b80552b24c0924516152c972af0f95ee20e",
+        "document_type": "txt",
+        "status": "synthetic",
+        "source_url": null,
+        "version": "1.0",
+        "published_at": "2026-01-01",
+        "effective_from": null,
+        "effective_to": null,
+        "retrieved_at": null,
+        "chunk_id": "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832",
+        "article": "2",
+        "page": null,
+        "section": null,
+        "ranks": {
+          "sparse": 2
+        },
+        "quote": "MADDE 2 — Başvuru\n(1) Zümrüt kartı ödünç işlemi için kullanılır.\n(a) İpek ayraç yalnızca işaretleme içindir."
+      }
+    ],
+    "answer": "MADDE 2 — Başvuru\n(1) Kehribar fişi atölye kaydı için kullanılır.\n(a) Işık kutusu araç dolabında saklanır.\n\nMADDE 2 — Başvuru\n(1) Zümrüt kartı ödünç işlemi için kullanılır.\n(a) İpek ayraç yalnızca işaretleme içindir.",
+    "status": "ANSWERED",
+    "abstention_reason": null,
+    "warnings": [
+      "Sentetik test çıktısı. Gerçek bir dil modeli kullanılmadı."
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "d8f6971469baa29d9c4d6c2b9afc1f9e2b274ff7b5268dc0b1a2692a142502ae",
+        "score": 0.016237314597970336,
+        "ranks": [
+          [
+            "dense",
+            1
+          ],
+          [
+            "sparse",
+            3
+          ]
+        ]
+      },
+      {
+        "chunk_id": "f36bc3add9c56cf7c96209289c396e877e8c347f0541ff27598ebd5af74f0d10",
+        "score": 0.01597782258064516,
+        "ranks": [
+          [
+            "dense",
+            2
+          ],
+          [
+            "sparse",
+            4
+          ]
+        ]
+      },
+      {
+        "chunk_id": "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+        "score": 0.01111111111111111,
+        "ranks": [
+          [
+            "dense",
+            3
+          ]
+        ]
+      },
+      {
+        "chunk_id": "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+        "score": 0.0109375,
+        "ranks": [
+          [
+            "dense",
+            4
+          ]
+        ]
+      },
+      {
+        "chunk_id": "bbdc30525b6b9e7296a4d880402ae5e01f4631f610e71f3e1cac42bf5ae56e92",
+        "score": 0.004918032786885246,
+        "ranks": [
+          [
+            "sparse",
+            1
+          ]
+        ]
+      },
+      {
+        "chunk_id": "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832",
+        "score": 0.004838709677419356,
+        "ranks": [
+          [
+            "sparse",
+            2
+          ]
+        ]
+      }
+    ],
+    "context_chunk_ids": [
+      "d8f6971469baa29d9c4d6c2b9afc1f9e2b274ff7b5268dc0b1a2692a142502ae",
+      "f36bc3add9c56cf7c96209289c396e877e8c347f0541ff27598ebd5af74f0d10",
+      "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+      "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+      "bbdc30525b6b9e7296a4d880402ae5e01f4631f610e71f3e1cac42bf5ae56e92",
+      "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832"
+    ]
+  },
+  {
+    "question": "Mars yörüngesi nedir?",
+    "retrieval_method": "hybrid",
+    "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+    "generation_mode": "TEST_DOUBLE",
+    "sources": [],
+    "answer": "Yeterli kanıt bulunamadı.",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "abstention_reason": "NO_MATCHING_TERMS_IN_CONTEXT",
+    "warnings": [
+      "Sentetik test çıktısı. Gerçek bir dil modeli kullanılmadı."
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "0d0bf017ebfea08ee61e046745bf21d0c0eb9cc296410d1111f970af2e20a9d8",
+        "score": 0.011475409836065573,
+        "ranks": [
+          [
+            "dense",
+            1
+          ]
+        ]
+      },
+      {
+        "chunk_id": "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+        "score": 0.01129032258064516,
+        "ranks": [
+          [
+            "dense",
+            2
+          ]
+        ]
+      },
+      {
+        "chunk_id": "5fa7192931712155919c55fa13aa4a579e7a8acbf4fa10fc08ad02053238f79e",
+        "score": 0.01111111111111111,
+        "ranks": [
+          [
+            "dense",
+            3
+          ]
+        ]
+      },
+      {
+        "chunk_id": "67fa8c099b9dd3e2955576517476debffbd3a8b2a18c608385bdbaa396a3e47e",
+        "score": 0.0109375,
+        "ranks": [
+          [
+            "dense",
+            4
+          ]
+        ]
+      }
+    ],
+    "context_chunk_ids": [
+      "0d0bf017ebfea08ee61e046745bf21d0c0eb9cc296410d1111f970af2e20a9d8",
+      "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+      "5fa7192931712155919c55fa13aa4a579e7a8acbf4fa10fc08ad02053238f79e",
+      "67fa8c099b9dd3e2955576517476debffbd3a8b2a18c608385bdbaa396a3e47e"
+    ]
+  },
+  {
+    "question": "Zümrüt ve pasaport nedir?",
+    "retrieval_method": "hybrid",
+    "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+    "generation_mode": "TEST_DOUBLE",
+    "sources": [],
+    "answer": "Yeterli kanıt bulunamadı.",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "abstention_reason": "NO_MATCHING_TERMS_IN_CONTEXT",
+    "warnings": [
+      "Sentetik test çıktısı. Gerçek bir dil modeli kullanılmadı."
+    ],
+    "retrieval": [
+      {
+        "chunk_id": "d8f6971469baa29d9c4d6c2b9afc1f9e2b274ff7b5268dc0b1a2692a142502ae",
+        "score": 0.01631411951348493,
+        "ranks": [
+          [
+            "dense",
+            1
+          ],
+          [
+            "sparse",
+            2
+          ]
+        ]
+      },
+      {
+        "chunk_id": "f36bc3add9c56cf7c96209289c396e877e8c347f0541ff27598ebd5af74f0d10",
+        "score": 0.01605222734254992,
+        "ranks": [
+          [
+            "dense",
+            2
+          ],
+          [
+            "sparse",
+            3
+          ]
+        ]
+      },
+      {
+        "chunk_id": "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+        "score": 0.01579861111111111,
+        "ranks": [
+          [
+            "dense",
+            3
+          ],
+          [
+            "sparse",
+            4
+          ]
+        ]
+      },
+      {
+        "chunk_id": "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+        "score": 0.0109375,
+        "ranks": [
+          [
+            "dense",
+            4
+          ]
+        ]
+      },
+      {
+        "chunk_id": "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832",
+        "score": 0.004918032786885246,
+        "ranks": [
+          [
+            "sparse",
+            1
+          ]
+        ]
+      }
+    ],
+    "context_chunk_ids": [
+      "d8f6971469baa29d9c4d6c2b9afc1f9e2b274ff7b5268dc0b1a2692a142502ae",
+      "f36bc3add9c56cf7c96209289c396e877e8c347f0541ff27598ebd5af74f0d10",
+      "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+      "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+      "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832"
+    ]
+  }
+]
