@@ -17,3 +17,9 @@ From the repository root with the verified Linux environment:
 ```
 
 Use only the development set for tuning. The additional control set was frozen by hash before implementation. Its labels are author-created and have no independent human validation. The runtime evidence and phase decisions are under [evidence/remediation](../evidence/remediation).
+
+## Part 06.6 follow-up
+
+The follow-up branch starts at merged PART 06.5 commit `79ab6e7a92739d9119f4d6ddea0710811b90180b` and advances the development version to `0.5.2.dev0`. Debian 13.7, CPython 3.12.14, the three Linux hash locks, FAISS 1.16.0, Torch 2.15.0+cpu, Transformers 5.25.0, Tokenizers 0.23.3, and Safetensors 0.8.0 were revalidated. Active Cloud policy still denied the official host with proxy HTTP 403, so I03 and H01 remain blocked and no model files were acquired.
+
+The separate span-v2 profile resolves all three prior retrieval failures and three of five prior evidence failures. The two role-inference cases intentionally remain abstentions. The development result is 2/30 false abstentions, 0.933 delivered/exact span recall, and 4/4 unsupported abstention. The previous control is 11/11 plus 7/7. A 26-question control was created and hashed before implementation, then run exactly once after the profile froze: 8/19 answerable spans and 7/7 safe abstentions. The failed 80% delivery objective is preserved. Run the reproducible bounded model-free ablation with `python -IB scripts/evaluate_part_06_6.py`. Records are under [evidence/remediation-06-6](../evidence/remediation-06-6).

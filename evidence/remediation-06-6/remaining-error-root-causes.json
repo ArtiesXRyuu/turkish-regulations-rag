@@ -1,0 +1,16 @@
+{
+  "previous_retrieval_failures": [
+    {"id": "tr-03", "cause": "bounded Turkish paraphrase vocabulary mismatch", "correction": "opt-in exact phrase expansion plus span-v2 rewrite", "result": "PASS"},
+    {"id": "tr-05", "cause": "inflected ulaşımla/formla tokens missed canonical terms", "correction": "opt-in canonical query variants", "result": "PASS"},
+    {"id": "tr-29", "cause": "Word wording did not constrain document type", "correction": "opt-in explicit Word-to-docx query-derived filter with conflict fail-closed behavior", "result": "PASS"}
+  ],
+  "previous_source_support_failures": [
+    {"id": "tr-04", "cause": "source states health excuse and envelope but does not state candidate role", "correction": "none; preserve abstention", "result": "SAFE_ABSTENTION"},
+    {"id": "tr-07", "cause": "bounded duyuru/sonuç and ekran/pano paraphrase", "correction": "span-v2 controlled equivalences", "result": "PASS"},
+    {"id": "tr-12", "cause": "source states protective eyewear but does not explicitly state trainee role", "correction": "none; preserve abstention", "result": "SAFE_ABSTENTION"},
+    {"id": "tr-14", "cause": "bounded denklik/eşleştirme, heyet/kurul and meeting morphology", "correction": "span-v2 controlled equivalences", "result": "PASS"},
+    {"id": "tr-21", "cause": "descriptive long qualifier incorrectly treated as an evidence proposition", "correction": "span-v2 removes long only when structurally qualifying a paragraph", "result": "PASS"}
+  ],
+  "question_specific_or_gold_source_logic_added": false,
+  "known_remaining_development_false_abstentions": ["tr-04", "tr-12"]
+}

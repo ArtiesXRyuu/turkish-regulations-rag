@@ -1,0 +1,14 @@
+{
+  "dataset": "data/evaluation/control.part-06.6.json",
+  "sha256": "0e3d6b23f25a1caaeec8487d741f309fcf135bf2857c7f53357a9ced8586bab5",
+  "questions": 26,
+  "answerable": 19,
+  "unsupported_conflicting_or_ineligible": 7,
+  "relevance_targets": 21,
+  "frozen_before_part_06_6_implementation": true,
+  "evaluation_policy": "Run once after development and previous-control tuning are complete.",
+  "benchmark_scope": "Author-created synthetic control set on the frozen development corpus; no independent human validation.",
+  "final_execution_count": 1,
+  "final_execution_date": "2026-12-01",
+  "modified_after_execution": false
+}

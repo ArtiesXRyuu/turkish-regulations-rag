@@ -1,0 +1,35 @@
+{
+  "status": "BLOCKED",
+  "downloaded_models": 0,
+  "downloaded_bytes": 0,
+  "cache_or_weights_added_to_git": false,
+  "current_verification": "Official metadata and artifacts could not be reached in this task.",
+  "prior_reviewed_candidates": [
+    {
+      "id": "dbmdz/bert-base-turkish-cased",
+      "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+      "license": "MIT",
+      "artifact": "model.safetensors",
+      "prior_recorded_sha256": "18e29c6c61a046ab18fa48aeec3dce1285b09c5648d9ba68da1474940b9a9fcd",
+      "status": "NOT_DOWNLOADED_CURRENT_METADATA_BLOCKED"
+    },
+    {
+      "id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license": "Apache-2.0",
+      "artifact": "model.safetensors",
+      "prior_recorded_sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "status": "NOT_DOWNLOADED_CURRENT_METADATA_BLOCKED"
+    },
+    {
+      "id": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "license": "Apache-2.0",
+      "artifact": "model.safetensors",
+      "prior_recorded_sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "status": "NOT_DOWNLOADED_CURRENT_METADATA_BLOCKED"
+    }
+  ],
+  "trust_remote_code": false,
+  "unsafe_pickle_loaded": false
+}

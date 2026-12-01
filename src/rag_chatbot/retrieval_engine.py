@@ -53,14 +53,17 @@ class RetrievalProfile:
     final_k: int = 8
     context_chars: int = 4000
     evidence_policy: str = "legacy"
+    infer_document_type: bool = False
 
     def __post_init__(self):
         if self.mode not in {"dense", "bm25", "hybrid"} or self.query_profile not in {"original", "normalized"}:
             raise ValueError("Unknown retrieval or query profile")
         if type(self.expansion) is not bool or self.rerank_mode not in {"DISABLED", "TEST_DOUBLE", "PRETRAINED_MODEL"}:
             raise ValueError("Invalid expansion or reranker policy")
-        if self.evidence_policy not in {"legacy", "span-v1"}:
+        if self.evidence_policy not in {"legacy", "span-v1", "span-v2"}:
             raise ValueError("Invalid evidence policy")
+        if type(self.infer_document_type) is not bool:
+            raise ValueError("Invalid query-derived filter policy")
         if self.mode != "hybrid" and self.rerank_mode != "DISABLED":
             raise ValueError("Only fused candidates can be reranked")
         for value, low, high in ((self.dense_k, 1, 50), (self.sparse_k, 1, 50), (self.rrf_constant, 1, 100),
@@ -163,8 +166,17 @@ class RetrievalEngine:
             query.normalized if profile.query_profile == "normalized" else query.original)
         stage["query_analysis_ms"] = 1000 * (perf_counter() - started)
         filters = dict(filters or {})
+        query_derived_filters = {}
+        filter_conflict = False
+        if profile.infer_document_type and query.document_type_mention in {"pdf", "docx", "xlsx"}:
+            requested_type = query.document_type_mention
+            if "document_type" in filters and filters["document_type"] != requested_type:
+                filter_conflict = True
+            else:
+                filters["document_type"] = requested_type
+                query_derived_filters["document_type"] = requested_type
         step = perf_counter()
-        authorized = candidates(index.rows, filters)
+        authorized = set() if filter_conflict else candidates(index.rows, filters)
         stage["filter_ms"] = 1000 * (perf_counter() - step)
 
         def search(method, limit):
@@ -201,9 +213,9 @@ class RetrievalEngine:
         # Retrieval expansion never changes the original question's support requirements.
         selected_rows = [index.by_id[key] for key in selected]
         assessment = None
-        if profile.evidence_policy == "span-v1":
+        if profile.evidence_policy in {"span-v1", "span-v2"}:
             assessment = assess(query, selected_rows, (index.by_id[key] for key in ordered_ids),
-                                article_filter=filters.get("article"))
+                                article_filter=filters.get("article"), policy=profile.evidence_policy)
             witnesses = [row for row in selected_rows if row["chunk_id"] in assessment.spans]
         else:
             witnesses = support(query, selected_rows)
@@ -254,6 +266,7 @@ class RetrievalEngine:
             "mode": profile.mode, "dense_backend": index.manifest["dense_backend"], "dense_score_type": "inner_product",
             "sparse_backend": index.manifest["bm25_configuration"]["id"], "sparse_score_type": "bm25",
             "embedding": asdict(index.spec), "index_id": index.manifest["index_id"], "filters": filters,
+            "query_derived_filters": query_derived_filters, "filter_conflict": filter_conflict,
             "fusion_method": "weighted_rrf" if profile.mode == "hybrid" else None,
             "reranker_mode": profile.rerank_mode, "reranker_status": rerank_status,
             "reranker": asdict(reranker.spec) if reranker else None, "status": "EVIDENCE_SELECTED" if supported else "INSUFFICIENT_EVIDENCE",

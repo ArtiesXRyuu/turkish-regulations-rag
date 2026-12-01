@@ -18,3 +18,7 @@ The policy was recorded in local configuration before measurements. Compare actu
 ## Part 06.5 status
 
 The verified Linux CPU dependencies are available in the optional profile. The Hugging Face proxy denial blocked the pinned BGE snapshot. No pretrained reranker scores, model load time, incremental RAM or latency were obtained. The model-free ablation retains the lexical test double as a mechanics check. H01 remains BLOCKED and the default remains DISABLED. After access is granted, stage the pinned BGE safetensors, hold the hybrid candidate pool and embedding provider fixed, and apply the recorded gain and cost policy. Test cooperative timeouts separately from any future native hard timeout.
+
+## Part 06.6 status
+
+The active Cloud task still has no effective Hugging Face allowlist. The controlled metadata request was denied by the proxy before official model metadata, so no reviewed local reranker snapshot exists. No forward pass, pair formatting, model score, native timeout, latency, or RAM measurement was performed. Existing lexical and unavailable-model tests remain mechanics evidence only and are not represented as pretrained results. H01 remains BLOCKED and reranking remains disabled by default. [Runtime record](../evidence/remediation-06-6/reranker-runtime-validation.json)

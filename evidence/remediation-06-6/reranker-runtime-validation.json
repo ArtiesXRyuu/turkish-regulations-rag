@@ -1,0 +1,17 @@
+{
+  "criterion": "H01",
+  "status": "BLOCKED",
+  "actual_pretrained_rerankers_executed": 0,
+  "candidate": "BAAI/bge-reranker-v2-m3",
+  "artifact_downloaded": false,
+  "forward_pass": "NOT_RUN",
+  "query_passage_format": "NOT_RUN",
+  "finite_scores": "NOT_RUN",
+  "candidate_identity_and_provenance": "NOT_RUN_ACTUAL_MODEL; existing mechanics tests PASS",
+  "native_hard_timeout": "NOT_RUN",
+  "fallback_mechanics": "PASS_WITH_TEST_DOUBLE_AND_UNAVAILABLE_MODEL_PATH",
+  "gain_cost_policy_frozen_before_experiment": true,
+  "default": "DISABLED",
+  "substitute_claimed_as_actual": false,
+  "blocker": "No reviewed local artifact; active Cloud proxy denied official model access."
+}

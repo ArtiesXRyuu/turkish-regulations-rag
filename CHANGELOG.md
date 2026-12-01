@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2.dev0 — Part 06.6
+
+- Add an opt-in span-v2 evidence policy with bounded Turkish paraphrases, structural qualifier handling, and explicit Word/Excel metadata inference.
+- Add a separately frozen 26-question synthetic control set and bounded native FAISS/BM25 ablation tooling.
+- Preserve 69 passing tests and the model-free baseline; record official pretrained embedding and reranker acquisition as blocked by active Cloud proxy policy.
+- Reach 2/30 development false abstentions and 0.933 exact span recall. Retain the new-control 8/19 delivery result and 7/7 safe abstentions without post-result tuning.
+
 ## 0.5.1.dev0 — Part 06.5
 
 - Verify Linux document parsing and native FAISS CPU with hashed optional profiles.

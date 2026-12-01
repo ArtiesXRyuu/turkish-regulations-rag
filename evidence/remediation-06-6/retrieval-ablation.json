@@ -1,0 +1,25 @@
+{
+  "schema": "part-06.6-retrieval-ablation-v1",
+  "dataset_sha256": "517f48fd3032924b1184facee09c69860070149542eda2d7b63c96f670445fca",
+  "sources": 7,
+  "chunks": 17,
+  "answerable_questions": 30,
+  "unsupported_questions": 4,
+  "execution": "CPU, native FAISS, hash test embedding, actual BM25",
+  "profiles": {
+    "historical_hash_legacy": {"recall_at_4": 0.816667, "mrr_at_4": 0.716667, "ndcg_at_4": 0.734322, "evidence_recall": 0.266667, "false_abstention": 22},
+    "part_06_5_span_v1": {"recall_at_4": 0.816667, "mrr_at_4": 0.716667, "ndcg_at_4": 0.734322, "span_recall": 0.733333, "false_abstention": 8},
+    "part_06_6_selected_0.3_0.7": {"recall_at_4": 1.0, "mrr_at_4": 0.919444, "ndcg_at_4": 0.937075, "span_recall": 0.933333, "false_abstention": 2, "median_ms": 1.867804, "p95_ms": 3.145494},
+    "hybrid_0.7_0.3": {"recall_at_4": 0.85, "mrr_at_4": 0.75, "ndcg_at_4": 0.767655, "span_recall": 0.933333, "false_abstention": 2},
+    "hybrid_0.5_0.5": {"recall_at_4": 1.0, "mrr_at_4": 0.9, "ndcg_at_4": 0.921045, "span_recall": 0.933333, "false_abstention": 2},
+    "bm25_only": {"recall_at_4": 0.966667, "mrr_at_4": 0.95, "ndcg_at_4": 0.954364, "span_recall": 0.9, "false_abstention": 3},
+    "dense_only_hash": {"recall_at_4": 0.85, "mrr_at_4": 0.65, "ndcg_at_4": 0.69781, "span_recall": 0.766667, "false_abstention": 7},
+    "pool8_0.3_0.7": {"recall_at_4": 1.0, "mrr_at_4": 0.933333, "ndcg_at_4": 0.950791, "span_recall": 0.933333, "false_abstention": 2, "median_ms": 2.656038, "p95_ms": 3.93266},
+    "actual_embedding_span_v1": {"status": "BLOCKED"},
+    "actual_embedding_span_v2": {"status": "BLOCKED"},
+    "actual_hybrid_pretrained_reranker": {"status": "BLOCKED"}
+  },
+  "rrf_constants_30_60_90": "No ranking or evidence change in the bounded selected-profile runs.",
+  "selected_profile": "configs/retrieval-part-06-6.yaml",
+  "global_legacy_default_changed": false
+}

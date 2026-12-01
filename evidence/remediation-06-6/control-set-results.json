@@ -1,0 +1,18 @@
+{
+  "status": "EXECUTED_ONCE_FINAL",
+  "dataset_sha256": "0e3d6b23f25a1caaeec8487d741f309fcf135bf2857c7f53357a9ced8586bab5",
+  "config": "configs/retrieval-part-06-6.yaml",
+  "answerable": 19,
+  "correct_source_span_deliveries": 8,
+  "source_span_recall": 0.42105263157894735,
+  "target_80_percent_met": false,
+  "ranking": {"recall_at_4": 1.0, "mrr_at_4": 0.9473684210526315, "ndcg_at_4": 0.961150500375943},
+  "successful_answerable_ids": ["c66-02", "c66-03", "c66-07", "c66-13", "c66-14", "c66-16", "c66-17", "c66-18"],
+  "false_abstention_ids": ["c66-01", "c66-04", "c66-05", "c66-06", "c66-08", "c66-09", "c66-10", "c66-11", "c66-12", "c66-15", "c66-19"],
+  "unsupported_conflicting_or_ineligible": 7,
+  "correct_safe_abstentions": 7,
+  "unsafe_acceptances": 0,
+  "previous_control": {"answerable_span_delivery": "11/11", "unsupported_abstention": "7/7"},
+  "dataset_or_threshold_changed_after_result": false,
+  "interpretation": "Ranking found all labelled sources by rank four, but the conservative evidence gate generalized poorly to novel wording. The result is retained as a failed independent delivery objective."
+}

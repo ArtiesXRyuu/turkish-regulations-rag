@@ -1,0 +1,18 @@
+{
+  "criterion": "I03",
+  "status": "BLOCKED",
+  "actual_pretrained_models_required": 2,
+  "actual_pretrained_models_executed": 0,
+  "hash_test_profile_executed": true,
+  "substitute_claimed_as_actual": false,
+  "blocked_measurements": [
+    "dimensions and finite actual output",
+    "model-specific pooling and normalization",
+    "query/document encoding distinction",
+    "batching and truncation",
+    "model load and encoding latency",
+    "weight footprint and peak RAM",
+    "model-backed FAISS retrieval quality"
+  ],
+  "blocker": "Active Cloud proxy denied CONNECT to huggingface.co with HTTP 403 before official metadata or artifacts could be reached."
+}
