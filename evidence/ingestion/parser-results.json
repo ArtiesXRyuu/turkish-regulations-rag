@@ -1,0 +1,100 @@
+[
+  {
+    "block_count": 9,
+    "document_id": "inspection",
+    "empty_pages": [
+      2
+    ],
+    "file_size": 43404,
+    "format": "pdf",
+    "ocr_pages": [],
+    "pages": 3,
+    "paragraph_count": 2,
+    "parser": "pdfplumber",
+    "parser_version": "0.11.9",
+    "sha256": "797160a5e9e9b0ae82bbbe49d6ff99af113f55eb144f1fc3741a017b638d784f",
+    "status": "SUCCESS",
+    "table_count": 1,
+    "warnings": [
+      "PDF_LAYOUT_HEURISTIC"
+    ],
+    "worksheet_count": 0
+  },
+  {
+    "block_count": 10,
+    "document_id": "inspection",
+    "empty_pages": [],
+    "file_size": 36970,
+    "format": "docx",
+    "ocr_pages": [],
+    "pages": null,
+    "paragraph_count": 6,
+    "parser": "python-docx",
+    "parser_version": "1.2.0",
+    "sha256": "c2f682218706ac0c5b9e4187f1eb5bb1cb3d39ddc1dad804ba9635a63d74505d",
+    "status": "SUCCESS",
+    "table_count": 1,
+    "warnings": [
+      "DOCX_MAIN_BODY_ONLY",
+      "DOCX_MERGES_EXPANDED"
+    ],
+    "worksheet_count": 0
+  },
+  {
+    "block_count": 20,
+    "document_id": "inspection",
+    "empty_pages": [],
+    "file_size": 6002,
+    "format": "xlsx",
+    "ocr_pages": [],
+    "pages": null,
+    "paragraph_count": 0,
+    "parser": "openpyxl",
+    "parser_version": "3.1.5",
+    "sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+    "status": "SUCCESS",
+    "table_count": 2,
+    "warnings": [
+      "XLSX_FORMULAS_NOT_EVALUATED"
+    ],
+    "worksheet_count": 3
+  },
+  {
+    "block_count": 0,
+    "document_id": "inspection",
+    "empty_pages": [],
+    "file_size": 4265,
+    "format": "pdf",
+    "ocr_pages": [
+      1
+    ],
+    "pages": 1,
+    "paragraph_count": 0,
+    "parser": "pdfplumber",
+    "parser_version": "0.11.9",
+    "sha256": "b2b9e629a8b4f0e032c971a5bdbde036defb03f8b80d60d61d39c419dea0dc5b",
+    "status": "OCR_REQUIRED",
+    "table_count": 0,
+    "warnings": [
+      "PDF_LAYOUT_HEURISTIC"
+    ],
+    "worksheet_count": 0
+  },
+  {
+    "block_count": 0,
+    "document_id": "inspection",
+    "empty_pages": [],
+    "file_size": 1801,
+    "format": "pdf",
+    "ocr_pages": [],
+    "pages": null,
+    "paragraph_count": 0,
+    "parser": "pdfplumber",
+    "parser_version": "0.11.9",
+    "sha256": "19594960b0c29f8313701ce855d41cc53a4c27ddb9bcd6526f9c499f3e483925",
+    "status": "PASSWORD_PROTECTED",
+    "table_count": 0,
+    "warnings": [],
+    "worksheet_count": 0
+  }
+]

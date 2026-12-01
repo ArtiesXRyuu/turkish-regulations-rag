@@ -1,0 +1,121 @@
+[
+  {
+    "source_path": "broken.docx",
+    "sha256": "66c0dedd3ebe3cd8ec270096cabc19a1fa74282c3aa83cf99387cab9dd215929",
+    "file_size": 139,
+    "document_id": "37cdf30f086dac9502f49ddb18322497bb98d9e1588d199849b6e7e4ae2db885",
+    "document_type": "docx"
+  },
+  {
+    "source_path": "broken.pdf",
+    "sha256": "7f0018fc91d699ebf1cbdec3bb78f50648b24d4553e49d15b69e73a021376ad2",
+    "file_size": 50,
+    "document_id": "1fa4e02b51805a6fd5c6d4118ce18e1b518563cb0abc17e3598ba37d34421762",
+    "document_type": "pdf"
+  },
+  {
+    "source_path": "broken.xlsx",
+    "sha256": "e57d024426516a8d529692d52e35b83d85e4b6a8baba88ce4cea73c7a71a7261",
+    "file_size": 135,
+    "document_id": "3da84898aa464b0c0c018961fea1f8ad0801b60b66b572a33e57b385e8d34959",
+    "document_type": "xlsx"
+  },
+  {
+    "source_path": "duplicate.docx",
+    "sha256": "c2f682218706ac0c5b9e4187f1eb5bb1cb3d39ddc1dad804ba9635a63d74505d",
+    "file_size": 36970,
+    "document_id": "ceea2fa55b0af52d4bf0a30c7ea250ca0a80d59a6b1ab452484d4ede861de1c8",
+    "document_type": "docx"
+  },
+  {
+    "source_path": "empty.docx",
+    "sha256": "a52ab8af916ebe92b45b9f748909c1c020397cc8f70e1585348884fccc6c4cff",
+    "file_size": 36563,
+    "document_id": "ef983641b3f3e5fa70b892f81008272a264c4bbe80897bbd83bebc184e8c1906",
+    "document_type": "docx"
+  },
+  {
+    "source_path": "empty.xlsx",
+    "sha256": "c42a15ff1474e5c2cc3492c8f349bd0f8f7565d8dc42b2c1580588b186062e0a",
+    "file_size": 4783,
+    "document_id": "fcbe3fcfb36b694789d78501ab6326a1ce64b1321fd35ac92caf1b12e05b276c",
+    "document_type": "xlsx"
+  },
+  {
+    "source_path": "future.txt",
+    "sha256": "088ce552dbb78f92d74c61a787a2efc1b5106c2b517566e3de01d1f3901847f0",
+    "file_size": 63,
+    "document_id": "7ecb44c07761240d9cb8de024fdbf7b2ac0c0b293a8ea863976e4a41ed187746",
+    "document_type": "txt"
+  },
+  {
+    "source_path": "locked.pdf",
+    "sha256": "19594960b0c29f8313701ce855d41cc53a4c27ddb9bcd6526f9c499f3e483925",
+    "file_size": 1801,
+    "document_id": "b9c77153b85853d7d534d16df5529b69239dab1f567ba04398d05a1f79658042",
+    "document_type": "pdf"
+  },
+  {
+    "source_path": "other.txt",
+    "sha256": "40a1997fd3532b7f38f10aef0c8baa995870b8d3d3ad3e5d9bd334b0aee5d327",
+    "file_size": 70,
+    "document_id": "089b48f31aa5e02fb66ca25c3c789b1c0892c2f1ba8f42f13678bb854374ecf8",
+    "document_type": "txt"
+  },
+  {
+    "source_path": "privacy.txt",
+    "sha256": "f6523fb9169769ba26aacc64826195263b423b818caa75a41993607b8c665807",
+    "file_size": 96,
+    "document_id": "1dcfa269b6f1ff4020b0fdae53169fe225e39a0215e65d6da8f309e6e30561fc",
+    "document_type": "txt"
+  },
+  {
+    "source_path": "sample.docx",
+    "sha256": "c2f682218706ac0c5b9e4187f1eb5bb1cb3d39ddc1dad804ba9635a63d74505d",
+    "file_size": 36970,
+    "document_id": "d8d9212648f9af9de53470009b3de7d132992d158aa146505770b53f18e26e46",
+    "document_type": "docx"
+  },
+  {
+    "source_path": "sample.pdf",
+    "sha256": "797160a5e9e9b0ae82bbbe49d6ff99af113f55eb144f1fc3741a017b638d784f",
+    "file_size": 43404,
+    "document_id": "0080a0735cc0c69c178278553fc816cb5241de1989ec531bc9c78a6468a68441",
+    "document_type": "pdf"
+  },
+  {
+    "source_path": "sample.xlsx",
+    "sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+    "file_size": 6002,
+    "document_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+    "document_type": "xlsx"
+  },
+  {
+    "source_path": "scan.pdf",
+    "sha256": "b2b9e629a8b4f0e032c971a5bdbde036defb03f8b80d60d61d39c419dea0dc5b",
+    "file_size": 4265,
+    "document_id": "3a4614d3e2d97ffe75f71b0f31d857114deb8a330c94cda628ae1c3a59123c06",
+    "document_type": "pdf"
+  },
+  {
+    "source_path": "unknown.txt",
+    "sha256": "1ed1dafd4da5b002a8423329dbc65b874bd061491f1b917d7955c5c22def9d8e",
+    "file_size": 64,
+    "document_id": "4610e855b22a668259dacb4ce0893fed9f9775c5349fc3c4582be846c23b078f",
+    "document_type": "txt"
+  },
+  {
+    "source_path": "version-one.txt",
+    "sha256": "ae90e144d84f21dd619597132cddfd170ad85a8efc8f6dd38ae085d0e0f7cef8",
+    "file_size": 60,
+    "document_id": "93d0719aa0c9482e41297f660aa62b01cf8afd516385369bc563e8742e066697",
+    "document_type": "txt"
+  },
+  {
+    "source_path": "version-two.txt",
+    "sha256": "b968e44c184b7c7daa7d3e820cf54f9d47e7799d8da5efba44ed620212e36ce9",
+    "file_size": 63,
+    "document_id": "ebc79e6f89ac3ef8fe1d4df68cd59f633bb9d029c18ea6502ef63bb4c27a5f46",
+    "document_type": "txt"
+  }
+]

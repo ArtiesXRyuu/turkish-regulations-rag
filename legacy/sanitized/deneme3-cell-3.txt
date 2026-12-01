@@ -1,0 +1,25 @@
+# Cell 4 – Madde Bazlı Chunking
+
+
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain.schema import Document  # GEREKLİ!
+
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=500,
+    chunk_overlap=50,
+    separators=["\nMadde ", "\n\n", "\n", " "]  # Yönetmelik maddelerini ayırmak için
+)
+chunks = splitter.split_documents(docs)
+
+# Chunk'lara ID ve başlık ekle
+for i, chunk in enumerate(chunks):
+    file_name = chunk.metadata.get("file_name", "bilinmeyen_dosya")
+    category = chunk.metadata.get("category", "")
+    chunk.metadata["chunk_id"] = f"{file_name}_chunk_{i}"
+
+    # BAŞLIK ekle
+    heading = f"{category} - {file_name}"
+    chunk.page_content = f"{heading}\n{chunk.page_content}"
+
+print(f" Üretilen toplam chunk sayısı: {len(chunks)}")
+

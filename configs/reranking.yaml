@@ -1,0 +1,15 @@
+{
+  "version": "reranking-v1",
+  "enabled": false,
+  "device": "cpu",
+  "local_only": true,
+  "model": "BAAI/bge-reranker-v2-m3",
+  "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "gain_cost": {
+    "minimum_mrr4_gain": 0.03,
+    "minimum_ndcg4_gain": 0.03,
+    "maximum_recall4_loss": 0.02,
+    "maximum_added_median_ms": 500,
+    "maximum_peak_incremental_ram_mib": 3072
+  }
+}

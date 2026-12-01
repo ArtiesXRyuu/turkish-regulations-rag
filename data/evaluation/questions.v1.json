@@ -1,0 +1,394 @@
+{
+  "version": "turkish-development-v1",
+  "questions": [
+    {
+      "id": "tr-01",
+      "category": "article",
+      "question": "Kurgusal takvimde MADDE 1 uyarınca kayıt haftası ne zaman başlar?",
+      "relevant": [
+        {
+          "path": "academic-calendar.txt",
+          "article": "1",
+          "span": "Ekim ayının ikinci pazartesi"
+        }
+      ]
+    },
+    {
+      "id": "tr-02",
+      "category": "lexical",
+      "question": "Kayıt yenilemede hangi belge verilir?",
+      "relevant": [
+        {
+          "path": "academic-calendar.txt",
+          "article": "1",
+          "span": "mercan belgesi"
+        }
+      ]
+    },
+    {
+      "id": "tr-03",
+      "category": "paraphrase",
+      "question": "Kaçırılan sınavın yerine yapılan oturum haftanın hangi gününde?",
+      "relevant": [
+        {
+          "path": "academic-calendar.txt",
+          "article": "2",
+          "span": "Telafi sınavı cuma"
+        }
+      ]
+    },
+    {
+      "id": "tr-04",
+      "category": "clause",
+      "question": "Sağlık mazereti olan adayın zarfı nedir?",
+      "relevant": [
+        {
+          "path": "academic-calendar.txt",
+          "article": "2",
+          "span": "gümüş zarf"
+        }
+      ]
+    },
+    {
+      "id": "tr-05",
+      "category": "clause",
+      "question": "Ulaşımla ilgili mazeret hangi formla bildirilir?",
+      "relevant": [
+        {
+          "path": "academic-calendar.txt",
+          "article": "2",
+          "span": "turuncu form"
+        }
+      ]
+    },
+    {
+      "id": "tr-06",
+      "category": "temporary",
+      "question": "Geçiş aşamasında müracaat kaç gün açık?",
+      "relevant": [
+        {
+          "path": "academic-calendar.txt",
+          "article": "GEÇİCİ 3",
+          "span": "on bir gündür"
+        }
+      ]
+    },
+    {
+      "id": "tr-07",
+      "category": "annex",
+      "question": "Ek takvim hükmünde duyuru ekranı ne zaman açılır?",
+      "relevant": [
+        {
+          "path": "academic-calendar.txt",
+          "article": "EK 4",
+          "span": "sonuç panosu salı"
+        }
+      ]
+    },
+    {
+      "id": "tr-08",
+      "category": "similar-heading",
+      "question": "Atölyenin kayıt maddesinde gerekli kart nedir?",
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "1",
+          "span": "kehribar kart"
+        }
+      ]
+    },
+    {
+      "id": "tr-09",
+      "category": "lexical",
+      "question": "Atölye başvurusu hangi masaya bırakılır?",
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "1",
+          "span": "menekşe masasında"
+        }
+      ]
+    },
+    {
+      "id": "tr-10",
+      "category": "paraphrase",
+      "question": "Uygulamalı gözlem süresini mesai günü olarak belirt.",
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "2",
+          "span": "yirmi iş günü"
+        }
+      ]
+    },
+    {
+      "id": "tr-11",
+      "category": "clause",
+      "question": "Sabah seansının başlangıç saati nedir?",
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "2",
+          "span": "saat dokuzda"
+        }
+      ]
+    },
+    {
+      "id": "tr-12",
+      "category": "inflection",
+      "question": "Stajyerlerin gözlüklerine ilişkin zorunluluk nedir?",
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "2",
+          "span": "Koruyucu mavi gözlük"
+        }
+      ]
+    },
+    {
+      "id": "tr-13",
+      "category": "annex",
+      "question": "Staj günlükleri hangi dosyada tutulur?",
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "EK 3",
+          "span": "çınar dosyasında"
+        }
+      ]
+    },
+    {
+      "id": "tr-14",
+      "category": "synonym",
+      "question": "Ders denkliği heyeti haftanın hangi günü toplanır?",
+      "relevant": [
+        {
+          "path": "transfer.txt",
+          "article": "5",
+          "span": "toplantısı perşembe"
+        }
+      ]
+    },
+    {
+      "id": "tr-15",
+      "category": "clause",
+      "question": "Eksik ders çizelgesinin rengi nedir?",
+      "relevant": [
+        {
+          "path": "transfer.txt",
+          "article": "5",
+          "span": "sarı çizelge"
+        }
+      ]
+    },
+    {
+      "id": "tr-16",
+      "category": "inflection",
+      "question": "Ders intibakına itirazın iş günü cinsinden sınırı nedir?",
+      "relevant": [
+        {
+          "path": "transfer.txt",
+          "article": "5",
+          "span": "üç iş günüdür"
+        }
+      ]
+    },
+    {
+      "id": "tr-17",
+      "category": "article",
+      "question": "MADDE 6'ya göre bahar geçişi başvurusu hangi kapıda alınır?",
+      "relevant": [
+        {
+          "path": "transfer.txt",
+          "article": "6",
+          "span": "zeytin kapısından"
+        }
+      ]
+    },
+    {
+      "id": "tr-18",
+      "category": "lexical",
+      "question": "Yatay geçiş değerlendirmesinde hangi puan çizelgesi kullanılır?",
+      "relevant": [
+        {
+          "path": "transfer.txt",
+          "article": "6",
+          "span": "mor puan çizelgesi"
+        }
+      ]
+    },
+    {
+      "id": "tr-19",
+      "category": "version",
+      "question": "İkinci deneme sürümü hangi dönemde başlar?",
+      "relevant": [
+        {
+          "path": "transfer.txt",
+          "article": "GEÇİCİ 7",
+          "span": "2026 güz döneminde"
+        }
+      ]
+    },
+    {
+      "id": "tr-20",
+      "category": "article",
+      "question": "Mezuniyet sunumu nerede yapılır?",
+      "relevant": [
+        {
+          "path": "graduation.txt",
+          "article": "8",
+          "span": "ıhlamur salonunda"
+        }
+      ]
+    },
+    {
+      "id": "tr-21",
+      "category": "long",
+      "question": "Uzun mezuniyet fıkrasının son adımında teslim edilen pul nedir?",
+      "relevant": [
+        {
+          "path": "graduation.txt",
+          "article": "8",
+          "span": "pirinç pul"
+        }
+      ]
+    },
+    {
+      "id": "tr-22",
+      "category": "long",
+      "question": "Dosya incelemesi notlandırma sayılır mı?",
+      "relevant": [
+        {
+          "path": "graduation.txt",
+          "article": "8",
+          "span": "bir notlandırma işlemi değildir"
+        }
+      ]
+    },
+    {
+      "id": "tr-23",
+      "category": "paragraph",
+      "question": "Bitirme tutanağının kapağı hangi renktir?",
+      "relevant": [
+        {
+          "path": "graduation.txt",
+          "article": "8",
+          "span": "lacivert kapak"
+        }
+      ]
+    },
+    {
+      "id": "tr-24",
+      "category": "clause",
+      "question": "Tutanağın ikinci nüshası nerede saklanır?",
+      "relevant": [
+        {
+          "path": "graduation.txt",
+          "article": "8",
+          "span": "arşiv dolabında"
+        }
+      ]
+    },
+    {
+      "id": "tr-25",
+      "category": "lexical",
+      "question": "Bitirme teslim alındısı haftanın hangi günü düzenlenir?",
+      "relevant": [
+        {
+          "path": "graduation.txt",
+          "article": "8",
+          "span": "alındısı çarşamba"
+        }
+      ]
+    },
+    {
+      "id": "tr-26",
+      "category": "annex",
+      "question": "Deneme töreninin rozeti nedir?",
+      "relevant": [
+        {
+          "path": "graduation.txt",
+          "article": "EK 9",
+          "span": "adaçayı rozeti"
+        }
+      ]
+    },
+    {
+      "id": "tr-27",
+      "category": "table",
+      "question": "PDF tablosunda Çizelge satırının değeri nedir?",
+      "relevant": [
+        {
+          "path": "sample.pdf",
+          "article": "1",
+          "span": "Çizelge\n2"
+        }
+      ]
+    },
+    {
+      "id": "tr-28",
+      "category": "table",
+      "question": "Ölçüm çalışma sayfasının İpek satırındaki tarih nedir?",
+      "relevant": [
+        {
+          "path": "sample.xlsx",
+          "article": null,
+          "span": "İpek\n2\n2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "tr-29",
+      "category": "cross-reference",
+      "question": "Word örneğinin birinci maddesi hangi numaralı maddeye gönderme yapar?",
+      "relevant": [
+        {
+          "path": "duplicate.docx",
+          "article": "1",
+          "span": "7 nci maddesinin"
+        }
+      ]
+    },
+    {
+      "id": "tr-30",
+      "category": "multiple",
+      "question": "Staj günlüğü dosyası ve tören rozeti nedir?",
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "EK 3",
+          "span": "çınar dosyasında"
+        },
+        {
+          "path": "graduation.txt",
+          "article": "EK 9",
+          "span": "adaçayı rozeti"
+        }
+      ]
+    },
+    {
+      "id": "tr-31",
+      "category": "out-of-corpus",
+      "question": "Ay üssünün oksijen kotası nedir?",
+      "relevant": []
+    },
+    {
+      "id": "tr-32",
+      "category": "insufficient",
+      "question": "Mercan belgesinin yenileme ücreti ne kadardır?",
+      "relevant": []
+    },
+    {
+      "id": "tr-33",
+      "category": "out-of-corpus",
+      "question": "Üniversite servisinin sigorta şirketi hangisidir?",
+      "relevant": []
+    },
+    {
+      "id": "tr-34",
+      "category": "insufficient",
+      "question": "Pirinç pul hangi ülkede üretildi?",
+      "relevant": []
+    }
+  ]
+}

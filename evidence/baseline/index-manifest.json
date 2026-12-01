@@ -1,0 +1,48 @@
+{
+  "index_version": "synthetic-baseline-v1",
+  "python": "3.12.14",
+  "packages": {},
+  "corpus_hash": "af7eef8c23127afe28fd355249d8523c4447040aa9075d62895494118af535ef",
+  "fixture_manifest_hash": "05e951b2688bbdf1a32443d1afbd94549eaae97dc26f33fb01aa3765a2714066",
+  "config_hash": "fce2cac22c17f2de3ff7768021714d2c7ee7f0058b873a6ac78ad19133c4c94c",
+  "document_count": 5,
+  "chunk_count": 14,
+  "chunk_ids": [
+    "5fa7192931712155919c55fa13aa4a579e7a8acbf4fa10fc08ad02053238f79e",
+    "db729de046bcd338fc4f1370a9c4c2e81b1b392a52f4a4c88416f35d02720ae4",
+    "cc5177a2f0d1921b1cc8ba5c3a70539169ceb6bd73f9facda2f38093bb455832",
+    "a78d39ab64a1fb6a5ab6883f3c10a0b2b65bfb5263444323fd2238cc23d54c1a",
+    "67fa8c099b9dd3e2955576517476debffbd3a8b2a18c608385bdbaa396a3e47e",
+    "bbdc30525b6b9e7296a4d880402ae5e01f4631f610e71f3e1cac42bf5ae56e92",
+    "a1c95290ee3872e996d0e7a114efc617f318c1dc38d91186239db3e0329b0af7",
+    "72f19c1c76252a92f95b97e7ec56013e671966092e80c4d8a23086485dfbd452",
+    "f36bc3add9c56cf7c96209289c396e877e8c347f0541ff27598ebd5af74f0d10",
+    "cee44771bb9a25768d731b1305f75f9c1ad39b6da53720cb7e5ac92c35ab079f",
+    "ee1b3c8c1ae748cbe2cf1125ed82992993b876f246f310974ab6c03afb392fae",
+    "276e5a7ea44b67b06f1443913e88e8585a9d0602015e5744d7c1940e552e7e6d",
+    "d8f6971469baa29d9c4d6c2b9afc1f9e2b274ff7b5268dc0b1a2692a142502ae",
+    "0d0bf017ebfea08ee61e046745bf21d0c0eb9cc296410d1111f970af2e20a9d8"
+  ],
+  "embedding": "sha256-token-count-test-double-v1",
+  "dimension": 128,
+  "normalization": "NFKC; L2 for nonzero vectors",
+  "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+  "faiss_index_type": null,
+  "metric": "inner_product_higher_is_better",
+  "bm25": {
+    "implementation": "stdlib-bm25-positive-idf-v1",
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "fusion": "weighted_reciprocal_rank",
+  "retrieval": {
+    "version": "synthetic-baseline-v1",
+    "dimension": 128,
+    "dense_k": 4,
+    "sparse_k": 4,
+    "dense_weight": 0.7,
+    "fusion_constant": 60,
+    "context_limit": 8,
+    "context_chars": 4000
+  }
+}

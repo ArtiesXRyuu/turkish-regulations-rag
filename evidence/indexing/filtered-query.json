@@ -1,0 +1,760 @@
+{
+  "backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+  "expanded": [
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "5e2c0c96d9e67ff38a360f8bf037375b239ac56d06836cb1401fa94a6ac47d97",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "parent-child",
+      "clause": null,
+      "column": null,
+      "content_hash": "a25dfdbf47be5ed7f9cbc1f8897350378ae5d3b0006c0614b67270797496da61",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "document_sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+      "document_status": "UNKNOWN",
+      "document_type": "xlsx",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            0,
+            6
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            7,
+            12
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 3,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            13,
+            18
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 4,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            19,
+            24
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            25,
+            29
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            30,
+            31
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 3,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            32,
+            51
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 4,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            52,
+            53
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 3,
+          "section": null,
+          "span": [
+            54,
+            61
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 4,
+          "section": null,
+          "span": [
+            62,
+            79
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "sample.xlsx",
+      "source_record_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "source_span": [
+        0,
+        79
+      ],
+      "source_url": null,
+      "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+      "text": "Ba\u015fl\u0131k\nDe\u011fer\nTarih\n\u0130\u015flem\n\u0130pek\n2\n2026-01-01T00:00:00\n5\n\u00c7izelge\nKurgusal birle\u015fim",
+      "title": "Fictional sample.xlsx",
+      "token_count": null,
+      "tokenizer_id": "regex-nonwhitespace-test-tokenizer",
+      "tokenizer_revision": "1",
+      "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "6f37fd18c5a123760e421cf1c2ab445fc58ad4e0938acb773a5935dd38ebc544",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "parent-child",
+      "clause": null,
+      "column": null,
+      "content_hash": "628d19c0a77cb1402d25dc94ed21378f3f8e9a64c712787c1bddb1e823baedb2",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "document_sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+      "document_status": "UNKNOWN",
+      "document_type": "xlsx",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            80,
+            95
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            96,
+            100
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            101,
+            105
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            106,
+            107
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "sample.xlsx",
+      "source_record_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "source_span": [
+        80,
+        107
+      ],
+      "source_url": null,
+      "table_id": "xlsx:\u0130kinci",
+      "text": "Kurgusal ba\u015fl\u0131k\nSay\u0131\nI\u015f\u0131k\n6",
+      "title": "Fictional sample.xlsx",
+      "token_count": null,
+      "tokenizer_id": "regex-nonwhitespace-test-tokenizer",
+      "tokenizer_revision": "1",
+      "worksheet_name": "\u0130kinci"
+    }
+  ],
+  "hits": [
+    {
+      "chunk_id": "e074fce00847dd0ce27ed2f8ef3f31ca6f575a8c73f6c434c0e210b5a6a0fb69",
+      "ranks": [
+        [
+          "dense",
+          1
+        ],
+        [
+          "sparse",
+          1
+        ]
+      ],
+      "score": 0.016393442622950817
+    },
+    {
+      "chunk_id": "1d925de6f7225c10481cd65b98776204a56301ab54aa759ef6e64ca750382b8d",
+      "ranks": [
+        [
+          "dense",
+          2
+        ]
+      ],
+      "score": 0.01129032258064516
+    },
+    {
+      "chunk_id": "36a91dffcc06616c6ca92141f8b56bb02d52bf457410dbf5101cdbe2fdea20ff",
+      "ranks": [
+        [
+          "dense",
+          3
+        ]
+      ],
+      "score": 0.01111111111111111
+    },
+    {
+      "chunk_id": "8782daaeb332bfcc34a3e2536be657353b77dee89c95587d241624ddd797adde",
+      "ranks": [
+        [
+          "dense",
+          4
+        ]
+      ],
+      "score": 0.0109375
+    }
+  ],
+  "index_id": "0077c8bf03ddf88a7e26fb1927fcfb0fd13036e7b7a8dea73b2781e58ca749c9",
+  "records": [
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "e074fce00847dd0ce27ed2f8ef3f31ca6f575a8c73f6c434c0e210b5a6a0fb69",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "parent-child",
+      "clause": null,
+      "column": 1,
+      "content_hash": "438e8dc029f93b23d57637fd979f7080a70b283eabd2f4e5786be48662e89e1d",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "document_sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+      "document_status": "UNKNOWN",
+      "document_type": "xlsx",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 3,
+          "section": null,
+          "span": [
+            54,
+            61
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": "5e2c0c96d9e67ff38a360f8bf037375b239ac56d06836cb1401fa94a6ac47d97",
+      "row": 3,
+      "section": null,
+      "sibling_ordinal": 2,
+      "source_path": "sample.xlsx",
+      "source_record_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "source_span": [
+        54,
+        61
+      ],
+      "source_url": null,
+      "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+      "text": "\u00c7izelge",
+      "title": "Fictional sample.xlsx",
+      "token_count": 1,
+      "tokenizer_id": "regex-nonwhitespace-test-tokenizer",
+      "tokenizer_revision": "1",
+      "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "1d925de6f7225c10481cd65b98776204a56301ab54aa759ef6e64ca750382b8d",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "parent-child",
+      "clause": null,
+      "column": null,
+      "content_hash": "3d733870eee4670288414a14f7fc4f2728be54cb75e5f4c36c68a5cd835fd5cb",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "document_sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+      "document_status": "UNKNOWN",
+      "document_type": "xlsx",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            25,
+            29
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            30,
+            31
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 3,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            32,
+            51
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 4,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            52,
+            53
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": "5e2c0c96d9e67ff38a360f8bf037375b239ac56d06836cb1401fa94a6ac47d97",
+      "row": 2,
+      "section": null,
+      "sibling_ordinal": 1,
+      "source_path": "sample.xlsx",
+      "source_record_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "source_span": [
+        25,
+        53
+      ],
+      "source_url": null,
+      "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+      "text": "\u0130pek\n2\n2026-01-01T00:00:00\n5",
+      "title": "Fictional sample.xlsx",
+      "token_count": 4,
+      "tokenizer_id": "regex-nonwhitespace-test-tokenizer",
+      "tokenizer_revision": "1",
+      "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "36a91dffcc06616c6ca92141f8b56bb02d52bf457410dbf5101cdbe2fdea20ff",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "parent-child",
+      "clause": null,
+      "column": null,
+      "content_hash": "ed171c34d68621938f3fb93b2331678c6a6dc33379e8bfed8c1143bd93af0dcf",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "document_sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+      "document_status": "UNKNOWN",
+      "document_type": "xlsx",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            101,
+            105
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 2,
+          "section": null,
+          "span": [
+            106,
+            107
+          ],
+          "table_id": "xlsx:\u0130kinci",
+          "worksheet_name": "\u0130kinci"
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": "6f37fd18c5a123760e421cf1c2ab445fc58ad4e0938acb773a5935dd38ebc544",
+      "row": 2,
+      "section": null,
+      "sibling_ordinal": 5,
+      "source_path": "sample.xlsx",
+      "source_record_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "source_span": [
+        101,
+        107
+      ],
+      "source_url": null,
+      "table_id": "xlsx:\u0130kinci",
+      "text": "I\u015f\u0131k\n6",
+      "title": "Fictional sample.xlsx",
+      "token_count": 2,
+      "tokenizer_id": "regex-nonwhitespace-test-tokenizer",
+      "tokenizer_revision": "1",
+      "worksheet_name": "\u0130kinci"
+    },
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "8782daaeb332bfcc34a3e2536be657353b77dee89c95587d241624ddd797adde",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "parent-child",
+      "clause": null,
+      "column": null,
+      "content_hash": "a5c4844a399fd6a7468c6d54ca541b40d2a0e14ebb75310649f5277581323813",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "document_sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+      "document_status": "UNKNOWN",
+      "document_type": "xlsx",
+      "document_version_id": null,
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            0,
+            6
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            7,
+            12
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 3,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            13,
+            18
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        },
+        {
+          "article": null,
+          "bounding_box": null,
+          "clause": null,
+          "column": 4,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": 1,
+          "section": null,
+          "span": [
+            19,
+            24
+          ],
+          "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+          "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": "5e2c0c96d9e67ff38a360f8bf037375b239ac56d06836cb1401fa94a6ac47d97",
+      "row": 1,
+      "section": null,
+      "sibling_ordinal": 0,
+      "source_path": "sample.xlsx",
+      "source_record_id": "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0",
+      "source_span": [
+        0,
+        24
+      ],
+      "source_url": null,
+      "table_id": "xlsx:Kurgusal \u00d6l\u00e7\u00fcm",
+      "text": "Ba\u015fl\u0131k\nDe\u011fer\nTarih\n\u0130\u015flem",
+      "title": "Fictional sample.xlsx",
+      "token_count": 4,
+      "tokenizer_id": "regex-nonwhitespace-test-tokenizer",
+      "tokenizer_revision": "1",
+      "worksheet_name": "Kurgusal \u00d6l\u00e7\u00fcm"
+    }
+  ]
+}

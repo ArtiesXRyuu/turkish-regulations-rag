@@ -1,0 +1,504 @@
+{
+  "abstention_reason": null,
+  "context": [
+    {
+      "article": null,
+      "bounding_box": null,
+      "chunk_id": "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+      "chunking_config_version": "chunking-v1",
+      "chunking_strategy": "article",
+      "clause": null,
+      "column": null,
+      "content_hash": "9501bbc2793230c0e060235c69242d9f402ce000fa27d4beaeb90e91fad9108f",
+      "corpus_profile": "SYNTHETIC_TEST_ONLY",
+      "document_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "document_sha256": "042bfec66ac7fe7bbcf4dfdf02acd5ca95ec8542035e7aa93e4221e5c49249e0",
+      "document_status": "UNKNOWN",
+      "document_type": "txt",
+      "document_version_id": "e4386038eb62dac8d4800960a3d3297154c35633cd90d6cde92bb2fd1f1dd055",
+      "effective_from": null,
+      "effective_to": null,
+      "eligibility_status": "TEST_ONLY",
+      "institution": "Synthetic",
+      "locations": [
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            70,
+            665
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            666,
+            715
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            716,
+            757
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": "b",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            758,
+            802
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 9",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            803,
+            821
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 9",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            822,
+            869
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "page_label": null,
+      "paragraph": null,
+      "parent_id": null,
+      "row": null,
+      "section": null,
+      "source_path": "graduation.txt",
+      "source_record_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "source_span": [
+        487,
+        869
+      ],
+      "source_url": null,
+      "table_id": null,
+      "text": " deneme program\u0131n\u0131n idari haz\u0131rl\u0131\u011f\u0131n\u0131 \u00f6l\u00e7mek i\u00e7in haz\u0131rlanm\u0131\u015ft\u0131r. Tutanak n\u00fcshas\u0131ndaki kurmaca kontrol \u00e7izelgesi yaln\u0131zca g\u00f6zlem amac\u0131 ta\u015f\u0131r. Son ad\u0131mda pirin\u00e7 pul teslim edilir.\n(2) Bitirme tutana\u011f\u0131 i\u00e7in lacivert kapak se\u00e7ilir.\na) \u0130kinci n\u00fcsha ar\u015fiv dolab\u0131nda saklan\u0131r.\nb) Teslim al\u0131nd\u0131s\u0131 \u00e7ar\u015famba g\u00fcn\u00fc d\u00fczenlenir.\nEK MADDE 9 \u2014 T\u00f6ren\n(1) Deneme t\u00f6reninde ada\u00e7ay\u0131 rozeti kullan\u0131l\u0131r.",
+      "title": "Fictional graduation.txt",
+      "token_count": null,
+      "tokenizer_id": null,
+      "tokenizer_revision": null,
+      "worksheet_name": null
+    }
+  ],
+  "counts": {
+    "context_chars": 382,
+    "dense": 0,
+    "dense_capacity": 0,
+    "eligible": 12,
+    "final": 1,
+    "requested_dense": 0,
+    "requested_rerank": 0,
+    "requested_sparse": 4,
+    "reranked": 0,
+    "selected_before_gate": 1,
+    "sparse": 1,
+    "sparse_capacity": 4,
+    "unique_pool": 1
+  },
+  "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+  "dense_score_type": "inner_product",
+  "embedding": {
+    "device": "cpu",
+    "dimension": 128,
+    "document_instruction": "",
+    "max_length": null,
+    "metric": "inner-product",
+    "model_id": "sha256-token-count",
+    "normalization": "l2-or-zero",
+    "pooling": "bucket-count",
+    "provider": "HASH_TEST_DOUBLE",
+    "query_instruction": "",
+    "revision": "1",
+    "runtime_version": "1",
+    "tokenizer_id": "turkish-lexical-regex",
+    "tokenizer_revision": "1"
+  },
+  "evidence": [
+    {
+      "article": null,
+      "chunk_id": "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+      "contributions": {},
+      "dense_rank": null,
+      "dense_score": null,
+      "document_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "document_version_id": "e4386038eb62dac8d4800960a3d3297154c35633cd90d6cde92bb2fd1f1dd055",
+      "fusion_rank": null,
+      "fusion_score": null,
+      "locations": [
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            70,
+            665
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            666,
+            715
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            716,
+            757
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": "b",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            758,
+            802
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 9",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            803,
+            821
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 9",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            822,
+            869
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "rank": 1,
+      "reranker_score": null,
+      "source_path": "graduation.txt",
+      "source_span": [
+        487,
+        869
+      ],
+      "source_url": null,
+      "sparse_rank": 1,
+      "sparse_score": 3.07088253924259,
+      "title": "Fictional graduation.txt"
+    }
+  ],
+  "expansion_enabled": false,
+  "filters": {
+    "document_type": "txt"
+  },
+  "fusion_method": null,
+  "index_id": "9d130185716a8dc22a1000f3f10effa806264e5c3b6cbaaa801a4fd3f6731a33",
+  "latency_ms": {
+    "filter_ms": 0.02039998071268201,
+    "fusion_ms": 0.004399975296109915,
+    "query_analysis_ms": 0.3915000124834478,
+    "rerank_ms": 0.000400003045797348,
+    "selection_ms": 0.28410000959411263,
+    "sparse_ms": 0.45870000030845404,
+    "total_ms": 1.1636000126600266
+  },
+  "mode": "bm25",
+  "model_load_status": null,
+  "pool": [
+    {
+      "article": null,
+      "chunk_id": "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+      "contributions": {},
+      "dense_rank": null,
+      "dense_score": null,
+      "document_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+      "document_version_id": "e4386038eb62dac8d4800960a3d3297154c35633cd90d6cde92bb2fd1f1dd055",
+      "fusion_rank": null,
+      "fusion_score": null,
+      "locations": [
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            70,
+            665
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            666,
+            715
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            716,
+            757
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "8",
+          "bounding_box": null,
+          "clause": "b",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            758,
+            802
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 9",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            803,
+            821
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 9",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            822,
+            869
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "rank": 1,
+      "reranker_score": null,
+      "source_path": "graduation.txt",
+      "source_span": [
+        487,
+        869
+      ],
+      "source_url": null,
+      "sparse_rank": 1,
+      "sparse_score": 3.07088253924259,
+      "title": "Fictional graduation.txt"
+    }
+  ],
+  "pre_rerank_ids": [
+    "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e"
+  ],
+  "processed_query": "pirin\u00e7 pul",
+  "query": {
+    "articles": [],
+    "clauses": [],
+    "contains_negation": false,
+    "document_type_mention": null,
+    "expanded": "pirin\u00e7 pul",
+    "expansions": [],
+    "institution": null,
+    "normalized": "pirin\u00e7 pul",
+    "original": "Pirin\u00e7 pul",
+    "paragraphs": []
+  },
+  "query_profile": "normalized",
+  "reranker": null,
+  "reranker_mode": "DISABLED",
+  "reranker_status": "DISABLED",
+  "selected_ids": [
+    "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e"
+  ],
+  "sparse_backend": "stdlib-bm25-positive-idf-v1",
+  "sparse_score_type": "bm25",
+  "status": "EVIDENCE_SELECTED",
+  "warnings": [
+    "Synthetic retrieval. Scores are not answer probabilities."
+  ]
+}

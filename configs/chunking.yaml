@@ -1,0 +1,29 @@
+{
+  "version": "chunking-v1",
+  "article": {
+    "size": 500,
+    "overlap": 50
+  },
+  "token_profiles": [
+    {
+      "size": 64,
+      "overlap": 8
+    },
+    {
+      "size": 256,
+      "overlap": 32
+    },
+    {
+      "size": 384,
+      "overlap": 48
+    },
+    {
+      "size": 512,
+      "overlap": 64
+    }
+  ],
+  "child": {
+    "size": 128,
+    "overlap": 16
+  }
+}

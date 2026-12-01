@@ -1,0 +1,18 @@
+{
+  "version": "indexing-v1",
+  "corpus_profile": "SYNTHETIC_TEST_ONLY",
+  "part04_manifest_sha256": "c81accafad5c751240998fe11fe74cf8494d70aaa0aa2c590382ffd8349d8f3e",
+  "supplemental": {
+    "academic-calendar.txt": "066f538fe588f70bbbbef7718ce15812f80d35787ed04b4dff865081530da148",
+    "practice.txt": "1c02f5718f337faefda7d8f6acc03150375cd73e2cfc995fb142875fcd646818",
+    "transfer.txt": "abcb7b433156eb1b06d7246a0855fbc31b44e15f8ce2b4c2290097aeaf7f9fdf",
+    "graduation.txt": "042bfec66ac7fe7bbcf4dfdf02acd5ca95ec8542035e7aa93e4221e5c49249e0"
+  },
+  "dimension": 128,
+  "dense_k": 4,
+  "sparse_k": 4,
+  "dense_weight": 0.7,
+  "sparse_weight": 0.3,
+  "rrf_constant": 60,
+  "final_k": 8
+}

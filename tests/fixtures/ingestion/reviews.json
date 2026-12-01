@@ -1,0 +1,60 @@
+{
+  "duplicate.docx": {
+    "institution": "Synthetic",
+    "synthetic": true,
+    "title": "Fictional duplicate.docx"
+  },
+  "future.txt": {
+    "effective_evidence": "Fictional review",
+    "effective_from": "2027-01-01",
+    "institution": "Synthetic",
+    "status": "ACTIVE",
+    "synthetic": true,
+    "title": "Fictional future"
+  },
+  "other.txt": {
+    "institution": "Fictional Other Institution",
+    "institution_verified": true,
+    "title": "Fictional institution mismatch"
+  },
+  "privacy.txt": {
+    "institution": "Synthetic",
+    "synthetic": true,
+    "title": "Fictional privacy risk"
+  },
+  "sample.docx": {
+    "institution": "Synthetic",
+    "synthetic": true,
+    "title": "Fictional sample.docx"
+  },
+  "sample.pdf": {
+    "institution": "Synthetic",
+    "synthetic": true,
+    "title": "Fictional sample.pdf"
+  },
+  "sample.xlsx": {
+    "institution": "Synthetic",
+    "synthetic": true,
+    "title": "Fictional sample.xlsx"
+  },
+  "version-one.txt": {
+    "effective_evidence": "Fictional review",
+    "effective_from": "2025-01-01",
+    "family_id": "fixture-family",
+    "institution": "Synthetic",
+    "status": "ACTIVE",
+    "synthetic": true,
+    "title": "Fictional shared title",
+    "version": "1"
+  },
+  "version-two.txt": {
+    "effective_evidence": "Fictional review",
+    "effective_from": "2025-06-01",
+    "family_id": "fixture-family",
+    "institution": "Synthetic",
+    "status": "ACTIVE",
+    "synthetic": true,
+    "title": "Fictional shared title",
+    "version": "2"
+  }
+}

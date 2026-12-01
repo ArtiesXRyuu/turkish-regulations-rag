@@ -1,0 +1,658 @@
+{
+  "abstention_reason": "LEXICAL_SUPPORT_INCOMPLETE",
+  "context": [],
+  "counts": {
+    "context_chars": 0,
+    "dense": 4,
+    "dense_capacity": 4,
+    "eligible": 17,
+    "final": 0,
+    "requested_dense": 4,
+    "requested_rerank": 0,
+    "requested_sparse": 4,
+    "reranked": 0,
+    "selected_before_gate": 4,
+    "sparse": 4,
+    "sparse_capacity": 4,
+    "unique_pool": 4
+  },
+  "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+  "dense_score_type": "inner_product",
+  "embedding": {
+    "device": "cpu",
+    "dimension": 128,
+    "document_instruction": "",
+    "max_length": null,
+    "metric": "inner-product",
+    "model_id": "sha256-token-count",
+    "normalization": "l2-or-zero",
+    "pooling": "bucket-count",
+    "provider": "HASH_TEST_DOUBLE",
+    "query_instruction": "",
+    "revision": "1",
+    "runtime_version": "1",
+    "tokenizer_id": "turkish-lexical-regex",
+    "tokenizer_revision": "1"
+  },
+  "evidence": [],
+  "expansion_enabled": true,
+  "filters": {},
+  "fusion_method": "weighted_rrf",
+  "index_id": "9d130185716a8dc22a1000f3f10effa806264e5c3b6cbaaa801a4fd3f6731a33",
+  "latency_ms": {
+    "dense_ms": 0.19130000146105886,
+    "filter_ms": 0.01930000144056976,
+    "fusion_ms": 0.017400016076862812,
+    "query_analysis_ms": 0.42940001003444195,
+    "rerank_ms": 0.0002999731805175543,
+    "selection_ms": 0.12589999823831022,
+    "sparse_ms": 0.08079997496679425,
+    "total_ms": 0.8719000034034252
+  },
+  "mode": "hybrid",
+  "model_load_status": null,
+  "pool": [
+    {
+      "article": null,
+      "chunk_id": "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+      "contributions": {
+        "dense": 0.011475409836065573,
+        "sparse": 0.0047619047619047615
+      },
+      "dense_rank": 1,
+      "dense_score": 0.3647686020700426,
+      "document_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15",
+      "document_version_id": "bf589592a2147ee1b150ecc9633b74a92fe9a50182c50d06e383415a6d18fc4d",
+      "fusion_rank": 1,
+      "fusion_score": 0.016237314597970336,
+      "locations": [
+        {
+          "article": "6",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            207,
+            228
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "6",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            229,
+            282
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "6",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            283,
+            333
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 7",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            334,
+            356
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 7",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            357,
+            408
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "rank": 1,
+      "reranker_score": null,
+      "source_path": "transfer.txt",
+      "source_span": [
+        207,
+        408
+      ],
+      "source_url": null,
+      "sparse_rank": 3,
+      "sparse_score": 3.908506816087484,
+      "title": "Fictional transfer.txt"
+    },
+    {
+      "article": null,
+      "chunk_id": "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+      "contributions": {
+        "dense": 0.01129032258064516,
+        "sparse": 0.004838709677419355
+      },
+      "dense_rank": 2,
+      "dense_score": 0.31917252681128727,
+      "document_id": "ceea2fa55b0af52d4bf0a30c7ea250ca0a80d59a6b1ab452484d4ede861de1c8",
+      "document_version_id": null,
+      "fusion_rank": 2,
+      "fusion_score": 0.016129032258064516,
+      "locations": [
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            53,
+            70
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            71,
+            135
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            136,
+            162
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": 1,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            163,
+            169
+          ],
+          "table_id": "docx:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": true,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": 1,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            170,
+            175
+          ],
+          "table_id": "docx:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": 1,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": 2,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            176,
+            181
+          ],
+          "table_id": "docx:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "1",
+          "bounding_box": null,
+          "clause": null,
+          "column": 2,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": 2,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            182,
+            183
+          ],
+          "table_id": "docx:1",
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 2",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6rnek h\u00fck\u00fcmler",
+          "span": [
+            184,
+            204
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "rank": 2,
+      "reranker_score": null,
+      "source_path": "duplicate.docx",
+      "source_span": [
+        53,
+        204
+      ],
+      "source_url": null,
+      "sparse_rank": 2,
+      "sparse_score": 4.16656207568043,
+      "title": "Fictional duplicate.docx"
+    },
+    {
+      "article": "5",
+      "chunk_id": "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+      "contributions": {
+        "dense": 0.01111111111111111,
+        "sparse": 0.0049180327868852455
+      },
+      "dense_rank": 3,
+      "dense_score": 0.30901572157476287,
+      "document_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15",
+      "document_version_id": "bf589592a2147ee1b150ecc9633b74a92fe9a50182c50d06e383415a6d18fc4d",
+      "fusion_rank": 3,
+      "fusion_score": 0.016029143897996354,
+      "locations": [
+        {
+          "article": "5",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": null,
+          "span": [
+            50,
+            67
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "5",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            68,
+            126
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "5",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": null,
+          "span": [
+            127,
+            173
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "5",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "2",
+          "row": null,
+          "section": null,
+          "span": [
+            174,
+            206
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "rank": 3,
+      "reranker_score": null,
+      "source_path": "transfer.txt",
+      "source_span": [
+        50,
+        207
+      ],
+      "source_url": null,
+      "sparse_rank": 1,
+      "sparse_score": 7.9087973659950945,
+      "title": "Fictional transfer.txt"
+    },
+    {
+      "article": null,
+      "chunk_id": "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+      "contributions": {
+        "dense": 0.0109375,
+        "sparse": 0.0046875
+      },
+      "dense_rank": 4,
+      "dense_score": 0.2773500981126146,
+      "document_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+      "document_version_id": "9836924d5624306bf2aa4be13c14a6284d7178b1c78d399476badc605be1ea83",
+      "fusion_rank": 4,
+      "fusion_score": 0.015625,
+      "locations": [
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            201,
+            216
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            217,
+            253
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": "a",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            254,
+            300
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "2",
+          "bounding_box": null,
+          "clause": "b",
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            301,
+            349
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 3",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            350,
+            372
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "GE\u00c7\u0130C\u0130 3",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            373,
+            422
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 4",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": null,
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            423,
+            442
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        },
+        {
+          "article": "EK 4",
+          "bounding_box": null,
+          "clause": null,
+          "column": null,
+          "header": false,
+          "page": null,
+          "page_label": null,
+          "paragraph": "1",
+          "row": null,
+          "section": "B\u0130R\u0130NC\u0130 B\u00d6L\u00dcM \u2014 \u00d6\u011fretim",
+          "span": [
+            443,
+            486
+          ],
+          "table_id": null,
+          "worksheet_name": null
+        }
+      ],
+      "page": null,
+      "rank": 4,
+      "reranker_score": null,
+      "source_path": "academic-calendar.txt",
+      "source_span": [
+        201,
+        486
+      ],
+      "source_url": null,
+      "sparse_rank": 4,
+      "sparse_score": 1.835850921244959,
+      "title": "Fictional academic-calendar.txt"
+    }
+  ],
+  "pre_rerank_ids": [
+    "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+    "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+    "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+    "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087"
+  ],
+  "processed_query": "\u00f6idb intibak ge\u00e7ici madde 7 \u00f6\u011frenci i\u015fleri daire ba\u015fkanl\u0131\u011f\u0131 ders e\u015fle\u015ftirme",
+  "query": {
+    "articles": [
+      "ge\u00e7ici 7"
+    ],
+    "clauses": [],
+    "contains_negation": false,
+    "document_type_mention": null,
+    "expanded": "\u00f6idb intibak ge\u00e7ici madde 7 \u00f6\u011frenci i\u015fleri daire ba\u015fkanl\u0131\u011f\u0131 ders e\u015fle\u015ftirme",
+    "expansions": [
+      "\u00f6\u011frenci i\u015fleri daire ba\u015fkanl\u0131\u011f\u0131",
+      "ders e\u015fle\u015ftirme"
+    ],
+    "institution": null,
+    "normalized": "\u00f6idb intibak ge\u00e7ici madde 7",
+    "original": "\u00d6\u0130DB intibak GE\u00c7\u0130C\u0130 MADDE 7",
+    "paragraphs": []
+  },
+  "query_profile": "normalized",
+  "reranker": null,
+  "reranker_mode": "DISABLED",
+  "reranker_status": "DISABLED",
+  "selected_ids": [
+    "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+    "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+    "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+    "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087"
+  ],
+  "sparse_backend": "stdlib-bm25-positive-idf-v1",
+  "sparse_score_type": "bm25",
+  "status": "INSUFFICIENT_EVIDENCE",
+  "warnings": [
+    "Synthetic retrieval. Scores are not answer probabilities."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "reviewed": "2026-12-01",
+  "actual_pretrained": {
+    "status": "BLOCKED",
+    "models_executed": 0,
+    "models_downloaded": 0,
+    "reason": "No trusted local model snapshot and no compatible local Torch/Transformers runtime. PyPI DNS probe returned 11001."
+  },
+  "candidates": [
+    {
+      "id": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "license": "Apache-2.0",
+      "supported_languages": "Multilingual per official card",
+      "parameter_count": null,
+      "publisher_context_limit": null,
+      "project_pair_cap_tokens": 512,
+      "artifact": "model.safetensors",
+      "published_size": "2.27 GB",
+      "sha256": "d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286",
+      "score": "Single sequence classification logit; optional sigmoid preserves ordering",
+      "input": "Tokenizer(query, passage), no task instruction prefix required for reviewed adapter",
+      "card": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+      "artifact_url": "https://huggingface.co/BAAI/bge-reranker-v2-m3/blob/main/model.safetensors"
+    },
+    {
+      "id": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "license": "Apache-2.0",
+      "supported_languages": "100+ per official series card",
+      "parameter_count": 595776512,
+      "publisher_context_limit": 32768,
+      "publisher_example_pair_cap": 8192,
+      "artifact": "model.safetensors",
+      "published_size": "1.19 GB",
+      "sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b",
+      "score": "Probability mass of yes under two-label softmax, no free-form decoding needed",
+      "input": "Instruction/query/document prompt with publisher's prefix and suffix",
+      "card": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B",
+      "artifact_url": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B/blob/main/model.safetensors"
+    }
+  ]
+}

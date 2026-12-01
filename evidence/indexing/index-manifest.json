@@ -1,0 +1,98 @@
+{
+  "bm25_configuration": {
+    "b": 0.75,
+    "id": "stdlib-bm25-positive-idf-v1",
+    "k1": 1.2,
+    "top_k": 4
+  },
+  "chunk_ids": [
+    "816a75115648c2c4ab64a8eb56d4112ab049962ccd143c382cf6f222cec1ffd1",
+    "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+    "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+    "12ff19f32d30d590af00e51206359b6cb0d66c7683672f0ff3182f1d125252a4",
+    "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+    "e0502d7dd774b05e43ff2a79c1aba4bc3416ecea1136bd1fcd6ee81ad3cdffc5",
+    "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+    "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+    "723132ef07f2accc163281dbab8a3ff4742e80d66e7572f197355e300d101086",
+    "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6",
+    "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+    "1b6e34c702c0ba27360d4b1e4814a615850a361259fd6613ccdabfd8466c0fdb",
+    "fc6b2d201ecb752fbe0ad739e24a7d1141e43a1141145c6d2ca1ccb7e1ab0a2b",
+    "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+    "3b6d4bc59dba87cb38c4d6545bccda62b09e1d3673b80c622cba0340378d1f28",
+    "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+    "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107"
+  ],
+  "chunk_manifest_hash": "260957d910502cf015d0437487e63993a8fc85042cdb873af2406374d27603df",
+  "chunk_tokenizer": null,
+  "chunking_config_hash": "aa570033734d8381fb0ecddf0f7efd094f8c118246e46c78813cfc864ec6406d",
+  "chunking_strategy": "article",
+  "config_hash": "d161f412e6efae67d5d3d88adbb71eb03980a7843c720934a27d1e960defa577",
+  "corpus_hash": "b9da3eeb361e509a8ff4de36fc6c26f6f9d15859b563ce7614514a3a80846763",
+  "corpus_profile": "SYNTHETIC_TEST_ONLY",
+  "dense_backend": "PYTHON_DOT_PRODUCT_TEST_DOUBLE",
+  "distance_metric": "inner-product",
+  "document_manifest_hash": "386773e7cdcb2106843eb12471712c414791af4ae85200076fc1accdc38d9287",
+  "embedding_config_hash": "5636dbab1b61bf56bed26396cc84949441904816fb70076413584743066c3ed9",
+  "embedding_dimension": 128,
+  "embedding_model_id": "sha256-token-count",
+  "embedding_model_revision": "1",
+  "embedding_provider": "HASH_TEST_DOUBLE",
+  "faiss_index_type": null,
+  "faiss_version": null,
+  "index_artifact_hashes": {
+    "logical_vectors": "f423975ec6b4e067eba32766d7b5bacd8d74a70719a460971a6ac88eeb303c45"
+  },
+  "index_id": "9366c0ddc01904070297ff52852047d75391542ff44079e248ab589ba2205f21",
+  "index_version": "index-v1",
+  "manifest_schema_version": "1",
+  "normalization": "l2-or-zero",
+  "source_records": {
+    "0080a0735cc0c69c178278553fc816cb5241de1989ec531bc9c78a6468a68441": {
+      "eligibility": "TEST_ONLY",
+      "sha256": "797160a5e9e9b0ae82bbbe49d6ff99af113f55eb144f1fc3741a017b638d784f",
+      "status": "UNKNOWN",
+      "version": null
+    },
+    "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b": {
+      "eligibility": "TEST_ONLY",
+      "sha256": "042bfec66ac7fe7bbcf4dfdf02acd5ca95ec8542035e7aa93e4221e5c49249e0",
+      "status": "UNKNOWN",
+      "version": "e4386038eb62dac8d4800960a3d3297154c35633cd90d6cde92bb2fd1f1dd055"
+    },
+    "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15": {
+      "eligibility": "TEST_ONLY",
+      "sha256": "abcb7b433156eb1b06d7246a0855fbc31b44e15f8ce2b4c2290097aeaf7f9fdf",
+      "status": "UNKNOWN",
+      "version": "bf589592a2147ee1b150ecc9633b74a92fe9a50182c50d06e383415a6d18fc4d"
+    },
+    "4636ece032727791c4c3132cdca20f1640eb965ae622f21d1967d812601917d0": {
+      "eligibility": "TEST_ONLY",
+      "sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9",
+      "status": "UNKNOWN",
+      "version": null
+    },
+    "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f": {
+      "eligibility": "TEST_ONLY",
+      "sha256": "1c02f5718f337faefda7d8f6acc03150375cd73e2cfc995fb142875fcd646818",
+      "status": "UNKNOWN",
+      "version": "902b81ce6d9624c1096e76552960655a33c1a7b2c5d8353301ed4bf8003ac2de"
+    },
+    "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b": {
+      "eligibility": "TEST_ONLY",
+      "sha256": "066f538fe588f70bbbbef7718ce15812f80d35787ed04b4dff865081530da148",
+      "status": "UNKNOWN",
+      "version": "9836924d5624306bf2aa4be13c14a6284d7178b1c78d399476badc605be1ea83"
+    },
+    "ceea2fa55b0af52d4bf0a30c7ea250ca0a80d59a6b1ab452484d4ede861de1c8": {
+      "eligibility": "TEST_ONLY",
+      "sha256": "c2f682218706ac0c5b9e4187f1eb5bb1cb3d39ddc1dad804ba9635a63d74505d",
+      "status": "UNKNOWN",
+      "version": null
+    }
+  },
+  "tokenizer_id": "turkish-lexical-regex",
+  "tokenizer_revision": "1",
+  "vector_count": 17
+}

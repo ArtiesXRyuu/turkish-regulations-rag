@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "B02": "BLOCKED",
+  "native_faiss_cases_executed": 0,
+  "advanced_cli_exit": 2,
+  "baseline_cli_exit": 2,
+  "reason": "faiss module absent in both runtimes and no trusted cached wheel; PyPI DNS returned 11001"
+}

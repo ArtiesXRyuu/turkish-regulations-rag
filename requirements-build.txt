@@ -1,0 +1,2 @@
+# Version used to build the verified Part 02 wheel.
+setuptools==84.2.1

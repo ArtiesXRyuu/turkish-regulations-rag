@@ -1,0 +1,6685 @@
+{
+  "backend": "python-test-double",
+  "dataset": "turkish-development-v1",
+  "dataset_sha256": "517f48fd3032924b1184facee09c69860070149542eda2d7b63c96f670445fca",
+  "document_manifest_hash": "386773e7cdcb2106843eb12471712c414791af4ae85200076fc1accdc38d9287",
+  "evaluation_config_sha256": "cfabe4f8bbdec9d0c7129585e5a48fee62503175c12c9fde9cb701695650dfd9",
+  "part04_records_excluded": 14,
+  "profiles": [
+    {
+      "answerable_count": 30,
+      "child_or_flat_count": 17,
+      "chunk_tokenizer": null,
+      "excluded": [
+        {
+          "category": "out-of-corpus",
+          "id": "tr-31"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-32"
+        },
+        {
+          "category": "out-of-corpus",
+          "id": "tr-33"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-34"
+        }
+      ],
+      "excluded_count": 4,
+      "index_build_ms": 3.2860999926924706,
+      "index_id": "9366c0ddc01904070297ff52852047d75391542ff44079e248ab589ba2205f21",
+      "mean": {
+        "1": {
+          "mrr": 0.6,
+          "ndcg": 0.6,
+          "recall": 0.5833333333333334
+        },
+        "4": {
+          "mrr": 0.7166666666666667,
+          "ndcg": 0.734321848925522,
+          "recall": 0.8166666666666667
+        },
+        "8": {
+          "mrr": 0.73,
+          "ndcg": 0.7680186265001347,
+          "recall": 0.9
+        }
+      },
+      "median_query_ms": 0.22085000819060951,
+      "parent_count": 0,
+      "questions": [
+        {
+          "category": "article",
+          "hits": [
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6",
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107"
+          ],
+          "id": "tr-01",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              117,
+              145
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6"
+          ],
+          "id": "tr-02",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              177,
+              191
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910"
+          ],
+          "id": "tr-03",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              221,
+              239
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35"
+          ],
+          "id": "tr-04",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              278,
+              288
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "fc6b2d201ecb752fbe0ad739e24a7d1141e43a1141145c6d2ca1ccb7e1ab0a2b",
+            "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "1b6e34c702c0ba27360d4b1e4814a615850a361259fd6613ccdabfd8466c0fdb"
+          ],
+          "id": "tr-05",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              325,
+              337
+            ]
+          ]
+        },
+        {
+          "category": "temporary",
+          "hits": [
+            "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1"
+          ],
+          "id": "tr-06",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              408,
+              421
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+            "fc6b2d201ecb752fbe0ad739e24a7d1141e43a1141145c6d2ca1ccb7e1ab0a2b",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03"
+          ],
+          "id": "tr-07",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              456,
+              473
+            ]
+          ]
+        },
+        {
+          "category": "similar-heading",
+          "hits": [
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6",
+            "12ff19f32d30d590af00e51206359b6cb0d66c7683672f0ff3182f1d125252a4",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35"
+          ],
+          "id": "tr-08",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              112,
+              125
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6",
+            "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91"
+          ],
+          "id": "tr-09",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              147,
+              164
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e"
+          ],
+          "id": "tr-10",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              212,
+              225
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910"
+          ],
+          "id": "tr-11",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              249,
+              261
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "12ff19f32d30d590af00e51206359b6cb0d66c7683672f0ff3182f1d125252a4"
+          ],
+          "id": "tr-12",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              273,
+              293
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107"
+          ],
+          "id": "tr-13",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ]
+          ]
+        },
+        {
+          "category": "synonym",
+          "hits": [
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "816a75115648c2c4ab64a8eb56d4112ab049962ccd143c382cf6f222cec1ffd1",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910"
+          ],
+          "id": "tr-14",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              98,
+              117
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03"
+          ],
+          "id": "tr-15",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              149,
+              161
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087"
+          ],
+          "id": "tr-16",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              192,
+              205
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+            "fc6b2d201ecb752fbe0ad739e24a7d1141e43a1141145c6d2ca1ccb7e1ab0a2b",
+            "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1"
+          ],
+          "id": "tr-17",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              257,
+              274
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35"
+          ],
+          "id": "tr-18",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              303,
+              321
+            ]
+          ]
+        },
+        {
+          "category": "version",
+          "hits": [
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "fc6b2d201ecb752fbe0ad739e24a7d1141e43a1141145c6d2ca1ccb7e1ab0a2b",
+            "723132ef07f2accc163281dbab8a3ff4742e80d66e7572f197355e300d101086"
+          ],
+          "id": "tr-19",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              382,
+              400
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e"
+          ],
+          "id": "tr-20",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              89,
+              106
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6",
+            "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1"
+          ],
+          "id": "tr-21",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              640,
+              650
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91"
+          ],
+          "id": "tr-22",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              245,
+              276
+            ]
+          ]
+        },
+        {
+          "category": "paragraph",
+          "hits": [
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+            "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e"
+          ],
+          "id": "tr-23",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              692,
+              706
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+            "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+            "723132ef07f2accc163281dbab8a3ff4742e80d66e7572f197355e300d101086",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03"
+          ],
+          "id": "tr-24",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              732,
+              747
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b"
+          ],
+          "id": "tr-25",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              768,
+              785
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "b1a76ef8548e3d32b8011e734abda05d80d0f3280e4ea4c22bcce7b85488c107",
+            "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+            "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35"
+          ],
+          "id": "tr-26",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "fc6b2d201ecb752fbe0ad739e24a7d1141e43a1141145c6d2ca1ccb7e1ab0a2b",
+            "3b6d4bc59dba87cb38c4d6545bccda62b09e1d3673b80c622cba0340378d1f28",
+            "e0502d7dd774b05e43ff2a79c1aba4bc3416ecea1136bd1fcd6ee81ad3cdffc5",
+            "723132ef07f2accc163281dbab8a3ff4742e80d66e7572f197355e300d101086",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+            "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b"
+          ],
+          "id": "tr-27",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+            "790db8125440df46b361eb207b4f84821f7e147befded77a0af64b2cf86d8f91",
+            "723132ef07f2accc163281dbab8a3ff4742e80d66e7572f197355e300d101086",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "fc6b2d201ecb752fbe0ad739e24a7d1141e43a1141145c6d2ca1ccb7e1ab0a2b"
+          ],
+          "id": "tr-28",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.xlsx",
+              25,
+              51
+            ]
+          ]
+        },
+        {
+          "category": "cross-reference",
+          "hits": [
+            "12ff19f32d30d590af00e51206359b6cb0d66c7683672f0ff3182f1d125252a4",
+            "816a75115648c2c4ab64a8eb56d4112ab049962ccd143c382cf6f222cec1ffd1",
+            "1b6e34c702c0ba27360d4b1e4814a615850a361259fd6613ccdabfd8466c0fdb",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35"
+          ],
+          "id": "tr-29",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "duplicate.docx",
+              91,
+              107
+            ]
+          ]
+        },
+        {
+          "category": "multiple",
+          "hits": [
+            "47b5b26f4134b998ba3ca2db38c453ca05ef0fc0f4b46dab2be84d438ee52c7e",
+            "a2aa9d9ae290725a4f456d0539936b76335816745834795d08111fac89501bf1",
+            "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+            "98eb53739e947cfa8670d6980bef04d7afdc1c0ab436534353561baea84eac7b",
+            "bf4b497a265fa26de75594bc2b65151166e01fce32d0ff41e4fe4615e47e1e03",
+            "fc6b2d201ecb752fbe0ad739e24a7d1141e43a1141145c6d2ca1ccb7e1ab0a2b"
+          ],
+          "id": "tr-30",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 0.5
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 0.6131471927654584,
+              "recall": 0.5
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 0.8503449055347546,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ],
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        }
+      ],
+      "strategy": {
+        "name": "article",
+        "overlap": 50,
+        "size": 500,
+        "version": "chunking-v1"
+      }
+    },
+    {
+      "answerable_count": 30,
+      "child_or_flat_count": 9,
+      "chunk_tokenizer": {
+        "id": "regex-nonwhitespace-test-tokenizer",
+        "is_test_double": true,
+        "revision": "1"
+      },
+      "excluded": [
+        {
+          "category": "out-of-corpus",
+          "id": "tr-31"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-32"
+        },
+        {
+          "category": "out-of-corpus",
+          "id": "tr-33"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-34"
+        }
+      ],
+      "excluded_count": 4,
+      "index_build_ms": 2.326699992408976,
+      "index_id": "a59c69f6f87743c5fff3016860b0c6e64f5c8229139f64d34acb22ff1b6f5ccb",
+      "mean": {
+        "1": {
+          "mrr": 0.6666666666666666,
+          "ndcg": 0.6666666666666666,
+          "recall": 0.65
+        },
+        "4": {
+          "mrr": 0.7333333333333333,
+          "ndcg": 0.7481146601144673,
+          "recall": 0.8
+        },
+        "8": {
+          "mrr": 0.76,
+          "ndcg": 0.7996950344124062,
+          "recall": 0.9333333333333333
+        }
+      },
+      "median_query_ms": 0.1630000042496249,
+      "parent_count": 0,
+      "questions": [
+        {
+          "category": "article",
+          "hits": [
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac"
+          ],
+          "id": "tr-01",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              117,
+              145
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b"
+          ],
+          "id": "tr-02",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              177,
+              191
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac"
+          ],
+          "id": "tr-03",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              221,
+              239
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac"
+          ],
+          "id": "tr-04",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              278,
+              288
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "c89e9161dc93d385b78519f2deb752a3fc0ce88f70787d0b9c8a9c92dff3db11",
+            "d064584630bcb6f76d4309aaddaa8009ae95c42368ee0b37f50e53ec2aa37191",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac"
+          ],
+          "id": "tr-05",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              325,
+              337
+            ]
+          ]
+        },
+        {
+          "category": "temporary",
+          "hits": [
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "d064584630bcb6f76d4309aaddaa8009ae95c42368ee0b37f50e53ec2aa37191",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b"
+          ],
+          "id": "tr-06",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              408,
+              421
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "c89e9161dc93d385b78519f2deb752a3fc0ce88f70787d0b9c8a9c92dff3db11",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb"
+          ],
+          "id": "tr-07",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              456,
+              473
+            ]
+          ]
+        },
+        {
+          "category": "similar-heading",
+          "hits": [
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac"
+          ],
+          "id": "tr-08",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              112,
+              125
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5"
+          ],
+          "id": "tr-09",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              147,
+              164
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190"
+          ],
+          "id": "tr-10",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              212,
+              225
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac"
+          ],
+          "id": "tr-11",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              249,
+              261
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac"
+          ],
+          "id": "tr-12",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              273,
+              293
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226"
+          ],
+          "id": "tr-13",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ]
+          ]
+        },
+        {
+          "category": "synonym",
+          "hits": [
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560"
+          ],
+          "id": "tr-14",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              98,
+              117
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b"
+          ],
+          "id": "tr-15",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              149,
+              161
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560"
+          ],
+          "id": "tr-16",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              192,
+              205
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "c89e9161dc93d385b78519f2deb752a3fc0ce88f70787d0b9c8a9c92dff3db11"
+          ],
+          "id": "tr-17",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              257,
+              274
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190"
+          ],
+          "id": "tr-18",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              303,
+              321
+            ]
+          ]
+        },
+        {
+          "category": "version",
+          "hits": [
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "c89e9161dc93d385b78519f2deb752a3fc0ce88f70787d0b9c8a9c92dff3db11",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb"
+          ],
+          "id": "tr-19",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              382,
+              400
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190"
+          ],
+          "id": "tr-20",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              89,
+              106
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "d064584630bcb6f76d4309aaddaa8009ae95c42368ee0b37f50e53ec2aa37191"
+          ],
+          "id": "tr-21",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              640,
+              650
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5"
+          ],
+          "id": "tr-22",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              245,
+              276
+            ]
+          ]
+        },
+        {
+          "category": "paragraph",
+          "hits": [
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190"
+          ],
+          "id": "tr-23",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              692,
+              706
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "d064584630bcb6f76d4309aaddaa8009ae95c42368ee0b37f50e53ec2aa37191"
+          ],
+          "id": "tr-24",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              732,
+              747
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac"
+          ],
+          "id": "tr-25",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              768,
+              785
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "d064584630bcb6f76d4309aaddaa8009ae95c42368ee0b37f50e53ec2aa37191"
+          ],
+          "id": "tr-26",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "c89e9161dc93d385b78519f2deb752a3fc0ce88f70787d0b9c8a9c92dff3db11",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "0fbb98cc473096e7d6c9d71eab91b6080b1e53b5edf9c437ac7b7c0619996560",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5"
+          ],
+          "id": "tr-27",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5",
+            "d064584630bcb6f76d4309aaddaa8009ae95c42368ee0b37f50e53ec2aa37191",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "c89e9161dc93d385b78519f2deb752a3fc0ce88f70787d0b9c8a9c92dff3db11"
+          ],
+          "id": "tr-28",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.xlsx",
+              25,
+              51
+            ]
+          ]
+        },
+        {
+          "category": "cross-reference",
+          "hits": [
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "c89e9161dc93d385b78519f2deb752a3fc0ce88f70787d0b9c8a9c92dff3db11",
+            "6dd92f7cda7a7882b39c0514104333342421fbe41cd9c4e4b140490f502febe5",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "d064584630bcb6f76d4309aaddaa8009ae95c42368ee0b37f50e53ec2aa37191",
+            "6d8644030836760f94379e902212279ddd0b84dd6b195c69d98077a9eaaedf0b"
+          ],
+          "id": "tr-29",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "duplicate.docx",
+              91,
+              107
+            ]
+          ]
+        },
+        {
+          "category": "multiple",
+          "hits": [
+            "93ca36a1e1df532bdf77a33dcd40fb8417647d984206a2a5595dcecaef9c8190",
+            "4ae8ae501c3907e5ce3f53bd1d843e470c7b57ced891faa96cb9e7bdfd97f4ac",
+            "48159c166c47d1f9eb32808b95b56f44419eec05cf724cfb2917ad9e10d2b9bb",
+            "64b015e3af005cdd049d67ac908182b2719bd1acb8fe4a8f41281393a36ff226",
+            "c89e9161dc93d385b78519f2deb752a3fc0ce88f70787d0b9c8a9c92dff3db11"
+          ],
+          "id": "tr-30",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 0.5
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 0.9197207891481876,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 0.9197207891481876,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ],
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        }
+      ],
+      "strategy": {
+        "name": "token",
+        "overlap": 8,
+        "size": 64,
+        "version": "chunking-v1"
+      }
+    },
+    {
+      "answerable_count": 30,
+      "child_or_flat_count": 7,
+      "chunk_tokenizer": {
+        "id": "regex-nonwhitespace-test-tokenizer",
+        "is_test_double": true,
+        "revision": "1"
+      },
+      "excluded": [
+        {
+          "category": "out-of-corpus",
+          "id": "tr-31"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-32"
+        },
+        {
+          "category": "out-of-corpus",
+          "id": "tr-33"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-34"
+        }
+      ],
+      "excluded_count": 4,
+      "index_build_ms": 2.2511999995913357,
+      "index_id": "a6a99c1e77569ca012f29137f23f117f58ca817b17365b6d770bb7f7252d27eb",
+      "mean": {
+        "1": {
+          "mrr": 0.7,
+          "ndcg": 0.7,
+          "recall": 0.6833333333333333
+        },
+        "4": {
+          "mrr": 0.7972222222222223,
+          "ndcg": 0.8318131857453075,
+          "recall": 0.9333333333333333
+        },
+        "8": {
+          "mrr": 0.8038888888888889,
+          "ndcg": 0.8447082793197922,
+          "recall": 0.9666666666666667
+        }
+      },
+      "median_query_ms": 0.1432999997632578,
+      "parent_count": 0,
+      "questions": [
+        {
+          "category": "article",
+          "hits": [
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9"
+          ],
+          "id": "tr-01",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              117,
+              145
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed"
+          ],
+          "id": "tr-02",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              177,
+              191
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59"
+          ],
+          "id": "tr-03",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.25,
+              "ndcg": 0.43067655807339306,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.25,
+              "ndcg": 0.43067655807339306,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              221,
+              239
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32"
+          ],
+          "id": "tr-04",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              278,
+              288
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9"
+          ],
+          "id": "tr-05",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              325,
+              337
+            ]
+          ]
+        },
+        {
+          "category": "temporary",
+          "hits": [
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43"
+          ],
+          "id": "tr-06",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              408,
+              421
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd"
+          ],
+          "id": "tr-07",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              456,
+              473
+            ]
+          ]
+        },
+        {
+          "category": "similar-heading",
+          "hits": [
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed"
+          ],
+          "id": "tr-08",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              112,
+              125
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed"
+          ],
+          "id": "tr-09",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              147,
+              164
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9"
+          ],
+          "id": "tr-10",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              212,
+              225
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43"
+          ],
+          "id": "tr-11",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              249,
+              261
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43"
+          ],
+          "id": "tr-12",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              273,
+              293
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9"
+          ],
+          "id": "tr-13",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ]
+          ]
+        },
+        {
+          "category": "synonym",
+          "hits": [
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32"
+          ],
+          "id": "tr-14",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              98,
+              117
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59"
+          ],
+          "id": "tr-15",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              149,
+              161
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3"
+          ],
+          "id": "tr-16",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              192,
+              205
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd"
+          ],
+          "id": "tr-17",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              257,
+              274
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3"
+          ],
+          "id": "tr-18",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              303,
+              321
+            ]
+          ]
+        },
+        {
+          "category": "version",
+          "hits": [
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3"
+          ],
+          "id": "tr-19",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              382,
+              400
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9"
+          ],
+          "id": "tr-20",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              89,
+              106
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43"
+          ],
+          "id": "tr-21",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              640,
+              650
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9"
+          ],
+          "id": "tr-22",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              245,
+              276
+            ]
+          ]
+        },
+        {
+          "category": "paragraph",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43"
+          ],
+          "id": "tr-23",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              692,
+              706
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9"
+          ],
+          "id": "tr-24",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              732,
+              747
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3"
+          ],
+          "id": "tr-25",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              768,
+              785
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43"
+          ],
+          "id": "tr-26",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed"
+          ],
+          "id": "tr-27",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd"
+          ],
+          "id": "tr-28",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.xlsx",
+              25,
+              51
+            ]
+          ]
+        },
+        {
+          "category": "cross-reference",
+          "hits": [
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd",
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "d4e5d270bc7a701b84902e8d03e3ec8a8c0163eb390737e2c70114de58605aed",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59"
+          ],
+          "id": "tr-29",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "duplicate.docx",
+              91,
+              107
+            ]
+          ]
+        },
+        {
+          "category": "multiple",
+          "hits": [
+            "7743dd006f393fbf3dbeb702a02e2e4fdaa2f2d3d6a3fa1a5ba08690c6fe6d32",
+            "9f8d4719dede8b49176358c63cc369dfdbb64c393cee4c5ffa491113e7505dc3",
+            "f5e30dadd2b9f59845a196fe78bc92becb7db944f92d9d0aba4409852c10a1e9",
+            "84ce03801835ae108beff579e9191645a70cebc1942882ad19c7c59652a2ce59",
+            "219504f899d815e2e5bfdede533f24eb0e6f771f716f9a42e70ed9b7c22c3dbd",
+            "31c999f5b399fc7299482273a34d1f8a2a64255b9c3007d79f46f2f1a9e40c43"
+          ],
+          "id": "tr-30",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 0.5
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ],
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        }
+      ],
+      "strategy": {
+        "name": "token",
+        "overlap": 32,
+        "size": 256,
+        "version": "chunking-v1"
+      }
+    },
+    {
+      "answerable_count": 30,
+      "child_or_flat_count": 7,
+      "chunk_tokenizer": {
+        "id": "regex-nonwhitespace-test-tokenizer",
+        "is_test_double": true,
+        "revision": "1"
+      },
+      "excluded": [
+        {
+          "category": "out-of-corpus",
+          "id": "tr-31"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-32"
+        },
+        {
+          "category": "out-of-corpus",
+          "id": "tr-33"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-34"
+        }
+      ],
+      "excluded_count": 4,
+      "index_build_ms": 2.3634000099264085,
+      "index_id": "04dbaf7c430c93e1be786fd859c82bdef4033629855167215639b2d0ed720699",
+      "mean": {
+        "1": {
+          "mrr": 0.7,
+          "ndcg": 0.7,
+          "recall": 0.6833333333333333
+        },
+        "4": {
+          "mrr": 0.7972222222222223,
+          "ndcg": 0.8318131857453075,
+          "recall": 0.9333333333333333
+        },
+        "8": {
+          "mrr": 0.8038888888888889,
+          "ndcg": 0.8447082793197922,
+          "recall": 0.9666666666666667
+        }
+      },
+      "median_query_ms": 0.1760500017553568,
+      "parent_count": 0,
+      "questions": [
+        {
+          "category": "article",
+          "hits": [
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d"
+          ],
+          "id": "tr-01",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              117,
+              145
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d"
+          ],
+          "id": "tr-02",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              177,
+              191
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74"
+          ],
+          "id": "tr-03",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.25,
+              "ndcg": 0.43067655807339306,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.25,
+              "ndcg": 0.43067655807339306,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              221,
+              239
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50"
+          ],
+          "id": "tr-04",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              278,
+              288
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d"
+          ],
+          "id": "tr-05",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              325,
+              337
+            ]
+          ]
+        },
+        {
+          "category": "temporary",
+          "hits": [
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610"
+          ],
+          "id": "tr-06",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              408,
+              421
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8"
+          ],
+          "id": "tr-07",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              456,
+              473
+            ]
+          ]
+        },
+        {
+          "category": "similar-heading",
+          "hits": [
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d"
+          ],
+          "id": "tr-08",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              112,
+              125
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d"
+          ],
+          "id": "tr-09",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              147,
+              164
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d"
+          ],
+          "id": "tr-10",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              212,
+              225
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610"
+          ],
+          "id": "tr-11",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              249,
+              261
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610"
+          ],
+          "id": "tr-12",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              273,
+              293
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d"
+          ],
+          "id": "tr-13",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ]
+          ]
+        },
+        {
+          "category": "synonym",
+          "hits": [
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50"
+          ],
+          "id": "tr-14",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              98,
+              117
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74"
+          ],
+          "id": "tr-15",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              149,
+              161
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8"
+          ],
+          "id": "tr-16",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              192,
+              205
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8"
+          ],
+          "id": "tr-17",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              257,
+              274
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8"
+          ],
+          "id": "tr-18",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              303,
+              321
+            ]
+          ]
+        },
+        {
+          "category": "version",
+          "hits": [
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8"
+          ],
+          "id": "tr-19",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              382,
+              400
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d"
+          ],
+          "id": "tr-20",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              89,
+              106
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610"
+          ],
+          "id": "tr-21",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              640,
+              650
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d"
+          ],
+          "id": "tr-22",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              245,
+              276
+            ]
+          ]
+        },
+        {
+          "category": "paragraph",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610"
+          ],
+          "id": "tr-23",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              692,
+              706
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d"
+          ],
+          "id": "tr-24",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              732,
+              747
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8"
+          ],
+          "id": "tr-25",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              768,
+              785
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610"
+          ],
+          "id": "tr-26",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d"
+          ],
+          "id": "tr-27",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8"
+          ],
+          "id": "tr-28",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.xlsx",
+              25,
+              51
+            ]
+          ]
+        },
+        {
+          "category": "cross-reference",
+          "hits": [
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8",
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "dcd04bc7e17956f3338c44f492b96f1d8f4a20bbd3f47d0608acb5fb8079777d",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74"
+          ],
+          "id": "tr-29",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "duplicate.docx",
+              91,
+              107
+            ]
+          ]
+        },
+        {
+          "category": "multiple",
+          "hits": [
+            "f07f555a1316e3d3d1509cee9114e95366d2697a968fa5c5186c1000076f9a50",
+            "a765e86e1401cf717820d73beb1a3aa1e323c9e47278160bc481a85f69e7adc8",
+            "e467fff0df513ddfe891ae847141112087ce1b19c5069777f9adfb61010d2a7d",
+            "bfb6991f4e549ddd4c7b9a9a4d002fb6d1b022bd7dbb14930d3d605be9a91f74",
+            "2780129ba3392385b71302f001e651961a3c98f8933b57ce67759e8b09d4a1b8",
+            "6fc56209ad36bd24b65f7fd458da1afe596fa3e67ca79ca301945737c1f26610"
+          ],
+          "id": "tr-30",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 0.5
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ],
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        }
+      ],
+      "strategy": {
+        "name": "token",
+        "overlap": 48,
+        "size": 384,
+        "version": "chunking-v1"
+      }
+    },
+    {
+      "answerable_count": 30,
+      "child_or_flat_count": 7,
+      "chunk_tokenizer": {
+        "id": "regex-nonwhitespace-test-tokenizer",
+        "is_test_double": true,
+        "revision": "1"
+      },
+      "excluded": [
+        {
+          "category": "out-of-corpus",
+          "id": "tr-31"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-32"
+        },
+        {
+          "category": "out-of-corpus",
+          "id": "tr-33"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-34"
+        }
+      ],
+      "excluded_count": 4,
+      "index_build_ms": 2.5064000219572335,
+      "index_id": "d69aa5b9680d2eb61d8acd35c3036a89645d01aaeb7213ae82d254cb58e96e95",
+      "mean": {
+        "1": {
+          "mrr": 0.7,
+          "ndcg": 0.7,
+          "recall": 0.6833333333333333
+        },
+        "4": {
+          "mrr": 0.7972222222222223,
+          "ndcg": 0.8318131857453075,
+          "recall": 0.9333333333333333
+        },
+        "8": {
+          "mrr": 0.8038888888888889,
+          "ndcg": 0.8447082793197922,
+          "recall": 0.9666666666666667
+        }
+      },
+      "median_query_ms": 0.16454998694825917,
+      "parent_count": 0,
+      "questions": [
+        {
+          "category": "article",
+          "hits": [
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507"
+          ],
+          "id": "tr-01",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              117,
+              145
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f"
+          ],
+          "id": "tr-02",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              177,
+              191
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d"
+          ],
+          "id": "tr-03",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.25,
+              "ndcg": 0.43067655807339306,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.25,
+              "ndcg": 0.43067655807339306,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              221,
+              239
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a"
+          ],
+          "id": "tr-04",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              278,
+              288
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18",
+            "927d7868fb3485a569dcf952617400109845cf9c62708d8220b3b6aa80bd0959",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507"
+          ],
+          "id": "tr-05",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              325,
+              337
+            ]
+          ]
+        },
+        {
+          "category": "temporary",
+          "hits": [
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "927d7868fb3485a569dcf952617400109845cf9c62708d8220b3b6aa80bd0959"
+          ],
+          "id": "tr-06",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              408,
+              421
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18"
+          ],
+          "id": "tr-07",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              456,
+              473
+            ]
+          ]
+        },
+        {
+          "category": "similar-heading",
+          "hits": [
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f"
+          ],
+          "id": "tr-08",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              112,
+              125
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f"
+          ],
+          "id": "tr-09",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              147,
+              164
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507"
+          ],
+          "id": "tr-10",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              212,
+              225
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18"
+          ],
+          "id": "tr-11",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              249,
+              261
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18"
+          ],
+          "id": "tr-12",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              273,
+              293
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507"
+          ],
+          "id": "tr-13",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ]
+          ]
+        },
+        {
+          "category": "synonym",
+          "hits": [
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a"
+          ],
+          "id": "tr-14",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              98,
+              117
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d"
+          ],
+          "id": "tr-15",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              149,
+              161
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8"
+          ],
+          "id": "tr-16",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              192,
+              205
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18"
+          ],
+          "id": "tr-17",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              257,
+              274
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8"
+          ],
+          "id": "tr-18",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              303,
+              321
+            ]
+          ]
+        },
+        {
+          "category": "version",
+          "hits": [
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8"
+          ],
+          "id": "tr-19",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              382,
+              400
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507"
+          ],
+          "id": "tr-20",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              89,
+              106
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "927d7868fb3485a569dcf952617400109845cf9c62708d8220b3b6aa80bd0959"
+          ],
+          "id": "tr-21",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              640,
+              650
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507"
+          ],
+          "id": "tr-22",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              245,
+              276
+            ]
+          ]
+        },
+        {
+          "category": "paragraph",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "927d7868fb3485a569dcf952617400109845cf9c62708d8220b3b6aa80bd0959"
+          ],
+          "id": "tr-23",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              692,
+              706
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18",
+            "927d7868fb3485a569dcf952617400109845cf9c62708d8220b3b6aa80bd0959",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507"
+          ],
+          "id": "tr-24",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              732,
+              747
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8"
+          ],
+          "id": "tr-25",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              768,
+              785
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "927d7868fb3485a569dcf952617400109845cf9c62708d8220b3b6aa80bd0959"
+          ],
+          "id": "tr-26",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f"
+          ],
+          "id": "tr-27",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "927d7868fb3485a569dcf952617400109845cf9c62708d8220b3b6aa80bd0959",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18"
+          ],
+          "id": "tr-28",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.xlsx",
+              25,
+              51
+            ]
+          ]
+        },
+        {
+          "category": "cross-reference",
+          "hits": [
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18",
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "6bd64b1a034a73650d4a5acc47952c93cea566592ad25a0ccca5aa0218c7736f",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "927d7868fb3485a569dcf952617400109845cf9c62708d8220b3b6aa80bd0959",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d"
+          ],
+          "id": "tr-29",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "duplicate.docx",
+              91,
+              107
+            ]
+          ]
+        },
+        {
+          "category": "multiple",
+          "hits": [
+            "33592d5747e6ec4d52c2e7d3d2603a788baef5cd44f4da11ea5fb0990bf0ca4a",
+            "2daeb751d92850d80a3f1514238d82e2a004bfde8a60e9c96167e512450209a8",
+            "b5ae51621864c6899871054dbb768c21cae671c62017c63ee65751c594536507",
+            "1a3a2d694b07e8e40ac4ee4af8b9a7f0add69ea8f27a6ee08dc3d580ac7e629d",
+            "3b5e557da6297a44c3203ceaff284c20a66c2493c44bce1b418ffa36ecd2dc18",
+            "927d7868fb3485a569dcf952617400109845cf9c62708d8220b3b6aa80bd0959"
+          ],
+          "id": "tr-30",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 0.5
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ],
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        }
+      ],
+      "strategy": {
+        "name": "token",
+        "overlap": 64,
+        "size": 512,
+        "version": "chunking-v1"
+      }
+    },
+    {
+      "answerable_count": 30,
+      "child_or_flat_count": 63,
+      "chunk_tokenizer": {
+        "id": "regex-nonwhitespace-test-tokenizer",
+        "is_test_double": true,
+        "revision": "1"
+      },
+      "excluded": [
+        {
+          "category": "out-of-corpus",
+          "id": "tr-31"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-32"
+        },
+        {
+          "category": "out-of-corpus",
+          "id": "tr-33"
+        },
+        {
+          "category": "insufficient",
+          "id": "tr-34"
+        }
+      ],
+      "excluded_count": 4,
+      "index_build_ms": 6.9989999756217,
+      "index_id": "0077c8bf03ddf88a7e26fb1927fcfb0fd13036e7b7a8dea73b2781e58ca749c9",
+      "mean": {
+        "1": {
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.3333333333333333,
+          "recall": 0.3333333333333333
+        },
+        "4": {
+          "mrr": 0.40555555555555556,
+          "ndcg": 0.42975964202381245,
+          "recall": 0.5
+        },
+        "8": {
+          "mrr": 0.45666666666666667,
+          "ndcg": 0.5331690940230195,
+          "recall": 0.7666666666666667
+        }
+      },
+      "median_query_ms": 0.6375499942805618,
+      "parent_count": 29,
+      "questions": [
+        {
+          "category": "article",
+          "hits": [
+            "3cfe5e115398cfac90a928494aecf76242fc1ed4a22f8712fc4b350846f8c2e3",
+            "e1f53a0b11d50e9c2f0af42e004ca811382494282214ca320b5205bb3edda90b",
+            "a79c0ec930f19648279010f5e6b3dd0f5f6b6439910c71db0da41c74929981fa",
+            "c71c16929c82c94da4950e0296af24a03f0e68f8d605beb9b29adb65d27f60c2",
+            "0b4491028ecf95b63eddb177bcff5ab2a6bcbd8653ddfe5f895a60628f5a0d0c"
+          ],
+          "id": "tr-01",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              117,
+              145
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "3cfe5e115398cfac90a928494aecf76242fc1ed4a22f8712fc4b350846f8c2e3",
+            "e1f53a0b11d50e9c2f0af42e004ca811382494282214ca320b5205bb3edda90b",
+            "1d925de6f7225c10481cd65b98776204a56301ab54aa759ef6e64ca750382b8d",
+            "b9fe995c6865a85f1ab63b259efcf9f2805fa3c478ba97dd2f225082267bd051",
+            "a79c0ec930f19648279010f5e6b3dd0f5f6b6439910c71db0da41c74929981fa",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641"
+          ],
+          "id": "tr-02",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              177,
+              191
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "49f7a5754015aa03f9e34f9ab519ce279c28749409f9cfd0601355b5ffefc737",
+            "964fd493fa84ab91e38c35faa90c393663fae72f67e2d691793942b4c06deb12",
+            "a609322c97f9f917ccf6e2027086b6dcca88fbdc9fd6b7fd0076b618d1880916",
+            "d958b7a486229d2f8f029344e06b560584be50875583e2ee2ea9c6df23eb9500"
+          ],
+          "id": "tr-03",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              221,
+              239
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "62ad02028f64ec70b04acf848c9af9a831bbefe4b495dc6f4e11ca7a7c5f4185",
+            "bbed109d4484b50dc28d5752ae3654777021421afaf9cee4fd4550ed5a958196",
+            "36a91dffcc06616c6ca92141f8b56bb02d52bf457410dbf5101cdbe2fdea20ff",
+            "3801a64f2f5a61f423586899d3c9efc5a81e96d9531185bc9ba682a4512d0aa0",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641"
+          ],
+          "id": "tr-04",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              278,
+              288
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "0f81ab8735784771b1ee1406a6c473201112e34650cc1937ff960cdd4b8adbbc",
+            "15f72d2f30d05bd0957b167fd79eaf4650cf772b354abcc35f32f95e39df0f74",
+            "a609322c97f9f917ccf6e2027086b6dcca88fbdc9fd6b7fd0076b618d1880916",
+            "c1f471dcc0cf88becd8e1c72ae60659b7faf825e09ebdc199c7a9da4c303371a"
+          ],
+          "id": "tr-05",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              325,
+              337
+            ]
+          ]
+        },
+        {
+          "category": "temporary",
+          "hits": [
+            "51550dd8aa71a8ee80aa72749fc1c1e860a5a196161bc68976a61f588259fb8e",
+            "3801a64f2f5a61f423586899d3c9efc5a81e96d9531185bc9ba682a4512d0aa0",
+            "0f81ab8735784771b1ee1406a6c473201112e34650cc1937ff960cdd4b8adbbc",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641",
+            "afcc4ea049d7f108e71719a9d39ce53e6ec75af9daa52b5921cb16388137aeca"
+          ],
+          "id": "tr-06",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              408,
+              421
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "98ce418c167b0d3dd211837321a8900d9d4b29c4ad95d7090758d5fe73a3cd28",
+            "36a91dffcc06616c6ca92141f8b56bb02d52bf457410dbf5101cdbe2fdea20ff",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641",
+            "3801a64f2f5a61f423586899d3c9efc5a81e96d9531185bc9ba682a4512d0aa0",
+            "1c8d57768e9aca86f9f5534011518857c148bff6707e31c6f467a1563b352cc8",
+            "e93804fc28d0d5ed7fee06759a791a4f20f3e2923e497ef1e5debf8b81361f80",
+            "fb7e0b5a273198dfc5894e036c85f21827ead4ea73f8d699ddf3650f9df5568a"
+          ],
+          "id": "tr-07",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "academic-calendar.txt",
+              456,
+              473
+            ]
+          ]
+        },
+        {
+          "category": "similar-heading",
+          "hits": [
+            "3cfe5e115398cfac90a928494aecf76242fc1ed4a22f8712fc4b350846f8c2e3",
+            "e1f53a0b11d50e9c2f0af42e004ca811382494282214ca320b5205bb3edda90b",
+            "1d925de6f7225c10481cd65b98776204a56301ab54aa759ef6e64ca750382b8d",
+            "702a93bdd298b94f4cf6e94ac12080a03a1c5c4a3a671414998bdf6bfe51d669",
+            "431b57e5e6a3573884261bfd7bbedd0d78da7cccd025cf9098bbff73d0e90e0f",
+            "a79c0ec930f19648279010f5e6b3dd0f5f6b6439910c71db0da41c74929981fa"
+          ],
+          "id": "tr-08",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              112,
+              125
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "431b57e5e6a3573884261bfd7bbedd0d78da7cccd025cf9098bbff73d0e90e0f",
+            "102c335181911b7faa79afc4e83753e5d0f39256e459f343e83763048a12bc6f",
+            "15f72d2f30d05bd0957b167fd79eaf4650cf772b354abcc35f32f95e39df0f74",
+            "c1f471dcc0cf88becd8e1c72ae60659b7faf825e09ebdc199c7a9da4c303371a"
+          ],
+          "id": "tr-09",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              147,
+              164
+            ]
+          ]
+        },
+        {
+          "category": "paraphrase",
+          "hits": [
+            "e9666325b3e38b09537c655a10659b28a0729f91f5750be72007fce04042433e",
+            "1c8d57768e9aca86f9f5534011518857c148bff6707e31c6f467a1563b352cc8",
+            "736ea2e8286cca4a057545dde8029f6067b02a14e636573e054634dfd7a210e8",
+            "d958b7a486229d2f8f029344e06b560584be50875583e2ee2ea9c6df23eb9500",
+            "964fd493fa84ab91e38c35faa90c393663fae72f67e2d691793942b4c06deb12"
+          ],
+          "id": "tr-10",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              212,
+              225
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "d958b7a486229d2f8f029344e06b560584be50875583e2ee2ea9c6df23eb9500",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641",
+            "09871531efb529912b74fc1302ae350f489dcb564bee140a4090dd5c255b5b08",
+            "0a4e838d98daf1be79306103854c16985c7214742038a17425627a5984ee22f5"
+          ],
+          "id": "tr-11",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              249,
+              261
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "e9666325b3e38b09537c655a10659b28a0729f91f5750be72007fce04042433e",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641",
+            "09871531efb529912b74fc1302ae350f489dcb564bee140a4090dd5c255b5b08",
+            "0a4e838d98daf1be79306103854c16985c7214742038a17425627a5984ee22f5"
+          ],
+          "id": "tr-12",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              273,
+              293
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "49f7a5754015aa03f9e34f9ab519ce279c28749409f9cfd0601355b5ffefc737",
+            "11b7b299dc026acba681ea1efc77e42010c4c056474dc2aff1ceccebfa7f3fe0",
+            "62ad02028f64ec70b04acf848c9af9a831bbefe4b495dc6f4e11ca7a7c5f4185",
+            "bbed109d4484b50dc28d5752ae3654777021421afaf9cee4fd4550ed5a958196"
+          ],
+          "id": "tr-13",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ]
+          ]
+        },
+        {
+          "category": "synonym",
+          "hits": [
+            "736ea2e8286cca4a057545dde8029f6067b02a14e636573e054634dfd7a210e8",
+            "ef6df66c1daf4a783db1a2e8e3ec569b15b7a3b5c36f30cebb48f383a554b346",
+            "c1f471dcc0cf88becd8e1c72ae60659b7faf825e09ebdc199c7a9da4c303371a",
+            "11b7b299dc026acba681ea1efc77e42010c4c056474dc2aff1ceccebfa7f3fe0",
+            "964fd493fa84ab91e38c35faa90c393663fae72f67e2d691793942b4c06deb12",
+            "1c8d57768e9aca86f9f5534011518857c148bff6707e31c6f467a1563b352cc8"
+          ],
+          "id": "tr-14",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              98,
+              117
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "736ea2e8286cca4a057545dde8029f6067b02a14e636573e054634dfd7a210e8",
+            "a21e055fd62d08520d8f16dd9627d2ac7b003f4df55422379f3b4d531760ed24",
+            "8782daaeb332bfcc34a3e2536be657353b77dee89c95587d241624ddd797adde",
+            "964fd493fa84ab91e38c35faa90c393663fae72f67e2d691793942b4c06deb12",
+            "c84d967d5d8de0fc5d8af560ed983b828a8cb29f1428a0089f69231b9e3b1b06",
+            "ef6df66c1daf4a783db1a2e8e3ec569b15b7a3b5c36f30cebb48f383a554b346"
+          ],
+          "id": "tr-15",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              149,
+              161
+            ]
+          ]
+        },
+        {
+          "category": "inflection",
+          "hits": [
+            "e9666325b3e38b09537c655a10659b28a0729f91f5750be72007fce04042433e",
+            "736ea2e8286cca4a057545dde8029f6067b02a14e636573e054634dfd7a210e8",
+            "a2c6535aa62087692c906313dbf097637ce4dde66603211ae300536686f11917",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641",
+            "ef6df66c1daf4a783db1a2e8e3ec569b15b7a3b5c36f30cebb48f383a554b346",
+            "15f72d2f30d05bd0957b167fd79eaf4650cf772b354abcc35f32f95e39df0f74"
+          ],
+          "id": "tr-16",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.16666666666666666,
+              "ndcg": 0.3562071871080222,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              192,
+              205
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "3801a64f2f5a61f423586899d3c9efc5a81e96d9531185bc9ba682a4512d0aa0",
+            "8bd360efbba20e73d71739dcf7c4456de8ff8d5c76eb3dea7f563ba417fb359e",
+            "e9666325b3e38b09537c655a10659b28a0729f91f5750be72007fce04042433e",
+            "98ce418c167b0d3dd211837321a8900d9d4b29c4ad95d7090758d5fe73a3cd28",
+            "36a91dffcc06616c6ca92141f8b56bb02d52bf457410dbf5101cdbe2fdea20ff",
+            "11b7b299dc026acba681ea1efc77e42010c4c056474dc2aff1ceccebfa7f3fe0"
+          ],
+          "id": "tr-17",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.5,
+              "ndcg": 0.6309297535714575,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              257,
+              274
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "b8c9928bab7ca9141e8b64ecc8e829cbfb55f70d7398d22476d9423b2cb55947",
+            "3801a64f2f5a61f423586899d3c9efc5a81e96d9531185bc9ba682a4512d0aa0",
+            "736ea2e8286cca4a057545dde8029f6067b02a14e636573e054634dfd7a210e8",
+            "62ad02028f64ec70b04acf848c9af9a831bbefe4b495dc6f4e11ca7a7c5f4185",
+            "afcc4ea049d7f108e71719a9d39ce53e6ec75af9daa52b5921cb16388137aeca",
+            "c71c16929c82c94da4950e0296af24a03f0e68f8d605beb9b29adb65d27f60c2"
+          ],
+          "id": "tr-18",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              303,
+              321
+            ]
+          ]
+        },
+        {
+          "category": "version",
+          "hits": [
+            "0b4491028ecf95b63eddb177bcff5ab2a6bcbd8653ddfe5f895a60628f5a0d0c",
+            "a79c0ec930f19648279010f5e6b3dd0f5f6b6439910c71db0da41c74929981fa",
+            "e074fce00847dd0ce27ed2f8ef3f31ca6f575a8c73f6c434c0e210b5a6a0fb69",
+            "6bd8880e58d03a01ad15c038ca2903a30fb3c314ae54bab0c5f1a169daa4b6fc",
+            "97d1b16362a95bc55429187d6f232a01039d2eb9657cad570b99b9a2cdfb0474",
+            "c71c16929c82c94da4950e0296af24a03f0e68f8d605beb9b29adb65d27f60c2"
+          ],
+          "id": "tr-19",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "transfer.txt",
+              382,
+              400
+            ]
+          ]
+        },
+        {
+          "category": "article",
+          "hits": [
+            "736ea2e8286cca4a057545dde8029f6067b02a14e636573e054634dfd7a210e8",
+            "220c9878173277d06b862211a94886649f4f3df3df69aad91de79b24b8f0ee0a",
+            "d958b7a486229d2f8f029344e06b560584be50875583e2ee2ea9c6df23eb9500",
+            "964fd493fa84ab91e38c35faa90c393663fae72f67e2d691793942b4c06deb12",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641"
+          ],
+          "id": "tr-20",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              89,
+              106
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "220c9878173277d06b862211a94886649f4f3df3df69aad91de79b24b8f0ee0a",
+            "0a650fea3e01cb642a99f9651a7dc9684de967245ef3005d70e02d161a143930",
+            "964fd493fa84ab91e38c35faa90c393663fae72f67e2d691793942b4c06deb12",
+            "bbed109d4484b50dc28d5752ae3654777021421afaf9cee4fd4550ed5a958196",
+            "b9fe995c6865a85f1ab63b259efcf9f2805fa3c478ba97dd2f225082267bd051",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641",
+            "09871531efb529912b74fc1302ae350f489dcb564bee140a4090dd5c255b5b08"
+          ],
+          "id": "tr-21",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.16666666666666666,
+              "ndcg": 0.3562071871080222,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              640,
+              650
+            ]
+          ]
+        },
+        {
+          "category": "long",
+          "hits": [
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641",
+            "e4fde019240dfeebded7fb620e5bba056c5227161406ca3e83440b5cdaf532d3",
+            "a79c0ec930f19648279010f5e6b3dd0f5f6b6439910c71db0da41c74929981fa",
+            "15f72d2f30d05bd0957b167fd79eaf4650cf772b354abcc35f32f95e39df0f74"
+          ],
+          "id": "tr-22",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              245,
+              276
+            ]
+          ]
+        },
+        {
+          "category": "paragraph",
+          "hits": [
+            "36a91dffcc06616c6ca92141f8b56bb02d52bf457410dbf5101cdbe2fdea20ff",
+            "62ad02028f64ec70b04acf848c9af9a831bbefe4b495dc6f4e11ca7a7c5f4185",
+            "3801a64f2f5a61f423586899d3c9efc5a81e96d9531185bc9ba682a4512d0aa0",
+            "98ce418c167b0d3dd211837321a8900d9d4b29c4ad95d7090758d5fe73a3cd28",
+            "a2c6535aa62087692c906313dbf097637ce4dde66603211ae300536686f11917",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641"
+          ],
+          "id": "tr-23",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.38685280723454163,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              692,
+              706
+            ]
+          ]
+        },
+        {
+          "category": "clause",
+          "hits": [
+            "c70b8d4281720654bddc89078cdcf817211835308945741ec8a61976c019a973",
+            "e074fce00847dd0ce27ed2f8ef3f31ca6f575a8c73f6c434c0e210b5a6a0fb69",
+            "c84d967d5d8de0fc5d8af560ed983b828a8cb29f1428a0089f69231b9e3b1b06",
+            "6bd8880e58d03a01ad15c038ca2903a30fb3c314ae54bab0c5f1a169daa4b6fc",
+            "97d1b16362a95bc55429187d6f232a01039d2eb9657cad570b99b9a2cdfb0474",
+            "49f7a5754015aa03f9e34f9ab519ce279c28749409f9cfd0601355b5ffefc737",
+            "0b4491028ecf95b63eddb177bcff5ab2a6bcbd8653ddfe5f895a60628f5a0d0c"
+          ],
+          "id": "tr-24",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              732,
+              747
+            ]
+          ]
+        },
+        {
+          "category": "lexical",
+          "hits": [
+            "964fd493fa84ab91e38c35faa90c393663fae72f67e2d691793942b4c06deb12",
+            "c84d967d5d8de0fc5d8af560ed983b828a8cb29f1428a0089f69231b9e3b1b06",
+            "736ea2e8286cca4a057545dde8029f6067b02a14e636573e054634dfd7a210e8",
+            "fb7e0b5a273198dfc5894e036c85f21827ead4ea73f8d699ddf3650f9df5568a",
+            "a2c6535aa62087692c906313dbf097637ce4dde66603211ae300536686f11917",
+            "09871531efb529912b74fc1302ae350f489dcb564bee140a4090dd5c255b5b08"
+          ],
+          "id": "tr-25",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              768,
+              785
+            ]
+          ]
+        },
+        {
+          "category": "annex",
+          "hits": [
+            "c71c16929c82c94da4950e0296af24a03f0e68f8d605beb9b29adb65d27f60c2",
+            "0b4491028ecf95b63eddb177bcff5ab2a6bcbd8653ddfe5f895a60628f5a0d0c",
+            "1c8d57768e9aca86f9f5534011518857c148bff6707e31c6f467a1563b352cc8",
+            "f084f6cef4d6c436e6fb02b2797a4c84fd76650ef30a954d0f69acecc67b1134",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641"
+          ],
+          "id": "tr-26",
+          "scores": {
+            "1": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "4": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 1.0,
+              "ndcg": 1.0,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "e074fce00847dd0ce27ed2f8ef3f31ca6f575a8c73f6c434c0e210b5a6a0fb69",
+            "6bd8880e58d03a01ad15c038ca2903a30fb3c314ae54bab0c5f1a169daa4b6fc",
+            "8eabb28e727d2f57a8971dbb8a65fe3c506def5215d863e67a0f6945effdf723",
+            "3e5c5dff893d373a6847a227830bdadb1a367992c773412e23e369c00b797922",
+            "c84d967d5d8de0fc5d8af560ed983b828a8cb29f1428a0089f69231b9e3b1b06"
+          ],
+          "id": "tr-27",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            },
+            "8": {
+              "mrr": 0.3333333333333333,
+              "ndcg": 0.5,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ]
+        },
+        {
+          "category": "table",
+          "hits": [
+            "c1f471dcc0cf88becd8e1c72ae60659b7faf825e09ebdc199c7a9da4c303371a",
+            "0f81ab8735784771b1ee1406a6c473201112e34650cc1937ff960cdd4b8adbbc",
+            "736ea2e8286cca4a057545dde8029f6067b02a14e636573e054634dfd7a210e8",
+            "f084f6cef4d6c436e6fb02b2797a4c84fd76650ef30a954d0f69acecc67b1134",
+            "8782daaeb332bfcc34a3e2536be657353b77dee89c95587d241624ddd797adde",
+            "102c335181911b7faa79afc4e83753e5d0f39256e459f343e83763048a12bc6f"
+          ],
+          "id": "tr-28",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "sample.xlsx",
+              25,
+              51
+            ]
+          ]
+        },
+        {
+          "category": "cross-reference",
+          "hits": [
+            "399fc33b04178961b0a7525151729f26310209c3cd32a9f605859f200969c312",
+            "e074fce00847dd0ce27ed2f8ef3f31ca6f575a8c73f6c434c0e210b5a6a0fb69",
+            "6bd8880e58d03a01ad15c038ca2903a30fb3c314ae54bab0c5f1a169daa4b6fc",
+            "8eabb28e727d2f57a8971dbb8a65fe3c506def5215d863e67a0f6945effdf723",
+            "702a93bdd298b94f4cf6e94ac12080a03a1c5c4a3a671414998bdf6bfe51d669"
+          ],
+          "id": "tr-29",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            }
+          },
+          "targets": [
+            [
+              "duplicate.docx",
+              91,
+              107
+            ]
+          ]
+        },
+        {
+          "category": "multiple",
+          "hits": [
+            "11b7b299dc026acba681ea1efc77e42010c4c056474dc2aff1ceccebfa7f3fe0",
+            "fb7e0b5a273198dfc5894e036c85f21827ead4ea73f8d699ddf3650f9df5568a",
+            "4e620657f09f6e988520689da508f43f378b7fd8c0d197dd9c527e24d8de3641",
+            "c1f471dcc0cf88becd8e1c72ae60659b7faf825e09ebdc199c7a9da4c303371a",
+            "c71c16929c82c94da4950e0296af24a03f0e68f8d605beb9b29adb65d27f60c2",
+            "49f7a5754015aa03f9e34f9ab519ce279c28749409f9cfd0601355b5ffefc737"
+          ],
+          "id": "tr-30",
+          "scores": {
+            "1": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "4": {
+              "mrr": 0.0,
+              "ndcg": 0.0,
+              "recall": 0.0
+            },
+            "8": {
+              "mrr": 0.2,
+              "ndcg": 0.45560514958746035,
+              "recall": 1.0
+            }
+          },
+          "targets": [
+            [
+              "practice.txt",
+              349,
+              365
+            ],
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ]
+        }
+      ],
+      "strategy": {
+        "name": "parent-child",
+        "overlap": 16,
+        "size": 128,
+        "version": "chunking-v1"
+      }
+    }
+  ],
+  "provider": {
+    "device": "cpu",
+    "dimension": 128,
+    "document_instruction": "",
+    "max_length": null,
+    "metric": "inner-product",
+    "model_id": "sha256-token-count",
+    "normalization": "l2-or-zero",
+    "pooling": "bucket-count",
+    "provider": "HASH_TEST_DOUBLE",
+    "query_instruction": "",
+    "revision": "1",
+    "runtime_version": "1",
+    "tokenizer_id": "turkish-lexical-regex",
+    "tokenizer_revision": "1"
+  },
+  "source_count": 7,
+  "sources": [
+    {
+      "path": "duplicate.docx",
+      "sha256": "c2f682218706ac0c5b9e4187f1eb5bb1cb3d39ddc1dad804ba9635a63d74505d"
+    },
+    {
+      "path": "sample.pdf",
+      "sha256": "797160a5e9e9b0ae82bbbe49d6ff99af113f55eb144f1fc3741a017b638d784f"
+    },
+    {
+      "path": "sample.xlsx",
+      "sha256": "2b04403c44059b68a09b3a9e8a41b2c4c40fc6fd8e0f02279e5d0531566de9a9"
+    },
+    {
+      "path": "academic-calendar.txt",
+      "sha256": "066f538fe588f70bbbbef7718ce15812f80d35787ed04b4dff865081530da148"
+    },
+    {
+      "path": "graduation.txt",
+      "sha256": "042bfec66ac7fe7bbcf4dfdf02acd5ca95ec8542035e7aa93e4221e5c49249e0"
+    },
+    {
+      "path": "practice.txt",
+      "sha256": "1c02f5718f337faefda7d8f6acc03150375cd73e2cfc995fb142875fcd646818"
+    },
+    {
+      "path": "transfer.txt",
+      "sha256": "abcb7b433156eb1b06d7246a0855fbc31b44e15f8ce2b4c2290097aeaf7f9fdf"
+    }
+  ]
+}

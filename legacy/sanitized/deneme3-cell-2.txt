@@ -1,0 +1,67 @@
+# Cell 3 – Doküman Yükleme & Temizlik
+
+
+import os
+import pandas as pd
+import unicodedata
+from langchain.schema import Document
+from langchain.document_loaders import PyPDFLoader
+from langchain_community.document_loaders import Docx2txtLoader
+
+docs = []
+for root, _, files in os.walk(DATA_DIR):
+    for f in files:
+        path = os.path.join(root, f)
+        lower = f.lower()
+
+        try:
+            if lower.endswith(".pdf"):
+                loaded_docs = PyPDFLoader(path).load()
+                for doc in loaded_docs:
+                    doc.metadata["file_name"] = os.path.basename(path)
+                    doc.metadata["category"] = os.path.basename(root)
+                docs.extend(loaded_docs)
+
+            elif lower.endswith(".docx"):
+                loaded_docs = Docx2txtLoader(path).load()
+                for doc in loaded_docs:
+                    doc.metadata["file_name"] = os.path.basename(path)
+                    doc.metadata["category"] = os.path.basename(root)
+                docs.extend(loaded_docs)
+
+            elif lower.endswith(".xlsx"):
+                df = pd.read_excel(path, engine="openpyxl")
+                for _, row in df.iterrows():
+                    text = " ".join([f"{col}: {val}" for col, val in row.items()])
+                    docs.append(Document(
+                        page_content=text,
+                        metadata={"source": path, "file_name": os.path.basename(path), "category": os.path.basename(root)}
+                    ))
+
+            elif lower.endswith(".xls"):
+                df = pd.read_excel(path, engine="xlrd")
+                for _, row in df.iterrows():
+                    text = " ".join([f"{col}: {val}" for col, val in row.items()])
+                    docs.append(Document(
+                        page_content=text,
+                        metadata={"source": path, "file_name": os.path.basename(path), "category": os.path.basename(root)}
+                    ))
+
+        except Exception as e:
+            print(f"Dosya yükleme hatası: {path}, Hata: {e}")
+            continue
+
+print(f"📄 Yüklenen toplam Document sayısı: {len(docs)}")
+
+
+
+def clean_text(text):
+    try:
+        text = text.encode('latin1').decode('utf-8')
+    except:
+        pass
+    text = text.replace("�", "")
+    return unicodedata.normalize("NFKC", text)
+
+for d in docs:
+    d.page_content = clean_text(d.page_content)

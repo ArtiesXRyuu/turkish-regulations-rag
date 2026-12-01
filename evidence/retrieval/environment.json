@@ -1,0 +1,25 @@
+{
+  "python": "3.12.14",
+  "pip": "25.0.1",
+  "setuptools": "84.2.1",
+  "project": "0.5.0",
+  "bundled_numpy": "2.3.5",
+  "parsers": [
+    "pdfplumber 0.11.9",
+    "python-docx 1.2.0",
+    "openpyxl 3.1.5"
+  ],
+  "platform": "Windows x64",
+  "cpu": "Intel Core i7-11800H",
+  "pypi_dns_exit": 1,
+  "native_faiss_cli_exit": 2,
+  "B02": "BLOCKED",
+  "I03": "BLOCKED",
+  "actual_faiss_cases": 0,
+  "actual_reranker_models": 0,
+  "actual_embedding_models": 0,
+  "comparison_rank_metrics_repeat": "PASS",
+  "part03_04_05_cli_regression": "PASS",
+  "coverage": "NOT RUN",
+  "linux": "NOT RUN"
+}

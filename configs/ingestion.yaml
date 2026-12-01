@@ -1,0 +1,20 @@
+{
+  "version": "ingestion-v1",
+  "allowed_hosts": [
+    "oidb.kku.edu.tr"
+  ],
+  "ocr_enabled": false,
+  "limits": {
+    "file_bytes": 8000000,
+    "expanded_bytes": 32000000,
+    "archive_members": 512,
+    "compression_ratio": 200,
+    "pages": 100,
+    "sheets": 16,
+    "rows": 4000,
+    "columns": 128,
+    "cells": 50000,
+    "text_chars": 250000,
+    "blocks": 50000
+  }
+}
