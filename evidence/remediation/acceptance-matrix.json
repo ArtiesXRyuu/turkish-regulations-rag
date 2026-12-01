@@ -1,0 +1,56 @@
+{
+  "criteria": {
+    "R65-01": {
+      "status": "PASS",
+      "evidence": "Isolated core, parser, FAISS and separate CPU model package profiles installed and checked."
+    },
+    "R65-02": {
+      "status": "PASS",
+      "evidence": "B02 passed on Linux: original native tests, controlled parity, filtered BM25, physical float32 IndexFlatIP, CLI and manifest/rebuild."
+    },
+    "R65-03": {
+      "status": "BLOCKED",
+      "evidence": "I03: official Hugging Face HTTPS tunnel returned 403; zero pretrained embeddings ran."
+    },
+    "R65-04": {
+      "status": "BLOCKED",
+      "evidence": "H01: no verified pretrained reranker artifact; no matched model-backed result."
+    },
+    "R65-05": {
+      "status": "PASS",
+      "evidence": "8/30 false abstentions, 0.733 chunk and source span recall, 4/4 unsupported questions abstained on the frozen development set."
+    },
+    "R65-06": {
+      "status": "PASS",
+      "evidence": "All development and control deliveries passed source ID, source span and metadata checks. Negative controls and known conflict tests passed."
+    },
+    "R65-07": {
+      "status": "PASS",
+      "evidence": "66/66 on the full Linux profile, including the 2 previously skipped tests."
+    },
+    "R65-08": {
+      "status": "PASS",
+      "evidence": "Hashed Linux locks, model identities, commands and measured evidence recorded. Model artifacts remain unavailable."
+    },
+    "R65-09": {
+      "status": "PASS",
+      "evidence": "Frozen synthetic control: 9/11 answerable with labeled span, 7/7 unsupported abstained, no application access to labels."
+    },
+    "R65-10": {
+      "status": "PASS",
+      "evidence": "Synthetic data only, no pretrained weights loaded, no external inference, training, token used for models, Git writes or PART 07 implementation."
+    }
+  },
+  "prior_criteria": {
+    "B01": "PASS (retained)",
+    "B02": "PASS (Cloud Linux)",
+    "B03": "PASS (retained)",
+    "I01": "PASS (retained)",
+    "I02": "PASS (retained)",
+    "I03": "BLOCKED",
+    "H01": "BLOCKED",
+    "H02": "PASS (synthetic)",
+    "H03": "PASS (retained)"
+  },
+  "part_07": "BLOCKED"
+}

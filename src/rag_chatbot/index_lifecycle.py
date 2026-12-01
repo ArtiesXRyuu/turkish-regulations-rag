@@ -16,6 +16,7 @@ from .indexing_corpus import PROFILE
 from .ranking import BM25, Hit, fuse, ordered, require_limit
 from .schemas import Chunk, content_digest
 from .synthetic import digest_json
+from .vectorstore import native_hits
 
 
 def write_json(root: Path, name: str, value: dict):
@@ -81,6 +82,7 @@ class VectorCache:
 
 FILTERS = {"institution", "document_type", "document_id", "document_version_id",
            "article", "document_status", "corpus_profile", "eligibility_status"}
+EXCLUDED_STATUSES = {"SUPERSEDED", "REPEALED", "FUTURE", "CONFLICTING"}
 
 
 def _matches(row, filters):
@@ -104,7 +106,8 @@ class Index:
         validate_links(rows, chunk_manifest["parents"])
         all_rows = [*rows, *chunk_manifest["parents"]]
         if any(row["eligibility_status"] != "TEST_ONLY" or row["corpus_profile"] != PROFILE
-               or row["institution"] != "Synthetic" or not row["text"] or content_digest(row["text"]) != row["content_hash"]
+               or row["institution"] != "Synthetic" or row["document_status"] in EXCLUDED_STATUSES
+               or not row["text"] or content_digest(row["text"]) != row["content_hash"]
                for row in all_rows):
             raise ValueError("Invalid or unapproved chunk record")
         self.rows = tuple(rows)
@@ -156,6 +159,8 @@ class Index:
         import numpy as np
 
         matrix = np.ascontiguousarray(vectors, dtype=np.float32).reshape(len(vectors), self.spec.dimension)
+        if not np.isfinite(matrix).all():
+            raise ValueError("Non-finite float32 embedding")
         index = faiss.IndexFlatIP(self.spec.dimension)
         if vectors:
             index.add(matrix)
@@ -169,6 +174,10 @@ class Index:
         filters = filters or {}
         if set(filters) - FILTERS:
             raise ValueError("Unknown metadata filter")
+        if allowed_ids is not None:
+            allowed_ids = frozenset(allowed_ids)
+            if not allowed_ids <= self.by_id.keys():
+                raise ValueError("Unknown authorized chunk ID")
         limit = self.config["final_k"] if limit is None else limit
         require_limit(limit)
         positions = [i for i, row in enumerate(self.rows) if _matches(row, filters)
@@ -187,9 +196,8 @@ class Index:
 
                 native = self.dense if len(rows) == len(self.rows) else self._native(tuple(self.vectors[i] for i in positions))
                 scores, identifiers = native.search(np.ascontiguousarray([query], dtype=np.float32), len(rows))
-                dense_hits = ordered([Hit(rows[int(i)]["chunk_id"], float(score))
-                                      for score, i in zip(scores[0], identifiers[0], strict=True)
-                                      if 0 <= i < len(rows) and math.isfinite(score)], self.config["dense_k"])
+                dense_hits = native_hits(scores[0], identifiers[0], tuple(row["chunk_id"] for row in rows),
+                                         self.config["dense_k"])
             else:
                 dense_hits = ordered([Hit(row["chunk_id"], math.fsum(a * b for a, b in zip(query, self.vectors[i], strict=True)))
                                       for i, row in zip(positions, rows, strict=True)], self.config["dense_k"])

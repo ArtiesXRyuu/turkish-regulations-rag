@@ -1,0 +1,254 @@
+{
+  "status": "PASS",
+  "criterion": "B02",
+  "faiss_cpu": "1.16.0",
+  "numpy": "2.5.5",
+  "index_type": "IndexFlatIP",
+  "dtype": "float32",
+  "layout": "C-contiguous",
+  "metric": "inner_product",
+  "normalization": "L2 or zero",
+  "checks": [
+    "actual package and native import",
+    "controlled Python ID/score parity",
+    "filtered dense/BM25 synchronization",
+    "stable ties, top k and empty search",
+    "reject nonfinite vectors, invalid dimension, and illegal IDs",
+    "reject tampered JSON manifest and rebuild deterministically",
+    "no native deserialization"
+  ],
+  "commands": {
+    "build-index --backend faiss": {
+      "dense_backend": "FAISS_INDEX_FLAT_IP",
+      "faiss_index_type": "IndexFlatIP",
+      "chunk_count": 14,
+      "metric": "inner_product_higher_is_better"
+    },
+    "build-vector-index --backend faiss": {
+      "dense_backend": "FAISS",
+      "index_id": "5c36cf0e459a7f25381ef4767a6106abedee10fe7baa14bdd6e92de5ecd5f047",
+      "vector_count": 17,
+      "faiss_version": "1.16.0",
+      "bm25_configuration": {
+        "b": 0.75,
+        "id": "stdlib-bm25-positive-idf-v1",
+        "k1": 1.2,
+        "top_k": 4
+      }
+    },
+    "build-vector-index --backend faiss --activate": {
+      "index_id": "5c36cf0e459a7f25381ef4767a6106abedee10fe7baa14bdd6e92de5ecd5f047",
+      "same_manifest": true
+    },
+    "validate-index --backend faiss --manifest .rag-index/active.json": {
+      "index_id": "5c36cf0e459a7f25381ef4767a6106abedee10fe7baa14bdd6e92de5ecd5f047",
+      "status": "PASS"
+    },
+    "retrieve --backend faiss --config configs/retrieval-remediation.yaml --question 'Gümüş zarf' --filter document_type=txt": {
+      "status": "EVIDENCE_SELECTED",
+      "dense_backend": "FAISS",
+      "filters": {
+        "document_type": "txt"
+      },
+      "counts": {
+        "context_chars": 43,
+        "dense": 4,
+        "dense_capacity": 4,
+        "eligible": 12,
+        "final": 1,
+        "requested_dense": 4,
+        "requested_rerank": 0,
+        "requested_sparse": 4,
+        "reranked": 0,
+        "selected_before_gate": 4,
+        "sparse": 1,
+        "sparse_capacity": 4,
+        "unique_pool": 4
+      },
+      "evidence": [
+        {
+          "article": null,
+          "chunk_id": "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+          "contributions": {
+            "dense": 0.011475409836065573,
+            "sparse": 0.0049180327868852455
+          },
+          "dense_rank": 1,
+          "dense_score": 0.4242640733718872,
+          "document_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+          "document_version_id": "9836924d5624306bf2aa4be13c14a6284d7178b1c78d399476badc605be1ea83",
+          "fusion_rank": 1,
+          "fusion_score": 0.016393442622950817,
+          "locations": [
+            {
+              "article": "2",
+              "bounding_box": null,
+              "clause": null,
+              "column": null,
+              "header": false,
+              "page": null,
+              "page_label": null,
+              "paragraph": null,
+              "row": null,
+              "section": "BİRİNCİ BÖLÜM — Öğretim",
+              "span": [
+                201,
+                216
+              ],
+              "table_id": null,
+              "worksheet_name": null
+            },
+            {
+              "article": "2",
+              "bounding_box": null,
+              "clause": null,
+              "column": null,
+              "header": false,
+              "page": null,
+              "page_label": null,
+              "paragraph": "1",
+              "row": null,
+              "section": "BİRİNCİ BÖLÜM — Öğretim",
+              "span": [
+                217,
+                253
+              ],
+              "table_id": null,
+              "worksheet_name": null
+            },
+            {
+              "article": "2",
+              "bounding_box": null,
+              "clause": "a",
+              "column": null,
+              "header": false,
+              "page": null,
+              "page_label": null,
+              "paragraph": "1",
+              "row": null,
+              "section": "BİRİNCİ BÖLÜM — Öğretim",
+              "span": [
+                254,
+                300
+              ],
+              "table_id": null,
+              "worksheet_name": null
+            },
+            {
+              "article": "2",
+              "bounding_box": null,
+              "clause": "b",
+              "column": null,
+              "header": false,
+              "page": null,
+              "page_label": null,
+              "paragraph": "1",
+              "row": null,
+              "section": "BİRİNCİ BÖLÜM — Öğretim",
+              "span": [
+                301,
+                349
+              ],
+              "table_id": null,
+              "worksheet_name": null
+            },
+            {
+              "article": "GEÇİCİ 3",
+              "bounding_box": null,
+              "clause": null,
+              "column": null,
+              "header": false,
+              "page": null,
+              "page_label": null,
+              "paragraph": null,
+              "row": null,
+              "section": "BİRİNCİ BÖLÜM — Öğretim",
+              "span": [
+                350,
+                372
+              ],
+              "table_id": null,
+              "worksheet_name": null
+            },
+            {
+              "article": "GEÇİCİ 3",
+              "bounding_box": null,
+              "clause": null,
+              "column": null,
+              "header": false,
+              "page": null,
+              "page_label": null,
+              "paragraph": "1",
+              "row": null,
+              "section": "BİRİNCİ BÖLÜM — Öğretim",
+              "span": [
+                373,
+                422
+              ],
+              "table_id": null,
+              "worksheet_name": null
+            },
+            {
+              "article": "EK 4",
+              "bounding_box": null,
+              "clause": null,
+              "column": null,
+              "header": false,
+              "page": null,
+              "page_label": null,
+              "paragraph": null,
+              "row": null,
+              "section": "BİRİNCİ BÖLÜM — Öğretim",
+              "span": [
+                423,
+                442
+              ],
+              "table_id": null,
+              "worksheet_name": null
+            },
+            {
+              "article": "EK 4",
+              "bounding_box": null,
+              "clause": null,
+              "column": null,
+              "header": false,
+              "page": null,
+              "page_label": null,
+              "paragraph": "1",
+              "row": null,
+              "section": "BİRİNCİ BÖLÜM — Öğretim",
+              "span": [
+                443,
+                486
+              ],
+              "table_id": null,
+              "worksheet_name": null
+            }
+          ],
+          "page": null,
+          "rank": 1,
+          "reranker_score": null,
+          "source_path": "academic-calendar.txt",
+          "source_span": [
+            201,
+            486
+          ],
+          "source_url": null,
+          "sparse_rank": 1,
+          "sparse_score": 3.255978707474647,
+          "support_spans": [
+            {
+              "source_span": [
+                257,
+                300
+              ],
+              "text": "Sağlık mazereti için gümüş zarf kullanılır."
+            }
+          ],
+          "title": "Fictional academic-calendar.txt"
+        }
+      ]
+    }
+  },
+  "regression_test_file": "regression-test-summary.json"
+}

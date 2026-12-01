@@ -1,6 +1,7 @@
 """Exact CPU dense ranking. Native FAISS is imported only on explicit construction."""
 
 import math
+from operator import index
 from typing import Protocol
 
 from .embeddings import Embedder, Vector, validate_vector
@@ -23,6 +24,20 @@ def _encode(embedder: Embedder, texts: tuple[str, ...]) -> tuple[Vector, ...]:
     for vector in vectors:
         validate_vector(vector, embedder.dimension)
     return vectors
+
+
+def native_hits(scores, positions, ids, limit):
+    """Map exhaustive flat-index results to their exact, validated chunk IDs."""
+    try:
+        positions = tuple(index(position) for position in positions)
+    except TypeError as error:
+        raise ValueError("Expected integer native result positions") from error
+    if (len(scores) != len(ids) or len(positions) != len(ids) or len(set(positions)) != len(ids)
+            or any(not 0 <= position < len(ids) for position in positions)
+            or any(not math.isfinite(score) for score in scores)):
+        raise ValueError("Invalid native result IDs or scores")
+    return ordered([Hit(ids[position], float(score))
+                    for score, position in zip(scores, positions, strict=True)], limit)
 
 
 class TestDense:
@@ -61,7 +76,7 @@ class FaissDense:
 
     def _matrix(self, texts: tuple[str, ...]):
         vectors = _encode(self.embedder, texts)
-        matrix = self.np.asarray(vectors, dtype=self.np.float32).reshape(len(texts), self.embedder.dimension)
+        matrix = self.np.ascontiguousarray(vectors, dtype=self.np.float32).reshape(len(texts), self.embedder.dimension)
         if not self.np.isfinite(matrix).all():
             raise ValueError("Non-finite float32 embedding")
         return matrix
@@ -73,6 +88,4 @@ class FaissDense:
             return ()
         # The fixture corpus is small. Retrieve every row for stable ties at the cutoff.
         scores, positions = self.index.search(matrix, len(self.ids))
-        return ordered([Hit(self.ids[int(pos)], float(score))
-                        for score, pos in zip(scores[0], positions[0], strict=True)
-                        if 0 <= pos < len(self.ids) and math.isfinite(score)], limit)
+        return native_hits(scores[0], positions[0], self.ids, limit)

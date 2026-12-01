@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1.dev0 — Part 06.5
+
+- Verify Linux document parsing and native FAISS CPU with hashed optional profiles.
+- Add an opt-in Turkish evidence policy with exact source spans and a frozen synthetic control set.
+- Retain I03 and H01 as blocked pending execution with reviewed pretrained weights.
+
 ## 0.5.0 — Part 06 and Cloud transfer
 
 - Added Turkish query processing, independently measured rankers, RRF score provenance, filtered evidence and optional reranker fallback.

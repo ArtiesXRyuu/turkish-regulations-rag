@@ -1,0 +1,24 @@
+{
+  "version": "retrieval-v1",
+  "device": "cpu",
+  "backend": "python-test-double",
+  "embedding_provider": "HASH_TEST_DOUBLE",
+  "sparse_backend": "stdlib-bm25-positive-idf-v1",
+  "mode": "hybrid",
+  "query_profile": "normalized",
+  "expansion": false,
+  "dense_k": 4,
+  "sparse_k": 4,
+  "weights": [
+    0.7,
+    0.3
+  ],
+  "rrf_constant": 60,
+  "rerank_mode": "DISABLED",
+  "rerank_k": 10,
+  "final_k": 8,
+  "context_chars": 4000,
+  "metadata_filters": {},
+  "local_only": true,
+  "evidence_policy": "span-v1"
+}

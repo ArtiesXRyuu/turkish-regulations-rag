@@ -14,3 +14,7 @@ The modes DISABLED, TEST_DOUBLE and PRETRAINED_MODEL stay distinct. TEST_DOUBLE 
 ## Gain/cost policy
 
 The policy was recorded in local configuration before measurements. Compare actual reranking against the same hybrid pool20 profile with reranking disabled. Initial decision limits are at least +0.03 MRR@4 and +0.03 nDCG@4, at most 0.02 Recall@4 loss, at most +500 ms median query delay, and at most +3,072 MiB incremental peak RAM. The limits are pragmatic for a CPU-first interactive prototype and a 30-question development set. They are not production service objectives. An actual comparison with missing RAM or failures cannot select a default. No measured real gain was established.
+
+## Part 06.5 status
+
+The verified Linux CPU dependencies are available in the optional profile. The Hugging Face proxy denial blocked the pinned BGE snapshot. No pretrained reranker scores, model load time, incremental RAM or latency were obtained. The model-free ablation retains the lexical test double as a mechanics check. H01 remains BLOCKED and the default remains DISABLED. After access is granted, stage the pinned BGE safetensors, hold the hybrid candidate pool and embedding provider fixed, and apply the recorded gain and cost policy. Test cooperative timeouts separately from any future native hard timeout.

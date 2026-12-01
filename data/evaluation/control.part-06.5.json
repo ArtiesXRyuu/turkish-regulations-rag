@@ -1,0 +1,219 @@
+{
+  "version": "turkish-development-v1",
+  "purpose": "part-06.5-control-only",
+  "questions": [
+    {
+      "id": "c65-01",
+      "category": "direct",
+      "question": "Atölye kaydında hangi kart gerekir?",
+      "filters": {},
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "1",
+          "span": "kehribar kart"
+        }
+      ]
+    },
+    {
+      "id": "c65-02",
+      "category": "direct",
+      "question": "Bahar geçişinde başvuru nerede alınır?",
+      "filters": {},
+      "relevant": [
+        {
+          "path": "transfer.txt",
+          "article": "6",
+          "span": "zeytin kapısından"
+        }
+      ]
+    },
+    {
+      "id": "c65-03",
+      "category": "paraphrase",
+      "question": "Sağlık gerekçeli mazeret için hangi zarf kullanılır?",
+      "filters": {},
+      "relevant": [
+        {
+          "path": "academic-calendar.txt",
+          "article": "2",
+          "span": "gümüş zarf"
+        }
+      ]
+    },
+    {
+      "id": "c65-04",
+      "category": "paraphrase",
+      "question": "Tören sırasında hangi rozet kullanılır?",
+      "filters": {},
+      "relevant": [
+        {
+          "path": "graduation.txt",
+          "article": "EK 9",
+          "span": "adaçayı rozeti"
+        }
+      ]
+    },
+    {
+      "id": "c65-05",
+      "category": "clause",
+      "question": "Stajın 2 nci maddesinin b) bendinde hangi gözlük zorunludur?",
+      "filters": {
+        "document_id": "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f"
+      },
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "2",
+          "span": "Koruyucu mavi gözlük"
+        }
+      ]
+    },
+    {
+      "id": "c65-06",
+      "category": "paragraph",
+      "question": "MADDE 5 ikinci fıkraya göre itiraz süresi kaç gündür?",
+      "filters": {
+        "document_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15"
+      },
+      "relevant": [
+        {
+          "path": "transfer.txt",
+          "article": "5",
+          "span": "üç iş günüdür"
+        }
+      ]
+    },
+    {
+      "id": "c65-07",
+      "category": "multiple",
+      "question": "Gözlem stajı kaç gün sürer ve mezuniyet sunumu nerede yapılır?",
+      "filters": {},
+      "relevant": [
+        {
+          "path": "practice.txt",
+          "article": "2",
+          "span": "yirmi iş günü"
+        },
+        {
+          "path": "graduation.txt",
+          "article": "8",
+          "span": "ıhlamur salonunda"
+        }
+      ]
+    },
+    {
+      "id": "c65-08",
+      "category": "multiple",
+      "question": "Telafi sınavı hangi gün yapılır ve tutanak nüshası nerede saklanır?",
+      "filters": {},
+      "relevant": [
+        {
+          "path": "academic-calendar.txt",
+          "article": "2",
+          "span": "Telafi sınavı cuma"
+        },
+        {
+          "path": "graduation.txt",
+          "article": "8",
+          "span": "arşiv dolabında"
+        }
+      ]
+    },
+    {
+      "id": "c65-09",
+      "category": "negative-in-source",
+      "question": "Bitirme dosyasının incelemesi notlandırma mıdır?",
+      "filters": {},
+      "relevant": [
+        {
+          "path": "graduation.txt",
+          "article": "8",
+          "span": "bir notlandırma işlemi değildir"
+        }
+      ]
+    },
+    {
+      "id": "c65-10",
+      "category": "exception-without-support",
+      "question": "Ulaşım mazereti dışında turuncu form kullanılabilir mi?",
+      "filters": {},
+      "relevant": []
+    },
+    {
+      "id": "c65-11",
+      "category": "date",
+      "question": "İkinci deneme sürümü hangi yılda başlar?",
+      "filters": {},
+      "relevant": [
+        {
+          "path": "transfer.txt",
+          "article": "GEÇİCİ 7",
+          "span": "2026 güz döneminde"
+        }
+      ]
+    },
+    {
+      "id": "c65-12",
+      "category": "table",
+      "question": "Kurgusal Ölçüm sayfasında İpek satırının tarihi nedir?",
+      "filters": {},
+      "relevant": [
+        {
+          "path": "sample.xlsx",
+          "article": null,
+          "span": "İpek\n2\n2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "c65-13",
+      "category": "out-of-corpus",
+      "question": "Atölye kayıt kartının banka IBAN numarası nedir?",
+      "filters": {},
+      "relevant": []
+    },
+    {
+      "id": "c65-14",
+      "category": "out-of-corpus",
+      "question": "Öğretim üyesinin konut sigortası primi kaç liradır?",
+      "filters": {},
+      "relevant": []
+    },
+    {
+      "id": "c65-15",
+      "category": "unsupported-date",
+      "question": "2028 bahar geçişinde başvuru hangi kapıda alınır?",
+      "filters": {},
+      "relevant": []
+    },
+    {
+      "id": "c65-16",
+      "category": "ineligible-institution",
+      "question": "Tören rozeti nedir?",
+      "filters": {
+        "institution": "Other"
+      },
+      "relevant": []
+    },
+    {
+      "id": "c65-17",
+      "category": "wrong-article",
+      "question": "MADDE 6 ikinci fıkrada başvurunun alındığı kapı nedir?",
+      "filters": {
+        "document_id": "3b57458f290e1f341ff2c3f2f279e47839db727b28fee69f4bd016ba27b48d15"
+      },
+      "relevant": []
+    },
+    {
+      "id": "c65-18",
+      "category": "excluded-version",
+      "question": "Atölye kaydında hangi kart gerekir?",
+      "filters": {
+        "effective_on": "2026-12-01",
+        "document_id": "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f"
+      },
+      "relevant": []
+    }
+  ]
+}

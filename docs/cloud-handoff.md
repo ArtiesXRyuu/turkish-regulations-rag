@@ -36,3 +36,7 @@ The supported baseline uses 500/50 article chunks, a 128-dimensional determinist
 7. Keep real corpus rights, current effective status, institution/source provenance and privacy unresolved until reviewed. Historical Hugging Face token revocation is unverified. Never reuse that credential.
 
 Continue CPU-first. No training, fine-tuning, LoRA, QLoRA, mandatory GPU, untrusted pickle/native index loading or model-supplied executable code. Use pinned safe model artifacts and explicit authorization for external access. Complete each authorized Part as one comprehensive assignment. Technical artifacts are English and user-facing reports Turkish.
+
+## Part 06.5 Linux handoff
+
+Work based on the migration snapshot ref `f9f0abaa06f3b5bde34cf4cdd7c79b14f5b5f64f` is recorded at development version `0.5.1.dev0`. B02 passed with native Linux FAISS, filtered BM25 synchronization and manifest rebuild checks. I03 and H01 remain blocked by current model-host egress. The opt-in evidence profile passed the synthetic development targets and an additional frozen synthetic control evaluation. PART 07 is BLOCKED pending actual pretrained comparisons. See [runtime remediation](runtime-remediation.md) and the [acceptance matrix](../evidence/remediation/acceptance-matrix.json). The records in earlier sections describe the original migration snapshot.

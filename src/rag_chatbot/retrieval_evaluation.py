@@ -6,6 +6,7 @@ from statistics import fmean, median
 
 from .development_eval import scores
 from .reranking import LexicalReranker
+from .retrieval_engine import candidates
 
 
 def summary(values):
@@ -14,14 +15,39 @@ def summary(values):
             "min": ordered[0], "max": ordered[-1]}
 
 
+def _check_delivery(index, record, filters):
+    authorized = candidates(index.rows, filters)
+    evidence_ids = [row["chunk_id"] for row in record["evidence"]]
+    if len(set(evidence_ids)) != len(evidence_ids) or not set(evidence_ids) <= authorized.intersection(record["selected_ids"]):
+        raise ValueError("Delivered evidence is duplicated, ineligible or outside the selected context")
+    for citation, context in zip(record["evidence"], record["context"], strict=True):
+        source = index.by_id[citation["chunk_id"]]
+        origin, end = source["source_span"]
+        if any(citation[key] != source[key] for key in ("source_path", "document_id", "document_version_id", "source_span")):
+            raise ValueError("Delivered evidence has invalid source provenance")
+        spans = citation.get("support_spans")
+        if spans is None:
+            continue
+        for span in spans:
+            left, right = span["source_span"]
+            if not origin <= left < right <= end or span["text"] != source["text"][left-origin:right-origin]:
+                raise ValueError("Delivered span does not match indexed source text")
+        if (context.get("support_spans") != spans or citation["chunk_id"] != context["chunk_id"]
+                or context["text"] != "\n".join(span["text"] for span in spans)):
+            raise ValueError("Delivered context does not match claimed support spans")
+
+
 def _profile(engine, labels, profile, filters, reranker=None):
     runs = {"ranked": [], "abstention": []}
     before, after, final = [], [], []
+    span_recall = []
     timings, counts = {}, {}
     first_ms = None
     cutoffs = (1, 3, 4, 5, 8)
     for item, targets in labels:
-        record = engine.retrieve(item["question"], profile, filters=filters, reranker=reranker)
+        active_filters = filters | item.get("filters", {})
+        record = engine.retrieve(item["question"], profile, filters=active_filters, reranker=reranker)
+        _check_delivery(engine.index, record, active_filters)
         if first_ms is None:
             first_ms = record["latency_ms"]["total_ms"]
         else:
@@ -32,6 +58,7 @@ def _profile(engine, labels, profile, filters, reranker=None):
         entry = {"id": item["id"], "status": record["status"], "abstention_reason": record["abstention_reason"],
                  "counts": record["counts"], "reranker_status": record["reranker_status"],
                  "candidate_ids": [row["chunk_id"] for row in record["pool"]],
+                 "selected_ids": record["selected_ids"],
                  "evidence_ids": [row["chunk_id"] for row in record["evidence"]]}
         if targets:
             lookup = engine.index.by_id
@@ -39,12 +66,23 @@ def _profile(engine, labels, profile, filters, reranker=None):
             presented = [lookup[row["chunk_id"]] for row in record["evidence"]]
             capped = [lookup[key] for key in record["selected_ids"]]
             entry["metrics"] = {str(k): scores(capped, targets, k) for k in cutoffs}
+            entry["pool_metrics"] = {str(k): scores(ranked, targets, k) for k in (1, 4, 5, 10)}
             entry["hit4"] = entry["metrics"]["4"]["recall"] > 0
             entry["multi_source_complete"] = (scores(capped, targets, profile.final_k)["recall"] == 1
                                               if len({target[0] for target in targets}) > 1 else None)
             before.append(scores([lookup[key] for key in record["pre_rerank_ids"]], targets, 10)["recall"])
             after.append(scores(ranked, targets, 10)["recall"])
-            final.append(scores(presented, targets, profile.final_k)["recall"])
+            entry["delivered_chunk_recall"] = scores(presented, targets, profile.final_k)["recall"]
+            final.append(entry["delivered_chunk_recall"])
+            if profile.evidence_policy == "span-v1":
+                spans = [(row["source_path"], *span["source_span"]) for row in record["evidence"]
+                         for span in row["support_spans"]]
+                entry["delivered_support_spans"] = spans
+                entry["delivered_span_recall"] = sum(
+                    any(path == source and start <= left < right <= end for source, start, end in spans)
+                    for path, left, right in targets
+                ) / len(targets)
+                span_recall.append(entry["delivered_span_recall"])
             runs["ranked"].append(entry)
         else:
             runs["abstention"].append(entry)
@@ -59,6 +97,8 @@ def _profile(engine, labels, profile, filters, reranker=None):
             "multi_source_complete": {"count": len(multiple), "complete": sum(multiple)},
             "before_rerank_candidate_recall_at10": fmean(before), "after_rerank_candidate_recall_at10": fmean(after),
             "final_evidence_recall": fmean(final),
+            "final_support_span_recall": fmean(span_recall) if span_recall else None,
+            "delivery_integrity_checks": len(labels),
             "counts": {key: {"min": min(values), "max": max(values), "mean": fmean(values)} for key, values in counts.items()},
             "abstention": {"expected": len(runs["abstention"]),
                            "actual": sum(r["status"] == "INSUFFICIENT_EVIDENCE" for r in runs["abstention"]),

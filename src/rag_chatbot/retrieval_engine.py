@@ -6,9 +6,10 @@ from datetime import date
 from time import perf_counter
 
 from .advanced_chunks import expand_parents
-from .index_lifecycle import FILTERS, _matches
+from .index_lifecycle import EXCLUDED_STATUSES, FILTERS, _matches
 from .indexing_corpus import PROFILE
 from .embeddings import tokens
+from .evidence_assessment import assess
 from .pipeline import STOP
 from .query_processing import analyze
 from .ranking import fuse
@@ -51,12 +52,15 @@ class RetrievalProfile:
     rerank_k: int = 10
     final_k: int = 8
     context_chars: int = 4000
+    evidence_policy: str = "legacy"
 
     def __post_init__(self):
         if self.mode not in {"dense", "bm25", "hybrid"} or self.query_profile not in {"original", "normalized"}:
             raise ValueError("Unknown retrieval or query profile")
         if type(self.expansion) is not bool or self.rerank_mode not in {"DISABLED", "TEST_DOUBLE", "PRETRAINED_MODEL"}:
             raise ValueError("Invalid expansion or reranker policy")
+        if self.evidence_policy not in {"legacy", "span-v1"}:
+            raise ValueError("Invalid evidence policy")
         if self.mode != "hybrid" and self.rerank_mode != "DISABLED":
             raise ValueError("Only fused candidates can be reranked")
         for value, low, high in ((self.dense_k, 1, 50), (self.sparse_k, 1, 50), (self.rrf_constant, 1, 100),
@@ -79,7 +83,8 @@ def candidates(rows, filters):
     for row in rows:
         if row["source_record_id"] != row["document_id"]:
             raise ValueError("Chunk source identity does not match document identity")
-        if row["corpus_profile"] != PROFILE or row["eligibility_status"] != "TEST_ONLY":
+        if (row["corpus_profile"] != PROFILE or row["eligibility_status"] != "TEST_ONLY"
+                or row["document_status"] in EXCLUDED_STATUSES):
             raise ValueError("Index contains an unapproved record")
         if not _matches(row, filters):
             continue
@@ -193,13 +198,28 @@ class RetrievalEngine:
         stage["rerank_ms"] = 1000 * (perf_counter() - step)
         step = perf_counter()
         selected = select(ordered_ids, index.by_id, profile.final_k, profile.context_chars)
-        # Use the existing conservative proof rule. Expansion can improve retrieval
-        # but cannot change the original question's support requirements.
+        # Retrieval expansion never changes the original question's support requirements.
         selected_rows = [index.by_id[key] for key in selected]
-        witnesses = support(query, selected_rows)
+        assessment = None
+        if profile.evidence_policy == "span-v1":
+            assessment = assess(query, selected_rows, (index.by_id[key] for key in ordered_ids),
+                                article_filter=filters.get("article"))
+            witnesses = [row for row in selected_rows if row["chunk_id"] in assessment.spans]
+        else:
+            witnesses = support(query, selected_rows)
         supported = bool(witnesses)
-        context = expand_parents(witnesses, index.parents, profile.context_chars) if expand_parent else witnesses
-        if len(context) > profile.final_k:
+        if assessment is not None:
+            # Only assessed text enters context. The chunk's source_span is the
+            # enclosing interval; support_spans carry the exact text and offsets.
+            context = [
+                row | {"support_spans": assessment.spans[row["chunk_id"]],
+                       "text": "\n".join(span["text"] for span in assessment.spans[row["chunk_id"]])}
+                for row in witnesses
+            ]
+        else:
+            context = expand_parents(witnesses, index.parents, profile.context_chars) if expand_parent else witnesses
+        context_chars = sum(len(row["text"]) for row in context)
+        if len(context) > profile.final_k or context_chars > profile.context_chars:
             raise ValueError("Evidence exceeded a configured result limit")
 
         def provenance(key):
@@ -220,13 +240,17 @@ class RetrievalEngine:
                     "locations": row["locations"], "source_span": row["source_span"]}
 
         evidence = [provenance(row["chunk_id"]) | {"rank": rank} for rank, row in enumerate(witnesses, 1)]
+        if assessment is not None:
+            for entry in evidence:
+                entry["support_spans"] = assessment.spans[entry["chunk_id"]]
         stage["selection_ms"] = 1000 * (perf_counter() - step)
         stage["total_ms"] = 1000 * (perf_counter() - started)
         reason = (None if supported else "NO_ELIGIBLE_CANDIDATES" if not selected else
+                  assessment.reason if assessment is not None else
                   "NEGATION_REQUIRES_FURTHER_VALIDATION" if query.contains_negation else "LEXICAL_SUPPORT_INCOMPLETE")
         return {
             "query": asdict(query), "processed_query": processed, "query_profile": profile.query_profile,
-            "expansion_enabled": profile.expansion,
+            "expansion_enabled": profile.expansion, "evidence_policy": profile.evidence_policy,
             "mode": profile.mode, "dense_backend": index.manifest["dense_backend"], "dense_score_type": "inner_product",
             "sparse_backend": index.manifest["bm25_configuration"]["id"], "sparse_score_type": "bm25",
             "embedding": asdict(index.spec), "index_id": index.manifest["index_id"], "filters": filters,
@@ -242,7 +266,7 @@ class RetrievalEngine:
                        "dense": len(dense), "sparse": len(sparse), "unique_pool": len(ids),
                        "requested_rerank": profile.rerank_k if profile.rerank_mode != "DISABLED" else 0,
                        "reranked": len(rescored), "selected_before_gate": len(selected),
-                       "final": len(evidence), "context_chars": sum(len(row["text"]) for row in context)},
+                       "final": len(evidence), "context_chars": context_chars},
             "pool": [provenance(key) | {"rank": rank} for rank, key in enumerate(ordered_ids, 1)],
             "pre_rerank_ids": ids, "selected_ids": selected, "evidence": evidence, "context": context,
             "latency_ms": stage,

@@ -23,3 +23,7 @@ python -m rag_chatbot compare-retrieval --config configs/retrieval.yaml
 JSON preserves the original query, normalized version, proposed expansion and whether it was enabled. The CLI outputs evidence; it does not generate a user answer. Do not persist personal or secret queries in evidence. Benchmark evidence is synthetic only.
 
 [Official LangChain EnsembleRetriever reference](https://reference.langchain.com/python/langchain-classic/retrievers/ensemble/EnsembleRetriever), reviewed 2026-12-01.
+
+## Part 06.5 evidence policies
+
+The default retrieval configuration retains the historical lexical rule. Select `configs/retrieval-remediation.yaml` to use span-based support on the same ranking profile. Corpus eligibility and metadata filters precede ranking. Soft relevance scores order candidates. The evidence policy evaluates the selected source text, evaluates coordinated propositions separately, and returns exact source offsets. Only assessed spans are delivered as context. See [evidence assessment](evidence-assessment.md) for the answerability boundary.

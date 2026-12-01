@@ -1,0 +1,11 @@
+{
+  "status": "BLOCKED",
+  "blocker": "HTTPS proxy denied CONNECT to huggingface.co with HTTP 403 under enforced restricted egress",
+  "measured_pretrained_profiles": 0,
+  "metrics": null,
+  "planned_controls": [
+    "article-aware 500/50",
+    "fixed tokenizer windows",
+    "parent-child tokenizer windows"
+  ]
+}

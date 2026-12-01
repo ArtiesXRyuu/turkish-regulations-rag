@@ -1,0 +1,287 @@
+{
+  "count": 22,
+  "stage_totals": {
+    "retrieval": 3,
+    "selection": 0,
+    "evidence_gate": 19
+  },
+  "questions": [
+    {
+      "id": "tr-01",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "ARTICLE_SCOPE_AND_LEXICAL",
+      "evidence": "Source covered the date at rank 1; the historical article rule required the document-type word inside the selected article.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-03",
+      "recall_at_4": 0.0,
+      "pool_recall": 0.0,
+      "selected_recall": 0.0,
+      "primary_stage": "retrieval",
+      "diagnosis": "RETRIEVAL_MISS_PARAPHRASE",
+      "evidence": "The telafi sınavı span was absent from the pool. The query paraphrases that concept as the session replacing a missed exam.",
+      "remediation_status": "INSUFFICIENT_EVIDENCE",
+      "remediation_span_recall": 0.0
+    },
+    {
+      "id": "tr-05",
+      "recall_at_4": 0.0,
+      "pool_recall": 0.0,
+      "selected_recall": 0.0,
+      "primary_stage": "retrieval",
+      "diagnosis": "RETRIEVAL_MISS_INFLECTION",
+      "evidence": "The transport-excuse clause was absent; the instrumental endings on ulaşımla/formla lowered lexical retrieval overlap.",
+      "remediation_status": "INSUFFICIENT_EVIDENCE",
+      "remediation_span_recall": 0.0
+    },
+    {
+      "id": "tr-06",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "PARAPHRASE_AND_VALUE_TYPE",
+      "evidence": "The passage had a time limit, but the old gate required müracaat, açık and aşamasında as matching words.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-07",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "UNRESOLVED_PARAPHRASE",
+      "evidence": "The source says sonuç panosu, while the query requests duyuru ekranı. Current scope matching remains conservative.",
+      "remediation_status": "INSUFFICIENT_EVIDENCE",
+      "remediation_span_recall": 0.0
+    },
+    {
+      "id": "tr-10",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "DURATION_AND_MORPHOLOGY",
+      "evidence": "The passage expresses a duration in iş günü. The old matcher required mesai, süresini and uygulamalı as source words.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-11",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "TIME_QUESTION_TERMINOLOGY",
+      "evidence": "The passage provides a clock time and uses başlar where the question asks for başlangıç.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-12",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "ROLE_AND_INFLECTION",
+      "evidence": "The old matcher failed stajyerlerin and zorunluluk. The article is about internship; its clause does not explicitly name the trainee as the liable role.",
+      "remediation_status": "INSUFFICIENT_EVIDENCE",
+      "remediation_span_recall": 0.0
+    },
+    {
+      "id": "tr-14",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "UNRESOLVED_PARAPHRASE",
+      "evidence": "The query uses denklik, heyet and toplanır; source uses eşleştirme, kurul and toplantı.",
+      "remediation_status": "INSUFFICIENT_EVIDENCE",
+      "remediation_span_recall": 0.0
+    },
+    {
+      "id": "tr-15",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "REQUESTED_VALUE_TYPE",
+      "evidence": "The source supplies a color but does not use the word rengi.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-16",
+      "recall_at_4": 0.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "LOW_RANK_AND_LEXICAL",
+      "evidence": "Correct passage was outside top four but within the selected area; the old gate rejected the question inflections and topic scope.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-17",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "REFERENCE_SUFFIX",
+      "evidence": "The old gate turned the clitic in MADDE 6'ya into an independent mandatory word and rejected locating phrasing.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-20",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "REQUESTED_VALUE_TYPE",
+      "evidence": "The source contains the venue; the old matcher treated nerede as a required word.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-21",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "UNRESOLVED_SCOPE_QUALIFIER",
+      "evidence": "The source contains the final-step span; the descriptive qualifier uzun has no verified source witness at that scope.",
+      "remediation_status": "INSUFFICIENT_EVIDENCE",
+      "remediation_span_recall": 0.0
+    },
+    {
+      "id": "tr-22",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "POLARITY_AND_ANAPHORA",
+      "evidence": "The source denies that the review is grading. The negative answer refers to the file-review sentence immediately before it.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-23",
+      "recall_at_4": 0.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "LOW_RANK_AND_MORPHOLOGY",
+      "evidence": "The target was outside top four but selected. The old gate required unhandled cover inflection and the color question word.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-24",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "LOCATION_AND_SCOPE",
+      "evidence": "The source identifies a location in a clause under a record paragraph. The exact word nerede is absent.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-26",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "TURKISH_INFLECTION",
+      "evidence": "The ceremony is present with a different Turkish ending than the requested noun.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-27",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "TABLE_METADATA_AND_VALUE",
+      "evidence": "The question names PDF and the row value; the gate required those cues as plain-text tokens rather than source metadata.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-28",
+      "recall_at_4": 1.0,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "TABLE_ROW_SCOPE",
+      "evidence": "The date is in a row identified by worksheet and row metadata. Plain text lacks the same locative request words.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    },
+    {
+      "id": "tr-29",
+      "recall_at_4": 0.0,
+      "pool_recall": 0.0,
+      "selected_recall": 0.0,
+      "primary_stage": "retrieval",
+      "diagnosis": "RETRIEVAL_MISS_REFERENCE",
+      "evidence": "The DOCX reference sentence is outside the baseline pool/context. The query also expresses the article ordinal in words.",
+      "remediation_status": "INSUFFICIENT_EVIDENCE",
+      "remediation_span_recall": 0.0
+    },
+    {
+      "id": "tr-30",
+      "recall_at_4": 0.5,
+      "pool_recall": 1.0,
+      "selected_recall": 1.0,
+      "primary_stage": "evidence_gate",
+      "diagnosis": "PARTIAL_TOP4_AND_INFLECTION",
+      "evidence": "One target was below rank four but selected. The old gate could not align the inflected daily-log term to evidence.",
+      "remediation_status": "EVIDENCE_SELECTED",
+      "remediation_span_recall": 1.0
+    }
+  ],
+  "remaining": [
+    {
+      "id": "tr-03",
+      "code": "SOURCE_SPAN_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "tr-04",
+      "code": "SOURCE_SPAN_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "tr-05",
+      "code": "SOURCE_SPAN_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "tr-07",
+      "code": "SOURCE_SPAN_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "tr-12",
+      "code": "SOURCE_SPAN_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "tr-14",
+      "code": "SOURCE_SPAN_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "tr-21",
+      "code": "SOURCE_SPAN_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "tr-29",
+      "code": "SOURCE_SPAN_SUPPORT_INCOMPLETE"
+    }
+  ],
+  "method": "Resolved frozen gold source and span offline; tested candidate and selected reachability before examining baseline lexical rejection. Labels never entered the engine."
+}
