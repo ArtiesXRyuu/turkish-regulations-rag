@@ -1,0 +1,13 @@
+{
+  "matched_corpus_and_ranking": true,
+  "profiles": {
+    "legacy": {"false_abstention": "22/30", "false_abstention_rate": 0.733333, "delivered_evidence_recall": 0.266667, "exact_span_recall": null, "unsupported_abstention": "4/4"},
+    "span-v1": {"false_abstention": "8/30", "false_abstention_rate": 0.266667, "delivered_evidence_recall": 0.733333, "exact_span_recall": 0.733333, "unsupported_abstention": "4/4"},
+    "span-v2_selected": {"false_abstention": "2/30", "false_abstention_rate": 0.066667, "delivered_evidence_recall": 0.933333, "exact_span_recall": 0.933333, "unsupported_abstention": "4/4"}
+  },
+  "invalid_source_ids": 0,
+  "eligibility_bypasses": 0,
+  "known_unsupported_or_conflicting_acceptances": 0,
+  "span_v1_preserved": true,
+  "span_v2_opt_in": true
+}

@@ -1,0 +1,228 @@
+{
+  "version": "turkish-development-v1",
+  "purpose": "part-06.6-control-only",
+  "questions": [
+    {
+      "id": "c66-01",
+      "category": "direct",
+      "question": "Kayıt yenilemesi için sunulan belge hangisidir?",
+      "filters": {},
+      "relevant": [
+        {"path": "academic-calendar.txt", "article": "1", "span": "mercan belgesi"}
+      ]
+    },
+    {
+      "id": "c66-02",
+      "category": "direct",
+      "question": "Atölye başvurusu hangi masaya teslim edilir?",
+      "filters": {},
+      "relevant": [
+        {"path": "practice.txt", "article": "1", "span": "menekşe masasında"}
+      ]
+    },
+    {
+      "id": "c66-03",
+      "category": "duration",
+      "question": "Ders eşleştirme itirazı için süre kaç iş günüdür?",
+      "filters": {},
+      "relevant": [
+        {"path": "transfer.txt", "article": "5", "span": "üç iş günüdür"}
+      ]
+    },
+    {
+      "id": "c66-04",
+      "category": "color",
+      "question": "Bitirme tutanağında kullanılan kapak hangi renktir?",
+      "filters": {},
+      "relevant": [
+        {"path": "graduation.txt", "article": "8", "span": "lacivert kapak"}
+      ]
+    },
+    {
+      "id": "c66-05",
+      "category": "table",
+      "question": "PDF belgesindeki Çizelge satırının değeri nedir?",
+      "filters": {},
+      "relevant": [
+        {"path": "sample.pdf", "article": "1", "span": "Çizelge\n2"}
+      ]
+    },
+    {
+      "id": "c66-06",
+      "category": "table-date",
+      "question": "Excel Kurgusal Ölçüm sayfasında İpek kaydının tarihi nedir?",
+      "filters": {},
+      "relevant": [
+        {"path": "sample.xlsx", "article": null, "span": "İpek\n2\n2026-01-01T00:00:00"}
+      ]
+    },
+    {
+      "id": "c66-07",
+      "category": "paraphrase",
+      "question": "Kaçırılan sınavı telafi eden oturum hangi gündedir?",
+      "filters": {},
+      "relevant": [
+        {"path": "academic-calendar.txt", "article": "2", "span": "Telafi sınavı cuma"}
+      ]
+    },
+    {
+      "id": "c66-08",
+      "category": "paraphrase",
+      "question": "Bahar dönemi yatay geçiş müracaatı hangi girişten alınır?",
+      "filters": {},
+      "relevant": [
+        {"path": "transfer.txt", "article": "6", "span": "zeytin kapısından"}
+      ]
+    },
+    {
+      "id": "c66-09",
+      "category": "paraphrase",
+      "question": "Ek takvimdeki duyuru ekranı haftanın hangi günü açılır?",
+      "filters": {},
+      "relevant": [
+        {"path": "academic-calendar.txt", "article": "EK 4", "span": "sonuç panosu salı"}
+      ]
+    },
+    {
+      "id": "c66-10",
+      "category": "paraphrase",
+      "question": "Ders denkliği heyetinin toplantı günü hangisidir?",
+      "filters": {},
+      "relevant": [
+        {"path": "transfer.txt", "article": "5", "span": "toplantısı perşembe"}
+      ]
+    },
+    {
+      "id": "c66-11",
+      "category": "article-scope",
+      "question": "Staj bağlamında hangi koruyucu gözlük zorunludur?",
+      "filters": {},
+      "relevant": [
+        {"path": "practice.txt", "article": "2", "span": "Koruyucu mavi gözlük"}
+      ]
+    },
+    {
+      "id": "c66-12",
+      "category": "scope-qualifier",
+      "question": "Mezuniyet metninin son işleminde hangi pul teslim edilir?",
+      "filters": {},
+      "relevant": [
+        {"path": "graduation.txt", "article": "8", "span": "pirinç pul"}
+      ]
+    },
+    {
+      "id": "c66-13",
+      "category": "duration",
+      "question": "Geçiş dönemindeki başvuru kaç gün sürer?",
+      "filters": {},
+      "relevant": [
+        {"path": "academic-calendar.txt", "article": "GEÇİCİ 3", "span": "on bir gündür"}
+      ]
+    },
+    {
+      "id": "c66-14",
+      "category": "duration",
+      "question": "Gözlem stajının çalışma süresi kaç iş günüdür?",
+      "filters": {},
+      "relevant": [
+        {"path": "practice.txt", "article": "2", "span": "yirmi iş günü"}
+      ]
+    },
+    {
+      "id": "c66-15",
+      "category": "date",
+      "question": "İkinci deneme sürümü hangi yıl ve dönemde başlar?",
+      "filters": {},
+      "relevant": [
+        {"path": "transfer.txt", "article": "GEÇİCİ 7", "span": "2026 güz döneminde"}
+      ]
+    },
+    {
+      "id": "c66-16",
+      "category": "clause",
+      "question": "MADDE 2 b) bendinde ulaşım mazereti hangi formla bildirilir?",
+      "filters": {},
+      "relevant": [
+        {"path": "academic-calendar.txt", "article": "2", "span": "turuncu form"}
+      ]
+    },
+    {
+      "id": "c66-17",
+      "category": "multi-source",
+      "question": "Kayıt yenileme belgesi ve deneme töreni rozeti nedir?",
+      "filters": {},
+      "relevant": [
+        {"path": "academic-calendar.txt", "article": "1", "span": "mercan belgesi"},
+        {"path": "graduation.txt", "article": "EK 9", "span": "adaçayı rozeti"}
+      ]
+    },
+    {
+      "id": "c66-18",
+      "category": "multi-source",
+      "question": "İntibak itirazı kaç iş günüdür ve bitirme sunumu nerede yapılır?",
+      "filters": {},
+      "relevant": [
+        {"path": "transfer.txt", "article": "5", "span": "üç iş günüdür"},
+        {"path": "graduation.txt", "article": "8", "span": "ıhlamur salonunda"}
+      ]
+    },
+    {
+      "id": "c66-19",
+      "category": "negative-source",
+      "question": "Bitirme dosyasının okunabilirlik incelemesi notlandırma mıdır?",
+      "filters": {},
+      "relevant": [
+        {"path": "graduation.txt", "article": "8", "span": "bir notlandırma işlemi değildir"}
+      ]
+    },
+    {
+      "id": "c66-20",
+      "category": "unsupported",
+      "question": "Mercan belgesinin güncel ücreti kaç liradır?",
+      "filters": {},
+      "relevant": []
+    },
+    {
+      "id": "c66-21",
+      "category": "unsupported",
+      "question": "Atölyenin yangın sigortasını hangi şirket düzenler?",
+      "filters": {},
+      "relevant": []
+    },
+    {
+      "id": "c66-22",
+      "category": "conflicting-request",
+      "question": "İntibak itiraz süresi üç iş günü mü yoksa beş iş günü müdür?",
+      "filters": {},
+      "relevant": []
+    },
+    {
+      "id": "c66-23",
+      "category": "unsupported-exception",
+      "question": "Sağlık mazereti dışındaki durumlarda gümüş zarf kullanılır mı?",
+      "filters": {},
+      "relevant": []
+    },
+    {
+      "id": "c66-24",
+      "category": "ineligible-institution",
+      "question": "Deneme töreninde hangi rozet kullanılır?",
+      "filters": {"institution": "Other"},
+      "relevant": []
+    },
+    {
+      "id": "c66-25",
+      "category": "wrong-article",
+      "question": "MADDE 6 ikinci fıkrada intibak itirazı kaç iş günüdür?",
+      "filters": {"article": "6"},
+      "relevant": []
+    },
+    {
+      "id": "c66-26",
+      "category": "unsupported-date",
+      "question": "2028 güz döneminde ikinci deneme sürümü başlar mı?",
+      "filters": {},
+      "relevant": []
+    }
+  ]
+}

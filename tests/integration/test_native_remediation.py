@@ -80,8 +80,12 @@ class NativeRemediationTests(unittest.TestCase):
         manifest = run("build-vector-index", "--backend", "faiss")
         result = run("retrieve", "--backend", "faiss", "--config", "configs/retrieval-remediation.yaml",
                      "--question", "Gümüş zarf", "--filter", "document_type=txt")
+        improved = run("retrieve", "--backend", "faiss", "--config", "configs/retrieval-part-06-6.yaml",
+                       "--question", "Word örneğinin birinci maddesi hangi numaralı maddeye gönderme yapar?")
         self.assertEqual(baseline["index"]["dense_backend"], "FAISS_INDEX_FLAT_IP")
         self.assertEqual(manifest["dense_backend"], "FAISS")
         self.assertEqual(result["dense_backend"], "FAISS")
         self.assertEqual(result["status"], "EVIDENCE_SELECTED")
         self.assertTrue(all(row["chunk_id"] in manifest["chunk_ids"] for row in result["evidence"]))
+        self.assertEqual(improved["query_derived_filters"], {"document_type": "docx"})
+        self.assertEqual(improved["status"], "EVIDENCE_SELECTED")

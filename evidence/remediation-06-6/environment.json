@@ -1,0 +1,32 @@
+{
+  "observed_on": "2026-12-01",
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "branch": "part-06.6-pretrained-validation",
+  "base_head": "79ab6e7a92739d9119f4d6ddea0710811b90180b",
+  "migration_ancestor": "f9f0abaa06f3b5bde34cf4cdd7c79b14f5b5f64f",
+  "migration_is_ancestor": true,
+  "os": "Debian GNU/Linux 13.7 x86_64",
+  "kernel": "6.18.64",
+  "python": "3.12.14",
+  "pip": "25.0.1",
+  "visible_cpu_count": 5,
+  "cgroup_cpu_max": "400000 100000",
+  "cgroup_cpu_equivalent": 4,
+  "cgroup_memory_bytes": 34359738368,
+  "workspace_available_bytes": 59674951680,
+  "cuda_available": false,
+  "packages": {
+    "faiss-cpu": "1.16.0",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.25.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0"
+  },
+  "pip_check": "PASS",
+  "linux_lock_sha256": {
+    "requirements-documents-linux.txt": "3c87e1958fe32d7c1d2e702beec782141fb74ddcb02e44a743b35055e7f37f24",
+    "requirements-vector-linux.txt": "f8556268f70e1ce07d8a3f489778ba9d0daed2b0f7e02dfb40de671d85ad3ca2",
+    "requirements-model-cpu-linux.txt": "2036c839c6c568cbfe34a23d5898769d2b2467f59253382dd623181f665bf9cd"
+  }
+}

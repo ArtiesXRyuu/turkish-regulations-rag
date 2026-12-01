@@ -31,3 +31,7 @@ No verified local snapshot or embedding runtime was available. Actual inference 
 ## Part 06.5 CPU runtime
 
 The isolated Linux CPU profile installed Torch 2.15.0+cpu, Transformers 5.25.0, Tokenizers 0.23.3 and Safetensors 0.8.0 with verified wheel hashes. The platform proxy rejected the official Hugging Face API with HTTP 403 at CONNECT. The recorded BERT and Qwen safetensors remain the first two candidates for identical article chunks; BGE-M3's reviewed pickle weight remains excluded. Confirm identity, exact byte count and SHA-256 at the pinned revision after access is granted. I03 remains BLOCKED. A local tensor or tokenizer smoke check measures runtime availability only. [Runtime evidence](../evidence/remediation/embedding-runtime-validation.json)
+
+## Part 06.6 access recheck
+
+The verified CPU package profile was reinstalled from the three Linux hash locks and passed `pip check`. A limited pinned BERT metadata request was attempted once in the sandbox and once through the approved outside-sandbox path. Both failed before origin HTTP with `CONNECT tunnel failed, response 403`; direct address lookup returned no address. Artifact, redirect, and CDN checks therefore could not start, and repeated requests stopped. No weights or cache files were downloaded. A Torch normalization and Safetensors round-trip smoke passed, but no tokenizer or pretrained forward executed. I03 remains BLOCKED with zero actual models. [Part 06.6 access evidence](../evidence/remediation-06-6/model-access-verification.json)

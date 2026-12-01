@@ -1,6 +1,6 @@
 # Evidence assessment
 
-The `span-v1` policy is opt-in and runs with the seven approved fictional documents. It evaluates evidence for an extractive workflow. Identifier matching and lexical coverage alone cannot establish entailment.
+The `span-v1` and `span-v2` policies are opt-in and run with the seven approved fictional documents. They evaluate evidence for an extractive workflow. Identifier matching and lexical coverage alone cannot establish entailment.
 
 1. Corpus eligibility is established through pinned fixture manifests, byte hashes and a synthetic rights and status review. Index construction rejects records with an excluded status or wrong institution or eligibility.
 2. Metadata constraints define which chunks are searched. The support policy also respects an explicit article filter on each source span when a chunk intersects multiple articles.
@@ -10,3 +10,9 @@ The `span-v1` policy is opt-in and runs with the seven approved fictional docume
 6. Conflicting values or polarities within the candidate pool and detectable explicit exceptions or negative requests lead to abstention. A matching negative declarative source sentence can support a positive yes/no question. Each delivered span is a byte-decoded substring of an eligible indexed chunk, with absolute offsets in the normalized document projection. A context entry lists these in `support_spans`; its `source_span` is the enclosing chunk, and its displayed text joins the assessed substrings.
 
 The heuristic leaves paraphrases, underspecified roles and descriptive qualifiers unresolved when they lack a matching witness. It does not resolve cross-document version lineage or infer semantic equivalence between conflicting worded values. The reported checks cover observed synthetic negative and filtering cases, not arbitrary legal language. Exception-aware support and general semantic contradiction detection remain future work. Evaluation code loads ground truth separately and scores it after source selection. The retrieval engine receives only the question, policy and any explicit filters.
+
+## Part 06.6 span-v2
+
+`span-v2` preserves span-v1 and adds only bounded, opt-in behavior: a small administrative paraphrase glossary, two exact missed-exam rewrites, canonical health-excuse and ceremony wording, and removal of `uzun` only when it structurally qualifies a paragraph. Query expansion adds controlled canonical variants for three observed retrieval gaps. Explicit Word and Excel mentions may derive a `docx` or `xlsx` metadata filter; a conflicting caller filter fails closed. No question ID, expected source, or gold span is visible to runtime retrieval.
+
+On the frozen development set, span-v2 delivered 28/30 answerable spans and abstained on all four unsupported questions. The two remaining cases request an `aday` or `stajyer` role that is absent from the source; tests require continued abstention. The previous control reached 11/11 answerable and 7/7 unsafe abstention. The new once-run control reached only 8/19 answerable span delivery, despite Recall@4 of 1.0, and safely abstained on 7/7 unsupported, conflicting, or ineligible cases. This is evidence that the conservative gate does not generalize to all novel phrasings; it must not be described as production-ready.

@@ -9,6 +9,7 @@ from test_indexing import fixture, make
 
 
 PROFILE = RetrievalProfile(evidence_policy="span-v1", dense_k=20, sparse_k=20)
+PROFILE_V2 = RetrievalProfile(evidence_policy="span-v2", expansion=True, dense_k=20, sparse_k=20)
 
 
 def source(name, *lines, **overrides):
@@ -83,3 +84,38 @@ class EvidenceAssessmentTests(unittest.TestCase):
         ):
             with self.subTest(positions), self.assertRaises(ValueError):
                 native_hits(scores, positions, ("a", "b"), 2)
+
+    def test_span_v2_bounded_paraphrases_and_structural_qualifier(self):
+        engine = RetrievalEngine(make([
+            source("calendar.txt", "EK MADDE 4 — Takvim", "(1) Sonuç panosu salı günü açılır."),
+            source("exam.txt", "MADDE 2 — Sınav", "(1) Telafi sınavı cuma günü yapılır.",
+                   "a) Sağlık mazereti için gümüş zarf kullanılır."),
+            source("transfer.txt", "MADDE 5 — İntibak",
+                   "(1) Ders eşleştirme kurulunun toplantısı perşembe günüdür."),
+            source("graduation.txt", "MADDE 8 — Mezuniyet", "(1) Son adımda pirinç pul teslim edilir."),
+            source("ceremony.txt", "EK MADDE 9 — Tören", "(1) Törende bronz rozet kullanılır."),
+        ]))
+        questions = (
+            "Kaçırılan sınavın yerine yapılan oturum haftanın hangi günündedir?",
+            "Sağlık gerekçeli mazeret için hangi zarf kullanılır?",
+            "Ek takvimde duyuru ekranı haftanın hangi günü açılır?",
+            "Tören sırasında hangi rozet kullanılır?",
+            "Ders denkliği heyeti hangi gün toplanır?",
+            "Uzun mezuniyet fıkrasının son adımında hangi pul teslim edilir?",
+        )
+        for question in questions:
+            with self.subTest(question):
+                self.assertEqual(engine.retrieve(question, PROFILE)["context"], [])
+                result = engine.retrieve(question, PROFILE_V2)
+                self.assertEqual(result["status"], "EVIDENCE_SELECTED")
+                self.assertTrue(result["context"][0]["support_spans"])
+
+    def test_span_v2_does_not_infer_unwritten_roles(self):
+        engine = RetrievalEngine(make([
+            source("practice.txt", "MADDE 2 — Staj", "b) Koruyucu mavi gözlük zorunludur."),
+            source("calendar.txt", "MADDE 2 — Sınav", "a) Sağlık mazereti için gümüş zarf kullanılır."),
+        ]))
+        for question in ("Stajyerlerin gözlüklerine ilişkin zorunluluk nedir?",
+                         "Sağlık mazereti olan adayın zarfı nedir?"):
+            with self.subTest(question):
+                self.assertEqual(engine.retrieve(question, PROFILE_V2)["context"], [])

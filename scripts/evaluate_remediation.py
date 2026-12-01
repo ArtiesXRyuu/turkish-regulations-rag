@@ -17,7 +17,8 @@ from rag_chatbot.retrieval_evaluation import _profile
 from rag_chatbot.synthetic import digest_json
 
 
-def run(root, control=False, backend="faiss"):
+def run(root, control=False, backend="faiss", *, profile_path=Path("configs/retrieval-remediation.yaml"),
+        dataset_manifest=None):
     cfg, _ = read_json(root, Path("configs/indexing.yaml"))
     sources, document_hash, _ = load_development(root, cfg)
     chunks = build_chunks(sources, Strategy("article", 500, 50))
@@ -25,7 +26,10 @@ def run(root, control=False, backend="faiss"):
     if (document_hash != frozen_index["document_manifest_hash"]
             or digest_json(chunks) != frozen_index["chunk_manifest_hash"]):
         raise ValueError("Frozen corpus or chunk identity changed")
-    if control:
+    if dataset_manifest is not None:
+        manifest, _ = read_json(root, dataset_manifest)
+        dataset_path, expected = Path(manifest["dataset"]), manifest["sha256"]
+    elif control:
         manifest, _ = read_json(root, Path("evidence/remediation/control-set-manifest.json"))
         dataset_path, expected = Path(manifest["dataset"]), manifest["sha256"]
     else:
@@ -36,7 +40,7 @@ def run(root, control=False, backend="faiss"):
         raise ValueError("Frozen dataset identity changed")
 
     labels = prepare_labels(dataset, sources)
-    settings, config_hash = read_json(root, Path("configs/retrieval-remediation.yaml"))
+    settings, config_hash = read_json(root, profile_path)
     for key in ("version", "device", "backend", "embedding_provider", "sparse_backend", "local_only"):
         del settings[key]
     filters = settings.pop("metadata_filters")
@@ -66,8 +70,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--control", action="store_true", help="Run the frozen additional control set")
     parser.add_argument("--backend", choices=("faiss", "python-test-double"), default="faiss")
+    parser.add_argument("--profile-config", type=Path, default=Path("configs/retrieval-remediation.yaml"))
+    parser.add_argument("--dataset-manifest", type=Path)
     args = parser.parse_args()
-    print(json.dumps(run(Path.cwd(), args.control, args.backend), indent=2, allow_nan=False))
+    if args.control and args.dataset_manifest:
+        parser.error("--control and --dataset-manifest are mutually exclusive")
+    print(json.dumps(run(Path.cwd(), args.control, args.backend, profile_path=args.profile_config,
+                         dataset_manifest=args.dataset_manifest), indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

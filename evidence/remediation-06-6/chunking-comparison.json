@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED_FOR_ACTUAL_TOKENIZER_COMPARISON",
+  "frozen_executed_profile": {
+    "strategy": "article character chunks",
+    "limit_overlap": "500/50",
+    "sources": 7,
+    "chunks": 17,
+    "embedding": "128-dimensional hash test double"
+  },
+  "actual_model_fixed_token": "NOT_RUN_NO_MODEL_ARTIFACT",
+  "actual_model_parent_child": "NOT_RUN_NO_MODEL_ARTIFACT",
+  "large_chunk_warning": "Profiles that collapse each source into one chunk inflate coarse source recall and weaken source precision; no such profile was selected.",
+  "frozen_corpus_modified": false
+}

@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "R66-01": {"status": "BLOCKED", "evidence": "Linux runtime and locks were reused successfully, but required official model-artifact access is still denied by active Cloud proxy policy."},
+    "R66-02": {"status": "BLOCKED", "evidence": "Zero actual pretrained embedding models were acquired or executed; I03 remains open."},
+    "R66-03": {"status": "BLOCKED", "evidence": "Zero actual pretrained rerankers were acquired or executed; H01 remains open."},
+    "R66-04": {"status": "PASS", "evidence": "All three prior retrieval failures were diagnosed, corrected without gold IDs, and passed remeasurement."},
+    "R66-05": {"status": "PASS", "evidence": "Three of five prior support failures were safely resolved in opt-in span-v2; two continue to abstain because the source omits the requested role."},
+    "R66-06": {"status": "PASS", "evidence": "Development false abstention is 2/30 and exact delivered span recall is 0.933 with 4/4 unsupported abstention."},
+    "R66-07": {"status": "PASS", "evidence": "No invalid IDs, eligibility bypasses, or known unsupported/conflicting deliveries in development or controls."},
+    "R66-08": {"status": "PASS", "evidence": "Previous control improved to 11/11 plus 7/7 safe abstention; the frozen new control ran once and was fully reported. Its 8/19 delivery result misses the provisional 80% aim, while 7/7 safety passed."},
+    "R66-09": {"status": "PASS", "evidence": "69/69 model-free and native regression tests passed; actual model tests are separately identified as blocked, not silently substituted."},
+    "R66-10": {"status": "PASS", "evidence": "No training, unsafe loading, secrets, real corpus, external inference, remote Git write, release, PART 06.7 or PART 07 work."}
+  },
+  "prior": {"B02": "PASS", "I03": "BLOCKED", "H01": "BLOCKED"},
+  "part_07_readiness": "BLOCKED"
+}

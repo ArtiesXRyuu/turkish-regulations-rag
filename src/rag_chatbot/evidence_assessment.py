@@ -65,17 +65,30 @@ _EQUIVALENTS = (
     {"aşama", "evre", "dönem"},
     {"takvim", "calendar"},
 )
+_V2_EQUIVALENTS = (
+    {"duyuru", "sonuç"},
+    {"ekran", "pano"},
+    {"denkliği", "denklik", "eşleştirme"},
+    {"heyeti", "heyet", "kurul"},
+    {"toplanır", "toplan", "toplantı", "toplantısı"},
+)
 _IRREGULAR = {"günlüğ": "günlük", "kapağ": "kapak", "tutanağ": "tutanak",
               "reng": "renk", "sürer": "süre"}
 _FORMAT = {"pdf": "pdf", "word": "docx", "docx": "docx", "excel": "xlsx", "xlsx": "xlsx"}
 _TABLE_WORDS = re.compile(r"\b(?:satır\w*|tablo\w*|çalışma sayfa\w*|sayfa\w*)\b")
+_V2_REQUEST_REWRITES = (
+    (re.compile(r"\bkaçırılan sınavın yerine yapılan oturum\b"), "telafi sınavı"),
+    (re.compile(r"\bkaçırılan sınavı telafi eden oturum\b"), "telafi sınavı"),
+    (re.compile(r"\bsağlık gerekçeli mazeret\b"), "sağlık mazeret"),
+    (re.compile(r"\btören sırasında\b"), "tören"),
+)
 
 
 def _lower(text):
     return normalize("NFKC", text).translate(_CASE).lower()
 
 
-def _forms(word):
+def _forms(word, policy="span-v1"):
     stems = {word}
     for suffix in _SUFFIXES:
         if word.endswith(suffix) and len(word) - len(suffix) >= 3:
@@ -84,18 +97,19 @@ def _forms(word):
             if len(stem) >= 4 or suffix not in {"a", "e"}:
                 stems.add(stem)
     stems |= {_IRREGULAR[stem] for stem in stems if stem in _IRREGULAR}
-    for group in _EQUIVALENTS:
+    groups = _EQUIVALENTS + (_V2_EQUIVALENTS if policy == "span-v2" else ())
+    for group in groups:
         if stems & group:
             stems |= group
     return stems
 
 
-def _vocabulary(text):
-    return set().union(*(_forms(word) for word in tokens(text)))
+def _vocabulary(text, policy="span-v1"):
+    return set().union(*(_forms(word, policy) for word in tokens(text)))
 
 
-def _missing(required, available):
-    return {term for term in required if not _forms(term) & available}
+def _missing(required, available, policy="span-v1"):
+    return {term for term in required if not _forms(term, policy) & available}
 
 
 @dataclass(frozen=True, slots=True)
@@ -119,7 +133,10 @@ def _ordinal(text):
     return _ORDINALS.get(first, first)
 
 
-def _request(text):
+def _request(text, policy="span-v1"):
+    if policy == "span-v2":
+        for pattern, replacement in _V2_REQUEST_REWRITES:
+            text = pattern.sub(replacement, text)
     articles = list(_ARTICLE.finditer(text))
     paragraphs = list(_SUBDIVISION.finditer(text))
     clauses = list(_CLAUSE.finditer(text))
@@ -157,6 +174,8 @@ def _request(text):
         body = re.sub(r"\b(?:açık|süre\w*|sınır\w*)\b", " ", body)
     if value == "polarity":
         body = re.sub(r"\b(?:sayılır|olarak kabul edilir)\s*$|\bsayılır(?=\s*\?)", " ", body)
+    if policy == "span-v2":
+        body = re.sub(r"\buzun(?=(?:\s+[a-zçğıöşü]+){0,2}\s+fıkra\w*)", " ", body)
     paragraph_required = bool(re.search(r"\bfıkra\w*\b", body))
     body = re.sub(r"\bfıkra\w*\b", " ", body)
     body = re.sub(r"\b(?:örneğ\w*|hükmü\w*|hangi numaralı|yapar)\b", " ", body)
@@ -262,7 +281,7 @@ def _value(kind, text, is_table):
     return ()
 
 
-def _match(request, row, unit):
+def _match(request, row, unit, policy):
     if any(required and required != value for required, value in (
         (request.article, unit.article), (request.paragraph, unit.paragraph), (request.clause, unit.clause),
         (request.file_type, row["document_type"]),
@@ -275,19 +294,19 @@ def _match(request, row, unit):
         return None
     if not request.numbers <= set(_NUMBER.findall(text)):
         return None
-    local = _vocabulary(text)
-    missing = _missing(request.terms, local)
+    local = _vocabulary(text, policy)
+    missing = _missing(request.terms, local, policy)
     if request.terms and missing == request.terms:
         return None
     scope = []
     for span in unit.scope:
-        scoped = _missing(missing, _vocabulary(span.text))
+        scoped = _missing(missing, _vocabulary(span.text, policy), policy)
         if scoped != missing:
             scope.append(span)
             missing = scoped
     if missing:
         metadata = " ".join(filter(None, (row["title"], unit.section, unit.worksheet)))
-        missing = _missing(missing, _vocabulary(metadata))
+        missing = _missing(missing, _vocabulary(metadata, policy), policy)
     if missing:
         return None
     values = _value(request.value, text, unit.table)
@@ -309,11 +328,13 @@ class Assessment:
     reason: str | None
 
 
-def assess(query, selected, pool, *, article_filter=None):
+def assess(query, selected, pool, *, article_filter=None, policy="span-v1"):
     """Require locally supported propositions. Never use retrieval scores as proof."""
+    if policy not in {"span-v1", "span-v2"}:
+        raise ValueError("Unknown evidence assessment policy")
     if query.institution:
         return Assessment({}, "INSTITUTION_NOT_SUPPORTED")
-    whole = _request(query.normalized)
+    whole = _request(query.normalized, policy)
     if whole is None:
         return Assessment({}, "AMBIGUOUS_REFERENCE")
     if whole.negative or query.contains_negation or whole.exception:
@@ -321,7 +342,7 @@ def assess(query, selected, pool, *, article_filter=None):
     parts = _COORDINATE.split(query.normalized)
     requests = [whole]
     if 1 < len(parts) <= 3 and _QUESTION_CUE.search(parts[-1]):
-        coordinated = [_request(piece) for piece in parts]
+        coordinated = [_request(piece, policy) for piece in parts]
         if all(request and request.terms and not request.negative and not request.exception for request in coordinated):
             requests = [
                 request if _QUESTION_CUE.search(piece) else replace(
@@ -337,7 +358,7 @@ def assess(query, selected, pool, *, article_filter=None):
             if article_filter and unit.article != _lower(article_filter):
                 continue
             for request, results in zip(requests, matches, strict=True):
-                match = _match(request, row, unit)
+                match = _match(request, row, unit, policy)
                 if match:
                     results.append((row["chunk_id"], *match))
     spans = {}

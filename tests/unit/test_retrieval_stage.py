@@ -34,6 +34,12 @@ class QueryTests(unittest.TestCase):
         self.assertTrue(denied.contains_negation)
         self.assertEqual(denied.expanded, denied.normalized)
         self.assertEqual(analyze("  \t").normalized, "")
+        retrieval = analyze("Kaçırılan sınavın yerine yapılan oturum ulaşımla hangi formla bildirilir?")
+        self.assertIn("telafi sınavı", retrieval.expansions)
+        self.assertIn("ulaşım", retrieval.expansions)
+        self.assertIn("form", retrieval.expansions)
+        self.assertEqual(analyze("Word örneği").document_type_mention, "docx")
+        self.assertEqual(analyze("Excel örneği").document_type_mention, "xlsx")
         with self.assertRaises(ValueError):
             analyze("a" * 4001)
 
@@ -101,6 +107,21 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(fallback["pre_rerank_ids"], tuple(row["chunk_id"] for row in disabled["pool"]))
         with self.assertRaises(ValueError):
             engine.retrieve("Türkçe", replace(profile, rerank_mode="PRETRAINED_MODEL"), reranker=LexicalReranker())
+
+    def test_explicit_document_type_inference_and_conflict(self):
+        word_record, word_blocks = fixture("word.docx", term="Gönderme")
+        word_record = word_record | {"document_type": "docx"}
+        plain = fixture("plain.txt", term="Gönderme")
+        engine = RetrievalEngine(make([(word_record, word_blocks), plain]))
+        profile = RetrievalProfile(infer_document_type=True)
+        inferred = engine.retrieve("Word örneğinde gönderme", profile)
+        self.assertEqual(inferred["query_derived_filters"], {"document_type": "docx"})
+        self.assertFalse(inferred["filter_conflict"])
+        self.assertTrue(inferred["pool"])
+        self.assertEqual({row["document_id"] for row in inferred["pool"]}, {"word.docx"})
+        conflict = engine.retrieve("Word örneğinde gönderme", profile, filters={"document_type": "txt"})
+        self.assertTrue(conflict["filter_conflict"])
+        self.assertEqual(conflict["pool"], [])
 
 
 class RerankerTests(unittest.TestCase):

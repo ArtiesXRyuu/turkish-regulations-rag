@@ -1,0 +1,15 @@
+{
+  "status": "RUNTIME_ONLY_PASS_MODEL_INFERENCE_BLOCKED",
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.25.0",
+  "tokenizers": "0.23.3",
+  "safetensors": "0.8.0",
+  "cuda_available": false,
+  "tensor_normalization_smoke": [0.6000000238418579, 0.800000011920929],
+  "safetensors_roundtrip": "PASS",
+  "finite_output_check": "PASS",
+  "pretrained_models_loaded": 0,
+  "pretrained_forward_passes": 0,
+  "note": "The smoke check validates the installed CPU and safe-tensor runtime only; it is not I03 evidence."
+}

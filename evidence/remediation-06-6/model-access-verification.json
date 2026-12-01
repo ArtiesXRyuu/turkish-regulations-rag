@@ -1,0 +1,33 @@
+{
+  "observed_on": "2026-12-01",
+  "active_cloud_network": {
+    "mode": "restricted",
+    "enforced": true,
+    "allowed_hosts": [],
+    "huggingface_host_effectively_allowed": false
+  },
+  "dns": {
+    "command": "getent ahosts huggingface.co",
+    "result": "NO_ADDRESS_RETURNED"
+  },
+  "controlled_https_probe": {
+    "origin": "huggingface.co",
+    "resource": "pinned dbmdz/bert-base-turkish-cased metadata",
+    "attempts": 2,
+    "sandbox_attempt": "curl: (56) CONNECT tunnel failed, response 403; HTTP 000",
+    "approved_outside_sandbox_attempt": "curl: (56) CONNECT tunnel failed, response 403; HTTP 000",
+    "classification": "CLOUD_PROXY_POLICY_DENIAL_BEFORE_ORIGIN_HTTP"
+  },
+  "pinned_revision_access": "BLOCKED",
+  "artifact_access": "NOT_REACHED",
+  "redirect_access": "NOT_REACHED",
+  "cdn_endpoint_verification": "NOT_RUN_INITIAL_CONNECT_DENIED",
+  "repeated_requests_stopped": true,
+  "required_adjustment": "Publish and apply a Cloud network policy that permits huggingface.co to this task. Re-run one controlled metadata request, then record only the official redirect hosts actually observed before allowing them.",
+  "security": {
+    "tls_verification_bypassed": false,
+    "alternate_proxy_used": false,
+    "mirror_used": false,
+    "credential_used": false
+  }
+}
