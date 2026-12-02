@@ -1,0 +1,3 @@
+# License scope
+
+Owner-approved MIT, 2026-12-02. Newly authored application code, synthetic fixtures and original documentation only. Excluded: legacy/sanitized/, historical notebook-derived material with unresolved rights, actual regulation corpora, pretrained models, external datasets and third-party dependencies. Historical provenance must be resolved before public redistribution. The grant covers only material for which the copyright holder controls the rights. Existing third-party licenses and notices are unchanged. No public redistribution or stable release is implied by this private source update.

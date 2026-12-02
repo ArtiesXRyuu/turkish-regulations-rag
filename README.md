@@ -46,3 +46,7 @@ The core uses standard-library dependencies. Document parsers, native FAISS and 
 Keep credentials, actual records, untrusted indexes and model caches outside Git. Verify usage rights, effective status and personal data before approving any actual document. No training or mandatory GPU is required. The historical credential revocation remains unverified. The synthetic lexical evidence gate had 22 wrong abstentions across 30 answerable questions and must be improved and revalidated.
 
 See the [roadmap](ROADMAP.md) and [Cloud handoff](docs/cloud-handoff.md) for the planned Part 06.5 and outstanding B02, I03 and H01 checks. Start the next phase only with user authorization. This private migration is not a release.
+
+## License
+
+[MIT License](LICENSE). Newly authored application code, synthetic fixtures and original documentation only. Excluded: legacy/sanitized/, historical notebook-derived material with unresolved rights, actual regulation corpora, pretrained models, external datasets and third-party dependencies. Historical provenance must be resolved before public redistribution. See [license scope](LICENSE-SCOPE.md). All third-party terms remain applicable.
