@@ -111,12 +111,12 @@ class LocalSafetensorProvider:
         import torch
         from transformers import AutoModel, AutoTokenizer
 
-        runtime = f"torch-{version('torch')}/transformers-{version('transformers')}"
+        runtime = f"torch-{version('torch')}/transformers-{version('transformers')}/fp32"
         self.spec, self.torch = replace(spec, runtime_version=runtime), torch
         self.tokenizer = AutoTokenizer.from_pretrained(root, local_files_only=True, trust_remote_code=False,
                                                        use_fast=True, token=False)
         self.model = AutoModel.from_pretrained(root, local_files_only=True, trust_remote_code=False,
-                                              use_safetensors=True, token=False).to("cpu").eval()
+                                              use_safetensors=True, token=False, dtype=torch.float32).to("cpu").eval()
 
     def _encode(self, texts, instruction):
         torch = self.torch

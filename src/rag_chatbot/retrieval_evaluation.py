@@ -7,6 +7,7 @@ from statistics import fmean, median
 from .development_eval import scores
 from .reranking import LexicalReranker
 from .retrieval_engine import candidates
+from .semantic_evidence import SEMANTIC
 
 
 def summary(values):
@@ -37,16 +38,16 @@ def _check_delivery(index, record, filters):
             raise ValueError("Delivered context does not match claimed support spans")
 
 
-def _profile(engine, labels, profile, filters, reranker=None):
+def _profile(engine, labels, profile, filters, reranker=None, *, verifier=None):
     runs = {"ranked": [], "abstention": []}
     before, after, final = [], [], []
     span_recall = []
     timings, counts = {}, {}
     first_ms = None
-    cutoffs = (1, 3, 4, 5, 8)
+    cutoffs = (1, 3, 4, 5, 8, 10)
     for item, targets in labels:
         active_filters = filters | item.get("filters", {})
-        record = engine.retrieve(item["question"], profile, filters=active_filters, reranker=reranker)
+        record = engine.retrieve(item["question"], profile, filters=active_filters, reranker=reranker, verifier=verifier)
         _check_delivery(engine.index, record, active_filters)
         if first_ms is None:
             first_ms = record["latency_ms"]["total_ms"]
@@ -60,6 +61,9 @@ def _profile(engine, labels, profile, filters, reranker=None):
                  "candidate_ids": [row["chunk_id"] for row in record["pool"]],
                  "selected_ids": record["selected_ids"],
                  "evidence_ids": [row["chunk_id"] for row in record["evidence"]]}
+        if decision := record.get("evidence_decision"):
+            entry["decision_status"] = decision["status"]
+            entry["verified_pairs"] = decision["verified_pairs"]
         if targets:
             lookup = engine.index.by_id
             ranked = [lookup[row["chunk_id"]] for row in record["pool"]]
@@ -74,7 +78,7 @@ def _profile(engine, labels, profile, filters, reranker=None):
             after.append(scores(ranked, targets, 10)["recall"])
             entry["delivered_chunk_recall"] = scores(presented, targets, profile.final_k)["recall"]
             final.append(entry["delivered_chunk_recall"])
-            if profile.evidence_policy in {"span-v1", "span-v2", "span-v3"}:
+            if profile.evidence_policy in {"span-v1", "span-v2", "span-v3", SEMANTIC}:
                 spans = [(row["source_path"], *span["source_span"]) for row in record["evidence"]
                          for span in row["support_spans"]]
                 entry["delivered_support_spans"] = spans
@@ -89,11 +93,13 @@ def _profile(engine, labels, profile, filters, reranker=None):
 
     means = {str(k): {name: fmean(row["metrics"][str(k)][name] for row in runs["ranked"])
                      for name in ("recall", "mrr", "ndcg")} for k in cutoffs}
+    pool_means = {str(k): {name: fmean(row["pool_metrics"][str(k)][name] for row in runs["ranked"])
+                           for name in ("recall", "mrr", "ndcg")} for k in (1, 4, 5, 10)}
     multiple = [r["multi_source_complete"] for r in runs["ranked"] if r["multi_source_complete"] is not None]
     reranking = profile.rerank_mode != "DISABLED"
     applied = sum(row["reranker_status"] == "APPLIED" for row in runs["ranked"] + runs["abstention"])
     return {"settings": asdict(profile), "status": "PASS" if not reranking or applied == len(labels) else "FAIL",
-            "ranking_metrics": means, "hit_rate4": fmean(row["hit4"] for row in runs["ranked"]),
+            "ranking_metrics": means, "pool_ranking_metrics": pool_means, "hit_rate4": fmean(row["hit4"] for row in runs["ranked"]),
             "multi_source_complete": {"count": len(multiple), "complete": sum(multiple)},
             "before_rerank_candidate_recall_at10": fmean(before), "after_rerank_candidate_recall_at10": fmean(after),
             "final_evidence_recall": fmean(final),

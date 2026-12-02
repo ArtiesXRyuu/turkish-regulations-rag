@@ -1,0 +1,23 @@
+{
+  "version": "retrieval-v1",
+  "device": "cpu",
+  "backend": "faiss",
+  "embedding_provider": "HASH_TEST_DOUBLE",
+  "sparse_backend": "stdlib-bm25-positive-idf-v1",
+  "mode": "hybrid",
+  "query_profile": "normalized",
+  "expansion": true,
+  "dense_k": 4,
+  "sparse_k": 4,
+  "weights": [0.3, 0.7],
+  "rrf_constant": 60,
+  "rerank_mode": "DISABLED",
+  "rerank_k": 10,
+  "final_k": 8,
+  "context_chars": 4000,
+  "metadata_filters": {},
+  "local_only": true,
+  "evidence_policy": "semantic-evidence-v1",
+  "semantic_policy": {"require_nli": false, "max_pairs": 16, "entailment": 0.8, "contradiction": 0.6, "margin": 0.35},
+  "infer_document_type": true
+}

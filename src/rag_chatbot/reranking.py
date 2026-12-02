@@ -6,6 +6,7 @@ import os
 import shutil
 from dataclasses import dataclass
 from importlib.metadata import version
+from pathlib import Path
 from time import perf_counter
 from typing import Protocol
 
@@ -51,7 +52,19 @@ class LexicalReranker:
 
 def _available_memory():
     if os.name != "nt":
-        return os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+        available = os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+        try:
+            memory = Path("/proc/meminfo").read_text().splitlines()
+            available = next(int(line.split()[1]) * 1024 for line in memory if line.startswith("MemAvailable:"))
+            cgroup = Path("/sys/fs/cgroup")
+            maximum = (cgroup / "memory.max").read_text().strip()
+            if maximum != "max":
+                current = int((cgroup / "memory.current").read_text())
+                stats = dict(line.split() for line in (cgroup / "memory.stat").read_text().splitlines())
+                available = min(available, int(maximum) - current + int(stats.get("inactive_file", 0)))
+        except (OSError, ValueError, StopIteration):
+            pass
+        return available
     import ctypes
 
     class Status(ctypes.Structure):
@@ -77,7 +90,7 @@ class LocalBGEReranker:
         if (not enabled or descriptor["model"] != self.model_id or descriptor["revision"] != self.revision):
             raise ValueError("Explicit opt-in and approved reranker revision required")
         root = checked_root(root)
-        if shutil.disk_usage(root).free < 3 * 1024**3 or _available_memory() < 8 * 1024**3:
+        if shutil.disk_usage(root).free < 1024**3 or _available_memory() < 5 * 1024**3:
             raise ValueError("Insufficient verified disk or available RAM for CPU reranking")
         files = descriptor["files"]
         allowed = {"model.safetensors", "config.json", "tokenizer.json", "tokenizer_config.json",
@@ -126,7 +139,10 @@ class LocalBGEReranker:
                 logits = self.model(**encoded).logits
             if logits.numel() != 1:
                 raise ValueError("Expected a single relevance logit")
-            result[key] = float(logits.item())
+            score = float(logits.item())
+            if not math.isfinite(score):
+                raise ValueError("Non-finite reranker relevance logit")
+            result[key] = score
         return result
 
 
