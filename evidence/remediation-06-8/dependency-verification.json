@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "lock_reused": true,
+  "pip_check": "No broken requirements found.",
+  "pip_check_exit_code": 0,
+  "project_install": "editable, no dependencies, no index, pinned installed build backend",
+  "packages": {
+    "setuptools": "84.2.1",
+    "torch": "2.15.0+cpu",
+    "faiss-cpu": "1.16.0",
+    "numpy": "2.5.5",
+    "transformers": "5.25.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "pdfplumber": "0.11.9",
+    "python-docx": "1.2.0",
+    "openpyxl": "3.1.5"
+  }
+}

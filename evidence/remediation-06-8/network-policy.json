@@ -1,0 +1,26 @@
+{
+  "observations_current": true,
+  "effective_matches_latest_published": true,
+  "mode": "restricted",
+  "state": "enforced",
+  "presets": [
+    "package_managers"
+  ],
+  "custom_hosts": [
+    "huggingface.co",
+    "cas-server.xethub.hf.co",
+    "cas-server.xethub-eu.hf.co",
+    "transfer.xethub.hf.co",
+    "transfer.xethub-eu.hf.co",
+    "us.aws.cdn.hf.co",
+    "us.gcp.cdn.hf.co",
+    "cdn-lfs-us-1.hf.co",
+    "cdn-lfs-eu-1.hf.co"
+  ],
+  "bert_pinned_api_http": 200,
+  "bert_artifact_head_http": 200,
+  "verified_cdn_host": "us.aws.cdn.hf.co",
+  "range_probe_http": 206,
+  "range_probe_bytes": 2097152,
+  "tls_verification": true
+}

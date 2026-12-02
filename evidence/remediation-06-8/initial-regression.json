@@ -1,0 +1,30 @@
+{
+  "commit": "5cefe16919938c941369642cce0facbb1b66024a",
+  "suites": {
+    "unit": {
+      "command": ".venv/bin/python -I -B -m unittest discover -v -s tests/unit",
+      "selected": 51,
+      "passed": 50,
+      "failed": 1,
+      "skipped": 0,
+      "seconds": 0.504,
+      "exit_code": 1
+    },
+    "integration": {
+      "command": ".venv/bin/python -I -B -m unittest discover -v -s tests/integration",
+      "selected": 21,
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 8.685,
+      "exit_code": 0
+    }
+  },
+  "failure": "Revision mismatch was classified as missing authorization rather than an unapproved pinned snapshot.",
+  "native_test_log": [
+    "test_filtered_native_index_parity_and_manifest (test_native_remediation.NativeRemediationTests.test_filtered_native_index_parity_and_manifest)",
+    "test_native_cli_builds_and_retrieves (test_native_remediation.NativeRemediationTests.test_native_cli_builds_and_retrieves)",
+    "test_native_empty_index_and_dimension_validation (test_pipeline.NativeFaissIntegration.test_native_empty_index_and_dimension_validation)",
+    "test_native_package_index_mapping_and_reproducibility (test_pipeline.NativeFaissIntegration.test_native_package_index_mapping_and_reproducibility)"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "bert",
+  "status": "PASS",
+  "model": "dbmdz/bert-base-turkish-cased",
+  "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+  "license": "MIT",
+  "descriptor": "part-06.7-bert.json",
+  "descriptor_sha256": "151059234879b2dfc12a9ccd0141572dc261a07cceacd283d663246ef4963faf",
+  "snapshot_bytes": 445247704,
+  "transfer_bytes": 445247704,
+  "reused": false,
+  "hosts": [
+    "huggingface.co",
+    "us.aws.cdn.hf.co"
+  ]
+}

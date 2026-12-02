@@ -76,7 +76,6 @@ class LocalSafetensorProvider:
     def __init__(self, root: Path, spec: ModelSpec, files: dict[str, str], *, enabled=False):
         if (not enabled or spec.provider != "LOCAL_PRETRAINED" or spec.max_length is None
                 or not re.fullmatch(r"[a-f0-9]{40}", spec.revision)
-                or spec.tokenizer_id != spec.model_id or spec.tokenizer_revision != spec.revision
                 or spec.pooling not in {"mean", "cls", "last-token"}):
             raise ValueError("Explicit local model authorization and pinned configuration required")
         approved = {
@@ -88,7 +87,8 @@ class LocalSafetensorProvider:
                 "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"),
         }
         identity = (spec.revision, spec.dimension, spec.pooling, files.get("model.safetensors"))
-        if approved.get(spec.model_id) != identity or spec.max_length > 512:
+        if (approved.get(spec.model_id) != identity or spec.max_length > 512
+                or spec.tokenizer_id != spec.model_id or spec.tokenizer_revision != spec.revision):
             raise ValueError("Unapproved model snapshot or CPU comparison configuration")
         root = checked_root(root)
         allowed = {"model.safetensors", "config.json", "tokenizer.json", "tokenizer_config.json",
