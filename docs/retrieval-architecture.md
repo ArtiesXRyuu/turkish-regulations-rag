@@ -27,3 +27,7 @@ JSON preserves the original query, normalized version, proposed expansion and wh
 ## Part 06.5 evidence policies
 
 The default retrieval configuration retains the historical lexical rule. Select `configs/retrieval-remediation.yaml` to use span-based support on the same ranking profile. Corpus eligibility and metadata filters precede ranking. Soft relevance scores order candidates. The evidence policy evaluates the selected source text, evaluates coordinated propositions separately, and returns exact source offsets. Only assessed spans are delivered as context. See [evidence assessment](evidence-assessment.md) for the answerability boundary.
+
+## Part 06.8
+
+PART 06.8 adds explicit local embedding and verifier descriptors to retrieval. Source-support decisions and eligible ranked candidates have separate fields in the [structured evidence contract](semantic-evidence-architecture.md).

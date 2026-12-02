@@ -35,3 +35,7 @@ The isolated Linux CPU profile installed Torch 2.15.0+cpu, Transformers 5.25.0, 
 ## Part 06.6 access recheck
 
 The verified CPU package profile was reinstalled from the three Linux hash locks and passed `pip check`. A limited pinned BERT metadata request was attempted once in the sandbox and once through the approved outside-sandbox path. Both failed before origin HTTP with `CONNECT tunnel failed, response 403`; direct address lookup returned no address. Artifact, redirect, and CDN checks therefore could not start, and repeated requests stopped. No weights or cache files were downloaded. A Torch normalization and Safetensors round-trip smoke passed, but no tokenizer or pretrained forward executed. I03 remains BLOCKED with zero actual models. [Part 06.6 access evidence](../evidence/remediation-06-6/model-access-verification.json)
+
+## Part 06.8
+
+PART 06.8 uses the frozen 7-document, 17-chunk development corpus for matched Hash, BERT and Qwen ranking and span delivery. See [embedding comparison](../evidence/remediation-06-8/embedding-comparison.json) and [actual-tokenizer comparison](../evidence/remediation-06-8/tokenizer-chunking-comparison.json).

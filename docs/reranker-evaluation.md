@@ -22,3 +22,7 @@ The verified Linux CPU dependencies are available in the optional profile. The H
 ## Part 06.6 status
 
 The active Cloud task still has no effective Hugging Face allowlist. The controlled metadata request was denied by the proxy before official model metadata, so no reviewed local reranker snapshot exists. No forward pass, pair formatting, model score, native timeout, latency, or RAM measurement was performed. Existing lexical and unavailable-model tests remain mechanics evidence only and are not represented as pretrained results. H01 remains BLOCKED and reranking remains disabled by default. [Runtime record](../evidence/remediation-06-6/reranker-runtime-validation.json)
+
+## Part 06.8
+
+PART 06.8 uses the same hybrid candidate IDs and cutoff for matched BGE CPU evaluation. See [paired gain and cost measurements](../evidence/remediation-06-8/reranker-runtime-validation.json). The older 8 GiB free-memory and 3 GiB free-disk estimates were replaced with a cgroup-aware 5 GiB and 1 GiB preflight for loading an already acquired snapshot.

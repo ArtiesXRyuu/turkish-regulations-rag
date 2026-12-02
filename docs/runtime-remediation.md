@@ -29,3 +29,7 @@ The separate span-v2 profile resolves all three prior retrieval failures and thr
 The active Cloud policy reaches official Hugging Face metadata with verified TLS. Pinned metadata confirms the reviewed BERT, Qwen embedding and BGE reranker revisions, licenses, sizes and safetensors SHA-256 values. All hash-locked Linux runtime profiles install and pass `pip check`. Weight resolution redirects to `us.aws.cdn.hf.co`; that observed host is saved in a restricted-policy draft but is not active in the running environment, so no weights or actual forward passes have run.
 
 The separate span-v3 profile corrects the eleven known PART 06.6 control false abstentions without changing the frozen labels or accepting the known unsafe cases. The fresh once-run control nevertheless reaches only 9/26 exact answerable deliveries with 10/10 safe abstentions. See [PART 06.7 evidence](../evidence/remediation-06-7).
+
+## Part 06.8
+
+PART 06.8 reused CPython 3.12 and the existing CPU locks, repaired the recovered revision-mismatch regression, and recorded the [initial and final test runs](../evidence/remediation-06-8/regression-test-summary.json).

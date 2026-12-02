@@ -2188,7 +2188,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "relevant_document_and_article_coverage": {
+        "document_coverage_at4": 1.0,
+        "document_queries": 30,
+        "explicit_article_coverage_at4": 1.0,
+        "explicit_article_queries": 29
+      }
     },
     "bert": {
       "status": "PASS",
@@ -4439,7 +4445,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "relevant_document_and_article_coverage": {
+        "document_coverage_at4": 1.0,
+        "document_queries": 30,
+        "explicit_article_coverage_at4": 1.0,
+        "explicit_article_queries": 29
+      }
     },
     "qwen": {
       "status": "PASS",
@@ -6687,7 +6699,13 @@
             ]
           ]
         }
-      ]
+      ],
+      "relevant_document_and_article_coverage": {
+        "document_coverage_at4": 1.0,
+        "document_queries": 30,
+        "explicit_article_coverage_at4": 1.0,
+        "explicit_article_queries": 29
+      }
     }
   }
 }

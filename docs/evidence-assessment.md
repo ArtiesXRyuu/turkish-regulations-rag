@@ -22,3 +22,7 @@ On the frozen development set, span-v2 delivered 28/30 answerable spans and abst
 `span-v3` is a separate opt-in profile. It retains every span-v2 rule and adds productive `-daki/-deki` handling, one consonant-mutation repair used by ordinary Turkish morphology, scoped removal of question/passive/container wording, ISO-date recognition inside timestamps, and bounded `giriş/kapı` and `işlem/adım` concept groups. It does not use question IDs, labels, expected sources or similarity as entailment.
 
 The profile preserves the development result at 28/30 with 4/4 unsafe abstentions and the previous control at 11/11 plus 7/7. It remediates the PART 06.6 control from 8/19 to 19/19 while retaining 7/7 safe abstentions. A newly frozen 36-question control was then run once: ranking Recall@4 remained 1.0, but exact span delivery was only 9/26; all 10 unsafe cases abstained. The failed 80% target is retained without post-result tuning. The evidence layer therefore remains experimental and not production-ready.
+
+## Part 06.8
+
+See [structured source evidence](semantic-evidence-architecture.md) for the optional source-unit, requirement, verification and decision interfaces. Historical span profiles and control manifests are preserved.

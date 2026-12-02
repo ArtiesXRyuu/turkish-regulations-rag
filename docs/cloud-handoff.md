@@ -52,3 +52,7 @@ Work based on the migration snapshot ref `f9f0abaa06f3b5bde34cf4cdd7c79b14f5b5f6
 The reusable Linux environment passed all 69 tests and native FAISS checks. The active task network policy reports no allowed hosts, and both controlled attempts to access pinned official Hugging Face metadata failed at proxy CONNECT with HTTP 403. No model, cache, credential, or unsafe artifact was used. I03 and H01 therefore remain BLOCKED.
 
 The opt-in `configs/retrieval-part-06-6.yaml` profile uses native FAISS, actual BM25, hash test embeddings, controlled query variants, 0.3/0.7 RRF, and span-v2. It meets the development objective but not the new-control generalization aim. Do not promote it to a production legal evidence system. The next authorized task should first publish an effective Cloud allowlist, recheck one pinned metadata endpoint, record actual redirects, then execute sequential BERT/Qwen embedding and one reranker comparison. Do not begin PART 07 until I03 and H01 close and the control-set evidence gap is reviewed. [PART 06.6 acceptance](../evidence/remediation-06-6/acceptance-matrix.json)
+
+## Part 06.8
+
+PART 06.8 continued in private PR #4 on `part-06.7-model-validation` and integrated the owner-approved license changes from main. See the [acceptance matrix](../evidence/remediation-06-8/acceptance-matrix.json) and [model acquisition](model-acquisition.md).

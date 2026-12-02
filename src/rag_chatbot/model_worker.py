@@ -70,14 +70,16 @@ class ModelWorker:
                 self.connection.send(arguments)
                 return self._receive(getattr(self.spec, "timeout_seconds", 5), "Model scoring")
             except (OSError, TimeoutError, RuntimeError):
-                self._close()
+                self._close(abort=True)
                 raise
 
-    def _close(self):
+    def _close(self, *, abort=False):
         if self.dead:
             return
         self.dead = True
         self.connection.close()
+        if not abort:
+            self.process.join(.3)
         if self.process.is_alive():
             self.process.terminate()
         self.process.join(.5)

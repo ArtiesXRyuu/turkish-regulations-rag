@@ -27,3 +27,7 @@ Native FAISS IndexFlatIP with the same 128-dimensional hash test vectors and rea
 The actual-model legs remain explicitly BLOCKED; no test double substitutes for them. The model-free legs use native FAISS, the 128-dimensional hash provider, actual BM25, identical 500/50 chunks, filters, labels, and span-v2 gate. The selected separate profile uses controlled expansion, 0.3/0.7 weighted RRF, four candidates per leg, c=60, final eight, and query-derived document-type filtering. It reached Recall@4 1.000, MRR@4 0.919, nDCG@4 0.937, exact span recall 0.933, and 2/30 false abstentions. BM25 alone reached Recall@4 0.967 and span recall 0.900; hash dense alone reached 0.850 and 0.767. The selected profile kept the stronger safety/delivery result with lower cost than pool8. The historical global profile is unchanged; the new configuration remains opt-in.
 
 The once-run new control separates ranking from evidence delivery. Ranking Recall@4 was 1.000, but exact span delivery was only 8/19. All seven unsupported, conflicting, wrong-article, or ineligible cases abstained. This result prevents a production-readiness claim and shows that development gains do not close general evidence understanding. [Part 06.6 ablation](../evidence/remediation-06-6/retrieval-ablation.json)
+
+## Part 06.8
+
+See the [PART 06.8 ablation records](../evidence/remediation-06-8/retrieval-ablation.json) for matched ranking weights, candidate limits and evidence policy comparisons. The final control ran with its separately frozen policy.

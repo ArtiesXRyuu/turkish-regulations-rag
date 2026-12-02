@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "repository_visibility": "PRIVATE",
+  "license_files_match_main": true,
+  "prohibited_artifacts_in_changed_paths": 0,
+  "signed_urls_or_tokens_in_changed_files": 0,
+  "tls_verification": true,
+  "remote_model_code_enabled": false,
+  "untrusted_torch_pickle_loaded": false,
+  "actual_private_source_uploaded": false,
+  "model_download_authentication": "public pinned artifacts without a token",
+  "historical_token_revocation": "UNVERIFIED",
+  "external_inference_services_used": false,
+  "paid_runner_or_billing_change": false,
+  "source_data_scope": "Approved synthetic development and separately frozen synthetic final control",
+  "verification": "Path, file type and staged content scans; snapshot hashes, local-only model loads, source eligibility and offset checks."
+}

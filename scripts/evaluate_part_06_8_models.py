@@ -90,7 +90,7 @@ class RecordedReranker:
         return self.cache[key]
 
 
-def run(root, model_root, name, reranking, chunking, *, rerank_leg=4, evidence_ablation=False):
+def run(root, model_root, name, reranking, chunking, *, rerank_leg=4, evidence_ablation=False, native_only=False):
     config, sources, chunks, document_hash, labels, dataset_hash = fixture(root)
     descriptor_sha = None
     model_disk = 0
@@ -145,6 +145,30 @@ def run(root, model_root, name, reranking, chunking, *, rerank_leg=4, evidence_a
         return RetrievalEngine(index), (perf_counter() - t) * 1000, len(faiss.serialize_index(index.dense))
 
     engine, index_ms, index_bytes = create_index(chunks)
+    if native_only:
+        import numpy as np
+
+        # Encode outside the timer. All vectors search the real frozen corpus
+        # and the actual native index with the same dimension and model.
+        vectors = [np.ascontiguousarray([provider.embed_query(item["question"])], dtype=np.float32)
+                   for item, _ in labels]
+        native = engine.index.dense
+        for vector in vectors[:3]:
+            native.search(vector, 4)
+        times = []
+        for vector in vectors:
+            started = perf_counter()
+            distances, positions = native.search(vector, 4)
+            times.append((perf_counter() - started) * 1000)
+            if positions.shape != (1, 4) or not np.isfinite(distances).all():
+                raise ValueError("Invalid native FAISS result")
+        return {
+            "model": asdict(provider.spec), "faiss_version": engine.index.manifest["faiss_version"],
+            "dataset_sha256": dataset_hash, "chunk_sha256": digest_json(chunks),
+            "index_rows": native.ntotal, "index_type": type(native).__name__,
+            "index_serialized_bytes": index_bytes, "native_faiss_only_ms": summary(times),
+            "cpu_threads": 2, "warmup_queries": 3, "top_k": 4
+        }
     profiles = {"hybrid_span_v3": _profile(engine, labels, BASE, {})}
     for key, weights in (("dense_weighted", (.7, .3)), ("equal_weights", (.5, .5))):
         profiles[key] = _profile(engine, labels, replace(BASE, weights=weights), {})
@@ -253,6 +277,7 @@ if __name__ == "__main__":
     parser.add_argument("--chunking", action="store_true")
     parser.add_argument("--rerank-leg", type=int, choices=(4, 17), default=4)
     parser.add_argument("--evidence-ablation", action="store_true")
+    parser.add_argument("--native-only", action="store_true")
     args = parser.parse_args()
     if args.model == "hash" and (args.reranking or args.chunking):
         parser.error("Actual reranking and tokenizer experiments require a pretrained embedding")
@@ -260,5 +285,5 @@ if __name__ == "__main__":
         parser.error("Evidence ablation requires a reranker experiment")
     faiss.omp_set_num_threads(2)
     print(json.dumps(run(Path.cwd(), args.model_root.resolve(), args.model, args.reranking, args.chunking,
-                         rerank_leg=args.rerank_leg, evidence_ablation=args.evidence_ablation),
+                         rerank_leg=args.rerank_leg, evidence_ablation=args.evidence_ablation, native_only=args.native_only),
                      indent=2, allow_nan=False))

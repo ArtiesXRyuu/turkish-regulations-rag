@@ -61,7 +61,11 @@ def _available_memory():
             if maximum != "max":
                 current = int((cgroup / "memory.current").read_text())
                 stats = dict(line.split() for line in (cgroup / "memory.stat").read_text().splitlines())
-                available = min(available, int(maximum) - current + int(stats.get("inactive_file", 0)))
+                # Inference maps immutable snapshots. Count clean file pages
+                # as reclaimable even when the kernel has kept them active.
+                clean_cache = max(0, sum(int(stats.get(key, 0)) for key in ("active_file", "inactive_file"))
+                                  - sum(int(stats.get(key, 0)) for key in ("file_dirty", "file_writeback", "shmem")))
+                available = min(available, int(maximum) - current + clean_cache)
         except (OSError, ValueError, StopIteration):
             pass
         return available
@@ -90,8 +94,10 @@ class LocalBGEReranker:
         if (not enabled or descriptor["model"] != self.model_id or descriptor["revision"] != self.revision):
             raise ValueError("Explicit opt-in and approved reranker revision required")
         root = checked_root(root)
-        if shutil.disk_usage(root).free < 1024**3 or _available_memory() < 5 * 1024**3:
-            raise ValueError("Insufficient verified disk or available RAM for CPU reranking")
+        if shutil.disk_usage(root).free < 1024**3:
+            raise ValueError("Insufficient verified free disk for CPU reranking")
+        if _available_memory() < 5 * 1024**3:
+            raise ValueError("Insufficient verified available memory for CPU reranking")
         files = descriptor["files"]
         allowed = {"model.safetensors", "config.json", "tokenizer.json", "tokenizer_config.json",
                    "special_tokens_map.json", "sentencepiece.bpe.model"}

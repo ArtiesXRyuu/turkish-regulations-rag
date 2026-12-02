@@ -111,6 +111,43 @@ class SemanticEvidenceTests(unittest.TestCase):
         self.assertEqual(result.requirements, 2)
         self.assertEqual(result.spans, {})
 
+    def test_scope_exception_and_temporal_requirements_are_preserved(self):
+        rows = chunks(
+            source("archive", "(1) Arşiv başvurusu yalnızca onay alındıktan sonra beş iş günü içinde sonuçlandırılır."),
+            source("schedule", "(1) Arşiv sergisi 2027-04-12 tarihinde başlar."),
+            source("policy", "(1) Pazar günleri hariç arşiv kapısı saat 11:20'de açılır."),
+        )
+        verifier = FixedVerifier(SupportScores(1, 0, 0))
+        for question in ("Arşiv başvurusu kaç iş günü içinde sonuçlandırılır?",
+                         "Arşiv sergisi 2028-04-12 tarihinde başlar mı?",
+                         "Arşiv kapısı saat kaçta açılır?"):
+            with self.subTest(question=question):
+                result = assess_semantic(analyze(question), rows, rows, verifier=verifier)
+                self.assertFalse(result.spans)
+        self.assertEqual(verifier.calls, [])
+
+    def test_table_units_include_same_sheet_headers_and_cell_offsets(self):
+        record, _ = source("tables", "(1) Test.")
+        record |= {"document_type": "xlsx", "source_path": "tables.xlsx", "title": "Fictional tables"}
+        structure = Structure()
+        blocks = tuple(
+            structure.block(value, "cell", table=f"xlsx:{name}", row=row_id, column=column_id,
+                            worksheet=name, header=row_id == 1)
+            for name, sheet in (("Takvim", (("Öğe", "Tarih"), ("Optik prizma", "2027-04-12"))),
+                               ("Envanter", (("Parça", "Renk"), ("Cam prizma", "sarı"))))
+            for row_id, row in enumerate(sheet, 1) for column_id, value in enumerate(row, 1)
+        )
+        rows = chunks((record, blocks))
+        result = assess_semantic(analyze("Excel Takvim sayfasındaki Optik prizma satırının tarihi nedir?"),
+                                 rows, rows)
+        self.assertEqual(result.status, "SUPPORTED_EVIDENCE")
+        unit, = result.units
+        self.assertEqual(unit["worksheet"], "Takvim")
+        self.assertEqual({(cell["row"], cell["column"]) for cell in unit["source_cells"]},
+                         {(1, 1), (1, 2), (2, 1), (2, 2)})
+        self.assertTrue(any(span["text"] == "Optik prizma\n2027-04-12" for span in unit["spans"]))
+        self.assertFalse(any("sarı" in span["text"] for span in unit["spans"]))
+
     def test_hard_worker_deadline_terminates_stalled_process(self):
         with ModelWorker(StalledModel, load_timeout=5) as worker:
             self.assertEqual(worker.score("ready"), "ready")

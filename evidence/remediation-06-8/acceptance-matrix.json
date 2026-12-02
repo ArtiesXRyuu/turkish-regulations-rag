@@ -1,0 +1,149 @@
+{
+  "part": "06.8",
+  "part_07_readiness": "BLOCKED",
+  "historical_R67_08": "FAIL",
+  "criteria": {
+    "R68-01": {
+      "status": "PASS",
+      "observation": "Cloud Linux usable with two CPU equivalents, CPython 3.12.14, 8 GiB cgroup memory.",
+      "evidence": [
+        "environment.json"
+      ]
+    },
+    "R68-02": {
+      "status": "PASS",
+      "observation": "Official API and CPU model artifacts acquired over verified HTTPS.",
+      "evidence": [
+        "network-policy.json",
+        "artifact-access-results.json"
+      ]
+    },
+    "R68-03": {
+      "status": "PASS",
+      "observation": "Linux dependency locks reused. Editable project 0.5.4.dev0 installed offline. Pip check passed.",
+      "evidence": [
+        "dependency-verification.json"
+      ]
+    },
+    "R68-04": {
+      "status": "PASS",
+      "observation": "Native FAISS IndexFlatIP and four integration tests passed.",
+      "evidence": [
+        "native-faiss-validation.json"
+      ]
+    },
+    "R68-05": {
+      "status": "PASS",
+      "observation": "Real BERT query and document CPU embeddings, 768 finite normalized dimensions.",
+      "evidence": [
+        "bert-runtime-validation.json"
+      ]
+    },
+    "R68-06": {
+      "status": "PASS",
+      "observation": "Real Qwen query and document CPU embeddings, FP32, 1024 finite normalized dimensions.",
+      "evidence": [
+        "qwen-runtime-validation.json"
+      ]
+    },
+    "R68-07": {
+      "status": "PASS",
+      "observation": "I03 matched real BERT and real Qwen on the same seven documents, 17 chunks, and 34 questions.",
+      "evidence": [
+        "embedding-comparison.json"
+      ]
+    },
+    "R68-08": {
+      "status": "PASS",
+      "observation": "BGE scores genuine query-passage pairs; isolated worker smoke and 161 benchmark pairs completed.",
+      "evidence": [
+        "reranker-runtime-validation.json"
+      ]
+    },
+    "R68-09": {
+      "status": "PASS",
+      "observation": "H01 completed the four matched profiles. BGE failed the default latency threshold.",
+      "evidence": [
+        "reranker-runtime-validation.json",
+        "reranker-wide-pool.json"
+      ]
+    },
+    "R68-10": {
+      "status": "PASS",
+      "observation": "Opt-in structured evidence and source contract implemented and measured.",
+      "evidence": [
+        "evidence-architecture-analysis.json"
+      ]
+    },
+    "R68-11": {
+      "status": "FAIL",
+      "observation": "Real local NLI evaluated. The candidate misses neutral classification and a working-day versus calendar-day mismatch. Strict route sharply reduces coverage.",
+      "evidence": [
+        "nli-runtime-validation.json",
+        "semantic-evidence-comparison.json"
+      ]
+    },
+    "R68-12": {
+      "status": "FAIL",
+      "observation": "Span-v3 preserves prior results. The new experimental structural profile scored 25/30, 9/11, and 17/19, below historical targets.",
+      "evidence": [
+        "semantic-evidence-comparison.json"
+      ]
+    },
+    "R68-13": {
+      "status": "FAIL",
+      "observation": "The best recorded BERT baseline remains 9/26. New structural and strict NLI scored 8/26 and 7/26, with 10/10 safe abstentions.",
+      "evidence": [
+        "historical-error-analysis.json",
+        "semantic-evidence-comparison.json"
+      ]
+    },
+    "R68-14": {
+      "status": "FAIL",
+      "observation": "The once-run final control delivered 31/40 (77.5%) versus 32/40 required. Precision and observed safety passed.",
+      "evidence": [
+        "frozen-control-results.json"
+      ]
+    },
+    "R68-15": {
+      "status": "PASS",
+      "observation": "20/20 final negatives safely abstained, with zero fabricated IDs and zero eligibility bypasses in the specified tests.",
+      "evidence": [
+        "evidence-safety-results.json"
+      ]
+    },
+    "R68-16": {
+      "status": "PASS",
+      "observation": "Historical files and exact manifest hashes are unchanged. Disputed role labels audited separately.",
+      "evidence": [
+        "ground-truth-audit.json"
+      ]
+    },
+    "R68-17": {
+      "status": "PASS",
+      "observation": "62 unit, 21 integration (including four native FAISS), and four real local model tests passed.",
+      "evidence": [
+        "regression-test-summary.json"
+      ]
+    },
+    "R68-18": {
+      "status": "PASS",
+      "observation": "Measured CPU latency, peak RSS, index/artifact size and reproducible commands recorded.",
+      "evidence": [
+        "latency-resource-results.json"
+      ]
+    },
+    "R68-19": {
+      "status": "PASS",
+      "observation": "Private branch, preserved license files and verified local safetensors. Historical token revocation unverified.",
+      "evidence": [
+        "security-verification.json"
+      ]
+    },
+    "R68-20": {
+      "status": "PASS",
+      "observation": "Existing private development branch and draft PR #4 used. Final remote ref and change set are checked after pushing.",
+      "evidence": []
+    }
+  }
+}

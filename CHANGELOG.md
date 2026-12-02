@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.4.dev0
+
+- Verify reviewed safetensors downloads, support bounded official CDN byte ranges, and reuse complete snapshots.
+- Benchmark actual CPU embeddings with native FAISS, BM25 and a matched reranking candidate pool.
+- Add an opt-in structured evidence decision with scoped source units, local NLI, and hard CLI model-worker deadlines.
+- Freeze a separate 60-question synthetic control and preserve historical results and license files.
+
 ## 0.5.3.dev0 — Part 06.7
 
 - Add the opt-in span-v3 evidence profile with general Turkish suffix handling, scoped question-language removal, structured table-container handling and two bounded administrative concept equivalences.
