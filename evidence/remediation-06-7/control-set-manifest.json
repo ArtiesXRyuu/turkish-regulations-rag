@@ -1,0 +1,11 @@
+{
+  "status": "FROZEN_BEFORE_FINAL_EXECUTION",
+  "dataset": "data/evaluation/control.part-06.7.json",
+  "dataset_sha256": "d7aff3c5c41156591ae5b3fe282e5da884682e118b8c902a460bfa9d0779626e",
+  "questions": 36,
+  "answerable": 26,
+  "unsupported_conflicting_or_ineligible": 10,
+  "source_registry": "existing approved seven-document synthetic corpus",
+  "independent_human_validation": false,
+  "use_for_tuning_after_execution": false
+}

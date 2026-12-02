@@ -1,0 +1,10 @@
+{
+  "frozen_ground_truth_modified": false,
+  "audit_items": [
+    {"id":"tr-04","original_status":"ANSWERABLE","audit":"POTENTIALLY_INCORRECT_ROLE_LABEL","reason":"The source states a health excuse and silver envelope but never states that the subject is an applicant/candidate.","runtime_decision":"SAFE_ABSTENTION"},
+    {"id":"tr-12","original_status":"ANSWERABLE","audit":"POTENTIALLY_INCORRECT_ROLE_LABEL","reason":"The source requires protective blue glasses but never states that the subject is a trainee.","runtime_decision":"SAFE_ABSTENTION"}
+  ],
+  "original_development_result": {"correct_source_spans":28,"answerable":30,"source_span_recall":0.9333333333333333,"unsupported_abstention":"4/4"},
+  "audit_adjusted_observation": {"explicitly_supported_answerable":28,"correct_source_spans":28,"source_span_recall":1.0,"safe_abstention_if_role_items_reclassified":"6/6"},
+  "independent_human_validation": false
+}

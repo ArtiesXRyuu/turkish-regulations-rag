@@ -60,7 +60,7 @@ class RetrievalProfile:
             raise ValueError("Unknown retrieval or query profile")
         if type(self.expansion) is not bool or self.rerank_mode not in {"DISABLED", "TEST_DOUBLE", "PRETRAINED_MODEL"}:
             raise ValueError("Invalid expansion or reranker policy")
-        if self.evidence_policy not in {"legacy", "span-v1", "span-v2"}:
+        if self.evidence_policy not in {"legacy", "span-v1", "span-v2", "span-v3"}:
             raise ValueError("Invalid evidence policy")
         if type(self.infer_document_type) is not bool:
             raise ValueError("Invalid query-derived filter policy")
@@ -213,7 +213,7 @@ class RetrievalEngine:
         # Retrieval expansion never changes the original question's support requirements.
         selected_rows = [index.by_id[key] for key in selected]
         assessment = None
-        if profile.evidence_policy in {"span-v1", "span-v2"}:
+        if profile.evidence_policy in {"span-v1", "span-v2", "span-v3"}:
             assessment = assess(query, selected_rows, (index.by_id[key] for key in ordered_ids),
                                 article_filter=filters.get("article"), policy=profile.evidence_policy)
             witnesses = [row for row in selected_rows if row["chunk_id"] in assessment.spans]

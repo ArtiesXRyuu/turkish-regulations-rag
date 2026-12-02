@@ -10,6 +10,7 @@
 | 06 | 04.3 | Hybrid Retrieval & Reranking | Synthetic ablation verified; pretrained reranking blocked |
 | 06.5 | 04.3 remediation | Runtime Remediation & Retrieval Quality Stabilization | Complete; Linux/native FAISS and span-v1 verified, I03/H01 blocked |
 | 06.6 | 04.3 refinement | Pretrained Validation & Retrieval Quality Refinement | Partial; span-v2 and quality target complete, model work blocked by Cloud proxy |
+| 06.7 | 04.3 validation | Actual Model Validation & Evidence Generalization | Partial; span-v3 remediates known control, fresh control fails target, artifact CDN draft pending |
 | 07 | 04.4 | LLM Integration & Grounded Generation | Planned |
 | 08 | 04.5 | Gradio UI & Operational Security | Planned |
 | 09 | 05.1 | Automated Testing & Security | Planned |
@@ -19,4 +20,4 @@
 
 Start from the original FAISS, BM25 and Gradio design. Evaluate model, embedding, reranking and metadata choices using benchmarks, hardware, upstream documentation and licenses. Use synthetic fixtures for offline recovery. No release clearance has been granted.
 
-Part 06.5 verified Linux installations and native FAISS, reduced false abstention to 8/30 under matched conditions, and passed the synthetic control and Linux regression checks. Part 06.6 preserved that baseline, added an opt-in span-v2 profile, reached 2/30 false abstentions and 0.933 exact span recall on the development set, and passed 69 regression tests. The new frozen control exposed a generalization gap: 8/19 answerable questions delivered exact spans while all 7 unsafe scenarios abstained. Active Cloud proxy policy still blocks official model artifacts, so I03 and H01 remain blocked and PART 07 is not ready. See [runtime remediation](docs/runtime-remediation.md).
+Part 06.5 verified Linux installations and native FAISS. Part 06.6 added span-v2 and reached 2/30 false abstentions with 0.933 exact span recall, but its control exposed a generalization gap. Part 06.7 span-v3 preserved the development and safety results and corrected the known control to 19/19, yet a new frozen control delivered only 9/26 answerable spans while safely abstaining on 10/10 unsafe scenarios. Official metadata and weight hashes are verified, but the observed artifact CDN is not active in the running policy. I03 and H01 remain open and PART 07 is not ready. See [runtime remediation](docs/runtime-remediation.md).

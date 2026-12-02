@@ -74,7 +74,7 @@ def _profile(engine, labels, profile, filters, reranker=None):
             after.append(scores(ranked, targets, 10)["recall"])
             entry["delivered_chunk_recall"] = scores(presented, targets, profile.final_k)["recall"]
             final.append(entry["delivered_chunk_recall"])
-            if profile.evidence_policy in {"span-v1", "span-v2"}:
+            if profile.evidence_policy in {"span-v1", "span-v2", "span-v3"}:
                 spans = [(row["source_path"], *span["source_span"]) for row in record["evidence"]
                          for span in row["support_spans"]]
                 entry["delivered_support_spans"] = spans

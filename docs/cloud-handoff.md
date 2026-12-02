@@ -2,7 +2,7 @@
 
 ## Identity and boundary
 
-Current development version `0.5.2.dev0`. Repository: `ArtiesXRyuu/turkish-regulations-rag`. PART 06.6 branch: `part-06.6-pretrained-validation`, based on merged PART 06.5 commit `79ab6e7a92739d9119f4d6ddea0710811b90180b`. Objective: grounded Turkish question answering for Kırıkkale University regulations and administrative documents. The university-era Colab notebook is historical evidence. The independent modernized package is a CPU-first, synthetic-verified Python RAG research baseline. No real document is approved for default indexing.
+Current development version `0.5.3.dev0`. Repository: `ArtiesXRyuu/turkish-regulations-rag`. PART 06.7 branch: `part-06.7-model-validation`, based on merged PART 06.6 main commit `9885b898df5f84ce7cee8abfcc9c3918c56ab9f1`. Objective: grounded Turkish question answering for Kırıkkale University regulations and administrative documents. The university-era Colab notebook is historical evidence. The independent modernized package is a CPU-first, synthetic-verified Python RAG research baseline. No real document is approved for default indexing.
 
 Start with [AGENTS](../AGENTS.md), [roadmap](../ROADMAP.md), [README](../README.md), [Cloud setup](cloud-environment-setup.md), the [sanitized audit](handoff/stage-02-summary.md) and the [technical plan](handoff/technical-plan.md). PART 06.5 is merged. PART 06.6 is locally complete to the extent allowed by Cloud policy. PART 07 has not started and remains blocked.
 
@@ -36,6 +36,12 @@ The supported baseline uses 500/50 article chunks, a 128-dimensional determinist
 7. Keep real corpus rights, current effective status, institution/source provenance and privacy unresolved until reviewed. Historical Hugging Face token revocation is unverified. Never reuse that credential.
 
 Continue CPU-first. No training, fine-tuning, LoRA, QLoRA, mandatory GPU, untrusted pickle/native index loading or model-supplied executable code. Use pinned safe model artifacts and explicit authorization for external access. Complete each authorized Part as one comprehensive assignment. Technical artifacts are English and user-facing reports Turkish.
+
+## Part 06.7 Cloud handoff
+
+The official model metadata endpoint is reachable. The reviewed BERT, Qwen embedding and BGE reranker revisions and safetensors hashes were reverified, and the locked CPU runtime is installed. Actual artifact downloads redirect to `us.aws.cdn.hf.co`; a draft adds only that observed domain alongside `huggingface.co`, but the running environment still exposes only the apex domain. No weights or pretrained inference ran, so I03 and H01 remain open.
+
+Span-v3 fixes the known PART 06.6 control to 19/19 with 7/7 safe abstentions and preserves development 28/30 plus 4/4. The fresh frozen control delivers 9/26 exact spans and safely abstains on 10/10 unsafe scenarios. This fails the 80% generalization target. PART 07 remains blocked by both actual-model evidence and fresh-control quality.
 
 ## Part 06.5 Linux handoff
 
