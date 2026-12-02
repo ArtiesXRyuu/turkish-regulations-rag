@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "verified_historical_hashes": {
+    "questions.v1": "517f48fd3032924b1184facee09c69860070149542eda2d7b63c96f670445fca",
+    "control.part-06.5": "38addb7e0f115667bc07d245f7bd6f31d67b8df305ee4a7b01b3b259c85b6023",
+    "control.part-06.6": "0e3d6b23f25a1caaeec8487d741f309fcf135bf2857c7f53357a9ced8586bab5",
+    "control.part-06.7": "d7aff3c5c41156591ae5b3fe282e5da884682e118b8c902a460bfa9d0779626e"
+  },
+  "original_frozen_labels_modified": false,
+  "human_validated": false,
+  "prior_audit": [
+    {
+      "id": "tr-04",
+      "original_status": "ANSWERABLE",
+      "audit": "POTENTIALLY_INCORRECT_ROLE_LABEL",
+      "reason": "The source states a health excuse and silver envelope but never states that the subject is an applicant/candidate.",
+      "runtime_decision": "SAFE_ABSTENTION"
+    },
+    {
+      "id": "tr-12",
+      "original_status": "ANSWERABLE",
+      "audit": "POTENTIALLY_INCORRECT_ROLE_LABEL",
+      "reason": "The source requires protective blue glasses but never states that the subject is a trainee.",
+      "runtime_decision": "SAFE_ABSTENTION"
+    }
+  ],
+  "current_original_denominator": {
+    "correct": 25,
+    "answerable": 30
+  },
+  "separate_audit_adjusted_diagnostic": {
+    "correct": 25,
+    "answerable_excluding_disputed_roles": 28,
+    "safe_abstentions_including_disputed_roles": 6
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+  "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+  "license": "MIT",
+  "files": {
+    "config.json": {
+      "bytes": 1066,
+      "sha256": "4e4430c95100d613df80fa01276f231931e1b535557cf62fbb3cc50323e50cca",
+      "official_git_blob": "25b875998a15441ca06ee6d96b4cae362514549d"
+    },
+    "model.safetensors": {
+      "bytes": 557652046,
+      "sha256": "65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e",
+      "official_lfs_sha256": "65af59b1ff4450b09ecbf13ca35c840dbf038b26ff8e10e5ea89ca724828ed1e"
+    },
+    "tokenizer.json": {
+      "bytes": 16331396,
+      "sha256": "3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810",
+      "official_lfs_sha256": "3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810"
+    },
+    "tokenizer_config.json": {
+      "bytes": 1256,
+      "sha256": "df9fd3a4482cc4a866788244824573fab8e74dadd1609d4f0e5997f9e96921dc",
+      "official_git_blob": "173d68ceeb1e02125bda27f0867401b1deaad258"
+    },
+    "spm.model": {
+      "bytes": 4305025,
+      "sha256": "13c8d666d62a7bc4ac8f040aab68e942c861f93303156cc28f5c7e885d86d6e3",
+      "official_lfs_sha256": "13c8d666d62a7bc4ac8f040aab68e942c861f93303156cc28f5c7e885d86d6e3"
+    },
+    "special_tokens_map.json": {
+      "bytes": 286,
+      "sha256": "9463f61e1b109a8eb4688b829260d7c6b1e6dff04c98ff7269bb89e2b92369b9",
+      "official_git_blob": "2c9cb07c8fdeeb5ac3ceafb170592e990b204dcd"
+    },
+    "added_tokens.json": {
+      "bytes": 23,
+      "sha256": "fb697283833d25e2c711f1bc37730ecd8b20f4bd5f015db1d84aefe0adc9155a",
+      "official_git_blob": "d8d263667449f525ae294e10a31b032d4b7eaf1b"
+    }
+  },
+  "snapshot_bytes": 578291098,
+  "descriptor_sha256": "23356dad755b8b5245d0339b1ae60bdad745c032a24c434cbb661e635977fcfc",
+  "upstream_identity_verified": true,
+  "architecture": "DebertaV2ForSequenceClassification",
+  "training": [
+    "MNLI",
+    "XNLI"
+  ],
+  "upstream_label_order": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "runtime_candidate": "local FP32 CPU inference with a fast tokenizer and complete proposition pairs",
+  "sentencepiece_python_dependency_required": false
+}

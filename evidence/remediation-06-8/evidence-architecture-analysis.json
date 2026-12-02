@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "ranking_source_support_distinct": true,
+  "runtime_modules": [
+    "index_lifecycle",
+    "retrieval_engine",
+    "evidence_assessment",
+    "semantic_evidence",
+    "source_support",
+    "model_worker"
+  ],
+  "layers": [
+    "Synthetic eligibility and query filters",
+    "Candidate relevance and ranking",
+    "Source-unit construction",
+    "Question requirements",
+    "Structural and optional NLI verification",
+    "Conflict checks",
+    "Sufficiency",
+    "Structured decision and exact-source context"
+  ],
+  "known_scope": [
+    "Question decomposition recognizes bounded forms; generic authority and exception construction remain limited.",
+    "The structural profile retains deterministic span-based matching as one support signal.",
+    "Semantic candidates never use rank similarity as sufficient proof.",
+    "Conflict discovery is bounded to the eligible retrieval pool; there is no global cross-version proof.",
+    "Projected table cells preserve explicit columns, but arbitrary table semantics and missing repeated headers remain unresolved."
+  ],
+  "reason_histories": {
+    "fresh": {
+      "SUPPORTED": 31,
+      "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE": 25,
+      "NO_ELIGIBLE_SOURCE": 3,
+      "CONTRADICTORY_OR_DISAGREEING_SOURCES": 1
+    }
+  },
+  "next_architecture": "A future authorized stage should separately generate grounded candidate propositions and verify each claim against scoped exact source spans before serving an answer."
+}

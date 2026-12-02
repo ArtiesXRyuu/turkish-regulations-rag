@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+  "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+  "descriptor_sha256": "23356dad755b8b5245d0339b1ae60bdad745c032a24c434cbb661e635977fcfc",
+  "runtime": "torch-2.15.0+cpu/transformers-5.25.0/fp32",
+  "label_order": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "load_ms_including_verification": 4700.312011000051,
+  "peak_rss_mib": 2242.48828125,
+  "load_baseline_peak_rss_mib": 721.76171875,
+  "pairs": [
+    {
+      "expected": "entailment",
+      "predicted": "entailment",
+      "scores": {
+        "entailment": 0.9984760880470276,
+        "neutral": 0.0013878134777769446,
+        "contradiction": 0.0001360038440907374
+      },
+      "pair_ms": 215.58762099994055
+    },
+    {
+      "expected": "contradiction",
+      "predicted": "contradiction",
+      "scores": {
+        "entailment": 0.00038782914634793997,
+        "neutral": 0.0002191075764130801,
+        "contradiction": 0.999393105506897
+      },
+      "pair_ms": 235.87694699995154
+    },
+    {
+      "expected": "neutral",
+      "predicted": "contradiction",
+      "scores": {
+        "entailment": 0.00011798546620411798,
+        "neutral": 0.0010282248258590698,
+        "contradiction": 0.9988538026809692
+      },
+      "pair_ms": 199.438574999931
+    },
+    {
+      "expected": "diagnostic-role",
+      "predicted": "contradiction",
+      "scores": {
+        "entailment": 0.0003964501083828509,
+        "neutral": 0.0009003615705296397,
+        "contradiction": 0.998703122138977
+      },
+      "pair_ms": 263.23989000002257
+    },
+    {
+      "expected": "diagnostic-unit",
+      "predicted": "entailment",
+      "scores": {
+        "entailment": 0.9866451621055603,
+        "neutral": 0.011933437548577785,
+        "contradiction": 0.0014213902177289128
+      },
+      "pair_ms": 262.35981900003935
+    },
+    {
+      "expected": "diagnostic-count",
+      "predicted": "contradiction",
+      "scores": {
+        "entailment": 0.0008668095106258988,
+        "neutral": 0.0006890232907608151,
+        "contradiction": 0.998444139957428
+      },
+      "pair_ms": 187.80107999987194
+    }
+  ],
+  "execution_status": "PASS",
+  "support_quality": "FAIL",
+  "limitations": [
+    "Neutral Turkish smoke pair predicted contradiction.",
+    "Working-day versus calendar-day difference received high entailment.",
+    "Required-source safety guards operate independently of NLI scores."
+  ]
+}

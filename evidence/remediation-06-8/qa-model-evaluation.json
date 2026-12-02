@@ -1,0 +1,16 @@
+{
+  "status": "NOT RUN",
+  "selected": null,
+  "reason": "The strict NLI and frozen control expose proposition and applicability limits. Additional QA confidence would require independent validation before serving as evidence. The CPU run prioritized the required models and bounded experiments.",
+  "alternative_used": "Bounded extraction of typed source values and contiguous source noun phrases.",
+  "reviewed_candidates": [
+    {
+      "model": "anilguven/mdeberta_tr_qa_turkish_squad",
+      "note": "Turkish extractive QA candidate; no validated no-answer calibration"
+    },
+    {
+      "model": "deepset/xlm-roberta-large-squad2",
+      "note": "SQuAD 2.0 extractive model; Turkish legal transfer unverified"
+    }
+  ]
+}
