@@ -6,6 +6,7 @@ import json
 import math
 import resource
 from dataclasses import asdict, replace
+from gc import collect
 from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
@@ -74,7 +75,22 @@ def active_rss_mib():
         return next(int(row.split()[1]) / 1024 for row in proc if row.startswith("VmRSS:"))
 
 
-def run(root, model_root, name, reranking, chunking):
+class RecordedReranker:
+    def __init__(self, model):
+        self.spec = model.spec
+        self.model = model
+        self.cache = {}
+
+    def score(self, query, candidates):
+        key = query, candidates
+        if key not in self.cache:
+            if self.model is None:
+                raise ValueError("Missing model scores for a changed candidate pool")
+            self.cache[key] = self.model.score(query, candidates)
+        return self.cache[key]
+
+
+def run(root, model_root, name, reranking, chunking, *, rerank_leg=4, evidence_ablation=False):
     config, sources, chunks, document_hash, labels, dataset_hash = fixture(root)
     descriptor_sha = None
     model_disk = 0
@@ -151,14 +167,21 @@ def run(root, model_root, name, reranking, chunking):
                 "result": _profile(variant, labels, BASE, {}),
             }
     if reranking:
-        wide = replace(BASE, dense_k=17, sparse_k=17, rerank_k=17)
+        wide = replace(BASE, dense_k=rerank_leg, sparse_k=rerank_leg, rerank_k=min(2 * rerank_leg, 17))
+        if name != "hash":
+            # Every dense query in this ablation is already encoded in the matched baseline.
+            del base_provider
+            provider.provider = None
+            collect()
         for mode in ("dense", "bm25", "hybrid"):
             profiles[f"h01_{mode}"] = _profile(engine, labels, replace(wide, mode=mode), {})
         before_rerank = active_rss_mib()
         snapshot, descriptor, rerank_sha = model_descriptor(model_root, "bge-reranker")
         model = LocalBGEReranker(snapshot, descriptor, enabled=True)
         control = profiles["h01_hybrid"]
-        real = _profile(engine, labels, replace(wide, rerank_mode="PRETRAINED_MODEL"), {}, model)
+        active = replace(wide, rerank_mode="PRETRAINED_MODEL")
+        cached = RecordedReranker(model)
+        real = _profile(engine, labels, active, {}, cached)
         pairs = [(entry["id"], entry["counts"]["reranked"]) for name in ("ranked", "abstention")
                  for entry in real["queries"][name]]
         comparable = all(set(a["candidate_ids"]) == set(b["candidate_ids"])
@@ -175,6 +198,7 @@ def run(root, model_root, name, reranking, chunking):
         actual = comparable and bool(sum(count for _, count in pairs)) and successful == {"APPLIED"}
         profiles["h01_hybrid_reranked"] = real
         extra["reranker"] = {
+            "leg_limit": rerank_leg, "rerank_limit": active.rerank_k,
             "status": "PASS" if actual else "FAIL", "model": asdict(model.spec), "descriptor_sha256": rerank_sha,
             "runtime": model.runtime, "model_load_ms": model.loading_ms, "model_disk_bytes": model.weight_bytes,
             "scored_pairs": sum(count for _, count in pairs), "pairs_per_query": dict(pairs),
@@ -184,6 +208,29 @@ def run(root, model_root, name, reranking, chunking):
             and gain["ndcg"] >= limits["minimum_ndcg4_gain"] and -gain["recall"] <= limits["maximum_recall4_loss"]
             and added <= limits["maximum_added_median_ms"] and ram <= limits["maximum_peak_incremental_ram_mib"],
         }
+        if evidence_ablation:
+            from evaluate_part_06_8_evidence import evaluate, nli_smoke
+            from rag_chatbot.semantic_evidence import SEMANTIC, SemanticPolicy
+
+            if not actual:
+                extra["model_evidence_ablation"] = {"status": "BLOCKED", "reason": "Incomplete reranker scoring"}
+            else:
+                cached.model = None
+                del model
+                collect()
+                verifier, runtime = nli_smoke(model_root, configure_threads=False)
+                verifier.score = lru_cache(maxsize=4096)(verifier.score)
+                semantic = replace(wide, evidence_policy=SEMANTIC)
+                strict = replace(semantic, semantic_policy=SemanticPolicy(require_nli=True))
+                rows = [(item, targets, targets) for item, targets in labels]
+                extra["model_evidence_ablation"] = {
+                    "status": "PASS", "nli_runtime": runtime, "cached_reranker_query_pools": len(cached.cache),
+                    "settings": asdict(strict),
+                    "D_structural": evaluate(engine, rows, semantic),
+                    "E_nli": evaluate(engine, rows, strict, verifier=verifier),
+                    "F_nli_and_reranker": evaluate(engine, rows, replace(strict, rerank_mode="PRETRAINED_MODEL"),
+                                                   verifier=verifier, reranker=cached),
+                }
     return {
         "status": "PASS", "embedding": asdict(provider.spec), "descriptor_sha256": descriptor_sha,
         "execution": {"device": "cpu", "threads": 2, "backend": "FAISS", "query_cache": "in-process LRU after first encoding"},
@@ -204,9 +251,14 @@ if __name__ == "__main__":
     parser.add_argument("--model-root", type=Path, default=Path(".rag-models"))
     parser.add_argument("--reranking", action="store_true")
     parser.add_argument("--chunking", action="store_true")
+    parser.add_argument("--rerank-leg", type=int, choices=(4, 17), default=4)
+    parser.add_argument("--evidence-ablation", action="store_true")
     args = parser.parse_args()
     if args.model == "hash" and (args.reranking or args.chunking):
         parser.error("Actual reranking and tokenizer experiments require a pretrained embedding")
+    if args.evidence_ablation and not args.reranking:
+        parser.error("Evidence ablation requires a reranker experiment")
     faiss.omp_set_num_threads(2)
-    print(json.dumps(run(Path.cwd(), args.model_root.resolve(), args.model, args.reranking, args.chunking),
+    print(json.dumps(run(Path.cwd(), args.model_root.resolve(), args.model, args.reranking, args.chunking,
+                         rerank_leg=args.rerank_leg, evidence_ablation=args.evidence_ablation),
                      indent=2, allow_nan=False))

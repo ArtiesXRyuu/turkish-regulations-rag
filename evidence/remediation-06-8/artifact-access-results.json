@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "model_transfers": [
+    {
+      "name": "bert",
+      "status": "PASS",
+      "model": "dbmdz/bert-base-turkish-cased",
+      "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+      "license": "MIT",
+      "descriptor": "part-06.7-bert.json",
+      "descriptor_sha256": "151059234879b2dfc12a9ccd0141572dc261a07cceacd283d663246ef4963faf",
+      "snapshot_bytes": 445247704,
+      "transfer_bytes": 445247704,
+      "reused": false,
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ]
+    },
+    {
+      "name": "qwen",
+      "status": "PASS",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license": "Apache-2.0",
+      "descriptor": "part-06.7-qwen.json",
+      "descriptor_sha256": "1169e450b6c9576be3b63d7e44fed72531d3cdbb966c496257a3947e7e418af2",
+      "snapshot_bytes": 1207469240,
+      "transfer_bytes": 1207469240,
+      "reused": false,
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ]
+    },
+    {
+      "name": "bge-reranker",
+      "status": "PASS",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "license": "Apache-2.0",
+      "descriptor": "part-06.7-bge-reranker.json",
+      "descriptor_sha256": "0faac0645666492d4847b8dfb935f33c1dedaff89529b6be4dbcb4feea0efc25",
+      "snapshot_bytes": 2293242108,
+      "transfer_bytes": 2293242108,
+      "reused": false,
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ]
+    },
+    {
+      "name": "nli",
+      "status": "PASS",
+      "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+      "license": "MIT",
+      "descriptor": "part-06.7-nli.json",
+      "descriptor_sha256": "23356dad755b8b5245d0339b1ae60bdad745c032a24c434cbb661e635977fcfc",
+      "snapshot_bytes": 578291098,
+      "transfer_bytes": 578291098,
+      "reused": false,
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ]
+    }
+  ],
+  "verified_snapshot_bytes": 4524250150,
+  "stopped_serial_qwen_staged_bytes": 9642982,
+  "probe_file_bytes": 2099783,
+  "tracked_transferred_bytes": 4535992915,
+  "maximum_authorized_bytes": 6442450944,
+  "additional_http_metadata_bytes_excluded": true,
+  "github_actions_fallback": "NOT RUN - official model artifacts acquired in Cloud"
+}
