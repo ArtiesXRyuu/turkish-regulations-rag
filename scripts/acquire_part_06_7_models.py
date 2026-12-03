@@ -90,7 +90,7 @@ HOSTS = frozenset({
     "us.gcp.cdn.hf.co", "cdn-lfs-us-1.hf.co", "cdn-lfs-eu-1.hf.co",
 })
 SAFE_FILES = frozenset({
-    "config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json",
+    "config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "generation_config.json",
     "vocab.txt", "merges.txt", "vocab.json", "sentencepiece.bpe.model", "spm.model",
     "special_tokens_map.json", "added_tokens.json",
 })
@@ -113,9 +113,10 @@ class OfficialRedirects(urllib.request.HTTPRedirectHandler):
 
 
 class Transfer:
-    def __init__(self, seconds):
+    def __init__(self, seconds, budget=6 * GIB):
         self.deadline = monotonic() + seconds
         self.bytes = 0
+        self.budget = budget
         self.hosts = set()
         self.lock = Lock()
 
@@ -124,7 +125,7 @@ class Transfer:
             self.bytes += size
             if hostname:
                 self.hosts.add(hostname)
-            if self.bytes > 6 * GIB:
+            if self.bytes > self.budget:
                 raise ValueError("Cumulative transfer budget exceeded")
 
     def remaining(self):
@@ -154,7 +155,7 @@ def _download(url, target, expected_size, expected_sha256, transfer):
                 raise ValueError("Artifact response size differs from reviewed metadata")
             while True:
                 transfer.remaining()
-                block = response.read1(min(1024 * 1024, expected_size - size + 1, 6 * GIB - transfer.bytes + 1))
+                block = response.read1(min(1024 * 1024, expected_size - size + 1, transfer.budget - transfer.bytes + 1))
                 if not block:
                     break
                 transfer.received(len(block))
@@ -231,21 +232,22 @@ def _verify_snapshot(snapshot, inventory):
                 raise ValueError("Local artifact SHA-256 differs from reviewed metadata")
 
 
-def _plan(root, names):
+def _plan(root, names, models=None, prefix="part-06.7", model_limit=3 * GIB):
+    models = MODELS if models is None else models
     plan = []
     for name in names:
-        model = MODELS[name]
+        model = models[name]
         inventory = model["files"]
         size = sum(size for size, _ in inventory.values())
         if (not re.fullmatch(r"[a-f0-9]{40}", model["revision"])
                 or not {"config.json", "model.safetensors"} <= inventory.keys() <= SAFE_FILES
-                or size > 3 * GIB or any(length <= 0 or not re.fullmatch(r"[a-f0-9]{64}", digest)
+                or size > model_limit or any(length <= 0 or not re.fullmatch(r"[a-f0-9]{64}", digest)
                                           for length, digest in inventory.values())):
             raise ValueError("Unapproved model artifact inventory")
         raw = _descriptor(model)
         digest = hashlib.sha256(raw).hexdigest()
         snapshot = root / f"{digest}-snapshot"
-        descriptor = root / f"part-06.7-{name}.json"
+        descriptor = root / f"{prefix}-{name}.json"
         if descriptor.exists() or descriptor.is_symlink():
             if (descriptor.is_symlink() or not descriptor.is_file()
                     or descriptor.stat().st_size != len(raw) or descriptor.read_bytes() != raw):
@@ -257,17 +259,18 @@ def _plan(root, names):
     return plan
 
 
-def acquire(root: Path, names, *, seconds=720, workers=1, emit=None):
+def acquire(root: Path, names, *, seconds=720, workers=1, emit=None, models=None,
+            prefix="part-06.7", model_limit=3 * GIB, transfer_limit=6 * GIB, headroom=GIB):
     root = root.absolute()
     if root.resolve() != root:
         raise ValueError("Expected a local non-symlink model directory")
     root.mkdir(mode=0o700, exist_ok=True)
     names = tuple(dict.fromkeys(names))
-    plan = _plan(root, names)
+    plan = _plan(root, names, models, prefix, model_limit)
     missing = sum(size for _, _, size, _, _, snapshot, _ in plan if not snapshot.exists())
-    if sum(entry[2] for entry in plan) > 6 * GIB or shutil.disk_usage(root).free < missing + GIB:
+    if sum(entry[2] for entry in plan) > transfer_limit or shutil.disk_usage(root).free < missing + headroom:
         raise ValueError("Artifact or free-disk budget exceeded")
-    transfer = Transfer(seconds)
+    transfer = Transfer(seconds, transfer_limit)
     records = []
     for name, model, size, raw, digest, snapshot, descriptor in plan:
         reused = snapshot.exists()

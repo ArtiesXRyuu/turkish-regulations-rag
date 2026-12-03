@@ -1,0 +1,20 @@
+{
+  "version": "grounded-v1",
+  "model": "part-07-qwen3-instruct.json",
+  "device": "cpu",
+  "runtime": "transformers",
+  "context_tokens": 2048,
+  "output_tokens": 256,
+  "max_claims": 3,
+  "max_units": 12,
+  "max_documents": 6,
+  "question_chars": 600,
+  "validation_ms": 500,
+  "load_seconds": 45,
+  "timeout_seconds": 35,
+  "retry": 0,
+  "structured_output": "strict-json-v1",
+  "sampling": "greedy",
+  "context_policy": "whole-units-or-abstain",
+  "security_policy": "local-pinned-extractive-v1"
+}
