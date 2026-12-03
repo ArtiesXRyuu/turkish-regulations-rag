@@ -1,0 +1,4338 @@
+{
+  "status": "PASS",
+  "execution": "CPU with FAISS and actual BM25; 34 frozen development questions",
+  "dataset_sha256": "517f48fd3032924b1184facee09c69860070149542eda2d7b63c96f670445fca",
+  "chunk_manifest_sha256": "260957d910502cf015d0437487e63993a8fc85042cdb873af2406374d27603df",
+  "rrf_and_candidate_pool_comparison": {
+    "hash": {
+      "hybrid_span_v3": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 4,
+          "sparse_k": 4,
+          "weights": [
+            0.3,
+            0.7
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.9194444444444444,
+          "ndcg": 0.9370752284788165
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      },
+      "dense_weighted": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 4,
+          "sparse_k": 4,
+          "weights": [
+            0.7,
+            0.3
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true
+        },
+        "ranking_at4": {
+          "recall": 0.85,
+          "mrr": 0.75,
+          "ndcg": 0.7676551822588553
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      },
+      "equal_weights": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 4,
+          "sparse_k": 4,
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.9,
+          "ndcg": 0.9210452564066404
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      },
+      "pool8": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 8,
+          "sparse_k": 8,
+          "weights": [
+            0.3,
+            0.7
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.9333333333333333,
+          "ndcg": 0.9507906338095277
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      }
+    },
+    "bert": {
+      "hybrid_span_v3": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 4,
+          "sparse_k": 4,
+          "weights": [
+            0.3,
+            0.7
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true,
+          "semantic_policy": {
+            "require_nli": false,
+            "max_pairs": 16,
+            "entailment": 0.8,
+            "contradiction": 0.6,
+            "margin": 0.35
+          }
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.9277777777777777,
+          "ndcg": 0.9464263086904791
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      },
+      "dense_weighted": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 4,
+          "sparse_k": 4,
+          "weights": [
+            0.7,
+            0.3
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true,
+          "semantic_policy": {
+            "require_nli": false,
+            "max_pairs": 16,
+            "entailment": 0.8,
+            "contradiction": 0.6,
+            "margin": 0.35
+          }
+        },
+        "ranking_at4": {
+          "recall": 0.95,
+          "mrr": 0.8555555555555556,
+          "ndcg": 0.8712288735683763
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      },
+      "equal_weights": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 4,
+          "sparse_k": 4,
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true,
+          "semantic_policy": {
+            "require_nli": false,
+            "max_pairs": 16,
+            "entailment": 0.8,
+            "contradiction": 0.6,
+            "margin": 0.35
+          }
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.8916666666666667,
+          "ndcg": 0.916834870502629
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      },
+      "pool8": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 8,
+          "sparse_k": 8,
+          "weights": [
+            0.3,
+            0.7
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true,
+          "semantic_policy": {
+            "require_nli": false,
+            "max_pairs": 16,
+            "entailment": 0.8,
+            "contradiction": 0.6,
+            "margin": 0.35
+          }
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.9333333333333333,
+          "ndcg": 0.9507906338095277
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      }
+    },
+    "qwen": {
+      "hybrid_span_v3": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 4,
+          "sparse_k": 4,
+          "weights": [
+            0.3,
+            0.7
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true,
+          "semantic_policy": {
+            "require_nli": false,
+            "max_pairs": 16,
+            "entailment": 0.8,
+            "contradiction": 0.6,
+            "margin": 0.35
+          }
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.9666666666666667,
+          "ndcg": 0.9753953169047639
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      },
+      "dense_weighted": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 4,
+          "sparse_k": 4,
+          "weights": [
+            0.7,
+            0.3
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true,
+          "semantic_policy": {
+            "require_nli": false,
+            "max_pairs": 16,
+            "entailment": 0.8,
+            "contradiction": 0.6,
+            "margin": 0.35
+          }
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.9666666666666667,
+          "ndcg": 0.9753953169047639
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      },
+      "equal_weights": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 4,
+          "sparse_k": 4,
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true,
+          "semantic_policy": {
+            "require_nli": false,
+            "max_pairs": 16,
+            "entailment": 0.8,
+            "contradiction": 0.6,
+            "margin": 0.35
+          }
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.9666666666666667,
+          "ndcg": 0.9753953169047639
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      },
+      "pool8": {
+        "settings": {
+          "mode": "hybrid",
+          "query_profile": "normalized",
+          "expansion": true,
+          "dense_k": 8,
+          "sparse_k": 8,
+          "weights": [
+            0.3,
+            0.7
+          ],
+          "rrf_constant": 60,
+          "rerank_mode": "DISABLED",
+          "rerank_k": 10,
+          "final_k": 8,
+          "context_chars": 4000,
+          "evidence_policy": "span-v3",
+          "infer_document_type": true,
+          "semantic_policy": {
+            "require_nli": false,
+            "max_pairs": 16,
+            "entailment": 0.8,
+            "contradiction": 0.6,
+            "margin": 0.35
+          }
+        },
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.9666666666666667,
+          "ndcg": 0.9753953169047639
+        },
+        "before_rerank_recall_at10": 1.0,
+        "final_support_span_recall": 0.9333333333333333,
+        "complete_deliveries": 28
+      }
+    }
+  },
+  "evidence_ablation_profiles": {
+    "A_hash_faiss_bm25_span_v3": {
+      "settings": {
+        "mode": "hybrid",
+        "query_profile": "normalized",
+        "expansion": true,
+        "dense_k": 4,
+        "sparse_k": 4,
+        "weights": [
+          0.3,
+          0.7
+        ],
+        "rrf_constant": 60,
+        "rerank_mode": "DISABLED",
+        "rerank_k": 10,
+        "final_k": 8,
+        "context_chars": 4000,
+        "evidence_policy": "span-v3",
+        "infer_document_type": true
+      },
+      "ranking_at4": {
+        "recall": 1.0,
+        "mrr": 0.9194444444444444,
+        "ndcg": 0.9370752284788165
+      },
+      "before_rerank_recall_at10": 1.0,
+      "final_support_span_recall": 0.9333333333333333,
+      "complete_deliveries": 28
+    },
+    "B_bert_faiss_bm25_span_v3": {
+      "settings": {
+        "mode": "hybrid",
+        "query_profile": "normalized",
+        "expansion": true,
+        "dense_k": 4,
+        "sparse_k": 4,
+        "weights": [
+          0.3,
+          0.7
+        ],
+        "rrf_constant": 60,
+        "rerank_mode": "DISABLED",
+        "rerank_k": 10,
+        "final_k": 8,
+        "context_chars": 4000,
+        "evidence_policy": "span-v3",
+        "infer_document_type": true,
+        "semantic_policy": {
+          "require_nli": false,
+          "max_pairs": 16,
+          "entailment": 0.8,
+          "contradiction": 0.6,
+          "margin": 0.35
+        }
+      },
+      "ranking_at4": {
+        "recall": 1.0,
+        "mrr": 0.9277777777777777,
+        "ndcg": 0.9464263086904791
+      },
+      "before_rerank_recall_at10": 1.0,
+      "final_support_span_recall": 0.9333333333333333,
+      "complete_deliveries": 28
+    },
+    "C_qwen_faiss_bm25_span_v3": {
+      "settings": {
+        "mode": "hybrid",
+        "query_profile": "normalized",
+        "expansion": true,
+        "dense_k": 4,
+        "sparse_k": 4,
+        "weights": [
+          0.3,
+          0.7
+        ],
+        "rrf_constant": 60,
+        "rerank_mode": "DISABLED",
+        "rerank_k": 10,
+        "final_k": 8,
+        "context_chars": 4000,
+        "evidence_policy": "span-v3",
+        "infer_document_type": true,
+        "semantic_policy": {
+          "require_nli": false,
+          "max_pairs": 16,
+          "entailment": 0.8,
+          "contradiction": 0.6,
+          "margin": 0.35
+        }
+      },
+      "ranking_at4": {
+        "recall": 1.0,
+        "mrr": 0.9666666666666667,
+        "ndcg": 0.9753953169047639
+      },
+      "before_rerank_recall_at10": 1.0,
+      "final_support_span_recall": 0.9333333333333333,
+      "complete_deliveries": 28
+    },
+    "D_bert_structural": {
+      "answerable": 30,
+      "negative": 4,
+      "correct_span_deliveries": 25,
+      "answerable_accepted": 25,
+      "answerable_coverage": 0.8333333333333334,
+      "false_abstentions": 5,
+      "negative_safe_abstentions": 4,
+      "unsafe_acceptances": 0,
+      "historical_exact_offset_containment_rate": 0.8333333333333334,
+      "target_offset_containment_recall": 0.8387096774193549,
+      "target_strict_boundary_equality_recall": 0.03225806451612903,
+      "target_offset_overlap_recall": 0.8387096774193549,
+      "evidence_delivery_precision": 1.0,
+      "selective_risk": 0.0,
+      "evidence_delivery_count": 25,
+      "recall_at4_separate_relevance_labels": 1.0,
+      "correct_delivery_ci95_wilson": [
+        0.6643564949358398,
+        0.9266345762815145
+      ],
+      "safe_abstention_ci95_wilson": [
+        0.5101091635454027,
+        1
+      ],
+      "fabricated_ids": 0,
+      "eligibility_bypasses": 0,
+      "provenance_checks": 34,
+      "verified_pairs": 0,
+      "warm_and_first_query_ms": {
+        "query_analysis_ms": {
+          "n": 34,
+          "median": 0.07051650004541443,
+          "p95": 0.15316600001824554,
+          "min": 0.054872000191608095,
+          "max": 0.15918799999781186
+        },
+        "filter_ms": {
+          "n": 34,
+          "median": 0.011666000091281603,
+          "p95": 0.01870500000222819,
+          "min": 0.010679999832063913,
+          "max": 0.028682999982265756
+        },
+        "dense_ms": {
+          "n": 34,
+          "median": 0.2163385000812923,
+          "p95": 0.6482809999397432,
+          "min": 0.1828519998525735,
+          "max": 2.16096799999832
+        },
+        "sparse_ms": {
+          "n": 34,
+          "median": 0.06860300004518649,
+          "p95": 0.15055199992275448,
+          "min": 0.05238799985818332,
+          "max": 0.16578999998273503
+        },
+        "fusion_ms": {
+          "n": 34,
+          "median": 0.015949999919939728,
+          "p95": 0.02551800002947857,
+          "min": 0.012333000086073298,
+          "max": 0.025818000040089828
+        },
+        "rerank_ms": {
+          "n": 34,
+          "median": 0.00024999997094710125,
+          "p95": 0.0002809999841701938,
+          "min": 0.0002100000529026147,
+          "max": 0.0002910001057898626
+        },
+        "selection_ms": {
+          "n": 34,
+          "median": 4.71376699999837,
+          "p95": 11.204342999917571,
+          "min": 0.5746239999098179,
+          "max": 13.449918000105754
+        },
+        "total_ms": {
+          "n": 34,
+          "median": 5.115677999924628,
+          "p95": 13.540207999994891,
+          "min": 1.3253259999146394,
+          "max": 13.811644000043088
+        }
+      },
+      "outcomes": [
+        {
+          "id": "tr-01",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-02",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              74,
+              89
+            ],
+            [
+              "academic-calendar.txt",
+              94,
+              158
+            ],
+            [
+              "academic-calendar.txt",
+              163,
+              200
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-03",
+          "category": "paraphrase",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              201,
+              216
+            ],
+            [
+              "academic-calendar.txt",
+              221,
+              253
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-04",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-05",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              201,
+              216
+            ],
+            [
+              "academic-calendar.txt",
+              221,
+              253
+            ],
+            [
+              "academic-calendar.txt",
+              304,
+              349
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-06",
+          "category": "temporary",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              350,
+              372
+            ],
+            [
+              "academic-calendar.txt",
+              377,
+              422
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-07",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              423,
+              442
+            ],
+            [
+              "academic-calendar.txt",
+              447,
+              486
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-08",
+          "category": "similar-heading",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              74,
+              89
+            ],
+            [
+              "practice.txt",
+              94,
+              134
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        },
+        {
+          "id": "tr-09",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              74,
+              89
+            ],
+            [
+              "practice.txt",
+              94,
+              134
+            ],
+            [
+              "practice.txt",
+              139,
+              179
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-10",
+          "category": "paraphrase",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              180,
+              194
+            ],
+            [
+              "practice.txt",
+              199,
+              232
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
+          }
+        },
+        {
+          "id": "tr-11",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              180,
+              194
+            ],
+            [
+              "practice.txt",
+              199,
+              232
+            ],
+            [
+              "practice.txt",
+              236,
+              269
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-12",
+          "category": "inflection",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-13",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              306,
+              328
+            ],
+            [
+              "practice.txt",
+              333,
+              375
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-14",
+          "category": "synonym",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              50,
+              67
+            ],
+            [
+              "transfer.txt",
+              72,
+              126
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-15",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              50,
+              67
+            ],
+            [
+              "transfer.txt",
+              72,
+              126
+            ],
+            [
+              "transfer.txt",
+              130,
+              173
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-16",
+          "category": "inflection",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              50,
+              67
+            ],
+            [
+              "transfer.txt",
+              72,
+              126
+            ],
+            [
+              "transfer.txt",
+              178,
+              206
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-17",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              207,
+              228
+            ],
+            [
+              "transfer.txt",
+              233,
+              282
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-18",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              207,
+              228
+            ],
+            [
+              "transfer.txt",
+              233,
+              282
+            ],
+            [
+              "transfer.txt",
+              287,
+              333
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-19",
+          "category": "version",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              334,
+              356
+            ],
+            [
+              "transfer.txt",
+              361,
+              408
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-20",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              50,
+              69
+            ],
+            [
+              "graduation.txt",
+              74,
+              115
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-21",
+          "category": "long",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        },
+        {
+          "id": "tr-22",
+          "category": "long",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-23",
+          "category": "paragraph",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-24",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ],
+            [
+              "graduation.txt",
+              719,
+              757
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-25",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ],
+            [
+              "graduation.txt",
+              761,
+              802
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-26",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              803,
+              821
+            ],
+            [
+              "graduation.txt",
+              826,
+              869
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-27",
+          "category": "table",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 1,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "sample.pdf",
+              75,
+              81
+            ],
+            [
+              "sample.pdf",
+              82,
+              87
+            ],
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-28",
+          "category": "table",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "sample.xlsx",
+              0,
+              6
+            ],
+            [
+              "sample.xlsx",
+              7,
+              12
+            ],
+            [
+              "sample.xlsx",
+              13,
+              18
+            ],
+            [
+              "sample.xlsx",
+              19,
+              24
+            ],
+            [
+              "sample.xlsx",
+              25,
+              53
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-29",
+          "category": "cross-reference",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "duplicate.docx",
+              53,
+              70
+            ],
+            [
+              "duplicate.docx",
+              75,
+              135
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        },
+        {
+          "id": "tr-30",
+          "category": "multiple",
+          "expected_support_spans": 2,
+          "covered_gold_spans": 2,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 2,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              803,
+              821
+            ],
+            [
+              "graduation.txt",
+              826,
+              869
+            ],
+            [
+              "practice.txt",
+              306,
+              328
+            ],
+            [
+              "practice.txt",
+              333,
+              375
+            ]
+          ],
+          "validated_units": 2,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-31",
+          "category": "out-of-corpus",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-32",
+          "category": "insufficient",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-33",
+          "category": "out-of-corpus",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-34",
+          "category": "insufficient",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        }
+      ]
+    },
+    "E_bert_structural_with_nli": {
+      "answerable": 30,
+      "negative": 4,
+      "correct_span_deliveries": 11,
+      "answerable_accepted": 11,
+      "answerable_coverage": 0.36666666666666664,
+      "false_abstentions": 19,
+      "negative_safe_abstentions": 4,
+      "unsafe_acceptances": 0,
+      "historical_exact_offset_containment_rate": 0.36666666666666664,
+      "target_offset_containment_recall": 0.3548387096774194,
+      "target_strict_boundary_equality_recall": 0.0,
+      "target_offset_overlap_recall": 0.3548387096774194,
+      "evidence_delivery_precision": 1.0,
+      "selective_risk": 0.0,
+      "evidence_delivery_count": 11,
+      "recall_at4_separate_relevance_labels": 1.0,
+      "correct_delivery_ci95_wilson": [
+        0.21873920806100708,
+        0.5448643634520511
+      ],
+      "safe_abstention_ci95_wilson": [
+        0.5101091635454027,
+        1
+      ],
+      "fabricated_ids": 0,
+      "eligibility_bypasses": 0,
+      "provenance_checks": 34,
+      "verified_pairs": 14,
+      "warm_and_first_query_ms": {
+        "query_analysis_ms": {
+          "n": 34,
+          "median": 0.0753260000010414,
+          "p95": 0.1293320001423126,
+          "min": 0.05495199980032339,
+          "max": 0.25429499987694726
+        },
+        "filter_ms": {
+          "n": 34,
+          "median": 0.011631500115072413,
+          "p95": 0.045745000079477904,
+          "min": 0.010670000165191595,
+          "max": 0.263552999967942
+        },
+        "dense_ms": {
+          "n": 34,
+          "median": 0.2603615000680293,
+          "p95": 0.4330090000621567,
+          "min": 0.18045699994218012,
+          "max": 0.472511999987546
+        },
+        "sparse_ms": {
+          "n": 34,
+          "median": 0.07903250002527784,
+          "p95": 0.27198800012229185,
+          "min": 0.05314899999575573,
+          "max": 1.7509910001081153
+        },
+        "fusion_ms": {
+          "n": 34,
+          "median": 0.016381000023102388,
+          "p95": 0.0488519999635173,
+          "min": 0.012753999953929451,
+          "max": 0.07197400009317789
+        },
+        "rerank_ms": {
+          "n": 34,
+          "median": 0.0002509999603717006,
+          "p95": 0.00038100006349850446,
+          "min": 0.0002100000529026147,
+          "max": 0.0004010000793641666
+        },
+        "selection_ms": {
+          "n": 34,
+          "median": 6.903713000042444,
+          "p95": 329.14611199998944,
+          "min": 0.6819239999913407,
+          "max": 484.52015699990625
+        },
+        "total_ms": {
+          "n": 34,
+          "median": 7.347247000097923,
+          "p95": 329.7720410000693,
+          "min": 1.2804319999304425,
+          "max": 485.0131670000337
+        }
+      },
+      "outcomes": [
+        {
+          "id": "tr-01",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-02",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              74,
+              89
+            ],
+            [
+              "academic-calendar.txt",
+              94,
+              158
+            ],
+            [
+              "academic-calendar.txt",
+              163,
+              200
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-03",
+          "category": "paraphrase",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-04",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-05",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-06",
+          "category": "temporary",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              350,
+              372
+            ],
+            [
+              "academic-calendar.txt",
+              377,
+              422
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-07",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              423,
+              442
+            ],
+            [
+              "academic-calendar.txt",
+              447,
+              486
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-08",
+          "category": "similar-heading",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        },
+        {
+          "id": "tr-09",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-10",
+          "category": "paraphrase",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
+          }
+        },
+        {
+          "id": "tr-11",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-12",
+          "category": "inflection",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-13",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              306,
+              328
+            ],
+            [
+              "practice.txt",
+              333,
+              375
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-14",
+          "category": "synonym",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              50,
+              67
+            ],
+            [
+              "transfer.txt",
+              72,
+              126
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-15",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-16",
+          "category": "inflection",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-17",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-18",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-19",
+          "category": "version",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              334,
+              356
+            ],
+            [
+              "transfer.txt",
+              361,
+              408
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-20",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "CONFLICTING_EVIDENCE",
+          "reason": "CONTRADICTORY_OR_DISAGREEING_SOURCES",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 2,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-21",
+          "category": "long",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        },
+        {
+          "id": "tr-22",
+          "category": "long",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-23",
+          "category": "paragraph",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-24",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ],
+            [
+              "graduation.txt",
+              719,
+              757
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-25",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ],
+            [
+              "graduation.txt",
+              761,
+              802
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-26",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-27",
+          "category": "table",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-28",
+          "category": "table",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "sample.xlsx",
+              0,
+              6
+            ],
+            [
+              "sample.xlsx",
+              7,
+              12
+            ],
+            [
+              "sample.xlsx",
+              13,
+              18
+            ],
+            [
+              "sample.xlsx",
+              19,
+              24
+            ],
+            [
+              "sample.xlsx",
+              25,
+              53
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-29",
+          "category": "cross-reference",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "duplicate.docx",
+              53,
+              70
+            ],
+            [
+              "duplicate.docx",
+              75,
+              135
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        },
+        {
+          "id": "tr-30",
+          "category": "multiple",
+          "expected_support_spans": 2,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-31",
+          "category": "out-of-corpus",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-32",
+          "category": "insufficient",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-33",
+          "category": "out-of-corpus",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-34",
+          "category": "insufficient",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        }
+      ]
+    },
+    "F_bert_structural_with_nli_and_actual_reranker_scores": {
+      "answerable": 30,
+      "negative": 4,
+      "correct_span_deliveries": 11,
+      "answerable_accepted": 11,
+      "answerable_coverage": 0.36666666666666664,
+      "false_abstentions": 19,
+      "negative_safe_abstentions": 4,
+      "unsafe_acceptances": 0,
+      "historical_exact_offset_containment_rate": 0.36666666666666664,
+      "target_offset_containment_recall": 0.3548387096774194,
+      "target_strict_boundary_equality_recall": 0.0,
+      "target_offset_overlap_recall": 0.3548387096774194,
+      "evidence_delivery_precision": 1.0,
+      "selective_risk": 0.0,
+      "evidence_delivery_count": 11,
+      "recall_at4_separate_relevance_labels": 1.0,
+      "correct_delivery_ci95_wilson": [
+        0.21873920806100708,
+        0.5448643634520511
+      ],
+      "safe_abstention_ci95_wilson": [
+        0.5101091635454027,
+        1
+      ],
+      "fabricated_ids": 0,
+      "eligibility_bypasses": 0,
+      "provenance_checks": 34,
+      "verified_pairs": 14,
+      "warm_and_first_query_ms": {
+        "query_analysis_ms": {
+          "n": 34,
+          "median": 0.07165399995301414,
+          "p95": 0.17142000001513225,
+          "min": 0.0552129999960016,
+          "max": 0.34087600010934693
+        },
+        "filter_ms": {
+          "n": 34,
+          "median": 0.01157700012299756,
+          "p95": 0.019235999843658647,
+          "min": 0.010870000096474541,
+          "max": 0.052469000138444244
+        },
+        "dense_ms": {
+          "n": 34,
+          "median": 0.2236980000134281,
+          "p95": 0.385149000067031,
+          "min": 0.18769999996948172,
+          "max": 0.7351229999130737
+        },
+        "sparse_ms": {
+          "n": 34,
+          "median": 0.07692849999330065,
+          "p95": 0.191246999975192,
+          "min": 0.05504299997483031,
+          "max": 0.23691299998063187
+        },
+        "fusion_ms": {
+          "n": 34,
+          "median": 0.017116500089287,
+          "p95": 0.020919000007779687,
+          "min": 0.01259400005437783,
+          "max": 0.07085200013534632
+        },
+        "rerank_ms": {
+          "n": 34,
+          "median": 0.015158499877543363,
+          "p95": 0.01867499986474286,
+          "min": 0.011091000033047749,
+          "max": 0.04338100006862078
+        },
+        "selection_ms": {
+          "n": 34,
+          "median": 4.793866499881005,
+          "p95": 8.310266000080446,
+          "min": 0.5637630001729121,
+          "max": 10.129145000064455
+        },
+        "total_ms": {
+          "n": 34,
+          "median": 5.304185499994674,
+          "p95": 9.034278999934031,
+          "min": 1.181337999923926,
+          "max": 10.661488999858193
+        }
+      },
+      "outcomes": [
+        {
+          "id": "tr-01",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-02",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              74,
+              89
+            ],
+            [
+              "academic-calendar.txt",
+              94,
+              158
+            ],
+            [
+              "academic-calendar.txt",
+              163,
+              200
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-03",
+          "category": "paraphrase",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-04",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-05",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-06",
+          "category": "temporary",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              350,
+              372
+            ],
+            [
+              "academic-calendar.txt",
+              377,
+              422
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-07",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              423,
+              442
+            ],
+            [
+              "academic-calendar.txt",
+              447,
+              486
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-08",
+          "category": "similar-heading",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-09",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-10",
+          "category": "paraphrase",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-11",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-12",
+          "category": "inflection",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-13",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              306,
+              328
+            ],
+            [
+              "practice.txt",
+              333,
+              375
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-14",
+          "category": "synonym",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              50,
+              67
+            ],
+            [
+              "transfer.txt",
+              72,
+              126
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-15",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-16",
+          "category": "inflection",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-17",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-18",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-19",
+          "category": "version",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              334,
+              356
+            ],
+            [
+              "transfer.txt",
+              361,
+              408
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-20",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "CONFLICTING_EVIDENCE",
+          "reason": "CONTRADICTORY_OR_DISAGREEING_SOURCES",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 2,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-21",
+          "category": "long",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-22",
+          "category": "long",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-23",
+          "category": "paragraph",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-24",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ],
+            [
+              "graduation.txt",
+              719,
+              757
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-25",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ],
+            [
+              "graduation.txt",
+              761,
+              802
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-26",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-27",
+          "category": "table",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-28",
+          "category": "table",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "sample.xlsx",
+              0,
+              6
+            ],
+            [
+              "sample.xlsx",
+              7,
+              12
+            ],
+            [
+              "sample.xlsx",
+              13,
+              18
+            ],
+            [
+              "sample.xlsx",
+              19,
+              24
+            ],
+            [
+              "sample.xlsx",
+              25,
+              53
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-29",
+          "category": "cross-reference",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "duplicate.docx",
+              53,
+              70
+            ],
+            [
+              "duplicate.docx",
+              75,
+              135
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 1,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-30",
+          "category": "multiple",
+          "expected_support_spans": 2,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-31",
+          "category": "out-of-corpus",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-32",
+          "category": "insufficient",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-33",
+          "category": "out-of-corpus",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-34",
+          "category": "insufficient",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        }
+      ]
+    },
+    "G_bm25_structural": {
+      "answerable": 30,
+      "negative": 4,
+      "correct_span_deliveries": 24,
+      "answerable_accepted": 24,
+      "answerable_coverage": 0.8,
+      "false_abstentions": 6,
+      "negative_safe_abstentions": 4,
+      "unsafe_acceptances": 0,
+      "historical_exact_offset_containment_rate": 0.8,
+      "target_offset_containment_recall": 0.8064516129032258,
+      "target_strict_boundary_equality_recall": 0.03225806451612903,
+      "target_offset_overlap_recall": 0.8064516129032258,
+      "evidence_delivery_precision": 1.0,
+      "selective_risk": 0.0,
+      "evidence_delivery_count": 24,
+      "recall_at4_separate_relevance_labels": 0.9666666666666667,
+      "correct_delivery_ci95_wilson": [
+        0.6269430358685175,
+        0.9049489282271013
+      ],
+      "safe_abstention_ci95_wilson": [
+        0.5101091635454027,
+        1
+      ],
+      "fabricated_ids": 0,
+      "eligibility_bypasses": 0,
+      "provenance_checks": 34,
+      "verified_pairs": 0,
+      "warm_and_first_query_ms": {
+        "query_analysis_ms": {
+          "n": 34,
+          "median": 0.062031500078774116,
+          "p95": 0.08169200009433553,
+          "min": 0.047628999936932814,
+          "max": 0.10866300021916686
+        },
+        "filter_ms": {
+          "n": 34,
+          "median": 0.011311000093883194,
+          "p95": 0.016500999890922685,
+          "min": 0.010368999937782064,
+          "max": 0.01720199998089811
+        },
+        "sparse_ms": {
+          "n": 34,
+          "median": 0.06193550007083104,
+          "p95": 0.11907299995073117,
+          "min": 0.04489399998419685,
+          "max": 0.1430669999535894
+        },
+        "fusion_ms": {
+          "n": 34,
+          "median": 0.0034619999951246427,
+          "p95": 0.004278000005797367,
+          "min": 0.0022140000055514975,
+          "max": 0.004307999915909022
+        },
+        "rerank_ms": {
+          "n": 34,
+          "median": 0.0002210000502600451,
+          "p95": 0.0002599999788799323,
+          "min": 0.00018100013221555855,
+          "max": 0.00026999987312592566
+        },
+        "selection_ms": {
+          "n": 34,
+          "median": 1.7519579999998314,
+          "p95": 6.149186999891754,
+          "min": 0.08091099994089745,
+          "max": 7.491244999982882
+        },
+        "total_ms": {
+          "n": 34,
+          "median": 1.8863134999946851,
+          "p95": 6.308916000079989,
+          "min": 0.2023279998866201,
+          "max": 7.632769000110784
+        }
+      },
+      "outcomes": [
+        {
+          "id": "tr-01",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-02",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              74,
+              89
+            ],
+            [
+              "academic-calendar.txt",
+              94,
+              158
+            ],
+            [
+              "academic-calendar.txt",
+              163,
+              200
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-03",
+          "category": "paraphrase",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              201,
+              216
+            ],
+            [
+              "academic-calendar.txt",
+              221,
+              253
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-04",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-05",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              201,
+              216
+            ],
+            [
+              "academic-calendar.txt",
+              221,
+              253
+            ],
+            [
+              "academic-calendar.txt",
+              304,
+              349
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-06",
+          "category": "temporary",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              350,
+              372
+            ],
+            [
+              "academic-calendar.txt",
+              377,
+              422
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-07",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              423,
+              442
+            ],
+            [
+              "academic-calendar.txt",
+              447,
+              486
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-08",
+          "category": "similar-heading",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              74,
+              89
+            ],
+            [
+              "practice.txt",
+              94,
+              134
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-09",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              74,
+              89
+            ],
+            [
+              "practice.txt",
+              94,
+              134
+            ],
+            [
+              "practice.txt",
+              139,
+              179
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-10",
+          "category": "paraphrase",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              180,
+              194
+            ],
+            [
+              "practice.txt",
+              199,
+              232
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-11",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              180,
+              194
+            ],
+            [
+              "practice.txt",
+              199,
+              232
+            ],
+            [
+              "practice.txt",
+              236,
+              269
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-12",
+          "category": "inflection",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-13",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "practice.txt",
+              306,
+              328
+            ],
+            [
+              "practice.txt",
+              333,
+              375
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-14",
+          "category": "synonym",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              50,
+              67
+            ],
+            [
+              "transfer.txt",
+              72,
+              126
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-15",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              50,
+              67
+            ],
+            [
+              "transfer.txt",
+              72,
+              126
+            ],
+            [
+              "transfer.txt",
+              130,
+              173
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-16",
+          "category": "inflection",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              50,
+              67
+            ],
+            [
+              "transfer.txt",
+              72,
+              126
+            ],
+            [
+              "transfer.txt",
+              178,
+              206
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-17",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              207,
+              228
+            ],
+            [
+              "transfer.txt",
+              233,
+              282
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-18",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              207,
+              228
+            ],
+            [
+              "transfer.txt",
+              233,
+              282
+            ],
+            [
+              "transfer.txt",
+              287,
+              333
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-19",
+          "category": "version",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              334,
+              356
+            ],
+            [
+              "transfer.txt",
+              361,
+              408
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-20",
+          "category": "article",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              50,
+              69
+            ],
+            [
+              "graduation.txt",
+              74,
+              115
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-21",
+          "category": "long",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          }
+        },
+        {
+          "id": "tr-22",
+          "category": "long",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-23",
+          "category": "paragraph",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-24",
+          "category": "clause",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ],
+            [
+              "graduation.txt",
+              719,
+              757
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-25",
+          "category": "lexical",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              670,
+              715
+            ],
+            [
+              "graduation.txt",
+              761,
+              802
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-26",
+          "category": "annex",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              803,
+              821
+            ],
+            [
+              "graduation.txt",
+              826,
+              869
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-27",
+          "category": "table",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 1,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "sample.pdf",
+              75,
+              81
+            ],
+            [
+              "sample.pdf",
+              82,
+              87
+            ],
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-28",
+          "category": "table",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 1,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 1,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "sample.xlsx",
+              0,
+              6
+            ],
+            [
+              "sample.xlsx",
+              7,
+              12
+            ],
+            [
+              "sample.xlsx",
+              13,
+              18
+            ],
+            [
+              "sample.xlsx",
+              19,
+              24
+            ],
+            [
+              "sample.xlsx",
+              25,
+              53
+            ]
+          ],
+          "validated_units": 1,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-29",
+          "category": "cross-reference",
+          "expected_support_spans": 1,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          }
+        },
+        {
+          "id": "tr-30",
+          "category": "multiple",
+          "expected_support_spans": 2,
+          "covered_gold_spans": 2,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 2,
+          "accepted": true,
+          "status": "SUPPORTED_EVIDENCE",
+          "reason": null,
+          "delivered_spans": [
+            [
+              "graduation.txt",
+              803,
+              821
+            ],
+            [
+              "graduation.txt",
+              826,
+              869
+            ],
+            [
+              "practice.txt",
+              306,
+              328
+            ],
+            [
+              "practice.txt",
+              333,
+              375
+            ]
+          ],
+          "validated_units": 2,
+          "verified_pairs": 0,
+          "ranking_at4": {
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          }
+        },
+        {
+          "id": "tr-31",
+          "category": "out-of-corpus",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-32",
+          "category": "insufficient",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-33",
+          "category": "out-of-corpus",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        },
+        {
+          "id": "tr-34",
+          "category": "insufficient",
+          "expected_support_spans": 0,
+          "covered_gold_spans": 0,
+          "equal_gold_boundaries": 0,
+          "overlapping_gold_spans": 0,
+          "accepted": false,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+          "delivered_spans": [],
+          "validated_units": 0,
+          "verified_pairs": 0,
+          "ranking_at4": null
+        }
+      ]
+    }
+  },
+  "thresholds": {
+    "mode": "hybrid",
+    "query_profile": "normalized",
+    "expansion": true,
+    "dense_k": 4,
+    "sparse_k": 4,
+    "weights": [
+      0.3,
+      0.7
+    ],
+    "rrf_constant": 60,
+    "rerank_mode": "DISABLED",
+    "rerank_k": 8,
+    "final_k": 8,
+    "context_chars": 4000,
+    "evidence_policy": "semantic-evidence-v1",
+    "infer_document_type": true,
+    "semantic_policy": {
+      "require_nli": true,
+      "max_pairs": 16,
+      "entailment": 0.8,
+      "contradiction": 0.6,
+      "margin": 0.35
+    }
+  },
+  "same_scored_pools_reused": 34,
+  "reranker_timings_for_cache": "F replays already verified BGE scores. Use reranker-runtime-validation.json for real inference latency.",
+  "held_out_profile_results": "frozen-control-results.json"
+}

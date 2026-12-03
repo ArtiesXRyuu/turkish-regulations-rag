@@ -1,0 +1,897 @@
+{
+  "manifest_sha256": "22a37e051d85220a70332b350a8108ac393f978eb9cb78cfcb4a314bd2e572d5",
+  "offset_unit": "Unicode character in normalized source projection",
+  "labels": [
+    {
+      "id": "c68-01",
+      "relevance": [
+        [
+          "archive.txt",
+          61,
+          72
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "archive.txt",
+          61,
+          72
+        ]
+      ]
+    },
+    {
+      "id": "c68-02",
+      "relevance": [
+        [
+          "archive.txt",
+          129,
+          148
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "archive.txt",
+          129,
+          148
+        ]
+      ]
+    },
+    {
+      "id": "c68-03",
+      "relevance": [
+        [
+          "archive.txt",
+          188,
+          198
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "archive.txt",
+          188,
+          198
+        ]
+      ]
+    },
+    {
+      "id": "c68-04",
+      "relevance": [
+        [
+          "archive.txt",
+          243,
+          246
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "archive.txt",
+          243,
+          246
+        ]
+      ]
+    },
+    {
+      "id": "c68-05",
+      "relevance": [
+        [
+          "archive.txt",
+          290,
+          305
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "archive.txt",
+          290,
+          305
+        ]
+      ]
+    },
+    {
+      "id": "c68-06",
+      "relevance": [
+        [
+          "observatory.txt",
+          49,
+          57
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "observatory.txt",
+          49,
+          57
+        ]
+      ]
+    },
+    {
+      "id": "c68-07",
+      "relevance": [
+        [
+          "observatory.txt",
+          97,
+          107
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "observatory.txt",
+          97,
+          107
+        ]
+      ]
+    },
+    {
+      "id": "c68-08",
+      "relevance": [
+        [
+          "observatory.txt",
+          149,
+          159
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "observatory.txt",
+          149,
+          159
+        ]
+      ]
+    },
+    {
+      "id": "c68-09",
+      "relevance": [
+        [
+          "observatory.txt",
+          204,
+          215
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "observatory.txt",
+          204,
+          215
+        ]
+      ]
+    },
+    {
+      "id": "c68-10",
+      "relevance": [
+        [
+          "observatory.txt",
+          266,
+          280
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "observatory.txt",
+          266,
+          280
+        ]
+      ]
+    },
+    {
+      "id": "c68-11",
+      "relevance": [
+        [
+          "garden.txt",
+          55,
+          69
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "garden.txt",
+          55,
+          69
+        ]
+      ]
+    },
+    {
+      "id": "c68-12",
+      "relevance": [
+        [
+          "garden.txt",
+          115,
+          124
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "garden.txt",
+          115,
+          124
+        ]
+      ]
+    },
+    {
+      "id": "c68-13",
+      "relevance": [
+        [
+          "garden.txt",
+          176,
+          182
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "garden.txt",
+          176,
+          182
+        ]
+      ]
+    },
+    {
+      "id": "c68-14",
+      "relevance": [
+        [
+          "garden.txt",
+          217,
+          237
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "garden.txt",
+          217,
+          237
+        ]
+      ]
+    },
+    {
+      "id": "c68-15",
+      "relevance": [
+        [
+          "garden.txt",
+          280,
+          300
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "garden.txt",
+          280,
+          300
+        ]
+      ]
+    },
+    {
+      "id": "c68-16",
+      "relevance": [
+        [
+          "theatre.txt",
+          49,
+          59
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "theatre.txt",
+          49,
+          59
+        ]
+      ]
+    },
+    {
+      "id": "c68-17",
+      "relevance": [
+        [
+          "theatre.txt",
+          109,
+          113
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "theatre.txt",
+          109,
+          113
+        ]
+      ]
+    },
+    {
+      "id": "c68-18",
+      "relevance": [
+        [
+          "theatre.txt",
+          168,
+          182
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "theatre.txt",
+          168,
+          182
+        ]
+      ]
+    },
+    {
+      "id": "c68-19",
+      "relevance": [
+        [
+          "theatre.txt",
+          231,
+          244
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "theatre.txt",
+          231,
+          244
+        ]
+      ]
+    },
+    {
+      "id": "c68-20",
+      "relevance": [
+        [
+          "theatre.txt",
+          327,
+          334
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "theatre.txt",
+          327,
+          334
+        ]
+      ]
+    },
+    {
+      "id": "c68-21",
+      "relevance": [
+        [
+          "access.txt",
+          67,
+          77
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "access.txt",
+          67,
+          77
+        ]
+      ]
+    },
+    {
+      "id": "c68-22",
+      "relevance": [
+        [
+          "access.txt",
+          134,
+          145
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "access.txt",
+          134,
+          145
+        ]
+      ]
+    },
+    {
+      "id": "c68-23",
+      "relevance": [
+        [
+          "access.txt",
+          189,
+          203
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "access.txt",
+          189,
+          203
+        ]
+      ]
+    },
+    {
+      "id": "c68-24",
+      "relevance": [
+        [
+          "access.txt",
+          251,
+          255
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "access.txt",
+          251,
+          255
+        ]
+      ]
+    },
+    {
+      "id": "c68-25",
+      "relevance": [
+        [
+          "access.txt",
+          312,
+          325
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "access.txt",
+          312,
+          325
+        ]
+      ]
+    },
+    {
+      "id": "c68-26",
+      "relevance": [
+        [
+          "repair.txt",
+          60,
+          76
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "repair.txt",
+          60,
+          76
+        ]
+      ]
+    },
+    {
+      "id": "c68-27",
+      "relevance": [
+        [
+          "repair.txt",
+          120,
+          124
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "repair.txt",
+          120,
+          124
+        ]
+      ]
+    },
+    {
+      "id": "c68-28",
+      "relevance": [
+        [
+          "repair.txt",
+          172,
+          184
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "repair.txt",
+          172,
+          184
+        ]
+      ]
+    },
+    {
+      "id": "c68-29",
+      "relevance": [
+        [
+          "repair.txt",
+          223,
+          235
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "repair.txt",
+          223,
+          235
+        ]
+      ]
+    },
+    {
+      "id": "c68-30",
+      "relevance": [
+        [
+          "repair.txt",
+          276,
+          280
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "repair.txt",
+          276,
+          280
+        ]
+      ]
+    },
+    {
+      "id": "c68-31",
+      "relevance": [
+        [
+          "mobility.txt",
+          60,
+          70
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "mobility.txt",
+          60,
+          70
+        ]
+      ]
+    },
+    {
+      "id": "c68-32",
+      "relevance": [
+        [
+          "mobility.txt",
+          116,
+          126
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "mobility.txt",
+          116,
+          126
+        ]
+      ]
+    },
+    {
+      "id": "c68-33",
+      "relevance": [
+        [
+          "mobility.txt",
+          174,
+          184
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "mobility.txt",
+          174,
+          184
+        ]
+      ]
+    },
+    {
+      "id": "c68-34",
+      "relevance": [
+        [
+          "mobility.txt",
+          233,
+          240
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "mobility.txt",
+          233,
+          240
+        ]
+      ]
+    },
+    {
+      "id": "c68-35",
+      "relevance": [
+        [
+          "mobility.txt",
+          283,
+          299
+        ],
+        [
+          "garden.txt",
+          115,
+          124
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "mobility.txt",
+          283,
+          299
+        ],
+        [
+          "garden.txt",
+          115,
+          124
+        ]
+      ]
+    },
+    {
+      "id": "c68-36",
+      "relevance": [
+        [
+          "workshop.xlsx",
+          19,
+          48
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "workshop.xlsx",
+          19,
+          48
+        ]
+      ]
+    },
+    {
+      "id": "c68-37",
+      "relevance": [
+        [
+          "workshop.xlsx",
+          49,
+          77
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "workshop.xlsx",
+          49,
+          77
+        ]
+      ]
+    },
+    {
+      "id": "c68-38",
+      "relevance": [
+        [
+          "workshop.xlsx",
+          19,
+          48
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "workshop.xlsx",
+          19,
+          48
+        ]
+      ]
+    },
+    {
+      "id": "c68-39",
+      "relevance": [
+        [
+          "workshop.xlsx",
+          88,
+          109
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "workshop.xlsx",
+          88,
+          109
+        ]
+      ]
+    },
+    {
+      "id": "c68-40",
+      "relevance": [
+        [
+          "workshop.xlsx",
+          110,
+          126
+        ]
+      ],
+      "required_exact_substrings": [
+        [
+          "workshop.xlsx",
+          110,
+          126
+        ]
+      ]
+    },
+    {
+      "id": "c68-41",
+      "relevance": [
+        [
+          "archive.txt",
+          61,
+          72
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-42",
+      "relevance": [
+        [
+          "archive.txt",
+          61,
+          72
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-43",
+      "relevance": [
+        [
+          "archive.txt",
+          61,
+          72
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-44",
+      "relevance": [
+        [
+          "archive.txt",
+          188,
+          198
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-45",
+      "relevance": [
+        [
+          "archive.txt",
+          290,
+          305
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-46",
+      "relevance": [],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-47",
+      "relevance": [],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-48",
+      "relevance": [
+        [
+          "observatory.txt",
+          266,
+          280
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-49",
+      "relevance": [
+        [
+          "observatory.txt",
+          389,
+          410
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-50",
+      "relevance": [
+        [
+          "repair.txt",
+          60,
+          76
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-51",
+      "relevance": [
+        [
+          "repair.txt",
+          329,
+          341
+        ],
+        [
+          "mobility.txt",
+          344,
+          356
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-52",
+      "relevance": [
+        [
+          "garden.txt",
+          280,
+          300
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-53",
+      "relevance": [
+        [
+          "garden.txt",
+          115,
+          124
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-54",
+      "relevance": [
+        [
+          "garden.txt",
+          176,
+          182
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-55",
+      "relevance": [
+        [
+          "workshop.xlsx",
+          19,
+          48
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-56",
+      "relevance": [],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-57",
+      "relevance": [
+        [
+          "theatre.txt",
+          49,
+          59
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-58",
+      "relevance": [],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-59",
+      "relevance": [
+        [
+          "noise.txt",
+          52,
+          78
+        ]
+      ],
+      "required_exact_substrings": []
+    },
+    {
+      "id": "c68-60",
+      "relevance": [
+        [
+          "mobility.txt",
+          174,
+          184
+        ]
+      ],
+      "required_exact_substrings": []
+    }
+  ]
+}

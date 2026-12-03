@@ -1,0 +1,17 @@
+{
+  "execution":"CPU, native FAISS, hash test embedding, actual BM25; no pretrained substitution",
+  "profiles": {
+    "span_v2": {
+      "development":{"source_span_recall":0.9333333333333333,"false_abstention":"2/30","safe_abstention":"4/4"},
+      "previous_control":{"source_span_recall":1.0,"safe_abstention":"7/7"},
+      "part_06_6_control":{"source_span_recall":0.42105263157894735,"safe_abstention":"7/7"}
+    },
+    "span_v3": {
+      "development":{"source_span_recall":0.9333333333333333,"false_abstention":"2/30","safe_abstention":"4/4"},
+      "previous_control":{"source_span_recall":1.0,"safe_abstention":"7/7"},
+      "part_06_6_control":{"source_span_recall":1.0,"safe_abstention":"7/7"},
+      "fresh_control":{"source_span_recall":0.34615384615384615,"safe_abstention":"10/10"}
+    }
+  },
+  "interpretation":"Span-v3 fixes the known morphology, scope and table failures without weakening observed safety, but fails the fresh-control 0.80 target. Similarity ranking remained strong; evidence completeness remains the limiting layer."
+}

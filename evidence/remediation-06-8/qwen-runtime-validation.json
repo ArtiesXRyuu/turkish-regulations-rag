@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "embedding": {
+    "provider": "LOCAL_PRETRAINED",
+    "model_id": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "dimension": 1024,
+    "tokenizer_id": "Qwen/Qwen3-Embedding-0.6B",
+    "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "max_length": 512,
+    "pooling": "last-token",
+    "query_instruction": "Instruct: Retrieve Turkish regulation passages that answer the query\nQuery: ",
+    "document_instruction": "",
+    "normalization": "l2-or-zero",
+    "metric": "inner-product",
+    "device": "cpu",
+    "runtime_version": "torch-2.15.0+cpu/transformers-5.25.0/fp32"
+  },
+  "descriptor_sha256": "1169e450b6c9576be3b63d7e44fed72531d3cdbb966c496257a3947e7e418af2",
+  "execution": {
+    "device": "cpu",
+    "threads": 2,
+    "backend": "FAISS",
+    "query_cache": "in-process LRU after first encoding"
+  },
+  "dataset_sha256": "517f48fd3032924b1184facee09c69860070149542eda2d7b63c96f670445fca",
+  "document_manifest_sha256": "386773e7cdcb2106843eb12471712c414791af4ae85200076fc1accdc38d9287",
+  "chunk_manifest_sha256": "260957d910502cf015d0437487e63993a8fc85042cdb873af2406374d27603df",
+  "validation": {
+    "tokenizer_class": "Qwen2Tokenizer",
+    "is_fast": true,
+    "padding_side": "right",
+    "query_norm": 1.0000000334766896,
+    "document_norms": [
+      0.9999999697950526,
+      1.000000024749619
+    ],
+    "finite": true,
+    "dimension": 1024,
+    "empty_is_zero": true,
+    "over_budget_rejected": true,
+    "ordered_batch_matches_single": true
+  },
+  "sources": 7,
+  "chunks": 17,
+  "questions": 34,
+  "load_ms_including_verification": 8412.682668000116,
+  "model_disk_bytes": 1207469240,
+  "query_encoding_ms": {
+    "n": 34,
+    "median": 494.6192109999856,
+    "p95": 769.2784359999223,
+    "min": 374.54201999980796,
+    "max": 926.0160429998905
+  },
+  "corpus_encoding_ms": 18443.168615000104,
+  "index_build_including_encoding_ms": 18458.33029800019,
+  "index_serialized_bytes": 69677,
+  "peak_rss_mib": 3823.4140625,
+  "load_peak_rss_delta_mib": 3603.8203125,
+  "initial_bfloat16_attempt": {
+    "status": "BLOCKED",
+    "exit_code": 124,
+    "observed": "Weights loaded; paired evaluation did not complete in 110 s."
+  }
+}

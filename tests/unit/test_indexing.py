@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 import math
 import tempfile
@@ -10,7 +11,7 @@ from rag_chatbot.advanced_chunks import Strategy, build_chunks, expand_parents, 
 from rag_chatbot.development_eval import scores
 from rag_chatbot.document_input import read_local
 from rag_chatbot.document_structure import Structure
-from rag_chatbot.embedding_providers import HashProvider, LocalSafetensorProvider, checked_vector
+from rag_chatbot.embedding_providers import HashProvider, LocalSafetensorProvider, ModelSpec, checked_vector
 from rag_chatbot.index_lifecycle import Index, VectorCache, activate, changes, validate_index
 from rag_chatbot.schemas import content_digest
 from rag_chatbot.synthetic import digest_json
@@ -118,6 +119,28 @@ class IndexTests(unittest.TestCase):
             make([fixture()], provider=HashProvider(32))
         with self.assertRaises(ValueError):
             LocalSafetensorProvider(Path("."), provider.spec, {}, enabled=False)
+
+    def test_local_model_revision_and_artifact_hash_mismatch_fail_closed(self):
+        spec = ModelSpec(
+            "LOCAL_PRETRAINED", "dbmdz/bert-base-turkish-cased",
+            "b6e1de16c983e0f2c70664591ea3f22810072608", 768,
+            "dbmdz/bert-base-turkish-cased", "b6e1de16c983e0f2c70664591ea3f22810072608",
+            512, "mean",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            inventory = {
+                "config.json": hashlib.sha256(b"{}").hexdigest(),
+                "model.safetensors": "18e29c6c61a046ab18fa48aeec3dce1285b09c5648d9ba68da1474940b9a9fcd",
+                "vocab.txt": hashlib.sha256(b"test").hexdigest(),
+            }
+            (root / "config.json").write_bytes(b"{}")
+            (root / "model.safetensors").write_bytes(b"not reviewed weights")
+            (root / "vocab.txt").write_bytes(b"test")
+            with self.assertRaisesRegex(ValueError, "digest differs"):
+                LocalSafetensorProvider(root, spec, inventory, enabled=True)
+            with self.assertRaisesRegex(ValueError, "Unapproved model snapshot"):
+                LocalSafetensorProvider(root, replace(spec, revision="0" * 40), inventory, enabled=True)
 
     def test_cache_hit_miss_corruption_and_mode_isolation(self):
         with tempfile.TemporaryDirectory() as directory:

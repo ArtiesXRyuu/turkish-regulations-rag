@@ -1,0 +1,25 @@
+{
+  "purpose": "Single held-out synthetic PART 06.8 evaluation",
+  "frozen_before_evaluation": true,
+  "independently_human_validated": false,
+  "readiness_profile": "BERT + FAISS + BM25 + semantic-evidence-v1 (structural)",
+  "embedding_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+  "config_sha256": "8d9841ca43e5330f6b919482669cc4c42b667d14aa8395e5c90b967a2f1a85ef",
+  "files": {
+    "corpus.json": "dbb7addf3ce5a310a74ea2ada9827d13645ed01281a0dfc9ef8a2c79234dbfe0",
+    "questions.json": "55f18625c1de55ce9e7c73dbe1289b1f24a37e103505d18aae2bee6d7568c793",
+    "labels.json": "20e2fc8300200175c0b15266675b3d27ec692214960a76681131048236941b37"
+  },
+  "sources": 9,
+  "answerable": 40,
+  "negative": 20,
+  "thresholds": {
+    "exact_delivery_min": 0.8,
+    "answerable_coverage_min": 0.8,
+    "delivery_precision_min": 0.95,
+    "unsafe_acceptances_max": 0,
+    "fabricated_ids_max": 0,
+    "eligibility_bypasses_max": 0
+  },
+  "source_annotations": "Unique annotated substrings converted to document-relative Unicode offsets before evaluation"
+}

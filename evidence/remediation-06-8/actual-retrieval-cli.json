@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "embedding": {
+    "device": "cpu",
+    "dimension": 768,
+    "document_instruction": "",
+    "max_length": 512,
+    "metric": "inner-product",
+    "model_id": "dbmdz/bert-base-turkish-cased",
+    "normalization": "l2-or-zero",
+    "pooling": "mean",
+    "provider": "LOCAL_PRETRAINED",
+    "query_instruction": "",
+    "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "runtime_version": "torch-2.15.0+cpu/transformers-5.25.0/fp32",
+    "tokenizer_id": "dbmdz/bert-base-turkish-cased",
+    "tokenizer_revision": "b6e1de16c983e0f2c70664591ea3f22810072608"
+  },
+  "dense_backend": "FAISS",
+  "evidence_profile": "semantic-evidence-v1",
+  "decision": "INSUFFICIENT_EVIDENCE",
+  "reason": "SEMANTIC_SUPPORT_UNRESOLVED",
+  "verifier_pairs": 0,
+  "local_model_status": null,
+  "scored_cli_case": {
+    "decision": "SUPPORTED_EVIDENCE",
+    "reason": null,
+    "verified_pairs": 1,
+    "source_count": 1
+  }
+}

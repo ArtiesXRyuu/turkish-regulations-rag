@@ -1,0 +1,53 @@
+{
+  "model": {
+    "provider": "LOCAL_PRETRAINED",
+    "model_id": "dbmdz/bert-base-turkish-cased",
+    "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "dimension": 768,
+    "tokenizer_id": "dbmdz/bert-base-turkish-cased",
+    "tokenizer_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "max_length": 512,
+    "pooling": "mean",
+    "query_instruction": "",
+    "document_instruction": "",
+    "normalization": "l2-or-zero",
+    "metric": "inner-product",
+    "device": "cpu",
+    "runtime_version": "torch-2.15.0+cpu/transformers-5.25.0/fp32"
+  },
+  "faiss_version": "1.16.0",
+  "dataset_sha256": "517f48fd3032924b1184facee09c69860070149542eda2d7b63c96f670445fca",
+  "chunk_sha256": "260957d910502cf015d0437487e63993a8fc85042cdb873af2406374d27603df",
+  "index_rows": 17,
+  "index_type": "IndexFlatIP",
+  "index_serialized_bytes": 52269,
+  "native_faiss_only_ms": {
+    "n": 34,
+    "median": 0.005986500127619365,
+    "p95": 0.008645999969303375,
+    "min": 0.004958999852533452,
+    "max": 0.010519000170461368
+  },
+  "cpu_threads": 2,
+  "warmup_queries": 3,
+  "top_k": 4,
+  "status": "PASS",
+  "criterion": "B02",
+  "native_integration_tests": [
+    "test_filtered_native_index_parity_and_manifest (test_native_remediation.NativeRemediationTests.test_filtered_native_index_parity_and_manifest)",
+    "test_native_cli_builds_and_retrieves (test_native_remediation.NativeRemediationTests.test_native_cli_builds_and_retrieves)",
+    "test_native_empty_index_and_dimension_validation (test_pipeline.NativeFaissIntegration.test_native_empty_index_and_dimension_validation)",
+    "test_native_package_index_mapping_and_reproducibility (test_pipeline.NativeFaissIntegration.test_native_package_index_mapping_and_reproducibility)"
+  ],
+  "active_provider_routes": [
+    "HASH_TEST_DOUBLE",
+    "Turkish BERT",
+    "Qwen3 Embedding"
+  ],
+  "checks": [
+    "IndexFlatIP normalized inner product",
+    "Stable ID mapping and filtered Python parity",
+    "Finite dimensions and deterministic rebuild",
+    "BM25 synchronization and native CLI activity"
+  ]
+}

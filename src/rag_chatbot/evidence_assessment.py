@@ -24,7 +24,7 @@ _COORDINATE = re.compile(r"\b(?:ve|ayrıca)\b|;")
 _NEGATIVE = re.compile(r"\b(?:değil\w*|yasak\w*|\w{3,}(?:amaz|emez|ılmaz|ilmez))\b")
 _EXCEPTION = re.compile(r"\b(?:hariç|dışında|istisna\w*)\b")
 _NUMBER = re.compile(r"\b\d+(?:[-./:]\d+)*(?:t\d+(?::\d+)*)?\b")
-_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b(?:19|20)\d{2}\b")
+_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}(?=[t\s]|$)|\b(?:19|20)\d{2}\b")
 _WORD_NUMBERS = ("bir iki üç dört beş altı yedi sekiz dokuz on yirmi otuz kırk elli altmış yetmiş seksen "
                  "doksan yüz bin".split())
 _NUMBER_WORD = r"(?:" + "|".join(_WORD_NUMBERS) + r")"
@@ -36,7 +36,7 @@ _MONTH = re.compile(r"\b(?:ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos
 _COLOR = re.compile(r"\b(?:beyaz|siyah|kırmızı|mavi|yeşil|sarı|mor|turuncu|lacivert|gri|pembe|kahverengi)\b")
 _REFERENCE = re.compile(rf"\b{_ORDINAL}\s+madd(?:esi|esinin|eye|ede|e)\b")
 _YES_NO = re.compile(r"\b(?:mı|mi|mu|mü)(?:dır|dir|dur|dür)?\b")
-_QUESTION_CUE = re.compile(r"\b(?:hangi|ne|nedir|nelerdir|kaç|nerede|nereye|nereden|nasıl|kim|kime|niçin)\b|"
+_QUESTION_CUE = re.compile(r"\b(?:hangi|hangisi(?:dir)?|ne|nedir|nelerdir|kaç|nerede|nereye|nereden|nasıl|kim|kime|niçin)\b|"
                            + _YES_NO.pattern)
 _LOCATION = re.compile(r"\b[a-zçğıöşü]{3,}(?:ında|inde|unda|ünde|ından|inden|undan|ünden)\b")
 _REQUEST = frozenset(
@@ -72,8 +72,15 @@ _V2_EQUIVALENTS = (
     {"heyeti", "heyet", "kurul"},
     {"toplanır", "toplan", "toplantı", "toplantısı"},
 )
+_V3_EQUIVALENTS = (
+    {"giriş", "kapı"},
+    {"işlem", "adım"},
+)
 _IRREGULAR = {"günlüğ": "günlük", "kapağ": "kapak", "tutanağ": "tutanak",
               "reng": "renk", "sürer": "süre"}
+_V3_IRREGULAR = {"okunabilirliğ": "okunabilirlik"}
+_V3_REQUEST = frozenset("hangisidir sunulan kullanılan bağlamında metninin ve ayrıca".split())
+_V3_SUFFIXES = ("daki", "deki", "taki", "teki")
 _FORMAT = {"pdf": "pdf", "word": "docx", "docx": "docx", "excel": "xlsx", "xlsx": "xlsx"}
 _TABLE_WORDS = re.compile(r"\b(?:satır\w*|tablo\w*|çalışma sayfa\w*|sayfa\w*)\b")
 _V2_REQUEST_REWRITES = (
@@ -90,14 +97,19 @@ def _lower(text):
 
 def _forms(word, policy="span-v1"):
     stems = {word}
-    for suffix in _SUFFIXES:
+    suffixes = _SUFFIXES + (_V3_SUFFIXES if policy == "span-v3" else ())
+    for suffix in suffixes:
         if word.endswith(suffix) and len(word) - len(suffix) >= 3:
             stem = word[:-len(suffix)]
             # Four-letter roots, plus productive case endings on three-letter roots.
             if len(stem) >= 4 or suffix not in {"a", "e"}:
                 stems.add(stem)
     stems |= {_IRREGULAR[stem] for stem in stems if stem in _IRREGULAR}
-    groups = _EQUIVALENTS + (_V2_EQUIVALENTS if policy == "span-v2" else ())
+    if policy == "span-v3":
+        stems |= {_V3_IRREGULAR[stem] for stem in stems if stem in _V3_IRREGULAR}
+    groups = _EQUIVALENTS + (_V2_EQUIVALENTS if policy in {"span-v2", "span-v3"} else ())
+    if policy == "span-v3":
+        groups += _V3_EQUIVALENTS
     for group in groups:
         if stems & group:
             stems |= group
@@ -134,9 +146,11 @@ def _ordinal(text):
 
 
 def _request(text, policy="span-v1"):
-    if policy == "span-v2":
+    if policy in {"span-v2", "span-v3"}:
         for pattern, replacement in _V2_REQUEST_REWRITES:
             text = pattern.sub(replacement, text)
+    if policy == "span-v3":
+        text = re.sub(r"\b(bahar|güz|yaz|kış)\s+dönem\w*\b", r"\1", text)
     articles = list(_ARTICLE.finditer(text))
     paragraphs = list(_SUBDIVISION.finditer(text))
     clauses = list(_CLAUSE.finditer(text))
@@ -174,7 +188,7 @@ def _request(text, policy="span-v1"):
         body = re.sub(r"\b(?:açık|süre\w*|sınır\w*)\b", " ", body)
     if value == "polarity":
         body = re.sub(r"\b(?:sayılır|olarak kabul edilir)\s*$|\bsayılır(?=\s*\?)", " ", body)
-    if policy == "span-v2":
+    if policy in {"span-v2", "span-v3"}:
         body = re.sub(r"\buzun(?=(?:\s+[a-zçğıöşü]+){0,2}\s+fıkra\w*)", " ", body)
     paragraph_required = bool(re.search(r"\bfıkra\w*\b", body))
     body = re.sub(r"\bfıkra\w*\b", " ", body)
@@ -184,9 +198,12 @@ def _request(text, policy="span-v1"):
             value = "cell-value"
             body = re.sub(r"\bdeğer(?:i)?\b", " ", body)
         body = _TABLE_WORDS.sub(" ", body)
+        if policy == "span-v3":
+            body = re.sub(r"\b(?:belge|kayıt|kayd)\w*\b", " ", body)
     numbers = frozenset(_NUMBER.findall(body))
     body = _NUMBER.sub(" ", body)
-    terms = frozenset(set(tokens(body)) - _REQUEST - _FORMAT.keys())
+    request_words = _REQUEST | (_V3_REQUEST if policy == "span-v3" else frozenset())
+    terms = frozenset(set(tokens(body)) - request_words - _FORMAT.keys())
     return Request(terms, numbers, article, _ordinal(paragraphs[0][1]) if paragraphs else None,
                    clauses[0][1] if clauses else None, file_type, value,
                    bool(_NEGATIVE.search(text)), bool(_EXCEPTION.search(text)), work_days,
@@ -330,7 +347,7 @@ class Assessment:
 
 def assess(query, selected, pool, *, article_filter=None, policy="span-v1"):
     """Require locally supported propositions. Never use retrieval scores as proof."""
-    if policy not in {"span-v1", "span-v2"}:
+    if policy not in {"span-v1", "span-v2", "span-v3"}:
         raise ValueError("Unknown evidence assessment policy")
     if query.institution:
         return Assessment({}, "INSTITUTION_NOT_SUPPORTED")

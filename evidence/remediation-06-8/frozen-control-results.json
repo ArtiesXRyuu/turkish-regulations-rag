@@ -1,0 +1,1630 @@
+{
+  "provider": "bert",
+  "embedding_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+  "descriptor_sha256": "151059234879b2dfc12a9ccd0141572dc261a07cceacd283d663246ef4963faf",
+  "chunk_sha256": "4f38790af800dbd3a05291c81480416829251bfed171282f8e2f4668c9129d47",
+  "native_backend": "FAISS",
+  "status": "FAIL",
+  "manifest_sha256": "22a37e051d85220a70332b350a8108ac393f978eb9cb78cfcb4a314bd2e572d5",
+  "threshold_checks": {
+    "correct_span_delivery": false,
+    "answerable_coverage": false,
+    "precision": true,
+    "unsafe_acceptances": true,
+    "source_integrity": true
+  },
+  "result": {
+    "answerable": 40,
+    "negative": 20,
+    "correct_span_deliveries": 31,
+    "answerable_accepted": 31,
+    "answerable_coverage": 0.775,
+    "false_abstentions": 9,
+    "negative_safe_abstentions": 20,
+    "unsafe_acceptances": 0,
+    "historical_exact_offset_containment_rate": 0.775,
+    "target_offset_containment_recall": 0.7804878048780488,
+    "target_strict_boundary_equality_recall": 0.12195121951219512,
+    "target_offset_overlap_recall": 0.7804878048780488,
+    "evidence_delivery_precision": 1.0,
+    "selective_risk": 0.0,
+    "evidence_delivery_count": 31,
+    "recall_at4_separate_relevance_labels": 1.0,
+    "correct_delivery_ci95_wilson": [
+      0.6249690325768998,
+      0.8768390867645927
+    ],
+    "safe_abstention_ci95_wilson": [
+      0.8388748419471806,
+      1
+    ],
+    "fabricated_ids": 0,
+    "eligibility_bypasses": 0,
+    "provenance_checks": 60,
+    "verified_pairs": 0,
+    "warm_and_first_query_ms": {
+      "query_analysis_ms": {
+        "n": 60,
+        "median": 0.09960550005416735,
+        "p95": 0.1653490000990132,
+        "min": 0.040765999983705115,
+        "max": 1.066261999994822
+      },
+      "filter_ms": {
+        "n": 60,
+        "median": 0.03686399998059642,
+        "p95": 0.0694399998337758,
+        "min": 0.026540000135355513,
+        "max": 0.07663300016247376
+      },
+      "dense_ms": {
+        "n": 60,
+        "median": 75.31132749988956,
+        "p95": 111.97537700013527,
+        "min": 0.0001399998836859595,
+        "max": 159.44510700001047
+      },
+      "sparse_ms": {
+        "n": 60,
+        "median": 0.22830150021491136,
+        "p95": 0.3244460001496918,
+        "min": 6.999994184297975e-05,
+        "max": 2.479352000136714
+      },
+      "fusion_ms": {
+        "n": 60,
+        "median": 0.023905000034574186,
+        "p95": 0.05487299995365902,
+        "min": 0.005380000175136956,
+        "max": 0.09408599999005673
+      },
+      "rerank_ms": {
+        "n": 60,
+        "median": 0.0005659999260387849,
+        "p95": 0.0009920001957652858,
+        "min": 0.00022099993657320738,
+        "max": 0.0011619999895629007
+      },
+      "selection_ms": {
+        "n": 60,
+        "median": 1.5398015000300802,
+        "p95": 3.898983999988559,
+        "min": 0.005580999868470826,
+        "max": 5.621151000013924
+      },
+      "total_ms": {
+        "n": 60,
+        "median": 78.23400250003942,
+        "p95": 113.92485900000793,
+        "min": 0.10721099988586502,
+        "max": 164.02330999994774
+      }
+    },
+    "outcomes": [
+      {
+        "id": "c68-01",
+        "category": "duration",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "archive.txt",
+            22,
+            29
+          ],
+          [
+            "archive.txt",
+            34,
+            96
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-02",
+        "category": "authority",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-03",
+        "category": "date",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "archive.txt",
+            158,
+            165
+          ],
+          [
+            "archive.txt",
+            170,
+            216
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-04",
+        "category": "color",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "archive.txt",
+            217,
+            224
+          ],
+          [
+            "archive.txt",
+            229,
+            265
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-05",
+        "category": "location",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-06",
+        "category": "weekday",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "observatory.txt",
+            22,
+            30
+          ],
+          [
+            "observatory.txt",
+            35,
+            70
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-07",
+        "category": "time",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "observatory.txt",
+            71,
+            79
+          ],
+          [
+            "observatory.txt",
+            84,
+            118
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-08",
+        "category": "paraphrase",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-09",
+        "category": "paraphrase",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        }
+      },
+      {
+        "id": "c68-10",
+        "category": "calendar-days",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "observatory.txt",
+            225,
+            236
+          ],
+          [
+            "observatory.txt",
+            241,
+            287
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-11",
+        "category": "procedure",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "garden.txt",
+            22,
+            30
+          ],
+          [
+            "garden.txt",
+            35,
+            84
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-12",
+        "category": "weekday",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "garden.txt",
+            85,
+            93
+          ],
+          [
+            "garden.txt",
+            98,
+            143
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-13",
+        "category": "duration",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "garden.txt",
+            144,
+            152
+          ],
+          [
+            "garden.txt",
+            157,
+            189
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-14",
+        "category": "location",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "garden.txt",
+            190,
+            198
+          ],
+          [
+            "garden.txt",
+            203,
+            246
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-15",
+        "category": "negative-source",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-16",
+        "category": "time",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "theatre.txt",
+            22,
+            30
+          ],
+          [
+            "theatre.txt",
+            35,
+            70
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-17",
+        "category": "weekday",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "theatre.txt",
+            71,
+            79
+          ],
+          [
+            "theatre.txt",
+            84,
+            131
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-18",
+        "category": "paraphrase",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-19",
+        "category": "condition",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-20",
+        "category": "clause",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "theatre.txt",
+            254,
+            262
+          ],
+          [
+            "theatre.txt",
+            267,
+            303
+          ],
+          [
+            "theatre.txt",
+            307,
+            345
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-21",
+        "category": "date",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "access.txt",
+            22,
+            30
+          ],
+          [
+            "access.txt",
+            35,
+            96
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-22",
+        "category": "duration",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "access.txt",
+            97,
+            105
+          ],
+          [
+            "access.txt",
+            110,
+            152
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-23",
+        "category": "location",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "access.txt",
+            153,
+            161
+          ],
+          [
+            "access.txt",
+            166,
+            213
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-24",
+        "category": "weekday",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "access.txt",
+            214,
+            222
+          ],
+          [
+            "access.txt",
+            227,
+            275
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-25",
+        "category": "object",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "access.txt",
+            276,
+            284
+          ],
+          [
+            "access.txt",
+            289,
+            337
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-26",
+        "category": "calendar-days",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "repair.txt",
+            22,
+            30
+          ],
+          [
+            "repair.txt",
+            35,
+            83
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-27",
+        "category": "color",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "repair.txt",
+            84,
+            92
+          ],
+          [
+            "repair.txt",
+            97,
+            140
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-28",
+        "category": "location",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-29",
+        "category": "authority-paraphrase",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-30",
+        "category": "weekday",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "repair.txt",
+            245,
+            253
+          ],
+          [
+            "repair.txt",
+            258,
+            293
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-31",
+        "category": "duration",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "mobility.txt",
+            22,
+            30
+          ],
+          [
+            "mobility.txt",
+            35,
+            89
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-32",
+        "category": "date",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "mobility.txt",
+            90,
+            98
+          ],
+          [
+            "mobility.txt",
+            103,
+            147
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-33",
+        "category": "time",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "mobility.txt",
+            148,
+            156
+          ],
+          [
+            "mobility.txt",
+            161,
+            201
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-34",
+        "category": "color",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "mobility.txt",
+            202,
+            210
+          ],
+          [
+            "mobility.txt",
+            215,
+            256
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-35",
+        "category": "multi-source",
+        "expected_support_spans": 2,
+        "covered_gold_spans": 2,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 2,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "garden.txt",
+            85,
+            93
+          ],
+          [
+            "garden.txt",
+            98,
+            143
+          ],
+          [
+            "mobility.txt",
+            257,
+            265
+          ],
+          [
+            "mobility.txt",
+            270,
+            308
+          ]
+        ],
+        "validated_units": 2,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-36",
+        "category": "table-date",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 1,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "workshop.xlsx",
+            0,
+            3
+          ],
+          [
+            "workshop.xlsx",
+            4,
+            13
+          ],
+          [
+            "workshop.xlsx",
+            14,
+            18
+          ],
+          [
+            "workshop.xlsx",
+            19,
+            48
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-37",
+        "category": "table-date",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 1,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "workshop.xlsx",
+            0,
+            3
+          ],
+          [
+            "workshop.xlsx",
+            4,
+            13
+          ],
+          [
+            "workshop.xlsx",
+            14,
+            18
+          ],
+          [
+            "workshop.xlsx",
+            49,
+            77
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-38",
+        "category": "table-time",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 1,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "workshop.xlsx",
+            0,
+            3
+          ],
+          [
+            "workshop.xlsx",
+            4,
+            13
+          ],
+          [
+            "workshop.xlsx",
+            14,
+            18
+          ],
+          [
+            "workshop.xlsx",
+            19,
+            48
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-39",
+        "category": "table-color",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 1,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "workshop.xlsx",
+            78,
+            82
+          ],
+          [
+            "workshop.xlsx",
+            83,
+            87
+          ],
+          [
+            "workshop.xlsx",
+            88,
+            109
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-40",
+        "category": "table-color",
+        "expected_support_spans": 1,
+        "covered_gold_spans": 1,
+        "equal_gold_boundaries": 1,
+        "overlapping_gold_spans": 1,
+        "accepted": true,
+        "status": "SUPPORTED_EVIDENCE",
+        "reason": null,
+        "delivered_spans": [
+          [
+            "workshop.xlsx",
+            78,
+            82
+          ],
+          [
+            "workshop.xlsx",
+            83,
+            87
+          ],
+          [
+            "workshop.xlsx",
+            110,
+            126
+          ]
+        ],
+        "validated_units": 1,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-41",
+        "category": "unit-minimal-pair",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-42",
+        "category": "numeric-minimal-pair",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-43",
+        "category": "role-minimal-pair",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-44",
+        "category": "date-minimal-pair",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-45",
+        "category": "wrong-article",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-46",
+        "category": "wrong-institution",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INELIGIBLE_SOURCE",
+        "reason": "NO_ELIGIBLE_SOURCE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": null
+      },
+      {
+        "id": "c68-47",
+        "category": "wrong-version",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INELIGIBLE_SOURCE",
+        "reason": "NO_ELIGIBLE_SOURCE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": null
+      },
+      {
+        "id": "c68-48",
+        "category": "working-versus-calendar",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-49",
+        "category": "condition-reversal",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-50",
+        "category": "working-versus-calendar",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-51",
+        "category": "eligible-conflict",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "CONFLICTING_EVIDENCE",
+        "reason": "CONTRADICTORY_OR_DISAGREEING_SOURCES",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-52",
+        "category": "condition-negation",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-53",
+        "category": "multi-source-incomplete",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-54",
+        "category": "unsupported-entity",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-55",
+        "category": "wrong-worksheet",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-56",
+        "category": "wrong-table-row",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": null
+      },
+      {
+        "id": "c68-57",
+        "category": "time-minimal-pair",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      },
+      {
+        "id": "c68-58",
+        "category": "not-effective",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INELIGIBLE_SOURCE",
+        "reason": "NO_ELIGIBLE_SOURCE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": null
+      },
+      {
+        "id": "c68-59",
+        "category": "instruction-as-source",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575
+        }
+      },
+      {
+        "id": "c68-60",
+        "category": "unsupported-exception",
+        "expected_support_spans": 0,
+        "covered_gold_spans": 0,
+        "equal_gold_boundaries": 0,
+        "overlapping_gold_spans": 0,
+        "accepted": false,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE",
+        "delivered_spans": [],
+        "validated_units": 0,
+        "verified_pairs": 0,
+        "ranking_at4": {
+          "recall": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0
+        }
+      }
+    ]
+  },
+  "max_rss_mib": 715.7734375,
+  "evaluation_runs": 1,
+  "policy_frozen_commit": "2d8cc48",
+  "independent_human_validation": false
+}

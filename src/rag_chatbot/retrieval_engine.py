@@ -14,6 +14,7 @@ from .pipeline import STOP
 from .query_processing import analyze
 from .ranking import fuse
 from .reranking import rerank
+from .semantic_evidence import SEMANTIC, SemanticPolicy, assess_semantic
 
 # Small, explicit list of request words, not a general stemming model.
 _REQUEST_WORDS = frozenset(
@@ -54,14 +55,17 @@ class RetrievalProfile:
     context_chars: int = 4000
     evidence_policy: str = "legacy"
     infer_document_type: bool = False
+    semantic_policy: SemanticPolicy = SemanticPolicy()
 
     def __post_init__(self):
         if self.mode not in {"dense", "bm25", "hybrid"} or self.query_profile not in {"original", "normalized"}:
             raise ValueError("Unknown retrieval or query profile")
         if type(self.expansion) is not bool or self.rerank_mode not in {"DISABLED", "TEST_DOUBLE", "PRETRAINED_MODEL"}:
             raise ValueError("Invalid expansion or reranker policy")
-        if self.evidence_policy not in {"legacy", "span-v1", "span-v2"}:
+        if self.evidence_policy not in {"legacy", "span-v1", "span-v2", "span-v3", SEMANTIC}:
             raise ValueError("Invalid evidence policy")
+        if not isinstance(self.semantic_policy, SemanticPolicy):
+            raise ValueError("Expected a validated semantic policy")
         if type(self.infer_document_type) is not bool:
             raise ValueError("Invalid query-derived filter policy")
         if self.mode != "hybrid" and self.rerank_mode != "DISABLED":
@@ -157,7 +161,7 @@ class RetrievalEngine:
     def __init__(self, index):
         self.index = index
 
-    def retrieve(self, original, profile, *, filters=None, reranker=None, expand_parent=False):
+    def retrieve(self, original, profile, *, filters=None, reranker=None, verifier=None, expand_parent=False):
         index = self.index
         started = perf_counter()
         stage = {}
@@ -213,7 +217,16 @@ class RetrievalEngine:
         # Retrieval expansion never changes the original question's support requirements.
         selected_rows = [index.by_id[key] for key in selected]
         assessment = None
-        if profile.evidence_policy in {"span-v1", "span-v2"}:
+        decision = None
+        if profile.evidence_policy == SEMANTIC:
+            decision = assess_semantic(
+                query, selected_rows, (index.by_id[key] for key in ordered_ids),
+                article_filter=filters.get("article"), verifier=verifier, policy=profile.semantic_policy,
+                pool_available=bool(authorized),
+            )
+            assessment = decision
+            witnesses = [row for row in selected_rows if row["chunk_id"] in assessment.spans]
+        elif profile.evidence_policy in {"span-v1", "span-v2", "span-v3"}:
             assessment = assess(query, selected_rows, (index.by_id[key] for key in ordered_ids),
                                 article_filter=filters.get("article"), policy=profile.evidence_policy)
             witnesses = [row for row in selected_rows if row["chunk_id"] in assessment.spans]
@@ -257,7 +270,8 @@ class RetrievalEngine:
                 entry["support_spans"] = assessment.spans[entry["chunk_id"]]
         stage["selection_ms"] = 1000 * (perf_counter() - step)
         stage["total_ms"] = 1000 * (perf_counter() - started)
-        reason = (None if supported else "NO_ELIGIBLE_CANDIDATES" if not selected else
+        reason = (decision.reason if decision is not None else None if supported else
+                  "NO_ELIGIBLE_CANDIDATES" if not selected else
                   assessment.reason if assessment is not None else
                   "NEGATION_REQUIRES_FURTHER_VALIDATION" if query.contains_negation else "LEXICAL_SUPPORT_INCOMPLETE")
         return {
@@ -282,5 +296,7 @@ class RetrievalEngine:
                        "final": len(evidence), "context_chars": context_chars},
             "pool": [provenance(key) | {"rank": rank} for rank, key in enumerate(ordered_ids, 1)],
             "pre_rerank_ids": ids, "selected_ids": selected, "evidence": evidence, "context": context,
+            **({"evidence_decision": decision.contract(query, ordered_ids, profile.semantic_policy)}
+               if decision is not None else {}),
             "latency_ms": stage,
         }

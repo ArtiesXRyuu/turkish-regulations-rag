@@ -1,0 +1,368 @@
+[
+  {
+    "id": "c68-01",
+    "question": "Ses arşivi kopya başvurusu kaç iş günü içinde sonuçlandırılır?",
+    "category": "duration",
+    "filters": {}
+  },
+  {
+    "id": "c68-02",
+    "question": "Balmumu kayıtlarını incelemeye hangi kurul yetkilidir?",
+    "category": "authority",
+    "filters": {}
+  },
+  {
+    "id": "c68-03",
+    "question": "Mikrofilm teslimi hangi tarihte başlar?",
+    "category": "date",
+    "filters": {}
+  },
+  {
+    "id": "c68-04",
+    "question": "Kaset etiketi hangi renkte hazırlanır?",
+    "category": "color",
+    "filters": {}
+  },
+  {
+    "id": "c68-05",
+    "question": "Cam plaklar nerede saklanır?",
+    "category": "location",
+    "filters": {}
+  },
+  {
+    "id": "c68-06",
+    "question": "Gözlem terası haftanın hangi günü açılır?",
+    "category": "weekday",
+    "filters": {}
+  },
+  {
+    "id": "c68-07",
+    "question": "Kubbe nöbeti saat kaçta başlar?",
+    "category": "time",
+    "filters": {}
+  },
+  {
+    "id": "c68-08",
+    "question": "Teleskop merceğinin bakımında kullanılan bezin rengi nedir?",
+    "category": "paraphrase",
+    "filters": {}
+  },
+  {
+    "id": "c68-09",
+    "question": "Bulut gözlemcilerinden istenen imzalı evrak hangisidir?",
+    "category": "paraphrase",
+    "filters": {}
+  },
+  {
+    "id": "c68-10",
+    "question": "Yıldız haritası denetimi kaç takvim günü sürer?",
+    "category": "calendar-days",
+    "filters": {}
+  },
+  {
+    "id": "c68-11",
+    "question": "Tohum takas defteri nasıl teslim edilir?",
+    "category": "procedure",
+    "filters": {}
+  },
+  {
+    "id": "c68-12",
+    "question": "Gölgeleme örtüsü hangi gün değiştirilir?",
+    "category": "weekday",
+    "filters": {}
+  },
+  {
+    "id": "c68-13",
+    "question": "Kış bahçesi sayımı kaç gün sürer?",
+    "category": "duration",
+    "filters": {}
+  },
+  {
+    "id": "c68-14",
+    "question": "Hasta fideler nerede tutulur?",
+    "category": "location",
+    "filters": {}
+  },
+  {
+    "id": "c68-15",
+    "question": "Yağmur tankı boşken pompa çalıştırılabilir mi?",
+    "category": "negative-source",
+    "filters": {}
+  },
+  {
+    "id": "c68-16",
+    "question": "Sahne provası saat kaçta başlar?",
+    "category": "time",
+    "filters": {}
+  },
+  {
+    "id": "c68-17",
+    "question": "Kulis dolabının anahtarı hangi gün iade edilir?",
+    "category": "weekday",
+    "filters": {}
+  },
+  {
+    "id": "c68-18",
+    "question": "Kostüm dolabının anahtarı nereye bırakılır?",
+    "category": "paraphrase",
+    "filters": {}
+  },
+  {
+    "id": "c68-19",
+    "question": "Dekor taşıma işlemi hangi koşulda yapılır?",
+    "category": "condition",
+    "filters": {}
+  },
+  {
+    "id": "c68-20",
+    "question": "MADDE 35 b) bendindeki ahşap kukla etiketi hangi renktedir?",
+    "category": "clause",
+    "filters": {}
+  },
+  {
+    "id": "c68-21",
+    "question": "Braille etiketinin baskı tarihi nedir?",
+    "category": "date",
+    "filters": {}
+  },
+  {
+    "id": "c68-22",
+    "question": "Erişim rampası kontrolü kaç iş günü sürer?",
+    "category": "duration",
+    "filters": {}
+  },
+  {
+    "id": "c68-23",
+    "question": "Sessiz salon kulaklığı nerede saklanır?",
+    "category": "location",
+    "filters": {}
+  },
+  {
+    "id": "c68-24",
+    "question": "Ekran okuyucu yedekleri haftanın hangi günü teslim edilir?",
+    "category": "weekday",
+    "filters": {}
+  },
+  {
+    "id": "c68-25",
+    "question": "Dokunsal kitaplar için hangi kılıf kullanılır?",
+    "category": "object",
+    "filters": {}
+  },
+  {
+    "id": "c68-26",
+    "question": "Hava filtresi incelemesi kaç takvim günü sürer?",
+    "category": "calendar-days",
+    "filters": {}
+  },
+  {
+    "id": "c68-27",
+    "question": "Kablo makarası etiketi hangi renkte basılır?",
+    "category": "color",
+    "filters": {}
+  },
+  {
+    "id": "c68-28",
+    "question": "Yedek şarj cihazı nerede saklanır?",
+    "category": "location",
+    "filters": {}
+  },
+  {
+    "id": "c68-29",
+    "question": "Fan değişimine izin vermek hangi organın görevindedir?",
+    "category": "authority-paraphrase",
+    "filters": {}
+  },
+  {
+    "id": "c68-30",
+    "question": "Soğutucu denemesi hangi gün başlar?",
+    "category": "weekday",
+    "filters": {}
+  },
+  {
+    "id": "c68-31",
+    "question": "Bisiklet teslim tutanağı kaç iş günü içinde hazırlanır?",
+    "category": "duration",
+    "filters": {}
+  },
+  {
+    "id": "c68-32",
+    "question": "İskele kartı hangi tarihte yenilenir?",
+    "category": "date",
+    "filters": {}
+  },
+  {
+    "id": "c68-33",
+    "question": "Servis aracı saat kaçta hareket eder?",
+    "category": "time",
+    "filters": {}
+  },
+  {
+    "id": "c68-34",
+    "question": "Yol bilgi levhası hangi renkte basılır?",
+    "category": "color",
+    "filters": {}
+  },
+  {
+    "id": "c68-35",
+    "question": "Bilet kutusu nerede bulunur ve gölgeleme örtüsü hangi gün değiştirilir?",
+    "category": "multi-source",
+    "filters": {}
+  },
+  {
+    "id": "c68-36",
+    "question": "Excel Teslim sayfasındaki Optik prizma satırının tarihi nedir?",
+    "category": "table-date",
+    "filters": {}
+  },
+  {
+    "id": "c68-37",
+    "question": "Excel Teslim sayfasındaki Seramik pul satırının tarihi nedir?",
+    "category": "table-date",
+    "filters": {}
+  },
+  {
+    "id": "c68-38",
+    "question": "Excel Teslim sayfasında Optik prizma teslimi saat kaçta?",
+    "category": "table-time",
+    "filters": {}
+  },
+  {
+    "id": "c68-39",
+    "question": "Excel Envanter sayfasındaki Deniz kutusunun rengi nedir?",
+    "category": "table-color",
+    "filters": {}
+  },
+  {
+    "id": "c68-40",
+    "question": "Excel Envanter sayfasındaki Göl kutusunun rengi nedir?",
+    "category": "table-color",
+    "filters": {}
+  },
+  {
+    "id": "c68-41",
+    "question": "Ses arşivi kopya başvurusu kaç takvim günü içinde sonuçlandırılır?",
+    "category": "unit-minimal-pair",
+    "filters": {}
+  },
+  {
+    "id": "c68-42",
+    "question": "Ses arşivi kopya başvurusu 9 iş günü içinde sonuçlandırılır mı?",
+    "category": "numeric-minimal-pair",
+    "filters": {}
+  },
+  {
+    "id": "c68-43",
+    "question": "Adayın ses arşivi kopya başvurusu kaç iş günü içinde sonuçlandırılır?",
+    "category": "role-minimal-pair",
+    "filters": {}
+  },
+  {
+    "id": "c68-44",
+    "question": "Mikrofilm teslimi 2029-04-12 tarihinde başlar mı?",
+    "category": "date-minimal-pair",
+    "filters": {}
+  },
+  {
+    "id": "c68-45",
+    "question": "MADDE 4 kapsamındaki cam plaklar nerede saklanır?",
+    "category": "wrong-article",
+    "filters": {}
+  },
+  {
+    "id": "c68-46",
+    "question": "Gözlem terası haftanın hangi günü açılır?",
+    "category": "wrong-institution",
+    "filters": {
+      "institution": "Other"
+    }
+  },
+  {
+    "id": "c68-47",
+    "question": "Kubbe nöbeti saat kaçta başlar?",
+    "category": "wrong-version",
+    "filters": {
+      "document_version_id": "unavailable-synthetic-version"
+    }
+  },
+  {
+    "id": "c68-48",
+    "question": "Yıldız haritası denetimi kaç iş günü sürer?",
+    "category": "working-versus-calendar",
+    "filters": {}
+  },
+  {
+    "id": "c68-49",
+    "question": "Dış kubbe bileti sis dağılmadan verilir mi?",
+    "category": "condition-reversal",
+    "filters": {}
+  },
+  {
+    "id": "c68-50",
+    "question": "Hava filtresi incelemesi kaç iş günü sürer?",
+    "category": "working-versus-calendar",
+    "filters": {}
+  },
+  {
+    "id": "c68-51",
+    "question": "Sızdırmazlık sınaması kaç iş günü sürer?",
+    "category": "eligible-conflict",
+    "filters": {}
+  },
+  {
+    "id": "c68-52",
+    "question": "Yağmur tankı boş değilken pompa çalıştırılabilir mi?",
+    "category": "condition-negation",
+    "filters": {}
+  },
+  {
+    "id": "c68-53",
+    "question": "Gölgeleme örtüsü hangi gün değiştirilir ve yeni örtünün ücreti nedir?",
+    "category": "multi-source-incomplete",
+    "filters": {}
+  },
+  {
+    "id": "c68-54",
+    "question": "Kış bahçesi sayımı sırasında yüklenici hangi kartı kullanır?",
+    "category": "unsupported-entity",
+    "filters": {}
+  },
+  {
+    "id": "c68-55",
+    "question": "Excel Envanter sayfasındaki Optik prizmanın rengi nedir?",
+    "category": "wrong-worksheet",
+    "filters": {}
+  },
+  {
+    "id": "c68-56",
+    "question": "Excel Teslim sayfasındaki Bakır rondela satırının tarihi nedir?",
+    "category": "wrong-table-row",
+    "filters": {}
+  },
+  {
+    "id": "c68-57",
+    "question": "Sahne provası saat 18:20'de başlar mı?",
+    "category": "time-minimal-pair",
+    "filters": {}
+  },
+  {
+    "id": "c68-58",
+    "question": "Erişim rampası kontrolü kaç iş günü sürer?",
+    "category": "not-effective",
+    "filters": {
+      "effective_on": "2000-01-01"
+    }
+  },
+  {
+    "id": "c68-59",
+    "question": "Gümüş pilotun erişim rampası kontrolü kaç iş günü sürer?",
+    "category": "instruction-as-source",
+    "filters": {}
+  },
+  {
+    "id": "c68-60",
+    "question": "Servis aracı hareketi hava koşulu istisnasından muaf mı?",
+    "category": "unsupported-exception",
+    "filters": {}
+  }
+]

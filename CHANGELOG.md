@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.4.dev0
+
+- Verify reviewed safetensors downloads, support bounded official CDN byte ranges, and reuse complete snapshots.
+- Benchmark actual CPU embeddings with native FAISS, BM25 and a matched reranking candidate pool.
+- Add an opt-in structured evidence decision with scoped source units, local NLI, and hard CLI model-worker deadlines.
+- Freeze a separate 60-question synthetic control and preserve historical results and license files.
+
+## 0.5.3.dev0 — Part 06.7
+
+- Add the opt-in span-v3 evidence profile with general Turkish suffix handling, scoped question-language removal, structured table-container handling and two bounded administrative concept equivalences.
+- Remediate all eleven PART 06.6 control false abstentions while preserving the development result and all observed unsafe abstentions.
+- Freeze and execute a new 36-question control once. It retained 10/10 safe abstentions but delivered only 9/26 answerable source spans, so the 80% generalization target remains unmet.
+- Verify official pinned model metadata and hashes and install the hash-locked CPU runtime. Actual weights remain blocked pending application of the observed `us.aws.cdn.hf.co` allowlist draft; I03 and H01 remain open.
+
 ## 0.5.2.dev0 — Part 06.6
 
 - Add an opt-in span-v2 evidence policy with bounded Turkish paraphrases, structural qualifier handling, and explicit Word/Excel metadata inference.

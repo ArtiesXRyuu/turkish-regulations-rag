@@ -1,0 +1,100 @@
+"""Persistent spawn-isolated inference with hard load and scoring deadlines."""
+
+from multiprocessing import get_context
+from threading import Lock
+
+
+def _serve(connection, factory, arguments):
+    try:
+        model = factory(*arguments, enabled=True)
+        metadata = {key: getattr(model, key, None) for key in ("spec", "loading_ms", "weight_bytes", "runtime")}
+        connection.send(("ok", metadata))
+        while True:
+            arguments = connection.recv()
+            try:
+                result = model.score(*arguments)
+            except TimeoutError:
+                connection.send(("cooperative_timeout", None))
+            except (OSError, ImportError, ValueError, RuntimeError):
+                connection.send(("score_failed", None))
+            else:
+                connection.send(("ok", result))
+    except EOFError:
+        pass
+    except (OSError, ImportError, ValueError, RuntimeError, TimeoutError, KeyError):
+        try:
+            connection.send(("load_failed", None))
+        except OSError:
+            pass
+    finally:
+        connection.close()
+
+
+class ModelWorker:
+    def __init__(self, factory, *arguments, load_timeout=90):
+        context = get_context("spawn")
+        self.connection, child = context.Pipe()
+        self.process = context.Process(target=_serve, args=(child, factory, arguments), daemon=True)
+        self.lock = Lock()
+        self.process.start()
+        child.close()
+        self.dead = False
+        try:
+            metadata = self._receive(load_timeout, "Model loading")
+            self.spec = metadata["spec"]
+            self.loading_ms = metadata["loading_ms"]
+            self.weight_bytes = metadata["weight_bytes"]
+            self.runtime = metadata["runtime"]
+        except BaseException:
+            self.close()
+            raise
+
+    def _receive(self, seconds, stage):
+        if not self.connection.poll(seconds):
+            raise TimeoutError(f"{stage} exceeded its process deadline")
+        try:
+            status, result = self.connection.recv()
+        except (OSError, EOFError) as error:
+            raise RuntimeError(f"{stage} worker exited") from error
+        if status == "cooperative_timeout":
+            raise TimeoutError(f"{stage} exceeded its cooperative deadline")
+        if status != "ok":
+            raise RuntimeError(f"{stage} failed in the model worker")
+        return result
+
+    def score(self, *arguments):
+        with self.lock:
+            if self.dead:
+                raise RuntimeError("Model worker is unavailable")
+            try:
+                self.connection.send(arguments)
+                return self._receive(getattr(self.spec, "timeout_seconds", 5), "Model scoring")
+            except (OSError, TimeoutError, RuntimeError):
+                self._close(abort=True)
+                raise
+
+    def _close(self, *, abort=False):
+        if self.dead:
+            return
+        self.dead = True
+        self.connection.close()
+        if not abort:
+            self.process.join(.3)
+        if self.process.is_alive():
+            self.process.terminate()
+        self.process.join(.5)
+        if self.process.is_alive():
+            self.process.kill()
+            self.process.join(.5)
+        if not self.process.is_alive():
+            self.process.close()
+
+    def close(self):
+        with self.lock:
+            self._close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()

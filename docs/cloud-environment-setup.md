@@ -58,3 +58,7 @@ python3.12 -m venv "$model_env"
 ```
 
 The model lock contains packages only. Stage approved weights separately after Cloud egress is authorized. Validate the published revision, license, sizes and hashes before loading. The agent runtime reached official PyPI and PyTorch sources. The provider's provisioning stage had no package setup script for the original README checkout, so its package reachability was not measured. See [runtime evidence](../evidence/remediation/cloud-environment.json) and [wheel inventory](../evidence/remediation/dependency-resolution.json).
+
+## Part 06.8
+
+The active PART 06.8 Cloud policy was verified against both the published configuration and live Hugging Face/official CDN requests. See [model acquisition](model-acquisition.md) for bounded acquisition, verification and reuse.

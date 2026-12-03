@@ -1,0 +1,43 @@
+{
+  "final_control_profile": "BERT + FAISS + BM25 + semantic-evidence-v1 (structural)",
+  "final_config_sha256": "8d9841ca43e5330f6b919482669cc4c42b667d14aa8395e5c90b967a2f1a85ef",
+  "selected_before_control_execution": true,
+  "held_out_results_used_for_tuning": false,
+  "structural_final_policy": {
+    "maximum_candidate_chunks": 8,
+    "context_character_budget": 4000
+  },
+  "nli_diagnostics": {
+    "max_query_pairs": 16,
+    "entailment_thresholds_on_development_only": [
+      0.8,
+      0.85
+    ],
+    "contradiction_threshold": 0.6,
+    "margin_over_other_labels": 0.35,
+    "maximum_pair_tokens": 512,
+    "cpu_threads": 2,
+    "workers_order": "sequential experiment processes",
+    "reject": [
+      "No eligible source",
+      "Missing factual requirements",
+      "Conflicting eligible values",
+      "Unfaithful hypothesis",
+      "Unavailable model",
+      "Pair budget exceeded",
+      "Low or ambiguous scores"
+    ],
+    "development_results": [
+      {
+        "threshold": 0.8,
+        "correct": 11,
+        "unsafe": 0
+      },
+      {
+        "threshold": 0.85,
+        "correct": 11,
+        "unsafe": 0
+      }
+    ]
+  }
+}

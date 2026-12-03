@@ -2,7 +2,7 @@
 
 ## Identity and boundary
 
-Current development version `0.5.2.dev0`. Repository: `ArtiesXRyuu/turkish-regulations-rag`. PART 06.6 branch: `part-06.6-pretrained-validation`, based on merged PART 06.5 commit `79ab6e7a92739d9119f4d6ddea0710811b90180b`. Objective: grounded Turkish question answering for Kırıkkale University regulations and administrative documents. The university-era Colab notebook is historical evidence. The independent modernized package is a CPU-first, synthetic-verified Python RAG research baseline. No real document is approved for default indexing.
+Current development version `0.5.3.dev0`. Repository: `ArtiesXRyuu/turkish-regulations-rag`. PART 06.7 branch: `part-06.7-model-validation`, based on merged PART 06.6 main commit `9885b898df5f84ce7cee8abfcc9c3918c56ab9f1`. Objective: grounded Turkish question answering for Kırıkkale University regulations and administrative documents. The university-era Colab notebook is historical evidence. The independent modernized package is a CPU-first, synthetic-verified Python RAG research baseline. No real document is approved for default indexing.
 
 Start with [AGENTS](../AGENTS.md), [roadmap](../ROADMAP.md), [README](../README.md), [Cloud setup](cloud-environment-setup.md), the [sanitized audit](handoff/stage-02-summary.md) and the [technical plan](handoff/technical-plan.md). PART 06.5 is merged. PART 06.6 is locally complete to the extent allowed by Cloud policy. PART 07 has not started and remains blocked.
 
@@ -37,6 +37,12 @@ The supported baseline uses 500/50 article chunks, a 128-dimensional determinist
 
 Continue CPU-first. No training, fine-tuning, LoRA, QLoRA, mandatory GPU, untrusted pickle/native index loading or model-supplied executable code. Use pinned safe model artifacts and explicit authorization for external access. Complete each authorized Part as one comprehensive assignment. Technical artifacts are English and user-facing reports Turkish.
 
+## Part 06.7 Cloud handoff
+
+The official model metadata endpoint is reachable. The reviewed BERT, Qwen embedding and BGE reranker revisions and safetensors hashes were reverified, and the locked CPU runtime is installed. Actual artifact downloads redirect to `us.aws.cdn.hf.co`; a draft adds only that observed domain alongside `huggingface.co`, but the running environment still exposes only the apex domain. No weights or pretrained inference ran, so I03 and H01 remain open.
+
+Span-v3 fixes the known PART 06.6 control to 19/19 with 7/7 safe abstentions and preserves development 28/30 plus 4/4. The fresh frozen control delivers 9/26 exact spans and safely abstains on 10/10 unsafe scenarios. This fails the 80% generalization target. PART 07 remains blocked by both actual-model evidence and fresh-control quality.
+
 ## Part 06.5 Linux handoff
 
 Work based on the migration snapshot ref `f9f0abaa06f3b5bde34cf4cdd7c79b14f5b5f64f` is recorded at development version `0.5.1.dev0`. B02 passed with native Linux FAISS, filtered BM25 synchronization and manifest rebuild checks. I03 and H01 remain blocked by current model-host egress. The opt-in evidence profile passed the synthetic development targets and an additional frozen synthetic control evaluation. PART 07 is BLOCKED pending actual pretrained comparisons. See [runtime remediation](runtime-remediation.md) and the [acceptance matrix](../evidence/remediation/acceptance-matrix.json). The records in earlier sections describe the original migration snapshot.
@@ -46,3 +52,7 @@ Work based on the migration snapshot ref `f9f0abaa06f3b5bde34cf4cdd7c79b14f5b5f6
 The reusable Linux environment passed all 69 tests and native FAISS checks. The active task network policy reports no allowed hosts, and both controlled attempts to access pinned official Hugging Face metadata failed at proxy CONNECT with HTTP 403. No model, cache, credential, or unsafe artifact was used. I03 and H01 therefore remain BLOCKED.
 
 The opt-in `configs/retrieval-part-06-6.yaml` profile uses native FAISS, actual BM25, hash test embeddings, controlled query variants, 0.3/0.7 RRF, and span-v2. It meets the development objective but not the new-control generalization aim. Do not promote it to a production legal evidence system. The next authorized task should first publish an effective Cloud allowlist, recheck one pinned metadata endpoint, record actual redirects, then execute sequential BERT/Qwen embedding and one reranker comparison. Do not begin PART 07 until I03 and H01 close and the control-set evidence gap is reviewed. [PART 06.6 acceptance](../evidence/remediation-06-6/acceptance-matrix.json)
+
+## Part 06.8
+
+PART 06.8 continued in private PR #4 on `part-06.7-model-validation` and integrated the owner-approved license changes from main. See the [acceptance matrix](../evidence/remediation-06-8/acceptance-matrix.json) and [model acquisition](model-acquisition.md).

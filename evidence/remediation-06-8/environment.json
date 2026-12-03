@@ -1,0 +1,19 @@
+{
+  "date_utc": "2026-12-02",
+  "environment": "Codex Cloud",
+  "architecture": "x86_64",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "python": "3.12.14",
+  "cpu_quota": "200000 100000",
+  "memory_cgroup_bytes": 8589934592,
+  "workspace_total_bytes": 8417406976,
+  "initial_free_disk_gib_rounded": 7.5,
+  "start_head": "5cefe16919938c941369642cce0facbb1b66024a",
+  "main_integrated": "2d43bf23e938bcf8b49ee185033973a8fe44e609",
+  "merge_commit": "3c70353b9a839b2c34e29a54f2027803bba2c7b6",
+  "origin_visibility": "PRIVATE",
+  "origin_start_divergence_dev_vs_main": [
+    1,
+    1
+  ]
+}

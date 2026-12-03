@@ -1,0 +1,128 @@
+{
+  "original_r67_08": "FAIL",
+  "original_deliveries": 9,
+  "original_answerable": 26,
+  "diagnostic_profile": "BERT + FAISS + BM25 + semantic-evidence-v1",
+  "all_original_false_abstentions_reviewed": [
+    {
+      "id": "c67-01",
+      "diagnostic_category": "morphology and calendar phrasing",
+      "observation": "The nominal 'başlangıcı' and timing cue represent the same stated start fact.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-02",
+      "diagnostic_category": "procedure and document paraphrase",
+      "observation": "The phrasing requests the document used during the renewal relation.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-03",
+      "diagnostic_category": "relation paraphrase",
+      "observation": "Telafi oturumu and telafi sınavı differ lexically while Friday is explicitly stated.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-04",
+      "diagnostic_category": "purpose and noun phrase",
+      "observation": "The health-excuse scope and envelope appear in the same source clause.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-06",
+      "diagnostic_category": "article and duration",
+      "observation": "The ordinal temporary article and written number require scoped interpretation.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-08",
+      "diagnostic_category": "prerequisite wording",
+      "observation": "A card prerequisite is stated without repeating the question's nominalization.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-09",
+      "diagnostic_category": "location nominalization",
+      "observation": "The desk is stated with a locative inflection; the question asks for the delivery point.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-10",
+      "diagnostic_category": "duration paraphrase",
+      "observation": "The source explicitly says working days; 'toplam' and 'devam eder' are surface differences.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-12",
+      "diagnostic_category": "equipment type and modality",
+      "observation": "The specific required glasses are stated; the question names a more general equipment class.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-13",
+      "diagnostic_category": "file and locative inflection",
+      "observation": "The source expresses the file in locative form and the question asks for the file identity.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-15",
+      "diagnostic_category": "typed color and descriptive qualifier",
+      "observation": "The color is a modifier of the table, with different wording of the relation.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-16",
+      "diagnostic_category": "role-free time limit paraphrase",
+      "observation": "The source and question preserve working days, but organize the objection relation differently.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-17",
+      "diagnostic_category": "heading scope and location",
+      "observation": "The spring procedure draws scope from the article and the gate is inflected in its sentence.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-19",
+      "diagnostic_category": "temporary article and date",
+      "observation": "The annotated year includes a season qualifier in the source.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-20",
+      "diagnostic_category": "location paraphrase",
+      "observation": "The clause gives a named hall with a locative ending.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-22",
+      "diagnostic_category": "color and document morphology",
+      "observation": "The cover color is contiguous, with the purpose in the sentence scope.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    },
+    {
+      "id": "c67-25",
+      "diagnostic_category": "PDF row interpretation",
+      "observation": "The annotated header/value region needs table context rather than matching container terms.",
+      "recovered_source_span": false,
+      "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+    }
+  ],
+  "annotation_resolution": "All original expected substrings resolved uniquely in their approved projected source."
+}

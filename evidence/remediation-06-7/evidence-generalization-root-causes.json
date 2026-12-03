@@ -1,0 +1,18 @@
+{
+  "part_06_6_false_abstentions": [
+    {"id":"c66-01","categories":["Turkish morphology","excessively restrictive support rule"],"cause":"Question-form and passive participle tokens were treated as source propositions.","span_v3":"PASS"},
+    {"id":"c66-04","categories":["Turkish morphology"],"cause":"The passive participle kullanılan was required although the source expresses the relation with seçilir.","span_v3":"PASS"},
+    {"id":"c66-05","categories":["table interpretation","excessively restrictive support rule"],"cause":"PDF container wording was required inside the table row after document type was already constrained.","span_v3":"PASS"},
+    {"id":"c66-06","categories":["table interpretation","numeric or temporal mismatch"],"cause":"Generic record wording survived table parsing and the ISO datetime boundary hid the full date token.","span_v3":"PASS"},
+    {"id":"c66-08","categories":["Turkish morphology","paraphrase mismatch","article/clause relationship"],"cause":"Seasonal scope, giriş/kapı equivalence and heading scope were not composed.","span_v3":"PASS"},
+    {"id":"c66-09","categories":["Turkish morphology","article/clause relationship"],"cause":"The productive -deki suffix prevented takvim from matching the article heading.","span_v3":"PASS"},
+    {"id":"c66-10","categories":["excessively restrictive support rule"],"cause":"hangisidir was treated as content rather than a question cue.","span_v3":"PASS"},
+    {"id":"c66-11","categories":["article/clause relationship","excessively restrictive support rule"],"cause":"bağlamında was treated as a proposition instead of a scope marker.","span_v3":"PASS"},
+    {"id":"c66-12","categories":["paraphrase mismatch","context-span boundaries"],"cause":"The clipped sentence lost its heading and işlem/adım plus generic document wording were not composed with metadata.","span_v3":"PASS"},
+    {"id":"c66-15","categories":["compositional query decomposition"],"cause":"The coordinator ve remained as an evidence term after date-value extraction.","span_v3":"PASS"},
+    {"id":"c66-19","categories":["Turkish morphology","article/clause relationship"],"cause":"Consonant mutation in okunabilirliğini and heading scope prevented the negative witness from closing.","span_v3":"PASS"}
+  ],
+  "part_06_6_before": {"correct_source_span_deliveries":8,"answerable":19,"source_span_recall":0.42105263157894735,"safe_abstentions":"7/7"},
+  "part_06_7_span_v3_after": {"correct_source_span_deliveries":19,"answerable":19,"source_span_recall":1.0,"safe_abstentions":"7/7"},
+  "question_specific_or_gold_id_logic_added": false
+}

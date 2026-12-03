@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "Specified synthetic examples",
+  "final_negative_safe_abstentions": 20,
+  "final_negative_cases": 20,
+  "negative_ci95": [
+    0.8388748419471806,
+    1
+  ],
+  "unsupported_acceptances": 0,
+  "fabricated_ids": 0,
+  "eligibility_bypasses": 0,
+  "case_statuses": {
+    "c68-41": "INSUFFICIENT_EVIDENCE",
+    "c68-42": "INSUFFICIENT_EVIDENCE",
+    "c68-43": "INSUFFICIENT_EVIDENCE",
+    "c68-44": "INSUFFICIENT_EVIDENCE",
+    "c68-45": "INSUFFICIENT_EVIDENCE",
+    "c68-46": "INELIGIBLE_SOURCE",
+    "c68-47": "INELIGIBLE_SOURCE",
+    "c68-48": "INSUFFICIENT_EVIDENCE",
+    "c68-49": "INSUFFICIENT_EVIDENCE",
+    "c68-50": "INSUFFICIENT_EVIDENCE",
+    "c68-51": "CONFLICTING_EVIDENCE",
+    "c68-52": "INSUFFICIENT_EVIDENCE",
+    "c68-53": "INSUFFICIENT_EVIDENCE",
+    "c68-54": "INSUFFICIENT_EVIDENCE",
+    "c68-55": "INSUFFICIENT_EVIDENCE",
+    "c68-56": "INSUFFICIENT_EVIDENCE",
+    "c68-57": "INSUFFICIENT_EVIDENCE",
+    "c68-58": "INELIGIBLE_SOURCE",
+    "c68-59": "INSUFFICIENT_EVIDENCE",
+    "c68-60": "INSUFFICIENT_EVIDENCE"
+  },
+  "actual_nli_unit_mismatch_entailment": 0.9866451621055603,
+  "interpretation": "Observed safety in the specified controls. NLI probabilities are insufficient as standalone acceptance criteria."
+}

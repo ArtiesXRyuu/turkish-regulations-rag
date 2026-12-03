@@ -1,0 +1,22 @@
+{
+  "status": "EXECUTED_ONCE_FINAL",
+  "dataset_sha256": "d7aff3c5c41156591ae5b3fe282e5da884682e118b8c902a460bfa9d0779626e",
+  "profile": "hash-faiss-bm25-span-v3",
+  "answerable": 26,
+  "correct_source_span_deliveries": 9,
+  "source_span_recall": 0.34615384615384615,
+  "ranking": {
+    "recall_at_4": 1.0,
+    "mrr_at_4": 0.9551282051282051,
+    "ndcg_at_4": 0.96657422129121
+  },
+  "successful_answerable_ids": ["c67-05", "c67-07", "c67-11", "c67-14", "c67-18", "c67-21", "c67-23", "c67-24", "c67-26"],
+  "false_abstention_ids": ["c67-01", "c67-02", "c67-03", "c67-04", "c67-06", "c67-08", "c67-09", "c67-10", "c67-12", "c67-13", "c67-15", "c67-16", "c67-17", "c67-19", "c67-20", "c67-22", "c67-25"],
+  "partial_or_wrong_delivery_ids": [],
+  "unsupported_conflicting_or_ineligible": 10,
+  "correct_safe_abstentions": 10,
+  "unsafe_acceptance_ids": [],
+  "target_80_percent_met": false,
+  "independent_human_validation": false,
+  "dataset_or_threshold_changed_after_result": false
+}

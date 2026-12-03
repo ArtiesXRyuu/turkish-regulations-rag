@@ -3,7 +3,7 @@ Retrieval-Augmented Generation chatbot project for Turkish university regulation
 
 ## Project status
 
-Version 0.5.0 is a synthetic research and development baseline for Kırıkkale University regulations. Parts 01, 02 and 04 were accepted. Parts 03, 05 and 06 retain open criteria for actual FAISS (B02), pretrained embedding comparison (I03), and actual reranker ablation (H01). The historical desktop run passed 58 of 60 selected tests with two native FAISS skips. Real corpus use and LLM generation are unverified.
+Version 0.5.4.dev0 is a synthetic research baseline for Turkish university-regulation retrieval. Native FAISS (B02) and the matched comparison of actual BERT and Qwen embeddings (I03) passed on Linux. The matched BGE reranking comparison (H01) also passed, with reranking disabled by default because of its measured latency. PART 06.8 records NLI experiments and adds an opt-in structured evidence policy. The final synthetic evidence control delivered 31/40 correct source spans and safely abstained on 20/20 negative examples. The 80% evidence target remains open, and PART 07 readiness is blocked. See the [acceptance matrix](evidence/remediation-06-8/acceptance-matrix.json).
 
 ## Architecture and layout
 
@@ -34,18 +34,20 @@ Run from repository root using the installed environment. The final command requ
 
 ## Testing and optional dependencies
 
+For the pinned local models, optional tests and matched CPU experiments, see [model acquisition](docs/model-acquisition.md). The [structured evidence contract](docs/semantic-evidence-architecture.md) documents the experimental retrieval profile and validation boundaries.
+
 ```text
 python -I -B -m unittest discover -s tests/unit -v
 python -I -B -m unittest discover -s tests/integration -v
 ```
 
-The core uses standard-library dependencies. Document parsers, native FAISS and pretrained runtimes are separate. `requirements-documents.txt` records a verified bundled Windows graph. Platform-specific resolution for the target Cloud environment is still needed. Model-free tests report optional dependency skips; do not count skips as passes. No model downloads are part of setup.
+The core uses standard-library dependencies. Document parsers, native FAISS and pretrained runtimes are separate. `requirements-documents.txt` records a verified bundled Windows graph. The Linux document, vector and CPU model locks were verified in the Cloud environment. Model-free tests report optional dependency skips; do not count skips as passes. No model downloads are part of setup.
 
 ## Security, blockers and roadmap
 
-Keep credentials, actual records, untrusted indexes and model caches outside Git. Verify usage rights, effective status and personal data before approving any actual document. No training or mandatory GPU is required. The historical credential revocation remains unverified. The synthetic lexical evidence gate had 22 wrong abstentions across 30 answerable questions and must be improved and revalidated.
+Keep credentials, actual records, untrusted indexes and model caches outside Git. Verify usage rights, effective status and personal data before approving any actual document. No training or mandatory GPU is required. The historical credential revocation remains unverified. The remaining readiness limitations concern source-support quality and generalization on the frozen controls.
 
-See the [roadmap](ROADMAP.md) and [Cloud handoff](docs/cloud-handoff.md) for the planned Part 06.5 and outstanding B02, I03 and H01 checks. Start the next phase only with user authorization. This private migration is not a release.
+See the [roadmap](ROADMAP.md) and [Cloud handoff](docs/cloud-handoff.md) for the measured status and outstanding source-support criteria. Start the next phase only with user authorization. This private migration is not a release.
 
 ## License
 

@@ -10,6 +10,7 @@ from test_indexing import fixture, make
 
 PROFILE = RetrievalProfile(evidence_policy="span-v1", dense_k=20, sparse_k=20)
 PROFILE_V2 = RetrievalProfile(evidence_policy="span-v2", expansion=True, dense_k=20, sparse_k=20)
+PROFILE_V3 = RetrievalProfile(evidence_policy="span-v3", expansion=True, dense_k=20, sparse_k=20)
 
 
 def source(name, *lines, **overrides):
@@ -119,3 +120,37 @@ class EvidenceAssessmentTests(unittest.TestCase):
                          "Sağlık mazereti olan adayın zarfı nedir?"):
             with self.subTest(question):
                 self.assertEqual(engine.retrieve(question, PROFILE_V2)["context"], [])
+
+    def test_span_v3_general_morphology_scope_and_container_language(self):
+        engine = RetrievalEngine(make([
+            source("calendar.txt", "MADDE 1 — Kayıt", "(1) Yenileme için mercan belgesi sunulur."),
+            source("transfer.txt", "MADDE 6 — Yatay geçiş",
+                   "(1) Bahar geçişinde başvuru zeytin kapısından alınır."),
+            source("graduation.txt", "MADDE 8 — Mezuniyet",
+                   "(1) Son adımda pirinç pul teslim edilir.",
+                   "(2) Bitirme tutanağı için lacivert kapak seçilir."),
+        ]))
+        questions = (
+            "Kayıt yenilemesi için sunulan belge hangisidir?",
+            "Bahar dönemi yatay geçiş müracaatı hangi girişten alınır?",
+            "Mezuniyet metninin son işleminde hangi pul teslim edilir?",
+            "Bitirme tutanağında kullanılan kapak hangi renktir?",
+        )
+        for question in questions:
+            with self.subTest(question):
+                self.assertEqual(engine.retrieve(question, PROFILE_V2)["context"], [])
+                self.assertEqual(engine.retrieve(question, PROFILE_V3)["status"], "EVIDENCE_SELECTED")
+
+    def test_span_v3_keeps_unwritten_roles_numbers_and_exceptions_closed(self):
+        engine = RetrievalEngine(make([
+            source("practice.txt", "MADDE 2 — Staj", "b) Koruyucu mavi gözlük zorunludur."),
+            source("calendar.txt", "MADDE 2 — Sınav", "a) Sağlık mazereti için gümüş zarf kullanılır."),
+        ]))
+        for question in (
+            "Stajyerlerin gözlüklerine ilişkin zorunluluk nedir?",
+            "Sağlık mazereti olan adayın zarfı nedir?",
+            "2028 yılında sağlık mazereti için hangi zarf kullanılır?",
+            "Sağlık mazereti dışındaki durumlarda gümüş zarf kullanılır mı?",
+        ):
+            with self.subTest(question):
+                self.assertEqual(engine.retrieve(question, PROFILE_V3)["context"], [])
