@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "unique_passed": 249,
+  "unique_passed": 126,
   "failed": 0,
   "baseline_contracts": 113,
   "prior_part_08_previously_rerun": 110,
@@ -8,25 +8,28 @@
   "new_defensive_cases": 13,
   "suite_counts": {
     "core": {
-      "tests": 182,
+      "tests": 76,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "passed": 182
+      "passed": 76,
+      "junit_result_events": 182
     },
     "document_faiss": {
-      "tests": 45,
+      "tests": 28,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "passed": 45
+      "passed": 28,
+      "junit_result_events": 45
     },
     "complete_model_free": {
-      "tests": 244,
+      "tests": 121,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "passed": 244
+      "junit_result_events": 244,
+      "passed": 121
     }
   },
   "actual_model_runs": {
@@ -59,7 +62,8 @@
       "passed": 2
     }
   },
-  "deduplication": "Repeated profiles and final model retests are counted once by test identity.",
+  "deduplication": "Pytest terminal totals count 121 deterministic contracts and five distinct model contracts. The JUnit report can include additional unittest subtest result events. Repeated suites and platform retests are excluded from the unique total.",
   "command_final_model_free": "python -I -m pytest -m 'not actual_model' --require-optional --cov --cov-report=json",
-  "actual_junit": "regression-junit.xml"
+  "actual_junit": "regression-junit.xml",
+  "post_portability_retest": "121 deterministic tests in the updated clean installed Linux package and both hosted CI jobs passed."
 }

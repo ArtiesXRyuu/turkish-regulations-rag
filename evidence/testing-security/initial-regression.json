@@ -8,10 +8,12 @@
       "command": "pytest -m 'not actual_model' --require-optional --cov --cov-report=json",
       "exit": 0,
       "counts": {
-        "tests": 231,
+        "tests": 108,
         "failures": 0,
         "errors": 0,
-        "skipped": 0
+        "skipped": 0,
+        "passed": 108,
+        "junit_result_events": 231
       }
     },
     {
@@ -21,10 +23,13 @@
         "tests": 2,
         "failures": 0,
         "errors": 0,
-        "skipped": 0
+        "skipped": 0,
+        "passed": 2,
+        "junit_result_events": 2
       }
     }
   ],
   "selection": "Three optional model tests intentionally not selected in this initial replay; tracked separately.",
-  "migration_fix": "Added existing unit-helper import location to pytest pythonpath after initial importlib collection error."
+  "migration_fix": "Added existing unit-helper import location to pytest pythonpath after initial importlib collection error.",
+  "counting": "Contract totals come from the Pytest terminal summary. JUnit counts include unittest subtest result events."
 }

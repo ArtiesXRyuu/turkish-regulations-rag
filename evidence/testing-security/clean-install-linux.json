@@ -5,25 +5,28 @@
   "source_checkout": "Clean git archive of the hardened source",
   "profiles": {
     "core": {
-      "tests": 182,
+      "tests": 76,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "passed": 182
+      "passed": 76,
+      "junit_result_events": 182
     },
     "document_faiss": {
-      "tests": 45,
+      "tests": 28,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "passed": 45
+      "passed": 28,
+      "junit_result_events": 45
     },
     "complete_model_free": {
-      "tests": 244,
+      "tests": 121,
       "failures": 0,
       "errors": 0,
       "skipped": 0,
-      "passed": 244
+      "passed": 121,
+      "junit_result_events": 244
     }
   },
   "commands": [
@@ -35,5 +38,6 @@
     "pip install --require-hashes -r requirements-model-cpu-linux.txt",
     "pip install --require-hashes -r requirements-ui-linux.txt"
   ],
-  "installed_source_verified": "Clean virtual environment site-packages, rather than the original editable checkout."
+  "installed_source_verified": "Clean virtual environment site-packages, rather than the original editable checkout.",
+  "portable_wheel_retest": "The final source was reinstalled in the clean Linux environment. All 121 deterministic contracts passed."
 }

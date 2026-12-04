@@ -245,8 +245,8 @@
       ]
     },
     "P09-31": {
-      "status": "NOT RUN",
-      "observation": "Windows wheel resolution verified; no actual Windows runtime observation at the evidence checkpoint.",
+      "status": "PASS",
+      "observation": "Actual clean Windows hosted job passed 75 portable unit and 38 integration/security tests.",
       "evidence": [
         "clean-install-windows.json"
       ]
@@ -259,8 +259,8 @@
       ]
     },
     "P09-33": {
-      "status": "NOT RUN",
-      "observation": "Hosted GitHub Actions execution had not been observed at the evidence checkpoint.",
+      "status": "PASS",
+      "observation": "Pinned Linux and Windows model-free CI jobs both passed after the two portability fixes.",
       "evidence": [
         "ci-validation.json"
       ]

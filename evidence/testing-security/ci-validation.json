@@ -4,8 +4,43 @@
   "linux_job": "ubuntu-latest / CPython 3.12",
   "windows_job": "windows-latest / CPython 3.12",
   "auth_observation": "Actions run list readable. Repository Actions permission details denied by the integration with HTTP 403.",
-  "automatic_execution": "NOT RUN at evidence checkpoint; use the PR checks record for later hosted results.",
+  "automatic_execution": "PASS",
   "manual_paid_or_model_runtime_jobs_triggered": false,
   "checkout_pin": "d23441a48e516b6c34aea4fa41551a30e30af803",
-  "python_setup_pin": "ece7cb06caefa5fff74198d8649806c4678c61a1"
+  "python_setup_pin": "ece7cb06caefa5fff74198d8649806c4678c61a1",
+  "status": "PASS",
+  "head_sha_verified": "cc39eb4ff6d6e12f5368a8d61ba3fee4b5591411",
+  "run_id": 47437843989,
+  "run_url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/actions/runs/47437843989",
+  "jobs": [
+    {
+      "name": "windows-latest / Python 3.12",
+      "outcome": "success",
+      "tests": {
+        "portable_unit": 75,
+        "integration_and_security": 38
+      },
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/actions/runs/47437843989/job/145407482780"
+    },
+    {
+      "name": "ubuntu-latest / Python 3.12",
+      "outcome": "success",
+      "tests": {
+        "unit": 76,
+        "integration_security_and_ui": 43
+      },
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/actions/runs/47437843989/job/145407483224"
+    }
+  ],
+  "initial_run": {
+    "run_id": 47437493629,
+    "linux": "PASS",
+    "windows": "FAIL",
+    "cause": [
+      "Default Windows output encoding failed on a Turkish character in CLI help.",
+      "A legitimate short temporary directory alias was rejected by acquisition root equality."
+    ]
+  },
+  "fix": "Use UTF-8 for CLI streams and reject link metadata before canonicalizing model acquisition roots.",
+  "log_source": "Hosted GitHub Actions job logs via the authorized GitHub connector. Signed log transport URLs omitted."
 }

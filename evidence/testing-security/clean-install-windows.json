@@ -1,5 +1,5 @@
 {
-  "status": "NOT RUN",
+  "status": "PASS",
   "platform": "Windows x86_64, CPython 3.12",
   "wheel_resolution": "PASS",
   "resolved": 16,
@@ -86,6 +86,17 @@
       "wheel": "packaging-26.4-py3-none-any.whl"
     }
   ],
-  "execution_reason": "No actual Windows executor was available at local verification time. Check ci-validation.json for the workflow state.",
-  "command": "pip install --dry-run --ignore-installed --only-binary=:all: --platform win_amd64 --implementation cp --abi cp312 --python-version 3.12"
+  "execution_reason": "Actual GitHub-hosted Windows x64 runner after the portability corrections.",
+  "command": "pip install --dry-run --ignore-installed --only-binary=:all: --platform win_amd64 --implementation cp --abi cp312 --python-version 3.12",
+  "run_url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/actions/runs/47437843989",
+  "job": {
+    "name": "windows-latest / Python 3.12",
+    "outcome": "success",
+    "tests": {
+      "portable_unit": 75,
+      "integration_and_security": 38
+    },
+    "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/actions/runs/47437843989/job/145407482780"
+  },
+  "scope": "Fresh build and test tooling, portable unit tests, actual native FAISS/document and security contracts. Pretrained generation uses the separately verified Linux profile."
 }

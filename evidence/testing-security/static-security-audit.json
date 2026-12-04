@@ -288,5 +288,12 @@
       "disposition": "FALSE_POSITIVE: Local pinned files, mandatory verified inventory, offline loaders and remote code disabled."
     }
   ],
-  "global_suppressions": false
+  "global_suppressions": false,
+  "post_portability_rescan": {
+    "severity_counts": {
+      "LOW": 22,
+      "MEDIUM": 9
+    },
+    "findings_unchanged_by_rule": true
+  }
 }
