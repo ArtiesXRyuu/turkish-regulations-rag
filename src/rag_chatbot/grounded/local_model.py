@@ -3,6 +3,7 @@
 import hashlib
 import os
 import resource
+import stat
 from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
@@ -22,7 +23,8 @@ def verify_snapshot(root, descriptor):
         raise ValueError("Incomplete or unexpected generation model inventory")
     for name, (size, digest) in FILES.items():
         path = root / name
-        if assert_plain(path).st_size != size:
+        info = assert_plain(path)
+        if not stat.S_ISREG(info.st_mode) or info.st_size != size:
             raise ValueError("Unexpected model artifact size")
         with path.open("rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
