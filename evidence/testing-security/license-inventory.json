@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "tool": "cyclonedx-bom 9.0.2",
+  "schema": "1.6",
+  "validated": true,
+  "component_count": 80,
+  "software_license": "MIT",
+  "scope": "Clean installed Linux CPU/UI profile with test tools",
+  "components_with_license_metadata": 78,
+  "limitations": "Missing or ambiguous upstream license metadata requires manual review before redistribution."
+}

@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "pip_audit": "2.10.1",
+  "database": "PyPI JSON vulnerability service",
+  "observed_on_utc": "2026-12-05",
+  "command": "pip-audit -l --progress-spinner off --timeout 10 -f json",
+  "exit": 0,
+  "audited_installed": 117,
+  "skips": [
+    {
+      "name": "torch",
+      "reason": "Dependency not found on PyPI and could not be audited: torch (2.15.0+cpu)"
+    },
+    {
+      "name": "turkish-regulations-rag",
+      "reason": "Dependency not found on PyPI and could not be audited: turkish-regulations-rag (0.7.0.dev0)"
+    }
+  ],
+  "findings": [],
+  "profiles": {
+    "core": {
+      "declared": 0,
+      "checked_matching": 0,
+      "locks": []
+    },
+    "documents": {
+      "declared": 13,
+      "checked_matching": 12,
+      "locks": [
+        "requirements-documents-linux.txt"
+      ]
+    },
+    "native_vectors": {
+      "declared": 3,
+      "checked_matching": 3,
+      "locks": [
+        "requirements-vector-linux.txt"
+      ]
+    },
+    "cpu_models": {
+      "declared": 40,
+      "checked_matching": 38,
+      "locks": [
+        "requirements-model-cpu-linux.txt"
+      ]
+    },
+    "ui": {
+      "declared": 52,
+      "checked_matching": 52,
+      "locks": [
+        "requirements-ui-linux.txt"
+      ]
+    },
+    "development": {
+      "declared": 59,
+      "checked_matching": 58,
+      "locks": [
+        "requirements-test.txt",
+        "requirements-security-linux.txt"
+      ]
+    }
+  },
+  "supplemental_actual": {
+    "cpu_only_tomlkit_pin": [
+      {
+        "name": "tomlkit",
+        "version": "0.15.3",
+        "vulns": []
+      }
+    ],
+    "torch_upstream_github_advisories": []
+  }
+}

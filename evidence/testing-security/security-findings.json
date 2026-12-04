@@ -1,0 +1,50 @@
+{
+  "scope": "Local approved synthetic research application",
+  "items": [
+    {
+      "finding": "Auxiliary model artifacts accepted descriptor-supplied hashes",
+      "severity": "MEDIUM",
+      "disposition": "FIXED",
+      "change": "Pin exact reviewed inventory and bytes in the runtime adapter and acquisition code.",
+      "evidence": "actual-model-regression.json"
+    },
+    {
+      "finding": "Ingestion path validation preceded path-based opening",
+      "severity": "MEDIUM",
+      "disposition": "FIXED",
+      "change": "Walk Linux directory descriptors and verify the opened regular file; mitigate link changes in the portable path.",
+      "evidence": "regression-junit.xml"
+    },
+    {
+      "finding": "Ambiguous request fields and duplicate headers",
+      "severity": "MEDIUM",
+      "disposition": "FIXED",
+      "change": "Reject duplicate JSON keys and relevant headers at the HTTP boundary.",
+      "evidence": "gradio-security-results.json"
+    },
+    {
+      "finding": "Generation worker external network permission",
+      "severity": "MEDIUM",
+      "disposition": "FIXED_FOR_OPT_IN_LINUX_PROFILE",
+      "evidence": "os-network-isolation.json"
+    },
+    {
+      "finding": "Worker operating-system filesystem confinement",
+      "severity": "MEDIUM",
+      "disposition": "BLOCKED_VERIFICATION",
+      "evidence": "os-filesystem-isolation.json"
+    },
+    {
+      "finding": "Historical Hugging Face revocation",
+      "severity": "UNASSESSED",
+      "disposition": "BLOCKED_VERIFICATION",
+      "evidence": "release-security-gate.json"
+    },
+    {
+      "finding": "Gradio inline and evaluated script allowances",
+      "severity": "MEDIUM",
+      "disposition": "ACCEPTED_LIMITATION",
+      "evidence": "csp-assessment.json"
+    }
+  ]
+}

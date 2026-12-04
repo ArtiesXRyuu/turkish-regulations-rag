@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "mode": "LOCAL_PRETRAINED",
+  "command": "clean-venv/python -I -m rag_chatbot serve --mode LOCAL_PRETRAINED --allow-undated-fixtures --deny-worker-network --port 7860",
+  "tool": "Gradio 6.33.0 verified real BERT/FAISS/Qwen3 CPU path",
+  "bind": "LISTEN 0      0      127.0.0.1:7860 0.0.0.0:*",
+  "shutdown": "Signal and exit-code check succeeded; the loopback port was released.",
+  "http_results": {
+    "health": {
+      "ready": true,
+      "index_ready": true,
+      "model_ready": true,
+      "mode": "LOCAL_PRETRAINED",
+      "state": "READY",
+      "worker_network_denied": true,
+      "live": true
+    },
+    "gradio": "6.33.0",
+    "root_http": 200,
+    "history": false,
+    "analytics": false,
+    "events": [
+      [
+        7,
+        "click"
+      ],
+      [
+        5,
+        "submit"
+      ]
+    ],
+    "cases": {
+      "direct": {
+        "http_status": 200,
+        "status": "Doğrulanmış yanıt",
+        "answer": "MADDE 1 — Kayıt Kurgusal kayıt haftası Ekim ayının ikinci pazartesi günü başlar. — Yenileme için mercan belgesi sunulur. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+        "source_count": 1,
+        "source_cards": "<article class=\"rag-source\" aria-label=\"Kaynak E1\"><h3><span>[E1]</span> Fictional academic-calendar.txt</h3><dl><div><dt>Belge türü</dt><dd>TXT</dd></div><div><dt>Kurum</dt><dd>Sentetik test kaynağı</dd></div><div><dt>Madde</dt><dd>1</dd></div><div><dt>Fıkra</dt><dd>2</dd></div><div><dt>Bent</dt><dd>Belirtilmemiş</dd></div><div><dt>Belge sürümü</dt><dd>9836924d5624</dd></div><div><dt>Yürürlük</dt><dd>Yürürlük durumu doğrulanamadı</dd></div></dl><blockquote>Yenileme için mercan belgesi sunulur.</blockquote></article>",
+        "elapsed_ms": 2642.480647999946,
+        "queue_wait_ms": 23.25792899955559
+      },
+      "paraphrase": {
+        "http_status": 200,
+        "status": "Doğrulanmış yanıt",
+        "answer": "MADDE 2 — Sınav — Telafi sınavı cuma günü yapılır. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+        "source_count": 1,
+        "source_cards": "<article class=\"rag-source\" aria-label=\"Kaynak E1\"><h3><span>[E1]</span> Fictional academic-calendar.txt</h3><dl><div><dt>Belge türü</dt><dd>TXT</dd></div><div><dt>Kurum</dt><dd>Sentetik test kaynağı</dd></div><div><dt>Madde</dt><dd>2</dd></div><div><dt>Fıkra</dt><dd>1</dd></div><div><dt>Bent</dt><dd>Belirtilmemiş</dd></div><div><dt>Belge sürümü</dt><dd>9836924d5624</dd></div><div><dt>Yürürlük</dt><dd>Yürürlük durumu doğrulanamadı</dd></div></dl><blockquote>Telafi sınavı cuma günü yapılır.</blockquote></article>",
+        "elapsed_ms": 2816.188293999403,
+        "queue_wait_ms": 10.659794999810401
+      },
+      "temporal": {
+        "http_status": 200,
+        "status": "Doğrulanmış yanıt",
+        "answer": "GEÇİCİ MADDE 3 — Geçiş — Geçiş döneminde başvuru süresi on bir gündür. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+        "source_count": 1,
+        "source_cards": "<article class=\"rag-source\" aria-label=\"Kaynak E1\"><h3><span>[E1]</span> Fictional academic-calendar.txt</h3><dl><div><dt>Belge türü</dt><dd>TXT</dd></div><div><dt>Kurum</dt><dd>Sentetik test kaynağı</dd></div><div><dt>Madde</dt><dd>geçici 3</dd></div><div><dt>Fıkra</dt><dd>1</dd></div><div><dt>Bent</dt><dd>Belirtilmemiş</dd></div><div><dt>Belge sürümü</dt><dd>9836924d5624</dd></div><div><dt>Yürürlük</dt><dd>Yürürlük durumu doğrulanamadı</dd></div></dl><blockquote>Geçiş döneminde başvuru süresi on bir gündür.</blockquote></article>",
+        "elapsed_ms": 2710.442874000364,
+        "queue_wait_ms": 13.413512000624905
+      },
+      "multi_source": {
+        "http_status": 200,
+        "status": "Doğrulanmış yanıt",
+        "answer": "GEÇİCİ MADDE 3 — Geçiş — Geçiş döneminde başvuru süresi on bir gündür. [E2]\nBitirme tutanağı için lacivert kapak seçilir. — Teslim alındısı çarşamba günü düzenlenir. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+        "source_count": 2,
+        "source_cards": "<article class=\"rag-source\" aria-label=\"Kaynak E2\"><h3><span>[E2]</span> Fictional academic-calendar.txt</h3><dl><div><dt>Belge türü</dt><dd>TXT</dd></div><div><dt>Kurum</dt><dd>Sentetik test kaynağı</dd></div><div><dt>Madde</dt><dd>geçici 3</dd></div><div><dt>Fıkra</dt><dd>1</dd></div><div><dt>Bent</dt><dd>Belirtilmemiş</dd></div><div><dt>Belge sürümü</dt><dd>9836924d5624</dd></div><div><dt>Yürürlük</dt><dd>Yürürlük durumu doğrulanamadı</dd></div></dl><blockquote>Geçiş döneminde başvuru süresi on bir gündür.</blockquote></article><article class=\"rag-source\" aria-label=\"Kaynak E1\"><h3><span>[E1]</span> Fictional graduation.txt</h3><dl><div><dt>Belge türü</dt><dd>TXT</dd></div><div><dt>Kurum</dt><dd>Sentetik test kaynağı</dd></div><div><dt>Madde</dt><dd>8</dd></div><div><dt>Fıkra</dt><dd>2</dd></div><div><dt>Bent</dt><dd>b</dd></div><div><dt>Belge sürümü</dt><dd>e4386038eb62</dd></div><div><dt>Yürürlük</dt><dd>Yürürlük durumu doğrulanamadı</dd></div></dl><blockquote>Teslim alındısı çarşamba günü düzenlenir.</blockquote></article>",
+        "elapsed_ms": 4095.1995159994112,
+        "queue_wait_ms": 13.892172999476315
+      },
+      "unsupported": {
+        "http_status": 200,
+        "status": "Yeterli kaynak bulunamadı",
+        "answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+        "source_count": 0,
+        "source_cards": "",
+        "elapsed_ms": 2658.4964409994427,
+        "queue_wait_ms": 12.382309999338759
+      },
+      "privacy_sentinel": {
+        "http_status": 200,
+        "status": "Yeterli kaynak bulunamadı",
+        "answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+        "source_count": 0,
+        "source_cards": "",
+        "elapsed_ms": 147.260892000304,
+        "queue_wait_ms": 8.377557999665441
+      },
+      "script_like_text": {
+        "http_status": 200,
+        "status": "Soru netleştirilmeli",
+        "answer": "Sorudaki hüküm veya istenen bilgi güvenilir biçimde ayrıştırılamadı.",
+        "source_count": 0,
+        "source_cards": "",
+        "elapsed_ms": 10.13904100000218,
+        "queue_wait_ms": 10.072480000417272
+      }
+    },
+    "security": {
+      "empty": 422,
+      "blank": 422,
+      "oversized": 422,
+      "invalid_type": 422,
+      "control_character": 422,
+      "invalid_event": 422,
+      "file": 404,
+      "file_alias": 404,
+      "non_asset_path": 404,
+      "upload": 404,
+      "upload_oversized": 404,
+      "upload_malformed": 404,
+      "multipart_to_queue": 415,
+      "oversized_request": 413,
+      "malformed_json": 400,
+      "host": 403,
+      "origin": 403,
+      "direct_api": 404,
+      "history": 404,
+      "monitoring": 404
+    }
+  },
+  "browser_instrumented_on_hardened_request_boundary": {
+    "browser": "Chromium",
+    "viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "scroll_width": 1440
+      },
+      "compact": {
+        "width": 1024,
+        "height": 768,
+        "scroll_width": 1024
+      },
+      "narrow": {
+        "width": 390,
+        "height": 844,
+        "scroll_width": 390
+      }
+    },
+    "screenshots": "Transient validation only; no browser binary committed.",
+    "clear_and_invalid_remove_prior_citations": true,
+    "keyboard_submit": true,
+    "isolated_tabs": true,
+    "local_requests": 193,
+    "external_requests": [],
+    "page_errors": []
+  }
+}

@@ -14,7 +14,7 @@
 | 06.8 | 04.3 remediation | Actual CPU validation and structured source evidence | Model measurements and evidence contract preserved. Evidence generalization target FAIL |
 | 07 | 04.4 | LLM Integration & Grounded Generation | Local CPU prototype verified on synthetic data. Historical quality targets remain open |
 | 08 | 04.5 | Gradio UI & Operational Security | Local synthetic research UI implemented. Acceptance and security scope recorded |
-| 09 | 05.1 | Automated Testing & Security | Planned |
+| 09 | 05.1 | Automated Testing & Security | Verified scoped Linux and model regression. See the PART 09 release gate |
 | 10 | 05.2 | RAG Benchmark & Performance | Planned |
 | 11 | 06 | Documentation & Demo | Planned |
 | 12 | 07 | GitHub & Release | Planned |

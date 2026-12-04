@@ -1,0 +1,2 @@
+# Hash-pinned build dependency for the core Linux and Windows CI runners.
+setuptools==84.2.1 --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2

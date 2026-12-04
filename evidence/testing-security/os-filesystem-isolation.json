@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "tested": [
+    {
+      "mechanism": "Landlock ABI query",
+      "result": -1,
+      "errno": "ENOSYS"
+    },
+    {
+      "mechanism": "unshare --user --map-current-user --net true",
+      "exit": 1,
+      "reason": "UID map could not be opened, read-only filesystem"
+    }
+  ],
+  "verified_separately": "POSIX descriptor-relative walking, regular-file checks and reparse marker rejection protect the application read path.",
+  "residual": "Arbitrary code running inside the worker may still access other files permitted by its OS user."
+}

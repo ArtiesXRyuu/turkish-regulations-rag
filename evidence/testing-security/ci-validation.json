@@ -1,0 +1,11 @@
+{
+  "workflow": ".github/workflows/ci.yml",
+  "syntax_and_pins": "PASS",
+  "linux_job": "ubuntu-latest / CPython 3.12",
+  "windows_job": "windows-latest / CPython 3.12",
+  "auth_observation": "Actions run list readable. Repository Actions permission details denied by the integration with HTTP 403.",
+  "automatic_execution": "NOT RUN at evidence checkpoint; use the PR checks record for later hosted results.",
+  "manual_paid_or_model_runtime_jobs_triggered": false,
+  "checkout_pin": "d23441a48e516b6c34aea4fa41551a30e30af803",
+  "python_setup_pin": "ece7cb06caefa5fff74198d8649806c4678c61a1"
+}

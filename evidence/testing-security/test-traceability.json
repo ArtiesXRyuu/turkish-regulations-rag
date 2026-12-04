@@ -1,0 +1,36 @@
+{
+  "record": "Actual results and functional areas are separate from acceptance judgments.",
+  "associations": {
+    "ingestion_archive_and_paths": [
+      "tests/unit/test_ingestion_policy.py",
+      "tests/integration/test_ingestion.py",
+      "tests/security/test_defensive_boundaries.py"
+    ],
+    "registry_and_native_index": [
+      "tests/unit/test_indexing.py",
+      "tests/integration/test_native_remediation.py"
+    ],
+    "artifact_integrity": [
+      "tests/unit/test_part_06_8_acquisition.py",
+      "tests/unit/test_grounded_generation.py",
+      "tests/security/test_defensive_boundaries.py"
+    ],
+    "claim_verification": [
+      "tests/unit/test_semantic_evidence.py",
+      "tests/integration/test_grounded_generation.py"
+    ],
+    "actual_models": [
+      "tests/model_runtime/test_pretrained_snapshots.py",
+      "tests/model_runtime/test_local_generation.py"
+    ],
+    "http_queue_and_privacy": [
+      "tests/ui/test_local_ui.py",
+      "tests/unit/test_ui_policy.py",
+      "scripts/check_part_08_ui.py",
+      "scripts/check_part_08_browser.py"
+    ],
+    "linux_worker_network": [
+      "tests/security/test_worker_isolation.py"
+    ]
+  }
+}

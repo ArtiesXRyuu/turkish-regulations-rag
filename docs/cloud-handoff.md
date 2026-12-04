@@ -64,3 +64,7 @@ The `part-07-grounded-generation` branch starts from merged PART 06.8 and adds t
 ## PART 08 checkpoint
 
 The `part-08-gradio-operational-security` branch builds on merged PART 07. Reuse the verified local BERT and Qwen3 snapshots. Follow the [local UI quickstart](local-ui-quickstart.md) and validate through the loopback HTTP and browser commands. The current project uses the approved synthetic corpus.
+
+## PART 09 checkpoint
+
+PART 09 adds the locked Pytest runner, security checks, optional kernel worker network denial and evidence. Start with [testing strategy](testing-strategy.md), [reproducible installation](reproducible-installation.md) and the [release gate](security-release-gate.md).

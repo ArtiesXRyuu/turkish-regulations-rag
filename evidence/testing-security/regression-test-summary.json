@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "unique_passed": 249,
+  "failed": 0,
+  "baseline_contracts": 113,
+  "prior_part_08_previously_rerun": 110,
+  "recovered_historical_models": 3,
+  "new_defensive_cases": 13,
+  "suite_counts": {
+    "core": {
+      "tests": 182,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 182
+    },
+    "document_faiss": {
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 45
+    },
+    "complete_model_free": {
+      "tests": 244,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 244
+    }
+  },
+  "actual_model_runs": {
+    "reused_bert_and_generation": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "qwen_embedding_retest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    "bge_retest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    "qwen_and_mdeberta_recovery": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    }
+  },
+  "deduplication": "Repeated profiles and final model retests are counted once by test identity.",
+  "command_final_model_free": "python -I -m pytest -m 'not actual_model' --require-optional --cov --cov-report=json",
+  "actual_junit": "regression-junit.xml"
+}

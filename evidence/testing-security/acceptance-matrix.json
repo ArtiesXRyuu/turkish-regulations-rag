@@ -1,0 +1,285 @@
+{
+  "part": "09",
+  "version": "0.8.0.dev0",
+  "part_10_readiness": "CONDITIONAL",
+  "criteria": {
+    "T01": {
+      "status": "PASS",
+      "observation": "121 deterministic contracts passed and confirmed scoped defects were remediated and retested. Release blockers remain explicit.",
+      "evidence": [
+        "regression-test-summary.json",
+        "security-findings.json",
+        "release-security-gate.json"
+      ]
+    },
+    "T02": {
+      "status": "PASS",
+      "observation": "Initial and final executions, clean Linux profiles, audits, verification commands and open platform limits are tracked.",
+      "evidence": [
+        "initial-regression.json",
+        "clean-install-linux.json",
+        "dependency-audit.json"
+      ]
+    },
+    "T03": {
+      "status": "PASS",
+      "observation": "Actual BERT, FAISS and Qwen3 Gradio inference executed in the clean Linux runtime.",
+      "evidence": [
+        "actual-application-smoke.json"
+      ]
+    },
+    "P09-01": {
+      "status": "PASS",
+      "observation": "Verified private repository, merged PR and preserved conditional acceptance.",
+      "evidence": [
+        "conditional-transition.json"
+      ]
+    },
+    "P09-02": {
+      "status": "PASS",
+      "observation": "All 113 baseline test IDs inventoried, with 110 initial executions.",
+      "evidence": [
+        "test-inventory.json"
+      ]
+    },
+    "P09-03": {
+      "status": "PASS",
+      "observation": "Pytest marker groups, required-profile skip gate and explicit actual-model execution verified.",
+      "evidence": [
+        "initial-regression.json"
+      ]
+    },
+    "P09-04": {
+      "status": "PASS",
+      "observation": "Hash-locked tools installed in the main and independent Linux profiles.",
+      "evidence": [
+        "test-dependency-verification.json"
+      ]
+    },
+    "P09-05": {
+      "status": "PASS",
+      "observation": "121 final deterministic contracts passed.",
+      "evidence": [
+        "regression-test-summary.json"
+      ]
+    },
+    "P09-06": {
+      "status": "PASS",
+      "observation": "Statement and branch coverage measured before and after hardening.",
+      "evidence": [
+        "coverage-summary.json"
+      ]
+    },
+    "P09-07": {
+      "status": "PASS",
+      "observation": "Actual document parsers and approved ingestion flows passed.",
+      "evidence": [
+        "clean-install-linux.json"
+      ]
+    },
+    "P09-08": {
+      "status": "PASS",
+      "observation": "Bounded OOXML and XML tests exercised container and parser rejection.",
+      "evidence": [
+        "regression-test-summary.json",
+        "regression-junit.xml"
+      ]
+    },
+    "P09-09": {
+      "status": "PASS",
+      "observation": "File descriptor walking and portable reparse handling tested on synthetic input.",
+      "evidence": [
+        "security-findings.json",
+        "os-filesystem-isolation.json"
+      ]
+    },
+    "P09-10": {
+      "status": "PASS",
+      "observation": "Existing registry eligibility and document version tests passed in the clean regression.",
+      "evidence": [
+        "test-traceability.json"
+      ]
+    },
+    "P09-11": {
+      "status": "PASS",
+      "observation": "Native FAISS and index-integrity contracts passed in the clean installation.",
+      "evidence": [
+        "clean-install-linux.json"
+      ]
+    },
+    "P09-12": {
+      "status": "PASS",
+      "observation": "Pinned complete artifact inventories were enforced and actual affected models rerun.",
+      "evidence": [
+        "security-findings.json",
+        "actual-model-regression.json"
+      ]
+    },
+    "P09-13": {
+      "status": "PASS",
+      "observation": "All five historical pretrained models ran locally on CPU.",
+      "evidence": [
+        "actual-model-regression.json"
+      ]
+    },
+    "P09-14": {
+      "status": "PASS",
+      "observation": "Grounded output contract and independent source support remained tested.",
+      "evidence": [
+        "test-traceability.json"
+      ]
+    },
+    "P09-15": {
+      "status": "PASS",
+      "observation": "Citations and claim support passed tests and actual UI rendering.",
+      "evidence": [
+        "test-traceability.json"
+      ]
+    },
+    "P09-16": {
+      "status": "PASS",
+      "observation": "Synthetic injection-like text and negative cases remained controlled.",
+      "evidence": [
+        "gradio-security-results.json"
+      ]
+    },
+    "P09-17": {
+      "status": "PASS",
+      "observation": "Malformed, ambiguous and unauthorized UI requests failed closed in observed checks.",
+      "evidence": [
+        "gradio-security-results.json"
+      ]
+    },
+    "P09-18": {
+      "status": "PASS",
+      "observation": "Real UI bound to loopback with offline settings and explicit generation worker network denial.",
+      "evidence": [
+        "actual-application-smoke.json"
+      ]
+    },
+    "P09-19": {
+      "status": "PASS",
+      "observation": "Redacted secret checks and private-test sentinel checks passed.",
+      "evidence": [
+        "secret-scan-summary.json"
+      ]
+    },
+    "P09-20": {
+      "status": "PASS",
+      "observation": "Queue and deadline tests passed, with actual clean-run shutdown.",
+      "evidence": [
+        "regression-test-summary.json"
+      ]
+    },
+    "P09-21": {
+      "status": "BLOCKED",
+      "observation": "Landlock unavailable and namespace UID mapping was read-only.",
+      "evidence": [
+        "os-filesystem-isolation.json"
+      ]
+    },
+    "P09-22": {
+      "status": "PASS",
+      "observation": "Kernel network filter denied a reachable loopback destination from the isolated worker.",
+      "evidence": [
+        "os-network-isolation.json"
+      ]
+    },
+    "P09-23": {
+      "status": "PASS",
+      "observation": "Installed packages audited and Torch CPU upstream query separately recorded.",
+      "evidence": [
+        "dependency-audit.json"
+      ]
+    },
+    "P09-24": {
+      "status": "PASS",
+      "observation": "Confirmed scoped issues had fixes and completed regression checks.",
+      "evidence": [
+        "security-findings.json",
+        "regression-test-summary.json"
+      ]
+    },
+    "P09-25": {
+      "status": "PASS",
+      "observation": "Bandit findings were classified with code location and controls.",
+      "evidence": [
+        "static-security-audit.json"
+      ]
+    },
+    "P09-26": {
+      "status": "PASS",
+      "observation": "Tracked and reachable historical text scanned locally with no detected credential values.",
+      "evidence": [
+        "secret-scan-summary.json"
+      ]
+    },
+    "P09-27": {
+      "status": "BLOCKED",
+      "observation": "Historical Hugging Face account-owner revocation remains unverified.",
+      "evidence": [
+        "release-security-gate.json"
+      ]
+    },
+    "P09-28": {
+      "status": "PASS",
+      "observation": "Official archive hashes, actual install and model checks recorded.",
+      "evidence": [
+        "test-dependency-verification.json",
+        "model-license-inventory.json"
+      ]
+    },
+    "P09-29": {
+      "status": "PASS",
+      "observation": "Validated CycloneDX 1.6 and separate model license inventory.",
+      "evidence": [
+        "license-inventory.json",
+        "sbom-linux.cdx.json"
+      ]
+    },
+    "P09-30": {
+      "status": "PASS",
+      "observation": "Clean Linux core, document/vector and real model/UI profiles installed and executed.",
+      "evidence": [
+        "clean-install-linux.json"
+      ]
+    },
+    "P09-31": {
+      "status": "NOT RUN",
+      "observation": "Windows wheel resolution verified; no actual Windows runtime observation at the evidence checkpoint.",
+      "evidence": [
+        "clean-install-windows.json"
+      ]
+    },
+    "P09-32": {
+      "status": "PASS",
+      "observation": "Pinned, least-privilege Linux/Windows workflow implemented and syntax validated.",
+      "evidence": [
+        "ci-validation.json"
+      ]
+    },
+    "P09-33": {
+      "status": "NOT RUN",
+      "observation": "Hosted GitHub Actions execution had not been observed at the evidence checkpoint.",
+      "evidence": [
+        "ci-validation.json"
+      ]
+    },
+    "P09-34": {
+      "status": "PASS",
+      "observation": "Real clean installed CPU Gradio path served synthetic cases and stopped cleanly.",
+      "evidence": [
+        "actual-application-smoke.json"
+      ]
+    },
+    "P09-35": {
+      "status": "PASS",
+      "observation": "Development evidence and explicit local/release gates documented for private branch preservation.",
+      "evidence": [
+        "release-security-gate.json",
+        "security-findings.json"
+      ]
+    }
+  },
+  "release": "BLOCKED outside the controlled local synthetic scope"
+}

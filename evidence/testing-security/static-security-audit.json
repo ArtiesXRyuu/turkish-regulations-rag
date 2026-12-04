@@ -1,0 +1,292 @@
+{
+  "status": "PASS",
+  "tool": "Bandit 1.9.4",
+  "command": "bandit -q -r src scripts -f json",
+  "exit": 1,
+  "severity_counts": {
+    "LOW": 22,
+    "MEDIUM": 9
+  },
+  "issues": [
+    {
+      "filename": "scripts/check_part_08_browser.py",
+      "line_number": 57,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_browser.py",
+      "line_number": 104,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 74,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 75,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 76,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 81,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 82,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 91,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 92,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 93,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 95,
+      "test_id": "B108",
+      "test_name": "hardcoded_tmp_directory",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "MEDIUM",
+      "disposition": "FALSE_POSITIVE: Literal synthetic path used for a negative test."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 100,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 104,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 129,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 130,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_part_08_ui.py",
+      "line_number": 132,
+      "test_id": "B101",
+      "test_name": "assert_used",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "NOT_APPLICABLE: Check runner or analysis assertion, not an application authorization gate."
+    },
+    {
+      "filename": "scripts/check_repository_security.py",
+      "line_number": 8,
+      "test_id": "B404",
+      "test_name": "blacklist",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "ACCEPTED_LIMITATION: Local deterministic Git or test utility subprocess."
+    },
+    {
+      "filename": "scripts/check_repository_security.py",
+      "line_number": 30,
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "ACCEPTED_LIMITATION: Local Git executable selected by the task environment."
+    },
+    {
+      "filename": "scripts/check_repository_security.py",
+      "line_number": 30,
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "ACCEPTED_LIMITATION: Argument lists with a fixed program, no shell or untrusted remote command."
+    },
+    {
+      "filename": "scripts/check_repository_security.py",
+      "line_number": 52,
+      "test_id": "B607",
+      "test_name": "start_process_with_partial_path",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "ACCEPTED_LIMITATION: Local Git executable selected by the task environment."
+    },
+    {
+      "filename": "scripts/check_repository_security.py",
+      "line_number": 52,
+      "test_id": "B603",
+      "test_name": "subprocess_without_shell_equals_true",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH",
+      "disposition": "ACCEPTED_LIMITATION: Argument lists with a fixed program, no shell or untrusted remote command."
+    },
+    {
+      "filename": "src/rag_chatbot/embedding_providers.py",
+      "line_number": 95,
+      "test_id": "B615",
+      "test_name": "huggingface_unsafe_download",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "HIGH",
+      "disposition": "FALSE_POSITIVE: Local pinned files, mandatory verified inventory, offline loaders and remote code disabled."
+    },
+    {
+      "filename": "src/rag_chatbot/embedding_providers.py",
+      "line_number": 97,
+      "test_id": "B615",
+      "test_name": "huggingface_unsafe_download",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "HIGH",
+      "disposition": "FALSE_POSITIVE: Local pinned files, mandatory verified inventory, offline loaders and remote code disabled."
+    },
+    {
+      "filename": "src/rag_chatbot/grounded/local_model.py",
+      "line_number": 65,
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string",
+      "issue_severity": "LOW",
+      "issue_confidence": "MEDIUM",
+      "disposition": "FALSE_POSITIVE: Constant protocol or label, not a credential."
+    },
+    {
+      "filename": "src/rag_chatbot/grounded/local_model.py",
+      "line_number": 66,
+      "test_id": "B615",
+      "test_name": "huggingface_unsafe_download",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "HIGH",
+      "disposition": "FALSE_POSITIVE: Local pinned files, mandatory verified inventory, offline loaders and remote code disabled."
+    },
+    {
+      "filename": "src/rag_chatbot/grounded/local_model.py",
+      "line_number": 68,
+      "test_id": "B615",
+      "test_name": "huggingface_unsafe_download",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "HIGH",
+      "disposition": "FALSE_POSITIVE: Local pinned files, mandatory verified inventory, offline loaders and remote code disabled."
+    },
+    {
+      "filename": "src/rag_chatbot/reranking.py",
+      "line_number": 115,
+      "test_id": "B615",
+      "test_name": "huggingface_unsafe_download",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "HIGH",
+      "disposition": "FALSE_POSITIVE: Local pinned files, mandatory verified inventory, offline loaders and remote code disabled."
+    },
+    {
+      "filename": "src/rag_chatbot/reranking.py",
+      "line_number": 116,
+      "test_id": "B615",
+      "test_name": "huggingface_unsafe_download",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "HIGH",
+      "disposition": "FALSE_POSITIVE: Local pinned files, mandatory verified inventory, offline loaders and remote code disabled."
+    },
+    {
+      "filename": "src/rag_chatbot/source_support.py",
+      "line_number": 71,
+      "test_id": "B105",
+      "test_name": "hardcoded_password_string",
+      "issue_severity": "LOW",
+      "issue_confidence": "MEDIUM",
+      "disposition": "FALSE_POSITIVE: Constant protocol or label, not a credential."
+    },
+    {
+      "filename": "src/rag_chatbot/source_support.py",
+      "line_number": 72,
+      "test_id": "B615",
+      "test_name": "huggingface_unsafe_download",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "HIGH",
+      "disposition": "FALSE_POSITIVE: Local pinned files, mandatory verified inventory, offline loaders and remote code disabled."
+    },
+    {
+      "filename": "src/rag_chatbot/source_support.py",
+      "line_number": 73,
+      "test_id": "B615",
+      "test_name": "huggingface_unsafe_download",
+      "issue_severity": "MEDIUM",
+      "issue_confidence": "HIGH",
+      "disposition": "FALSE_POSITIVE: Local pinned files, mandatory verified inventory, offline loaders and remote code disabled."
+    }
+  ],
+  "global_suppressions": false
+}

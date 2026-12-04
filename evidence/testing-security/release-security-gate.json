@@ -1,0 +1,13 @@
+{
+  "release": "BLOCKED",
+  "part_10_readiness": "CONDITIONAL",
+  "eligible_scope": "Local supervised synthetic benchmark under the verified application and optional Linux worker controls.",
+  "blockers": [
+    "Operating-system filesystem confinement unresolved",
+    "Historical account-owner credential revocation remains unverified",
+    "Browser CSP concessions require broader deployment review",
+    "Independent regulatory quality, document rights and redistribution review"
+  ],
+  "history_preserved": true,
+  "historical_credential_action": "Account owner verification only; historical credential was never retrieved or used."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "installed": [
+    "pytest 9.2.0",
+    "pytest-cov 7.1.0",
+    "coverage 7.18.0",
+    "pip-audit 2.10.1",
+    "Bandit 1.9.4",
+    "CycloneDX BOM 9.0.2"
+  ],
+  "hash_locks": [
+    "requirements-test.txt",
+    "requirements-security-linux.txt"
+  ],
+  "pip_check": "No broken requirements found.",
+  "initial_collection_fix": "Preserved importlib module identity while adding the historical unit-helper directory."
+}
