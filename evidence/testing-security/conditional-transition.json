@@ -1,0 +1,12 @@
+{
+  "part": "09",
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "repository_visibility": "PRIVATE",
+  "verified_merged_main": "2f7e83a9763d37a2025d2fe232d8e870c62a307b",
+  "verified_part_08_ancestor": "dd1b817d3c56e270b14d6c34309f589443f9d951",
+  "merged_pull_request": 6,
+  "part_08_acceptance": {"passed": 24, "previously_executed_tests": 110},
+  "historic_not_rerun": ["Qwen3-Embedding-0.6B", "BGE reranker v2 M3", "mDeBERTa multilingual NLI"],
+  "historical_status_preserved": {"P07-11": "FAIL", "P07-14": "FAIL", "P07-17": "BLOCKED", "P07-20": "BLOCKED"},
+  "scope": "Authorized testing and defensive hardening of the existing local synthetic research service, excluding the future benchmark."
+}

@@ -1,0 +1,1823 @@
+{
+  "historical_contracts": 113,
+  "initial_passed": 110,
+  "initial_not_run": 3,
+  "contracts": [
+    {
+      "id": "tests/integration/test_grounded_generation.py::GroundedIntegration::test_conflict_old_future_unknown_and_injected_documents",
+      "file": "tests/integration/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_grounded_generation.py::GroundedIntegration::test_model_unavailable_and_timeout_are_explicit",
+      "file": "tests/integration/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_grounded_generation.py::GroundedIntegration::test_recovery_preserves_closed_paraphrase_and_conservative_profile",
+      "file": "tests/integration/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_grounded_generation.py::GroundedIntegration::test_rejects_fabrication_quote_offsets_and_metadata",
+      "file": "tests/integration/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_grounded_generation.py::GroundedIntegration::test_trusted_reference_and_exact_projection",
+      "file": "tests/integration/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_grounded_generation.py::GroundedIntegration::test_valid_id_and_quote_do_not_prove_a_different_question_part",
+      "file": "tests/integration/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_grounded_generation.py::GroundedIntegration::test_working_days_roles_dates_prohibition_and_exceptions",
+      "file": "tests/integration/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_indexing_flow.py::CorpusIndexIntegration::test_approved_manifest_and_reproducible_index",
+      "file": "tests/integration/test_indexing_flow.py",
+      "area": "indexing_flow",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_indexing_flow.py::CorpusIndexIntegration::test_cli_approved_sources_and_fixed_development_set",
+      "file": "tests/integration/test_indexing_flow.py",
+      "area": "indexing_flow",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_indexing_flow.py::CorpusIndexIntegration::test_index_imports_do_not_load_models_or_network",
+      "file": "tests/integration/test_indexing_flow.py",
+      "area": "indexing_flow",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_ingestion.py::ActualParserTests::test_docx_body_order_structure_table_and_errors",
+      "file": "tests/integration/test_ingestion.py",
+      "area": "ingestion",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_ingestion.py::ActualParserTests::test_pdf_scan_password_corruption_and_limit",
+      "file": "tests/integration/test_ingestion.py",
+      "area": "ingestion",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_ingestion.py::ActualParserTests::test_pdf_text_pages_and_table",
+      "file": "tests/integration/test_ingestion.py",
+      "area": "ingestion",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_ingestion.py::ActualParserTests::test_xlsx_sheets_numeric_date_cells_merge_cache_and_errors",
+      "file": "tests/integration/test_ingestion.py",
+      "area": "ingestion",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_ingestion.py::IngestionCLI::test_import_does_not_load_parsers_or_network",
+      "file": "tests/integration/test_ingestion.py",
+      "area": "ingestion",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_ingestion.py::IngestionCLI::test_manifest_cli_determinism_and_redacted_failure",
+      "file": "tests/integration/test_ingestion.py",
+      "area": "ingestion",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_native_remediation.py::NativeRemediationTests::test_filtered_native_index_parity_and_manifest",
+      "file": "tests/integration/test_native_remediation.py",
+      "area": "native_remediation",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "FAISS CPU",
+        "NumPy",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "B02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_native_remediation.py::NativeRemediationTests::test_native_cli_builds_and_retrieves",
+      "file": "tests/integration/test_native_remediation.py",
+      "area": "native_remediation",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "FAISS CPU",
+        "NumPy",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "B02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_pipeline.py::PipelineIntegration::test_cli_build_query_and_cross_process_rebuild",
+      "file": "tests/integration/test_pipeline.py",
+      "area": "pipeline",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_pipeline.py::PipelineIntegration::test_fabricated_source_returns_error",
+      "file": "tests/integration/test_pipeline.py",
+      "area": "pipeline",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_pipeline.py::PipelineIntegration::test_known_unknown_and_multisource",
+      "file": "tests/integration/test_pipeline.py",
+      "area": "pipeline",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_pipeline.py::PipelineIntegration::test_pipeline_import_remains_offline",
+      "file": "tests/integration/test_pipeline.py",
+      "area": "pipeline",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_pipeline.py::PipelineIntegration::test_reproducibility_and_modes",
+      "file": "tests/integration/test_pipeline.py",
+      "area": "pipeline",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_pipeline.py::NativeFaissIntegration::test_native_empty_index_and_dimension_validation",
+      "file": "tests/integration/test_pipeline.py",
+      "area": "pipeline",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "FAISS CPU",
+        "NumPy"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "B02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_pipeline.py::NativeFaissIntegration::test_native_package_index_mapping_and_reproducibility",
+      "file": "tests/integration/test_pipeline.py",
+      "area": "pipeline",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "FAISS CPU",
+        "NumPy"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "B02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_retrieval_stage_flow.py::RetrievalFlow::test_frozen_ablation_counts_and_pretrained_blocker",
+      "file": "tests/integration/test_retrieval_stage_flow.py",
+      "area": "retrieval_stage_flow",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_retrieval_stage_flow.py::RetrievalFlow::test_import_offline",
+      "file": "tests/integration/test_retrieval_stage_flow.py",
+      "area": "retrieval_stage_flow",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/integration/test_retrieval_stage_flow.py::RetrievalFlow::test_source_identity_and_no_fallback_for_empty_authorized_set",
+      "file": "tests/integration/test_retrieval_stage_flow.py",
+      "area": "retrieval_stage_flow",
+      "group": "integration",
+      "dependencies": [
+        "CPython 3.12",
+        "document parsers"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/model_runtime/test_local_generation.py::ActualGenerationTests::test_local_turkish_answer_has_validated_citation",
+      "file": "tests/model_runtime/test_local_generation.py",
+      "area": "local_generation",
+      "group": "model_runtime",
+      "dependencies": [
+        "CPython 3.12",
+        "PyTorch CPU",
+        "Transformers",
+        "Safetensors"
+      ],
+      "artifacts": [
+        "BERT + Qwen3-0.6B"
+      ],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G03",
+        "P07-17"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/model_runtime/test_pretrained_snapshots.py::LocalPretrainedTests::test_bert_query_and_batch",
+      "file": "tests/model_runtime/test_pretrained_snapshots.py",
+      "area": "pretrained_snapshots",
+      "group": "model_runtime",
+      "dependencies": [
+        "CPython 3.12",
+        "PyTorch CPU",
+        "Transformers",
+        "Safetensors"
+      ],
+      "artifacts": [
+        "BERT"
+      ],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G03",
+        "P07-17"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/model_runtime/test_pretrained_snapshots.py::LocalPretrainedTests::test_bge_query_passage_cpu_through_persistent_worker",
+      "file": "tests/model_runtime/test_pretrained_snapshots.py",
+      "area": "pretrained_snapshots",
+      "group": "model_runtime",
+      "dependencies": [
+        "CPython 3.12",
+        "PyTorch CPU",
+        "Transformers",
+        "Safetensors"
+      ],
+      "artifacts": [
+        "BGE"
+      ],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G03",
+        "P07-17"
+      ],
+      "initial_status": "NOT RUN"
+    },
+    {
+      "id": "tests/model_runtime/test_pretrained_snapshots.py::LocalPretrainedTests::test_nli_entailment_contradiction_and_neutral",
+      "file": "tests/model_runtime/test_pretrained_snapshots.py",
+      "area": "pretrained_snapshots",
+      "group": "model_runtime",
+      "dependencies": [
+        "CPython 3.12",
+        "PyTorch CPU",
+        "Transformers",
+        "Safetensors"
+      ],
+      "artifacts": [
+        "mDeBERTa NLI"
+      ],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G03",
+        "P07-17"
+      ],
+      "initial_status": "NOT RUN"
+    },
+    {
+      "id": "tests/model_runtime/test_pretrained_snapshots.py::LocalPretrainedTests::test_qwen_query_and_batch",
+      "file": "tests/model_runtime/test_pretrained_snapshots.py",
+      "area": "pretrained_snapshots",
+      "group": "model_runtime",
+      "dependencies": [
+        "CPython 3.12",
+        "PyTorch CPU",
+        "Transformers",
+        "Safetensors"
+      ],
+      "artifacts": [
+        "Qwen3-Embedding-0.6B"
+      ],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G03",
+        "P07-17"
+      ],
+      "initial_status": "NOT RUN"
+    },
+    {
+      "id": "tests/ui/test_local_ui.py::LocalGradioTests::test_conflict_uses_real_backend_decision_through_queue",
+      "file": "tests/ui/test_local_ui.py",
+      "area": "local_ui",
+      "group": "ui",
+      "dependencies": [
+        "CPython 3.12",
+        "Gradio",
+        "document parsers",
+        "loopback HTTP"
+      ],
+      "artifacts": [],
+      "network": "loopback only",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "U01",
+        "U02",
+        "U03"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/ui/test_local_ui.py::LocalGradioTests::test_missing_model_reports_unavailable_without_fallback",
+      "file": "tests/ui/test_local_ui.py",
+      "area": "local_ui",
+      "group": "ui",
+      "dependencies": [
+        "CPython 3.12",
+        "Gradio",
+        "document parsers",
+        "loopback HTTP"
+      ],
+      "artifacts": [],
+      "network": "loopback only",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "U01",
+        "U02",
+        "U03"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/ui/test_local_ui.py::LocalGradioTests::test_simulated_timeout_clears_citations_and_degrades_readiness",
+      "file": "tests/ui/test_local_ui.py",
+      "area": "local_ui",
+      "group": "ui",
+      "dependencies": [
+        "CPython 3.12",
+        "Gradio",
+        "document parsers",
+        "loopback HTTP"
+      ],
+      "artifacts": [],
+      "network": "loopback only",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "U01",
+        "U02",
+        "U03"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/ui/test_local_ui.py::LocalGradioTests::test_single_shared_queue_rejects_a_fourth_request",
+      "file": "tests/ui/test_local_ui.py",
+      "area": "local_ui",
+      "group": "ui",
+      "dependencies": [
+        "CPython 3.12",
+        "Gradio",
+        "document parsers",
+        "loopback HTTP"
+      ],
+      "artifacts": [],
+      "network": "loopback only",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "U01",
+        "U02",
+        "U03"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_baseline.py::BaselineUnits::test_bm25_turkish_and_ordering",
+      "file": "tests/unit/test_baseline.py",
+      "area": "baseline",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_baseline.py::BaselineUnits::test_context_and_citations",
+      "file": "tests/unit/test_baseline.py",
+      "area": "baseline",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_baseline.py::BaselineUnits::test_dense_validation_and_shared_ids",
+      "file": "tests/unit/test_baseline.py",
+      "area": "baseline",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_baseline.py::BaselineUnits::test_embedding_batch_normalization_and_empty",
+      "file": "tests/unit/test_baseline.py",
+      "area": "baseline",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_baseline.py::BaselineUnits::test_rank_fusion",
+      "file": "tests/unit/test_baseline.py",
+      "area": "baseline",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_evidence_assessment.py::EvidenceAssessmentTests::test_article_paragraph_clause_and_exact_anchors",
+      "file": "tests/unit/test_evidence_assessment.py",
+      "area": "evidence_assessment",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_evidence_assessment.py::EvidenceAssessmentTests::test_each_coordinated_request_requires_its_own_span",
+      "file": "tests/unit/test_evidence_assessment.py",
+      "area": "evidence_assessment",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_evidence_assessment.py::EvidenceAssessmentTests::test_native_result_identity_errors_fail_closed",
+      "file": "tests/unit/test_evidence_assessment.py",
+      "area": "evidence_assessment",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_evidence_assessment.py::EvidenceAssessmentTests::test_source_polarity_exceptions_and_conflict",
+      "file": "tests/unit/test_evidence_assessment.py",
+      "area": "evidence_assessment",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_evidence_assessment.py::EvidenceAssessmentTests::test_span_v2_bounded_paraphrases_and_structural_qualifier",
+      "file": "tests/unit/test_evidence_assessment.py",
+      "area": "evidence_assessment",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_evidence_assessment.py::EvidenceAssessmentTests::test_span_v2_does_not_infer_unwritten_roles",
+      "file": "tests/unit/test_evidence_assessment.py",
+      "area": "evidence_assessment",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_evidence_assessment.py::EvidenceAssessmentTests::test_span_v3_general_morphology_scope_and_container_language",
+      "file": "tests/unit/test_evidence_assessment.py",
+      "area": "evidence_assessment",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_evidence_assessment.py::EvidenceAssessmentTests::test_span_v3_keeps_unwritten_roles_numbers_and_exceptions_closed",
+      "file": "tests/unit/test_evidence_assessment.py",
+      "area": "evidence_assessment",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_article_headings_and_metadata",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_character_limit_and_exact_overlap",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_cli",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_config",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_empty_and_invalid_input",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_fixture_boundaries",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_imports_have_no_external_side_effects",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_metadata_validation",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_retrieval_and_generation_contracts_with_doubles",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_foundation.py::FoundationTests::test_unicode_and_whitespace",
+      "file": "tests/unit/test_foundation.py",
+      "area": "foundation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_grounded_generation.py::GenerationContracts::test_delimiters_are_data_and_unsafe_literals_are_excluded",
+      "file": "tests/unit/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_grounded_generation.py::GenerationContracts::test_descriptor_revision_and_inventory_rejected_before_loading",
+      "file": "tests/unit/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_grounded_generation.py::GenerationContracts::test_hash_mismatch_is_rejected",
+      "file": "tests/unit/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_grounded_generation.py::GenerationContracts::test_native_worker_deadline_discards_the_worker",
+      "file": "tests/unit/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_grounded_generation.py::GenerationContracts::test_rejects_malformed_unknown_duplicate_and_unbounded_fields",
+      "file": "tests/unit/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_grounded_generation.py::GenerationContracts::test_settings_validate_security_and_budgets",
+      "file": "tests/unit/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_grounded_generation.py::GenerationContracts::test_valid_proposal_and_abstention",
+      "file": "tests/unit/test_grounded_generation.py",
+      "area": "grounded_generation",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::ChunkTests::test_frozen_baseline_budget_and_repeatability",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::ChunkTests::test_identity_changes_and_eligibility_guard",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::ChunkTests::test_parent_child_spans_and_expansion_budget",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::ChunkTests::test_token_limit_overlap_and_empty_input",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::IndexTests::test_cache_hit_miss_corruption_and_mode_isolation",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::IndexTests::test_corruption_and_metadata_filters",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::IndexTests::test_embeddings_and_model_compatibility",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::IndexTests::test_local_model_revision_and_artifact_hash_mismatch_fail_closed",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::IndexTests::test_rebuild_changes_and_atomic_activation",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_indexing.py::IndexTests::test_target_based_metrics",
+      "file": "tests/unit/test_indexing.py",
+      "area": "indexing",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ingestion_policy.py::DocumentPolicyTests::test_archive_and_xml_limits",
+      "file": "tests/unit/test_ingestion_policy.py",
+      "area": "ingestion_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ingestion_policy.py::DocumentPolicyTests::test_effective_period_boundaries_and_separate_rights",
+      "file": "tests/unit/test_ingestion_policy.py",
+      "area": "ingestion_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ingestion_policy.py::DocumentPolicyTests::test_local_paths_and_sizes",
+      "file": "tests/unit/test_ingestion_policy.py",
+      "area": "ingestion_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ingestion_policy.py::DocumentPolicyTests::test_registry_reproducibility_and_rights",
+      "file": "tests/unit/test_ingestion_policy.py",
+      "area": "ingestion_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ingestion_policy.py::DocumentPolicyTests::test_turkish_structure_and_reference",
+      "file": "tests/unit/test_ingestion_policy.py",
+      "area": "ingestion_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ingestion_policy.py::AcquisitionTests::test_limits_invalid_content_timeout_and_default_off",
+      "file": "tests/unit/test_ingestion_policy.py",
+      "area": "ingestion_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ingestion_policy.py::AcquisitionTests::test_redirect_pin_and_hash",
+      "file": "tests/unit/test_ingestion_policy.py",
+      "area": "ingestion_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ingestion_policy.py::AcquisitionTests::test_url_and_addresses",
+      "file": "tests/unit/test_ingestion_policy.py",
+      "area": "ingestion_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "D01",
+        "D02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_part_06_8_acquisition.py::ModelAcquisitionTests::test_atomic_publication_and_verified_reuse",
+      "file": "tests/unit/test_part_06_8_acquisition.py",
+      "area": "part_06_8_acquisition",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_part_06_8_acquisition.py::ModelAcquisitionTests::test_corrupt_or_incomplete_snapshot_and_descriptor_fail_closed",
+      "file": "tests/unit/test_part_06_8_acquisition.py",
+      "area": "part_06_8_acquisition",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_part_06_8_acquisition.py::ModelAcquisitionTests::test_incomplete_download_has_no_snapshot_or_descriptor",
+      "file": "tests/unit/test_part_06_8_acquisition.py",
+      "area": "part_06_8_acquisition",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_part_06_8_acquisition.py::ModelAcquisitionTests::test_rejects_unsafe_format_paths_and_redirects",
+      "file": "tests/unit/test_part_06_8_acquisition.py",
+      "area": "part_06_8_acquisition",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::QueryTests::test_expansion_preserves_abbreviation_prohibition_and_empty",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::QueryTests::test_unicode_numbers_and_references",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::RetrievalTests::test_candidate_counts_dedup_and_context_budget",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::RetrievalTests::test_empty_candidates_effective_period_and_mismatched_source",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::RetrievalTests::test_explicit_document_type_inference_and_conflict",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::RetrievalTests::test_independent_modes_provenance_and_filter",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::RetrievalTests::test_required_reranker_fallback_and_mode",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::RerankerTests::test_invalid_scores_unavailable_and_timeout_preserve_order",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::RerankerTests::test_nearest_rank_latency_percentile",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_retrieval_stage.py::RerankerTests::test_stable_ranking_membership_and_limits",
+      "file": "tests/unit/test_retrieval_stage.py",
+      "area": "retrieval_stage",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_semantic_evidence.py::SemanticEvidenceTests::test_conflict_and_missing_second_proposition_clear_all_evidence",
+      "file": "tests/unit/test_semantic_evidence.py",
+      "area": "semantic_evidence",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_semantic_evidence.py::SemanticEvidenceTests::test_declarative_hypothesis_preserves_subject_unit_and_conditions",
+      "file": "tests/unit/test_semantic_evidence.py",
+      "area": "semantic_evidence",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_semantic_evidence.py::SemanticEvidenceTests::test_hard_worker_deadline_terminates_stalled_process",
+      "file": "tests/unit/test_semantic_evidence.py",
+      "area": "semantic_evidence",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_semantic_evidence.py::SemanticEvidenceTests::test_scope_exception_and_temporal_requirements_are_preserved",
+      "file": "tests/unit/test_semantic_evidence.py",
+      "area": "semantic_evidence",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_semantic_evidence.py::SemanticEvidenceTests::test_source_constraints_precede_confident_model",
+      "file": "tests/unit/test_semantic_evidence.py",
+      "area": "semantic_evidence",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_semantic_evidence.py::SemanticEvidenceTests::test_strict_nli_abstains_on_neutral_contradiction_or_missing_provider",
+      "file": "tests/unit/test_semantic_evidence.py",
+      "area": "semantic_evidence",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_semantic_evidence.py::SemanticEvidenceTests::test_table_units_include_same_sheet_headers_and_cell_offsets",
+      "file": "tests/unit/test_semantic_evidence.py",
+      "area": "semantic_evidence",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [
+        "G01",
+        "G02"
+      ],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ui_policy.py::UIPolicyTests::test_cards_escape_markup_and_render_only_matching_versions",
+      "file": "tests/unit/test_ui_policy.py",
+      "area": "ui_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ui_policy.py::UIPolicyTests::test_immutable_security_defaults",
+      "file": "tests/unit/test_ui_policy.py",
+      "area": "ui_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ui_policy.py::UIPolicyTests::test_link_policy",
+      "file": "tests/unit/test_ui_policy.py",
+      "area": "ui_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ui_policy.py::UIPolicyTests::test_turkish_question_validation",
+      "file": "tests/unit/test_ui_policy.py",
+      "area": "ui_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ui_policy.py::TestBoundary::test_body_limit_counts_actual_bytes_without_declared_length",
+      "file": "tests/unit/test_ui_policy.py",
+      "area": "ui_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ui_policy.py::TestBoundary::test_deny_unrelated_routes_before_reading_request",
+      "file": "tests/unit/test_ui_policy.py",
+      "area": "ui_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    },
+    {
+      "id": "tests/unit/test_ui_policy.py::TestBoundary::test_only_known_question_event_passes",
+      "file": "tests/unit/test_ui_policy.py",
+      "area": "ui_policy",
+      "group": "unit",
+      "dependencies": [
+        "CPython 3.12"
+      ],
+      "artifacts": [],
+      "network": "offline",
+      "os": "Measured on Linux; portability assessed separately",
+      "historical_association": [],
+      "initial_status": "PASS"
+    }
+  ]
+}
