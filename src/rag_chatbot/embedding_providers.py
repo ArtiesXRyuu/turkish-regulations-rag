@@ -1,6 +1,5 @@
 """CPU embedding contracts with explicit document and query encodings."""
 
-import hashlib
 import math
 import re
 from collections.abc import Sequence
@@ -9,7 +8,7 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Protocol
 
-from .document_input import assert_plain, checked_root
+from .model_inventory import MODELS, artifact_hashes, verify_artifacts
 from .embeddings import HashEmbedder, Vector, validate_vector
 
 
@@ -78,36 +77,16 @@ class LocalSafetensorProvider:
                 or not re.fullmatch(r"[a-f0-9]{40}", spec.revision)
                 or spec.pooling not in {"mean", "cls", "last-token"}):
             raise ValueError("Explicit local model authorization and pinned configuration required")
-        approved = {
-            "dbmdz/bert-base-turkish-cased": (
-                "b6e1de16c983e0f2c70664591ea3f22810072608", 768, "mean",
-                "18e29c6c61a046ab18fa48aeec3dce1285b09c5648d9ba68da1474940b9a9fcd"),
-            "Qwen/Qwen3-Embedding-0.6B": (
-                "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3", 1024, "last-token",
-                "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"),
-        }
-        identity = (spec.revision, spec.dimension, spec.pooling, files.get("model.safetensors"))
-        if (approved.get(spec.model_id) != identity or spec.max_length > 512
-                or spec.tokenizer_id != spec.model_id or spec.tokenizer_revision != spec.revision):
+        approved = next((MODELS[name] for name in ("bert", "qwen") if MODELS[name]["id"] == spec.model_id), None)
+        identity = spec.revision, spec.dimension, spec.pooling
+        if (approved is None or identity != (approved["revision"], approved["spec"]["dimension"],
+                                              approved["spec"]["pooling"])
+                or spec.max_length > 512 or spec.tokenizer_id != spec.model_id
+                or spec.tokenizer_revision != spec.revision):
             raise ValueError("Unapproved model snapshot or CPU comparison configuration")
-        root = checked_root(root)
-        allowed = {"model.safetensors", "config.json", "tokenizer.json", "tokenizer_config.json",
-                   "vocab.txt", "vocab.json", "merges.txt", "special_tokens_map.json", "added_tokens.json"}
-        if (set(files) - allowed or not {"model.safetensors", "config.json"} <= files.keys()
-                or not {"tokenizer.json", "vocab.txt"} & files.keys()
-                or set(files) != {entry.name for entry in root.iterdir()}):
+        if files != artifact_hashes(approved["files"]):
             raise ValueError("Unverified local model inventory")
-        total = 0
-        for name, expected in sorted(files.items()):
-            path = root / name
-            info = assert_plain(path)
-            total += info.st_size
-            size_limit = 3 * 1024**3 if name == "model.safetensors" else 20_000_000
-            if not path.is_file() or info.st_size > size_limit or total > 3 * 1024**3:
-                raise ValueError("Model file budget exceeded")
-            with path.open("rb") as stream:
-                if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
-                    raise ValueError("Local model digest differs from the reviewed snapshot")
+        root = verify_artifacts(root, approved["files"])
         import torch
         from transformers import AutoModel, AutoTokenizer
 

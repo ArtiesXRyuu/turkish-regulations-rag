@@ -104,6 +104,8 @@ def build_ui(service, settings, allow_undated):
                 citations = cards(output, service.index)
                 text = output["answer"]
                 metrics = output.get("diagnostics", {})
+                if output.get("reason") == "WORKER_ISOLATION_UNAVAILABLE":
+                    text = "Model işçisi için istenen Linux ağ yalıtımı başlatılamadı."
                 if output.get("reason") == "GENERATION_WORKER_STOPPED":
                     text = "Yerel model durdu. Uygulamayı yeniden başlatın."
             except Exception:

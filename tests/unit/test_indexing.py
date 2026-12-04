@@ -137,8 +137,14 @@ class IndexTests(unittest.TestCase):
             (root / "config.json").write_bytes(b"{}")
             (root / "model.safetensors").write_bytes(b"not reviewed weights")
             (root / "vocab.txt").write_bytes(b"test")
-            with self.assertRaisesRegex(ValueError, "digest differs"):
+            with self.assertRaisesRegex(ValueError, "Unverified local model inventory"):
                 LocalSafetensorProvider(root, spec, inventory, enabled=True)
+            from rag_chatbot.model_inventory import MODELS, artifact_hashes
+
+            reviewed = artifact_hashes(MODELS["bert"]["files"])
+            (root / "tokenizer_config.json").write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "Unexpected model artifact size"):
+                LocalSafetensorProvider(root, spec, reviewed, enabled=True)
             with self.assertRaisesRegex(ValueError, "Unapproved model snapshot"):
                 LocalSafetensorProvider(root, replace(spec, revision="0" * 40), inventory, enabled=True)
 

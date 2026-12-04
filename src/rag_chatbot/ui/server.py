@@ -31,6 +31,8 @@ def register(commands):
     command.add_argument("--generation-descriptor", choices=(GENERATION_DESCRIPTOR,))
     command.add_argument("--port", type=int)
     command.add_argument("--allow-undated-fixtures", action="store_true")
+    command.add_argument("--deny-worker-network", action="store_true",
+                         help="Model işçisi için Linux ağ yalıtımı zorunlu olsun")
 
 
 def create_app(service, settings, allow_undated, blocked, *, cleanup=None):
@@ -59,7 +61,7 @@ def create_app(service, settings, allow_undated, blocked, *, cleanup=None):
     def health():
         status = service.health()
         return JSONResponse(
-            {key: status[key] for key in ("ready", "index_ready", "model_ready", "mode", "state")} | {"live": True},
+            {key: status[key] for key in ("ready", "index_ready", "model_ready", "mode", "state", "worker_network_denied")} | {"live": True},
             status_code=200 if status["ready"] else 503,
         )
 
@@ -100,7 +102,7 @@ def _serve(args):
     generation = Settings(**read_json(Path.cwd(), Path(args.generation_config))[0])
     settings = replace(settings, question_chars=min(settings.question_chars, generation.question_chars))
     real = args.mode == "LOCAL_PRETRAINED"
-    if not real and (args.embedding_descriptor or args.generation_descriptor):
+    if not real and (args.embedding_descriptor or args.generation_descriptor or args.deny_worker_network):
         raise ValueError("Model descriptors require local pretrained mode")
     if version("gradio") != "6.33.0":
         raise RuntimeError("Install the pinned Gradio UI profile")
@@ -123,7 +125,7 @@ def _serve(args):
             service.start(Path(args.retrieval_config), "faiss" if real else "python-test-double",
                           args.embedding_descriptor or (BERT_DESCRIPTOR if real else None),
                           args.generation_descriptor or (GENERATION_DESCRIPTOR if real else None),
-                          allow_undated=args.allow_undated_fixtures)
+                          allow_undated=args.allow_undated_fixtures, network_denied=args.deny_worker_network)
             app = create_app(service, settings, args.allow_undated_fixtures, (root, Path.home(), Path(temp)),
                              cleanup=temporary.cleanup)
             config = uvicorn.Config(

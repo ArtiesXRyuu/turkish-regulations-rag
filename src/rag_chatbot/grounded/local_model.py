@@ -1,35 +1,22 @@
 """Verified CPU inference inside the existing hard-deadline model worker."""
 
-import hashlib
 import os
-import resource
-import stat
+import sys
 from importlib.metadata import version
 from pathlib import Path
 from time import perf_counter
 
-from ..document_input import assert_plain, checked_root
+from ..model_inventory import artifact_hashes, verify_artifacts
 from .inventory import FILES, MODEL, REVISION
 from .prompts import messages
 
 
 def verify_snapshot(root, descriptor):
     expected = {"spec": MODEL["spec"], "license": MODEL["license"],
-                "files": {name: digest for name, (_, digest) in FILES.items()}}
+                "files": artifact_hashes(FILES)}
     if descriptor != expected:
         raise ValueError("Descriptor does not match the reviewed generation model and revision")
-    root = checked_root(root)
-    if set(FILES) != {entry.name for entry in root.iterdir()}:
-        raise ValueError("Incomplete or unexpected generation model inventory")
-    for name, (size, digest) in FILES.items():
-        path = root / name
-        info = assert_plain(path)
-        if not stat.S_ISREG(info.st_mode) or info.st_size != size:
-            raise ValueError("Unexpected model artifact size")
-        with path.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
-                raise ValueError("Model artifact hash mismatch")
-    return root
+    return verify_artifacts(root, FILES)
 
 
 def _headroom():
@@ -50,6 +37,11 @@ class LocalGeneration:
     def __init__(self, root, descriptor, settings, *, enabled=False):
         if not enabled:
             raise ValueError("Local generation must be explicitly enabled")
+        if sys.platform != "linux":
+            raise RuntimeError("The pinned pretrained generation profile requires Linux")
+        import resource
+
+        self.resource = resource
         start = perf_counter()
         root = verify_snapshot(root, descriptor)
         # Strip credentials and proxy configuration from the dedicated worker.
@@ -85,7 +77,7 @@ class LocalGeneration:
         self.loading_ms = (perf_counter() - start) * 1000
         self.weight_bytes = FILES["model.safetensors"][0]
         self.runtime = {"device": "cpu", "dtype": str(dtype), "revision": REVISION, "threads": 2,
-                        "peak_rss_mib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024}
+                        "peak_rss_mib": self.resource.getrusage(self.resource.RUSAGE_SELF).ru_maxrss / 1024}
 
     def score(self, question, count, units):
         start = perf_counter()
@@ -118,5 +110,5 @@ class LocalGeneration:
             "output_tokens": len(ids), "generation_ms": elapsed * 1000,
             "first_token_ms": (first[1] - started) * 1000 if len(first) == 2 else None,
             "tokens_per_second": len(ids) / elapsed,
-            "peak_rss_mib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
+            "peak_rss_mib": self.resource.getrusage(self.resource.RUSAGE_SELF).ru_maxrss / 1024,
         }

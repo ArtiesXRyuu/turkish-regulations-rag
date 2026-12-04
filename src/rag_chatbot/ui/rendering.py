@@ -103,6 +103,8 @@ def health_panel(service, allow_undated):
         ("Model durumu", health["generation_model"] or
          ("Test sağlayıcısı" if health["mode"] == "TEST_DOUBLE" and health["ready"] else "Hazır değil")),
         ("Gömme modeli", health["embedding_model"]),
+        ("Model işçisi ağı", "Linux çekirdeğinde engelli" if health["worker_network_denied"]
+         else "Uygulama düzeyinde çevrimdışı"),
         ("İndeks durumu", "Hazır" if health["index_ready"] else "Hazır değil"),
         ("Arama altyapısı", backend.get(health["backend"], health["backend"])),
         ("Kullanılan korpus", "Onaylı sentetik geliştirme belgeleri"),

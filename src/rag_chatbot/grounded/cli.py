@@ -24,6 +24,7 @@ def register(commands):
     command.add_argument("--timeout", type=int, help="per-generation hard deadline in seconds")
     command.add_argument("--filter", action="append", default=[], metavar="KEY=VALUE")
     command.add_argument("--allow-undated-fixtures", action="store_true")
+    command.add_argument("--deny-worker-network", action="store_true")
 
 
 def answer(args):
@@ -33,7 +34,8 @@ def answer(args):
         settings = replace(settings, timeout_seconds=args.timeout)
     with AnswerService(root, settings, args.mode) as service:
         service.start(args.config, args.backend, args.embedding_descriptor, args.generation_descriptor,
-                      path=args.path, allow_undated=args.allow_undated_fixtures, filters=args.filter, strict=True)
+                      path=args.path, allow_undated=args.allow_undated_fixtures, filters=args.filter, strict=True,
+                      network_denied=args.deny_worker_network)
         return service.answer(args.question)
 
 

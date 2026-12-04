@@ -22,6 +22,8 @@ def pytest_collection_modifyitems(config, items):
             item.add_marker(getattr(pytest.mark, "e2e" if kind == "ui" else kind))
         if kind == "ui":
             item.add_marker(pytest.mark.network)
+        if "test_descriptor_revision_and_inventory_rejected_before_loading" in item.nodeid:
+            item.add_marker(pytest.mark.linux)
         if relative.name in {"test_native_remediation.py"} or "::NativeFaissIntegration::" in item.nodeid:
             item.add_marker(pytest.mark.native_faiss)
         if relative.name in {"test_ingestion.py", "test_indexing_flow.py", "test_grounded_generation.py",
@@ -29,10 +31,10 @@ def pytest_collection_modifyitems(config, items):
             item.add_marker(pytest.mark.documents)
 
 
-def pytest_terminal_summary(terminalreporter, exitstatus, config):
-    if not config.getoption("--require-optional"):
+def pytest_sessionfinish(session, exitstatus):
+    if not session.config.getoption("--require-optional"):
         return
-    skipped = terminalreporter.stats.get("skipped", ())
-    if skipped:
-        terminalreporter.write_sep("=", "Required profile skipped selected contracts")
-        terminalreporter._session.exitstatus = pytest.ExitCode.TESTS_FAILED
+    reporter = session.config.pluginmanager.get_plugin("terminalreporter")
+    if reporter and reporter.stats.get("skipped"):
+        reporter.write_sep("=", "Required profile skipped selected contracts")
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
