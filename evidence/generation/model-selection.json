@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "selected": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "runtime": "Transformers 5.25.0 CPU, unquantized BF16 on measured AVX512-BF16 host, FP32 fallback.",
+  "pilot": {
+    "questions": 14,
+    "answerable": 10,
+    "correct_answers": 7,
+    "safe_negative_abstentions": 4,
+    "negative": 4,
+    "structured_valid": 8,
+    "generation_attempts": 8,
+    "times": {
+      "retrieval_ms": {
+        "n": 14,
+        "median": 70.1912710000272,
+        "p95": 751.3785239999606,
+        "max": 751.3785239999606
+      },
+      "tokenization_ms": {
+        "n": 8,
+        "median": 1.3214184999981171,
+        "p95": 15.187263000029816,
+        "max": 15.187263000029816
+      },
+      "first_token_ms": {
+        "n": 8,
+        "median": 946.4100760000065,
+        "p95": 2093.6162689999946,
+        "max": 2093.6162689999946
+      },
+      "generation_ms": {
+        "n": 8,
+        "median": 2741.9009454999923,
+        "p95": 3364.690906000021,
+        "max": 3364.690906000021
+      },
+      "citation_ms": {
+        "n": 7,
+        "median": 0.4870930000038243,
+        "p95": 2.2980470000106834,
+        "max": 2.2980470000106834
+      },
+      "claim_verification_ms": {
+        "n": 7,
+        "median": 0.5269730000350137,
+        "p95": 3.855289000000539,
+        "max": 3.855289000000539
+      },
+      "total_ms": {
+        "n": 14,
+        "median": 2151.208791500011,
+        "p95": 3576.9801810000104,
+        "max": 3576.9801810000104
+      },
+      "input_tokens": {
+        "n": 8,
+        "median": 252.0,
+        "p95": 290,
+        "max": 290
+      },
+      "output_tokens": {
+        "n": 8,
+        "median": 18.0,
+        "p95": 18,
+        "max": 18
+      },
+      "tokens_per_second": {
+        "n": 8,
+        "median": 6.564832464971332,
+        "p95": 8.721903637571067,
+        "max": 8.721903637571067
+      },
+      "peak_rss_mib": {
+        "n": 8,
+        "median": 1903.39453125,
+        "p95": 1918.76953125,
+        "max": 1918.76953125
+      }
+    }
+  },
+  "runtime_measurement": {
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "threads": 2,
+    "peak_rss_mib": 1001.03515625,
+    "load_ms": 7641.068047000033,
+    "weight_bytes": 1503300328
+  },
+  "selection_basis": "Actual Turkish grounded pilot and measured CPU latency plus official compatibility, storage and license. The pilot justified keeping the runtime while improving application-level support and multi-part guidance.",
+  "other_candidates": {
+    "Qwen2.5-1.5B-Instruct-GGUF": {
+      "status": "NOT RUN",
+      "reason": "Separate uninstalled runtime. Existing CPU stack completed the pilot; additional acquisition was deferred."
+    },
+    "Qwen3-1.7B": {
+      "status": "BLOCKED",
+      "reason": "Official Safetensors exceed the 2 GiB snapshot allowance."
+    }
+  },
+  "comparative_claim": "One generation model executed. No empirical cross-model ranking."
+}

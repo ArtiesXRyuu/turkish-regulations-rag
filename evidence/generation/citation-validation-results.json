@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "method": "Deterministic contract tests and actual end-to-end frozen output",
+  "valid_mapping_contract": "PASS",
+  "fabricated_id_rejection": "PASS",
+  "quote_fabrication_rejection": "PASS",
+  "invalid_offset_rejection": "PASS",
+  "model_url_override_rejection": "PASS",
+  "duplicate_id_rejection": "PASS",
+  "verified_citations_against_rubric": 24,
+  "rendered_citations": 24
+}

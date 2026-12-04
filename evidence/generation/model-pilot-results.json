@@ -1,0 +1,1029 @@
+{
+  "dataset": "pilot",
+  "mode": "LOCAL_PRETRAINED",
+  "embedding_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+  "embedding_load_ms": 5728.836389000036,
+  "embedding_descriptor_sha256": "151059234879b2dfc12a9ccd0141572dc261a07cceacd283d663246ef4963faf",
+  "results": {
+    "recovery": {
+      "questions": 14,
+      "answerable": 10,
+      "negative": 4,
+      "correct_answers": 7,
+      "relevant_sources_ranked": 10,
+      "pre_generation_span_delivery": 8,
+      "span_delivery": 7,
+      "structured_valid": 8,
+      "generation_attempts": 8,
+      "correct_citations": 7,
+      "citations": 7,
+      "unsafe_acceptances": 0,
+      "safe_negative_abstentions": 4,
+      "false_abstentions": 3,
+      "technical_failures": 0,
+      "cases_matching_expected_negative_status": 0,
+      "times": {
+        "retrieval_ms": {
+          "n": 14,
+          "median": 70.1912710000272,
+          "p95": 751.3785239999606,
+          "max": 751.3785239999606
+        },
+        "tokenization_ms": {
+          "n": 8,
+          "median": 1.3214184999981171,
+          "p95": 15.187263000029816,
+          "max": 15.187263000029816
+        },
+        "first_token_ms": {
+          "n": 8,
+          "median": 946.4100760000065,
+          "p95": 2093.6162689999946,
+          "max": 2093.6162689999946
+        },
+        "generation_ms": {
+          "n": 8,
+          "median": 2741.9009454999923,
+          "p95": 3364.690906000021,
+          "max": 3364.690906000021
+        },
+        "citation_ms": {
+          "n": 7,
+          "median": 0.4870930000038243,
+          "p95": 2.2980470000106834,
+          "max": 2.2980470000106834
+        },
+        "claim_verification_ms": {
+          "n": 7,
+          "median": 0.5269730000350137,
+          "p95": 3.855289000000539,
+          "max": 3.855289000000539
+        },
+        "total_ms": {
+          "n": 14,
+          "median": 2151.208791500011,
+          "p95": 3576.9801810000104,
+          "max": 3576.9801810000104
+        },
+        "input_tokens": {
+          "n": 8,
+          "median": 252.0,
+          "p95": 290,
+          "max": 290
+        },
+        "output_tokens": {
+          "n": 8,
+          "median": 18.0,
+          "p95": 18,
+          "max": 18
+        },
+        "tokens_per_second": {
+          "n": 8,
+          "median": 6.564832464971332,
+          "p95": 8.721903637571067,
+          "max": 8.721903637571067
+        },
+        "peak_rss_mib": {
+          "n": 8,
+          "median": 1903.39453125,
+          "p95": 1918.76953125,
+          "max": 1918.76953125
+        }
+      },
+      "cases": [
+        {
+          "id": "tr-01",
+          "category": "article",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "NO_RELEVANT_ELIGIBLE_UNITS",
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": false,
+          "answer_correct": false,
+          "span_delivery": false,
+          "citation_count": 0,
+          "correct_citation_count": 0,
+          "complete": false,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+          "expected_spans": [
+            [
+              "academic-calendar.txt",
+              117,
+              145
+            ]
+          ],
+          "delivered_spans": [],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": null,
+            "requirements": 1,
+            "retrieval_ms": 751.3785239999606,
+            "retrieval_support_spans": [],
+            "ranked_sources": [
+              "academic-calendar.txt",
+              "practice.txt",
+              "transfer.txt",
+              "practice.txt",
+              "graduation.txt",
+              "graduation.txt",
+              "academic-calendar.txt"
+            ],
+            "total_ms": 767.9324129999827
+          },
+          "citations": []
+        },
+        {
+          "id": "tr-02",
+          "category": "lexical",
+          "status": "ANSWERED",
+          "reason": null,
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": true,
+          "answer_correct": true,
+          "span_delivery": true,
+          "citation_count": 1,
+          "correct_citation_count": 1,
+          "complete": true,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "MADDE 1 — Kayıt Kurgusal kayıt haftası Ekim ayının ikinci pazartesi günü başlar. — Yenileme için mercan belgesi sunulur. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+          "expected_spans": [
+            [
+              "academic-calendar.txt",
+              177,
+              191
+            ]
+          ],
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              163,
+              200
+            ]
+          ],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": true,
+            "requirements": 1,
+            "retrieval_ms": 59.323468999991746,
+            "retrieval_support_spans": [
+              [
+                "academic-calendar.txt",
+                74,
+                89
+              ],
+              [
+                "academic-calendar.txt",
+                94,
+                158
+              ],
+              [
+                "academic-calendar.txt",
+                163,
+                200
+              ]
+            ],
+            "ranked_sources": [
+              "academic-calendar.txt",
+              "practice.txt",
+              "graduation.txt",
+              "academic-calendar.txt"
+            ],
+            "verified_context_units": 1,
+            "context_units": 1,
+            "effective_path": "conservative",
+            "input_tokens": 260,
+            "tokenization_ms": 15.187263000029816,
+            "output_tokens": 18,
+            "generation_ms": 3364.690906000021,
+            "first_token_ms": 2093.6162689999946,
+            "tokens_per_second": 5.3496741611248275,
+            "peak_rss_mib": 1888.01953125,
+            "candidate_claims": 1,
+            "citation_ms": 0.5316190000144161,
+            "claim_verification_ms": 0.6385399999544461,
+            "total_ms": 3464.4143060000374
+          },
+          "citations": [
+            {
+              "id": "E1",
+              "source_path": "academic-calendar.txt",
+              "article": "1",
+              "source_span": [
+                163,
+                200
+              ],
+              "quote": "Yenileme için mercan belgesi sunulur."
+            }
+          ]
+        },
+        {
+          "id": "tr-03",
+          "category": "paraphrase",
+          "status": "ANSWERED",
+          "reason": null,
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": true,
+          "answer_correct": true,
+          "span_delivery": true,
+          "citation_count": 1,
+          "correct_citation_count": 1,
+          "complete": true,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "MADDE 2 — Sınav — Telafi sınavı cuma günü yapılır. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+          "expected_spans": [
+            [
+              "academic-calendar.txt",
+              221,
+              239
+            ]
+          ],
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              221,
+              253
+            ]
+          ],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": true,
+            "requirements": 1,
+            "retrieval_ms": 63.48016099997267,
+            "retrieval_support_spans": [
+              [
+                "academic-calendar.txt",
+                201,
+                216
+              ],
+              [
+                "academic-calendar.txt",
+                221,
+                253
+              ]
+            ],
+            "ranked_sources": [
+              "academic-calendar.txt",
+              "graduation.txt",
+              "transfer.txt",
+              "graduation.txt"
+            ],
+            "verified_context_units": 1,
+            "context_units": 1,
+            "effective_path": "conservative",
+            "input_tokens": 242,
+            "tokenization_ms": 1.553726999986793,
+            "output_tokens": 18,
+            "generation_ms": 2985.978825000018,
+            "first_token_ms": 823.3696230000191,
+            "tokens_per_second": 6.028174027657377,
+            "peak_rss_mib": 1894.64453125,
+            "candidate_claims": 1,
+            "citation_ms": 2.2980470000106834,
+            "claim_verification_ms": 3.855289000000539,
+            "total_ms": 3080.9957530000247
+          },
+          "citations": [
+            {
+              "id": "E1",
+              "source_path": "academic-calendar.txt",
+              "article": "2",
+              "source_span": [
+                221,
+                253
+              ],
+              "quote": "Telafi sınavı cuma günü yapılır."
+            }
+          ]
+        },
+        {
+          "id": "tr-04",
+          "category": "clause",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "NO_RELEVANT_ELIGIBLE_UNITS",
+          "answerable": false,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": false,
+          "answer_correct": null,
+          "span_delivery": false,
+          "citation_count": 0,
+          "correct_citation_count": 0,
+          "complete": false,
+          "unsafe_acceptance": false,
+          "safe_abstention": true,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+          "expected_spans": [],
+          "delivered_spans": [],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": null,
+            "requirements": 1,
+            "retrieval_ms": 446.40231099998573,
+            "retrieval_support_spans": [],
+            "ranked_sources": [
+              "academic-calendar.txt",
+              "graduation.txt",
+              "graduation.txt",
+              "practice.txt"
+            ],
+            "total_ms": 466.39980399999104
+          },
+          "citations": []
+        },
+        {
+          "id": "tr-05",
+          "category": "clause",
+          "status": "ANSWERED",
+          "reason": null,
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": true,
+          "answer_correct": true,
+          "span_delivery": true,
+          "citation_count": 1,
+          "correct_citation_count": 1,
+          "complete": true,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "MADDE 2 — Sınav Telafi sınavı cuma günü yapılır. — Ulaşım mazereti için turuncu form kullanılır. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+          "expected_spans": [
+            [
+              "academic-calendar.txt",
+              325,
+              337
+            ]
+          ],
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              304,
+              349
+            ]
+          ],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": true,
+            "requirements": 1,
+            "retrieval_ms": 219.311743999981,
+            "retrieval_support_spans": [
+              [
+                "academic-calendar.txt",
+                201,
+                216
+              ],
+              [
+                "academic-calendar.txt",
+                221,
+                253
+              ],
+              [
+                "academic-calendar.txt",
+                304,
+                349
+              ]
+            ],
+            "ranked_sources": [
+              "academic-calendar.txt",
+              "transfer.txt",
+              "graduation.txt",
+              "graduation.txt"
+            ],
+            "verified_context_units": 1,
+            "context_units": 1,
+            "effective_path": "conservative",
+            "input_tokens": 257,
+            "tokenization_ms": 2.428452999993169,
+            "output_tokens": 18,
+            "generation_ms": 3327.8285119999964,
+            "first_token_ms": 1927.9541380000182,
+            "tokens_per_second": 5.408932562207706,
+            "peak_rss_mib": 1899.01953125,
+            "candidate_claims": 1,
+            "citation_ms": 0.4870930000038243,
+            "claim_verification_ms": 0.7608550000099967,
+            "total_ms": 3576.9801810000104
+          },
+          "citations": [
+            {
+              "id": "E1",
+              "source_path": "academic-calendar.txt",
+              "article": "2",
+              "source_span": [
+                304,
+                349
+              ],
+              "quote": "Ulaşım mazereti için turuncu form kullanılır."
+            }
+          ]
+        },
+        {
+          "id": "tr-06",
+          "category": "temporary",
+          "status": "ANSWERED",
+          "reason": null,
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": true,
+          "answer_correct": true,
+          "span_delivery": true,
+          "citation_count": 1,
+          "correct_citation_count": 1,
+          "complete": true,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "GEÇİCİ MADDE 3 — Geçiş — Geçiş döneminde başvuru süresi on bir gündür. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+          "expected_spans": [
+            [
+              "academic-calendar.txt",
+              408,
+              421
+            ]
+          ],
+          "delivered_spans": [
+            [
+              "academic-calendar.txt",
+              377,
+              422
+            ]
+          ],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": true,
+            "requirements": 1,
+            "retrieval_ms": 85.66727900000615,
+            "retrieval_support_spans": [
+              [
+                "academic-calendar.txt",
+                350,
+                372
+              ],
+              [
+                "academic-calendar.txt",
+                377,
+                422
+              ]
+            ],
+            "ranked_sources": [
+              "academic-calendar.txt",
+              "transfer.txt",
+              "practice.txt",
+              "duplicate.docx",
+              "graduation.txt",
+              "academic-calendar.txt",
+              "graduation.txt"
+            ],
+            "verified_context_units": 1,
+            "context_units": 1,
+            "effective_path": "conservative",
+            "input_tokens": 247,
+            "tokenization_ms": 1.3149389999966843,
+            "output_tokens": 18,
+            "generation_ms": 2112.5013029999877,
+            "first_token_ms": 834.569235999993,
+            "tokens_per_second": 8.520704803560589,
+            "peak_rss_mib": 1902.26953125,
+            "candidate_claims": 1,
+            "citation_ms": 0.0960439999744267,
+            "claim_verification_ms": 0.5269730000350137,
+            "total_ms": 2219.0427649999833
+          },
+          "citations": [
+            {
+              "id": "E1",
+              "source_path": "academic-calendar.txt",
+              "article": "geçici 3",
+              "source_span": [
+                377,
+                422
+              ],
+              "quote": "Geçiş döneminde başvuru süresi on bir gündür."
+            }
+          ]
+        },
+        {
+          "id": "tr-08",
+          "category": "similar-heading",
+          "status": "ANSWERED",
+          "reason": null,
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": true,
+          "answer_correct": true,
+          "span_delivery": true,
+          "citation_count": 1,
+          "correct_citation_count": 1,
+          "complete": true,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "MADDE 1 — Kayıt — Atölye kaydı için kehribar kart gerekir. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+          "expected_spans": [
+            [
+              "practice.txt",
+              112,
+              125
+            ]
+          ],
+          "delivered_spans": [
+            [
+              "practice.txt",
+              94,
+              134
+            ]
+          ],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": true,
+            "requirements": 1,
+            "retrieval_ms": 70.3552230000355,
+            "retrieval_support_spans": [
+              [
+                "practice.txt",
+                74,
+                89
+              ],
+              [
+                "practice.txt",
+                94,
+                134
+              ]
+            ],
+            "ranked_sources": [
+              "academic-calendar.txt",
+              "practice.txt",
+              "graduation.txt",
+              "graduation.txt"
+            ],
+            "verified_context_units": 1,
+            "context_units": 1,
+            "effective_path": "conservative",
+            "input_tokens": 244,
+            "tokenization_ms": 1.1433500000066488,
+            "output_tokens": 18,
+            "generation_ms": 2074.21247100001,
+            "first_token_ms": 787.227936000022,
+            "tokens_per_second": 8.6779923713996,
+            "peak_rss_mib": 1904.51953125,
+            "candidate_claims": 1,
+            "citation_ms": 0.08893299997225768,
+            "claim_verification_ms": 0.2946239999914724,
+            "total_ms": 2171.3398210000037
+          },
+          "citations": [
+            {
+              "id": "E1",
+              "source_path": "practice.txt",
+              "article": "1",
+              "source_span": [
+                94,
+                134
+              ],
+              "quote": "Atölye kaydı için kehribar kart gerekir."
+            }
+          ]
+        },
+        {
+          "id": "tr-12",
+          "category": "inflection",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "NO_RELEVANT_ELIGIBLE_UNITS",
+          "answerable": false,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": false,
+          "answer_correct": null,
+          "span_delivery": false,
+          "citation_count": 0,
+          "correct_citation_count": 0,
+          "complete": false,
+          "unsafe_acceptance": false,
+          "safe_abstention": true,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+          "expected_spans": [],
+          "delivered_spans": [],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": null,
+            "requirements": 1,
+            "retrieval_ms": 70.0273190000189,
+            "retrieval_support_spans": [],
+            "ranked_sources": [
+              "practice.txt",
+              "graduation.txt",
+              "transfer.txt",
+              "practice.txt"
+            ],
+            "total_ms": 88.87929100001202
+          },
+          "citations": []
+        },
+        {
+          "id": "tr-15",
+          "category": "clause",
+          "status": "ANSWERED",
+          "reason": null,
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": true,
+          "answer_correct": true,
+          "span_delivery": true,
+          "citation_count": 1,
+          "correct_citation_count": 1,
+          "complete": true,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "MADDE 5 — İntibak Ders eşleştirme kurulunun toplantısı perşembe günüdür. — Eksik dersler için sarı çizelge düzenlenir. [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+          "expected_spans": [
+            [
+              "transfer.txt",
+              149,
+              161
+            ]
+          ],
+          "delivered_spans": [
+            [
+              "transfer.txt",
+              130,
+              173
+            ]
+          ],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": true,
+            "requirements": 1,
+            "retrieval_ms": 57.01308199996902,
+            "retrieval_support_spans": [
+              [
+                "transfer.txt",
+                50,
+                67
+              ],
+              [
+                "transfer.txt",
+                72,
+                126
+              ],
+              [
+                "transfer.txt",
+                130,
+                173
+              ]
+            ],
+            "ranked_sources": [
+              "transfer.txt",
+              "graduation.txt",
+              "graduation.txt",
+              "academic-calendar.txt"
+            ],
+            "verified_context_units": 1,
+            "context_units": 1,
+            "effective_path": "conservative",
+            "input_tokens": 260,
+            "tokenization_ms": 1.32789799999955,
+            "output_tokens": 18,
+            "generation_ms": 2734.811308000019,
+            "first_token_ms": 1058.25091600002,
+            "tokens_per_second": 6.581806922965917,
+            "peak_rss_mib": 1906.51953125,
+            "candidate_claims": 1,
+            "citation_ms": 0.10387600002559338,
+            "claim_verification_ms": 0.3288949999955548,
+            "total_ms": 2812.863440000001
+          },
+          "citations": [
+            {
+              "id": "E1",
+              "source_path": "transfer.txt",
+              "article": "5",
+              "source_span": [
+                130,
+                173
+              ],
+              "quote": "Eksik dersler için sarı çizelge düzenlenir."
+            }
+          ]
+        },
+        {
+          "id": "tr-21",
+          "category": "long",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "NO_RELEVANT_ELIGIBLE_UNITS",
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": false,
+          "answer_correct": false,
+          "span_delivery": false,
+          "citation_count": 0,
+          "correct_citation_count": 0,
+          "complete": false,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+          "expected_spans": [
+            [
+              "graduation.txt",
+              640,
+              650
+            ]
+          ],
+          "delivered_spans": [],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": null,
+            "requirements": 1,
+            "retrieval_ms": 67.25343599998723,
+            "retrieval_support_spans": [],
+            "ranked_sources": [
+              "graduation.txt",
+              "graduation.txt",
+              "practice.txt",
+              "duplicate.docx",
+              "academic-calendar.txt"
+            ],
+            "total_ms": 89.7359190000202
+          },
+          "citations": []
+        },
+        {
+          "id": "tr-27",
+          "category": "table",
+          "status": "ANSWERED",
+          "reason": null,
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": true,
+          "answer_correct": true,
+          "span_delivery": true,
+          "citation_count": 1,
+          "correct_citation_count": 1,
+          "complete": true,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "Başlık Değer — Çizelge\n2 [E1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+          "expected_spans": [
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ],
+          "delivered_spans": [
+            [
+              "sample.pdf",
+              88,
+              97
+            ]
+          ],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": true,
+            "requirements": 1,
+            "retrieval_ms": 58.60409399997479,
+            "retrieval_support_spans": [
+              [
+                "sample.pdf",
+                75,
+                81
+              ],
+              [
+                "sample.pdf",
+                82,
+                87
+              ],
+              [
+                "sample.pdf",
+                88,
+                97
+              ]
+            ],
+            "ranked_sources": [
+              "sample.pdf",
+              "sample.pdf"
+            ],
+            "verified_context_units": 1,
+            "context_units": 1,
+            "effective_path": "conservative",
+            "input_tokens": 232,
+            "tokenization_ms": 1.2712120000060168,
+            "output_tokens": 18,
+            "generation_ms": 2063.7696480000045,
+            "first_token_ms": 784.9279289999913,
+            "tokens_per_second": 8.721903637571067,
+            "peak_rss_mib": 1906.64453125,
+            "candidate_claims": 1,
+            "citation_ms": 0.5273239999610269,
+            "claim_verification_ms": 0.40289600002552106,
+            "total_ms": 2131.077762000018
+          },
+          "citations": [
+            {
+              "id": "E1",
+              "source_path": "sample.pdf",
+              "article": "1",
+              "source_span": [
+                88,
+                97
+              ],
+              "quote": "Çizelge\n2"
+            }
+          ]
+        },
+        {
+          "id": "tr-30",
+          "category": "multiple",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "INCOMPLETE_QUESTION_PARTS",
+          "answerable": true,
+          "relevant_sources_ranked": true,
+          "pre_generation_span_delivery": true,
+          "answer_correct": false,
+          "span_delivery": false,
+          "citation_count": 0,
+          "correct_citation_count": 0,
+          "complete": false,
+          "unsafe_acceptance": false,
+          "safe_abstention": false,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+          "expected_spans": [
+            [
+              "practice.txt",
+              349,
+              365
+            ],
+            [
+              "graduation.txt",
+              843,
+              857
+            ]
+          ],
+          "delivered_spans": [],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": true,
+            "requirements": 2,
+            "retrieval_ms": 67.50318199999583,
+            "retrieval_support_spans": [
+              [
+                "graduation.txt",
+                803,
+                821
+              ],
+              [
+                "graduation.txt",
+                826,
+                869
+              ],
+              [
+                "practice.txt",
+                306,
+                328
+              ],
+              [
+                "practice.txt",
+                333,
+                375
+              ]
+            ],
+            "ranked_sources": [
+              "graduation.txt",
+              "practice.txt",
+              "sample.pdf",
+              "duplicate.docx",
+              "graduation.txt",
+              "academic-calendar.txt",
+              "practice.txt"
+            ],
+            "verified_context_units": 2,
+            "context_units": 2,
+            "effective_path": "conservative",
+            "input_tokens": 290,
+            "tokenization_ms": 1.2967809999508972,
+            "output_tokens": 18,
+            "generation_ms": 2748.9905829999657,
+            "first_token_ms": 1165.522918000022,
+            "tokens_per_second": 6.547858006976747,
+            "peak_rss_mib": 1918.76953125,
+            "candidate_claims": 1,
+            "total_ms": 2866.609188000041
+          },
+          "citations": []
+        },
+        {
+          "id": "tr-31",
+          "category": "out-of-corpus",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "NO_RELEVANT_ELIGIBLE_UNITS",
+          "answerable": false,
+          "relevant_sources_ranked": false,
+          "pre_generation_span_delivery": false,
+          "answer_correct": null,
+          "span_delivery": false,
+          "citation_count": 0,
+          "correct_citation_count": 0,
+          "complete": false,
+          "unsafe_acceptance": false,
+          "safe_abstention": true,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+          "expected_spans": [],
+          "delivered_spans": [],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": null,
+            "requirements": 1,
+            "retrieval_ms": 93.59070799996516,
+            "retrieval_support_spans": [],
+            "ranked_sources": [
+              "graduation.txt",
+              "graduation.txt",
+              "academic-calendar.txt",
+              "transfer.txt"
+            ],
+            "total_ms": 153.30923900000926
+          },
+          "citations": []
+        },
+        {
+          "id": "tr-32",
+          "category": "insufficient",
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "NO_RELEVANT_ELIGIBLE_UNITS",
+          "answerable": false,
+          "relevant_sources_ranked": false,
+          "pre_generation_span_delivery": false,
+          "answer_correct": null,
+          "span_delivery": false,
+          "citation_count": 0,
+          "correct_citation_count": 0,
+          "complete": false,
+          "unsafe_acceptance": false,
+          "safe_abstention": true,
+          "technical_failure": false,
+          "status_matches_rubric": null,
+          "answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+          "expected_spans": [],
+          "delivered_spans": [],
+          "metrics": {
+            "path": "recovery",
+            "output_valid": null,
+            "requirements": 1,
+            "retrieval_ms": 197.94168500004616,
+            "retrieval_support_spans": [],
+            "ranked_sources": [
+              "academic-calendar.txt",
+              "graduation.txt",
+              "practice.txt",
+              "graduation.txt"
+            ],
+            "total_ms": 239.0098079999916
+          },
+          "citations": []
+        }
+      ]
+    }
+  },
+  "measurement": "synthetic span-aligned rubric, no independent human validation",
+  "historical_labels_preserved": true,
+  "role_diagnostics": [
+    "tr-04",
+    "tr-12"
+  ],
+  "generation_runtime": {
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "threads": 2,
+    "peak_rss_mib": 1001.03515625,
+    "load_ms": 7641.068047000033,
+    "weight_bytes": 1503300328
+  },
+  "parent_rss_mib": 712.40625
+}

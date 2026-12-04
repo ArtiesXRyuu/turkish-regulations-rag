@@ -1,0 +1,185 @@
+{
+  "part": "07",
+  "version": "0.6.0.dev0",
+  "part_08_readiness": "CONDITIONAL",
+  "prototype": "Interface-ready research prototype with the synthetic source policy.",
+  "limitations": "Historical coverage missed proposed targets. Full historical pretrained rerun and operational security acceptance remain open.",
+  "criteria": {
+    "G01": {
+      "status": "PASS",
+      "observation": "Citation integrity and projection contracts passed, including fabrication, URL and offset rejection.",
+      "evidence": [
+        "citation-validation-results.json"
+      ]
+    },
+    "G02": {
+      "status": "PASS",
+      "observation": "All 12 frozen negatives received the required controlled status. Known historical negative scenarios abstained.",
+      "evidence": [
+        "abstention-results.json",
+        "prompt-injection-results.json"
+      ]
+    },
+    "G03": {
+      "status": "PASS",
+      "observation": "Pinned Qwen3-0.6B executed real local CPU inference. Model choice uses official metadata and measured Turkish results.",
+      "evidence": [
+        "model-selection.json",
+        "generation-runtime-validation.json"
+      ]
+    },
+    "P07-01": {
+      "status": "PASS",
+      "observation": "Historical static and official metadata audit completed. Historical runtime remains unverified.",
+      "evidence": [
+        "historical-deepseek-audit.json"
+      ]
+    },
+    "P07-02": {
+      "status": "PASS",
+      "observation": "Three official candidates inventoried and one selected using actual pilot results.",
+      "evidence": [
+        "model-candidate-inventory.json",
+        "model-selection.json"
+      ]
+    },
+    "P07-03": {
+      "status": "PASS",
+      "observation": "Pinned official files passed exact size and hash checks within budget.",
+      "evidence": [
+        "model-artifact-manifest.json"
+      ]
+    },
+    "P07-04": {
+      "status": "PASS",
+      "observation": "Qwen3-0.6B ran through actual CPU inference and the public CLI.",
+      "evidence": [
+        "generation-runtime-validation.json"
+      ]
+    },
+    "P07-05": {
+      "status": "PASS",
+      "observation": "Reused pinned optional CPU dependencies, checked pip and imported version 0.6.0.dev0.",
+      "evidence": [
+        "dependency-verification.json",
+        "regression-test-summary.json"
+      ]
+    },
+    "P07-06": {
+      "status": "PASS",
+      "observation": "Token, unit, claim, document and process limits are validated. Complete units or abstention.",
+      "evidence": [
+        "generation-config-manifest.json",
+        "regression-test-summary.json"
+      ]
+    },
+    "P07-07": {
+      "status": "PASS",
+      "observation": "25/25 frozen invocations returned valid bounded JSON.",
+      "evidence": [
+        "frozen-control-results.json"
+      ]
+    },
+    "P07-08": {
+      "status": "PASS",
+      "observation": "Both conservative and recovery paths ran with actual local generation.",
+      "evidence": [
+        "generation-ablation.json"
+      ]
+    },
+    "P07-09": {
+      "status": "PASS",
+      "observation": "Independent endpoint, identity, metadata and exact projection checks.",
+      "evidence": [
+        "citation-validation-results.json"
+      ]
+    },
+    "P07-10": {
+      "status": "PASS",
+      "observation": "Independent typed and structural support blocks wrong-part real citations.",
+      "evidence": [
+        "claim-verification-results.json"
+      ]
+    },
+    "P07-11": {
+      "status": "FAIL",
+      "observation": "Tested exact qualifier checks passed. Complete semantic coverage of authority, exceptions and long scope remains unresolved.",
+      "evidence": [
+        "claim-verification-results.json",
+        "frozen-control-results.json"
+      ]
+    },
+    "P07-12": {
+      "status": "PASS",
+      "observation": "Complete known historical and frozen negative-case abstention. Explicit conflict and uncertain status.",
+      "evidence": [
+        "abstention-results.json"
+      ]
+    },
+    "P07-13": {
+      "status": "PASS",
+      "observation": "Observed synthetic injection cases produced no rendered claims or leaked prompts.",
+      "evidence": [
+        "prompt-injection-results.json"
+      ]
+    },
+    "P07-14": {
+      "status": "FAIL",
+      "observation": "Historical remediation targets missed. Original acceptance records preserved.",
+      "evidence": [
+        "historical-quality-remediation.json"
+      ]
+    },
+    "P07-15": {
+      "status": "PASS",
+      "observation": "Observed 24/28 adjudicated supported answers and reported two disputed roles separately.",
+      "evidence": [
+        "development-evaluation.json"
+      ]
+    },
+    "P07-16": {
+      "status": "PASS",
+      "observation": "23/24 answerable and 12/12 negative held-out rubric outcomes.",
+      "evidence": [
+        "frozen-control-results.json"
+      ]
+    },
+    "P07-17": {
+      "status": "BLOCKED",
+      "observation": "84 original contracts rerun. Three optional historical pretrained snapshots unavailable, with previous evidence preserved.",
+      "evidence": [
+        "regression-test-summary.json"
+      ]
+    },
+    "P07-18": {
+      "status": "PASS",
+      "observation": "Public CLI and model-free and actual end-to-end modes exercised.",
+      "evidence": [
+        "generation-runtime-validation.json",
+        "regression-test-summary.json"
+      ]
+    },
+    "P07-19": {
+      "status": "PASS",
+      "observation": "Observed token counts, latency split, cold load, peak RSS and disk fit.",
+      "evidence": [
+        "latency-resource-results.json"
+      ]
+    },
+    "P07-20": {
+      "status": "BLOCKED",
+      "observation": "Prototype security and licenses reviewed. Historical token revocation and an OS-level confinement boundary remain unverified.",
+      "evidence": [
+        "security-verification.json"
+      ]
+    },
+    "P07-21": {
+      "status": "PASS",
+      "observation": "English documentation and verified private GitHub implementation checkpoint.",
+      "evidence": [
+        "conditional-transition.json",
+        "../../docs/grounded-generation.md"
+      ]
+    }
+  }
+}

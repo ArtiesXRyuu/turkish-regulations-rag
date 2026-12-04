@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "budgets_locked_before_fresh": {
+    "warm_p95_total_ms": 8000,
+    "model_cold_load_ms": 15000
+  },
+  "cold": {
+    "device": "cpu",
+    "dtype": "torch.bfloat16",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "threads": 2,
+    "peak_rss_mib": 1001.43359375,
+    "load_ms": 4577.7809789999965,
+    "weight_bytes": 1503300328,
+    "embedding_load_ms": 3565.7705059999926
+  },
+  "warm_or_reused_worker": {
+    "retrieval_ms": {
+      "n": 34,
+      "median": 64.37461499999131,
+      "p95": 142.17425399999684,
+      "max": 171.38727500000073
+    },
+    "tokenization_ms": {
+      "n": 25,
+      "median": 1.6541529999756222,
+      "p95": 3.3952980000009347,
+      "max": 17.111729000006903
+    },
+    "first_token_ms": {
+      "n": 25,
+      "median": 1089.197261999999,
+      "p95": 1407.1105449999948,
+      "max": 1572.2256749999985
+    },
+    "generation_ms": {
+      "n": 25,
+      "median": 2452.960306999998,
+      "p95": 3082.545647999993,
+      "max": 3605.558594999991
+    },
+    "citation_ms": {
+      "n": 24,
+      "median": 0.14855450000084147,
+      "p95": 0.8475979999928995,
+      "max": 0.8931359999877486
+    },
+    "claim_verification_ms": {
+      "n": 24,
+      "median": 0.5430285000045387,
+      "p95": 0.8893600000021706,
+      "max": 0.9109229999921808
+    },
+    "total_ms": {
+      "n": 36,
+      "median": 2474.607961999993,
+      "p95": 3160.1617809999993,
+      "max": 3806.715772000018
+    },
+    "input_tokens": {
+      "n": 25,
+      "median": 284,
+      "p95": 325,
+      "max": 360
+    },
+    "output_tokens": {
+      "n": 25,
+      "median": 18,
+      "p95": 18,
+      "max": 27
+    },
+    "tokens_per_second": {
+      "n": 25,
+      "median": 7.338727673807712,
+      "p95": 8.22391264127233,
+      "max": 8.493601538746155
+    },
+    "peak_rss_mib": {
+      "n": 25,
+      "median": 1932.19140625,
+      "p95": 1972.30859375,
+      "max": 1972.30859375
+    }
+  },
+  "parent_peak_rss_mib": 708.3515625,
+  "snapshot_bytes": 1514733679,
+  "runtime_dependency_footprint_bytes": 1327162315,
+  "notes": "Two CPU equivalents. Peak RSS is per process. The total distribution includes all abstentions. Generation metrics use the 25 model calls."
+}

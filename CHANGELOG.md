@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0.dev0
+
+- Add an opt-in pinned CPU generation worker and a synthetic Turkish answer command.
+- Verify source-bound propositions and citations independently of model output.
+- Record separate diagnostic and frozen generation evaluations while preserving PART 06.8 evidence.
+
 ## 0.5.4.dev0
 
 - Verify reviewed safetensors downloads, support bounded official CDN byte ranges, and reuse complete snapshots.

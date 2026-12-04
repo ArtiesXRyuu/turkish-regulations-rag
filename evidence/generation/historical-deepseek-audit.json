@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "source": "docs/original-technical-parameters.md, deneme3 cell 5 static recovery record; the private original notebook was not opened.",
+  "historical": {
+    "model_id": "deepseek-ai/deepseek-llm-7b-chat",
+    "family": "7B",
+    "cuda_load_in_4bit": true,
+    "cuda_compute_dtype": "float16",
+    "device_map": "auto",
+    "max_new_tokens": 150,
+    "do_sample": false,
+    "passed_temperature": 0.3,
+    "effective_sampling": "unverified historically; greedy decoding does not use temperature",
+    "revision": "UNKNOWN",
+    "cpu_dtype": "UNKNOWN",
+    "effective_context": "UNKNOWN"
+  },
+  "upstream": {
+    "model_id": "deepseek-ai/deepseek-llm-7b-chat",
+    "revision": "afbda8b347ec881666061fa67447046fc5164ec8",
+    "license": "other",
+    "card": "https://huggingface.co/deepseek-ai/deepseek-llm-7b-chat/blob/afbda8b347ec881666061fa67447046fc5164ec8/README.md",
+    "artifacts": {
+      "pytorch_model-00001-of-00002.bin": {
+        "bytes": 9968194327,
+        "sha256": "7c8e56ddd37b2c2df2ac23cfcf57b7924de43e531f66238725f58215dc9f03d3"
+      },
+      "pytorch_model-00002-of-00002.bin": {
+        "bytes": 3852630633,
+        "sha256": "e6cc31dd99c92be73064a38a661fae821dd5f437bac16202c014420c25a5cffd"
+      }
+    },
+    "architecture": "LlamaForCausalLM",
+    "context_positions_from_config": 4096,
+    "dtype_metadata": "bfloat16",
+    "parameter_scale": "7B",
+    "model_license": "DeepSeek Model License",
+    "license_url": "https://github.com/deepseek-ai/deepseek-LLM/blob/main/LICENSE-MODEL",
+    "config_sha256": "e659937a8435b099bf0778c1cf14e4bf4e01dc3a26b5213a3463c0fc3ec65c4c",
+    "companion_files": [
+      "config.json",
+      "generation_config.json",
+      "pytorch_model.bin.index.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "compatibility": {
+    "fp16_or_bfloat16_weight_bytes_from_upstream_shards": 13820824960,
+    "fp32_weight_estimate_gib": 26.1,
+    "four_bit_weight_floor_gib": 3.26,
+    "memory_notes": "Quantization metadata, activations, runtime and KV cache add overhead. Historical 4 GiB GPU fit is unverified.",
+    "bitsandbytes": "The historical path assumes a compatible CUDA stack and backend. It does not establish CPU support.",
+    "runtime": "PyTorch .bin weights exceed current resource budgets and are outside the selected Safetensors-only runtime."
+  },
+  "actual_deepseek_execution": "NOT RUN",
+  "weight_download": "NOT RUN"
+}

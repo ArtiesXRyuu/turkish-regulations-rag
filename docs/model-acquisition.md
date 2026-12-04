@@ -36,3 +36,20 @@ timeout 125 .venv/bin/python -B scripts/evaluate_part_06_8_evidence.py --fresh
 ```
 
 The BGE comparison uses four results per retrieval leg and at most eight reranker pairs. Use `--rerank-leg 17` to reproduce the initial wide-pool diagnostic. The NLI and reranking ablation reuses scores for identical ordered candidate pools. Model-free tests require no model files. Run the separate local model tests only after acquisition. Output is synthetic and includes no model or embedding cache data.
+
+## PART 07 generation snapshot
+
+Use the existing CPython 3.12 CPU environment and hash-locked optional dependencies. On a fresh environment install only the applicable locked groups. The selection uses the existing Transformers runtime, with no extra Python dependency or quantization library.
+
+```sh
+.venv/bin/python -m pip --isolated install --only-binary=:all: --require-hashes \
+  --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu \
+  -r requirements-model-cpu-linux.txt
+.venv/bin/python -m pip install --no-deps --no-build-isolation -e .
+.venv/bin/python -m pip check
+timeout 510 .venv/bin/python -B scripts/acquire_part_07_model.py --seconds 480 --workers 6
+# Acquire Turkish BERT only if its verified snapshot is absent.
+timeout 360 .venv/bin/python -B scripts/acquire_part_06_7_models.py bert --seconds 330 --workers 6
+```
+
+Generation acquisition verifies official HTTPS redirects, reviewed exact lengths and SHA-256 hashes. The helper enforces the 2 GiB snapshot and 3 GiB invocation ceilings and reserves 2 GiB free disk. Current policy enables a single allowlisted generation candidate. The worker rechecks the exact descriptor and all artifact digests on load. Keep these files inside the ignored `.rag-models` directory. Model weights and corpus material are governed separately from repository code. See [verified artifact inventory](../evidence/generation/model-artifact-manifest.json).
