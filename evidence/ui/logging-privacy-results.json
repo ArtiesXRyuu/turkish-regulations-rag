@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "sentinels_present_in_production_log": 0,
+  "tested_sentinels": [
+    "PART08_PRIVATE_SAMPLE_a1c317",
+    "PART08_HTML_SAMPLE",
+    "PART08_SYNTHETIC_FILE_SENTINEL",
+    "Kayıt yenilemede hangi belge verilir?",
+    "Yenileme için mercan belgesi sunulur."
+  ],
+  "history": false,
+  "analytics": false,
+  "access_logging": false,
+  "browser_tab_isolation": true,
+  "browser_clears_previous_citations": true
+}

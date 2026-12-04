@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "simulated_through_actual_ui_queue": true,
+  "observations": [
+    "Timeout cleared source cards.",
+    "Health returned 503 and degraded.",
+    "A subsequent question instructed local restart without auto-reload."
+  ],
+  "generation_process_deadline_regression": "Existing worker hard deadline contract rerun in the core unit suite."
+}

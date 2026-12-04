@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "Application boundaries, known synthetic cases and scoped dependency advisory review",
+  "critical_application_defects_observed": 0,
+  "github_visibility": "PRIVATE",
+  "code_license": "MIT",
+  "generation_model_license": "Apache-2.0",
+  "embedding_model_license": "MIT",
+  "limitations": {
+    "os_filesystem_isolation": "UNVERIFIED",
+    "os_network_isolation": "UNVERIFIED",
+    "historical_hugging_face_revocation": "UNVERIFIED",
+    "historical_optional_pretrained_reruns": "Three unused snapshots absent.",
+    "browser_csp": "Same-origin network allowlist. Pinned Gradio requires script evaluation and inline code."
+  }
+}

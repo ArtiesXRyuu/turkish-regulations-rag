@@ -1,0 +1,24 @@
+{
+  "sha256": "5073ee4a54f13fe0b1d2bc5c88561c5829a52099ed69f09e3c3a7a771e674b8c",
+  "settings": {
+    "version": "ui-v1",
+    "bind": "127.0.0.1",
+    "port": 7860,
+    "share": false,
+    "analytics": false,
+    "waiting_requests": 2,
+    "concurrency": 1,
+    "question_chars": 600,
+    "request_bytes": 8192,
+    "request_read_seconds": 5,
+    "uploads": false,
+    "serve_user_files": false,
+    "log_content": false,
+    "persist_history": false,
+    "shutdown_seconds": 40
+  },
+  "generation_settings_sha256": "96a3885e503636fedf9081059f526a846aa77c2999a52162218b0c74f6a6d4c5",
+  "retrieval_settings_sha256": "8d9841ca43e5330f6b919482669cc4c42b667d14aa8395e5c90b967a2f1a85ef",
+  "scope": "Approved synthetic fixtures; undated sources only with explicit startup opt-in.",
+  "startup_method": "Pre-bound loopback Uvicorn socket with gradio.mount_gradio_app"
+}

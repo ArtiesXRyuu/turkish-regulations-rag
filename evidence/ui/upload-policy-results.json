@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "widgets_used": false,
+  "actual_http": {
+    "upload": 404,
+    "upload_oversized": 404,
+    "upload_malformed": 404,
+    "multipart_to_queue": 415
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "ready": true,
+  "backend": "FAISS IndexFlatIP + BM25",
+  "dimension": 768,
+  "normalized": true,
+  "eligible_documents": 7,
+  "indexed_chunks": 17,
+  "source_types": [
+    "DOCX",
+    "PDF",
+    "TXT",
+    "XLSX"
+  ],
+  "corpus_policy": "Pinned approved synthetic development registry and article chunk manifest."
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "direct_count": 1,
+  "multi_source_count": 2,
+  "synthetic_external_links": 0,
+  "support": "Source card title, version, clause and verified excerpt rendered from pinned registry projections.",
+  "separate_contracts": "HTML escape, unsafe source URL rejection, XLSX location, wrong version rejection and empty cards on failure."
+}

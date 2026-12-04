@@ -13,7 +13,7 @@
 | 06.7 | 04.3 validation | Actual Model Validation & Evidence Generalization | Historical preservation. Span-v3 remediates known control; the original fresh R67-08 result remains FAIL |
 | 06.8 | 04.3 remediation | Actual CPU validation and structured source evidence | Model measurements and evidence contract preserved. Evidence generalization target FAIL |
 | 07 | 04.4 | LLM Integration & Grounded Generation | Local CPU prototype verified on synthetic data. Historical quality targets remain open |
-| 08 | 04.5 | Gradio UI & Operational Security | Planned |
+| 08 | 04.5 | Gradio UI & Operational Security | Local synthetic research UI implemented. Acceptance and security scope recorded |
 | 09 | 05.1 | Automated Testing & Security | Planned |
 | 10 | 05.2 | RAG Benchmark & Performance | Planned |
 | 11 | 06 | Documentation & Demo | Planned |

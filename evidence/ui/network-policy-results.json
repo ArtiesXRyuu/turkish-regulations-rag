@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "bind": "127.0.0.1:7860",
+  "share": false,
+  "host_rejection": 403,
+  "cross_origin_rejection": 403,
+  "browser_external_attempts": 0,
+  "traced_inet_connect_calls": 0,
+  "traced_nonloopback_connect_calls": 0,
+  "trace_scope": "connect syscall observation of local server plus spawned model worker, not OS egress confinement"
+}

@@ -72,6 +72,7 @@ def build_ui(service, settings, allow_undated):
             with gr.Column(scale=3, elem_id="rag-interaction"):
                 question = gr.Textbox(label="Sorunuzu yazın", lines=3, max_lines=6,
                                       placeholder="Örnek: Kayıt yenilemede hangi belge verilir?",
+                                      info="Shift + Enter ile de gönderebilirsiniz.",
                                       max_length=settings.question_chars, elem_id="rag-question")
                 with gr.Row():
                     submit = gr.Button("Soru sor", variant="primary", elem_id="rag-send")
@@ -119,7 +120,7 @@ def build_ui(service, settings, allow_undated):
 
         prepare = gr.on(
             triggers=[submit.click, question.submit], fn=None, inputs=question, outputs=[status, answer, sources],
-            js="""(question) => question.trim()
+            js="""(question) => (question ?? "").trim()
                 ? ["Yanıt hazırlanıyor", "", ""]
                 : ["Soru geçersiz", "Lütfen bir soru yazın.", ""]""",
             queue=False, trigger_mode="once", api_visibility="private",
@@ -127,8 +128,8 @@ def build_ui(service, settings, allow_undated):
         event = prepare.then(fn=ask, inputs=question, outputs=[status, answer, sources, health, submit, clear],
                              trigger_mode="once", concurrency_limit=1, concurrency_id="answer",
                              api_visibility="private", show_progress="minimal")
-        clear.click(fn=None, outputs=[question, status, answer, sources],
-                    js='() => ["", "Soru bekleniyor", "", ""]', queue=False, api_visibility="private")
+        clear.click(fn=None, outputs=[question, status, answer, sources, examples],
+                    js='() => ["", "Soru bekleniyor", "", "", null]', queue=False, api_visibility="private")
         examples.input(fn=None, inputs=examples, outputs=question, js="(example) => example || ''",
                        queue=False, api_visibility="private")
     demo.queue(max_size=settings.waiting_requests, default_concurrency_limit=settings.concurrency, api_open=False)

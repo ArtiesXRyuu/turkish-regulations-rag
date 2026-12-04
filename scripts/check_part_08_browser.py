@@ -85,7 +85,7 @@ def inspect_ui(port, chromium, output):
 
         mobile = new_page(390, 844)
         question(mobile).fill(QUESTIONS["multi_source"])
-        question(mobile).press("Enter")
+        question(mobile).press("Shift+Enter")
         expect(status(mobile)).to_have_value("Doğrulanmış yanıt", timeout=45000)
         expect(mobile.locator("#rag-sources article")).to_have_count(2)
         expect(mobile.locator("#rag-sources blockquote").first).to_be_visible()

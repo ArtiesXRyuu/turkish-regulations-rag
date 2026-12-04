@@ -4,6 +4,7 @@ import logging
 from contextlib import asynccontextmanager
 from importlib.metadata import version
 import socket
+import signal
 from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -66,6 +67,8 @@ def create_app(service, settings, allow_undated, blocked, *, cleanup=None):
                            font_mono=["monospace"]).set(
         body_background_fill="#f4f7f9", body_text_color="#202b29",
         body_background_fill_dark="#f4f7f9", body_text_color_dark="#202b29",
+        body_text_color_subdued="#425851", body_text_color_subdued_dark="#425851",
+        input_placeholder_color="#425851", input_placeholder_color_dark="#425851",
     )
     gr.mount_gradio_app(
         api, demo, path="/", server_name=settings.bind, server_port=settings.port,
@@ -78,6 +81,19 @@ def create_app(service, settings, allow_undated, blocked, *, cleanup=None):
 
 
 def run(args):
+    def interrupt(_signal, _frame):
+        raise KeyboardInterrupt
+
+    previous = signal.signal(signal.SIGTERM, interrupt)
+    try:
+        return _serve(args)
+    except KeyboardInterrupt:
+        return 0
+    finally:
+        signal.signal(signal.SIGTERM, previous)
+
+
+def _serve(args):
     settings = UISettings(**read_json(Path.cwd(), args.ui_config)[0])
     if args.port is not None:
         settings = replace(settings, port=args.port)

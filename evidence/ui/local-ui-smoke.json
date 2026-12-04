@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "root_http": 200,
+  "health": {
+    "ready": true,
+    "index_ready": true,
+    "model_ready": true,
+    "mode": "LOCAL_PRETRAINED",
+    "state": "READY",
+    "live": true
+  },
+  "one_keyboard_and_click_action": [
+    [
+      7,
+      "click"
+    ],
+    [
+      5,
+      "submit"
+    ]
+  ],
+  "actual_transport": "Local HTTP plus mounted Gradio SSE queue"
+}

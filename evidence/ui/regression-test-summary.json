@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "suite_counts": {
+    "unit": 76,
+    "integration": 28,
+    "ui-tests": 4,
+    "bert": 1,
+    "llm": 1
+  },
+  "passed": 110,
+  "failed": 0,
+  "previous_part_07_current_contracts_rerun": 99,
+  "new_contracts": 11,
+  "historical_optional_pretrained_not_rerun": [
+    "Qwen3-Embedding-0.6B",
+    "BAAI/bge-reranker-v2-m3",
+    "mDeBERTa-v3-base-mnli-xnli"
+  ],
+  "reason": "Unavailable historical snapshots are outside the authorized two-model UI profile.",
+  "project_version": "0.7.0.dev0",
+  "core_import_loads_gradio_or_torch": false
+}

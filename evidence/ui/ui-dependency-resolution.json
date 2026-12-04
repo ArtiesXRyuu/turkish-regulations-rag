@@ -1,0 +1,459 @@
+{
+  "status": "PASS",
+  "gradio": "6.33.0",
+  "python": "3.12",
+  "binary_source": "Official PyPI, then SHA-256 lock verification",
+  "lock_sha256": "13a657a86a0e443ac45ff69fd01e439079e4128f11e48280fde7d91230b8bdca",
+  "lock_packages": {
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "brotli": "1.2.1",
+    "certifi": "2026.11.20",
+    "click": "8.5.1",
+    "fastapi": "0.165.1",
+    "filelock": "4.3.2",
+    "fsspec": "2026.9.0",
+    "gradio-client": "2.7.2",
+    "gradio": "6.33.0",
+    "groovy": "0.1.2",
+    "h11": "0.16.0",
+    "hf-gradio": "0.4.1",
+    "hf-xet": "1.8.0",
+    "httpcore2": "2.17.0",
+    "httpcore": "1.0.9",
+    "httpx2": "2.17.0",
+    "httpx": "0.29.0",
+    "huggingface-hub": "2.5.0",
+    "idna": "3.20",
+    "jinja2": "3.1.6",
+    "markdown-it-py": "4.3.0",
+    "markupsafe": "3.0.4",
+    "mdurl": "0.1.2",
+    "numpy": "2.5.5",
+    "opentelemetry-api": "1.46.0",
+    "orjson": "3.13.0",
+    "packaging": "26.4",
+    "pandas": "3.1.2",
+    "pillow": "13.0.0",
+    "pydantic-core": "2.50.5",
+    "pydantic": "2.14.4",
+    "pydub": "0.25.1",
+    "pygments": "2.21.0",
+    "python-dateutil": "4.0.0",
+    "python-multipart": "0.0.34",
+    "pytz": "2026.6",
+    "pyyaml": "6.0.4",
+    "rich": "15.0.0",
+    "safehttpx": "0.1.7",
+    "semantic-version": "2.10.0",
+    "shellingham": "1.5.4",
+    "starlette": "1.10.0",
+    "tomlkit": "0.14.0",
+    "tqdm": "4.70.1",
+    "truststore": "0.10.5",
+    "typer": "0.29.3",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.5",
+    "tzdata": "2026.6",
+    "uvicorn": "0.55.0"
+  },
+  "added": {
+    "brotli": "1.2.1",
+    "certifi": "2026.11.20",
+    "fastapi": "0.165.1",
+    "gradio-client": "2.7.2",
+    "gradio": "6.33.0",
+    "groovy": "0.1.2",
+    "hf-gradio": "0.4.1",
+    "httpcore": "1.0.9",
+    "httpx": "0.29.0",
+    "opentelemetry-api": "1.46.0",
+    "orjson": "3.13.0",
+    "pandas": "3.1.2",
+    "pydub": "0.25.1",
+    "python-dateutil": "4.0.0",
+    "python-multipart": "0.0.34",
+    "pytz": "2026.6",
+    "safehttpx": "0.1.7",
+    "semantic-version": "2.10.0",
+    "starlette": "1.10.0",
+    "tzdata": "2026.6",
+    "uvicorn": "0.55.0"
+  },
+  "changed": {
+    "tomlkit": {
+      "before": "0.15.3",
+      "after": "0.14.0"
+    }
+  },
+  "pip_check": "No broken requirements found.",
+  "editable_version": "0.7.0.dev0",
+  "old_profiles_preserved": true,
+  "review": "Official published Gradio GitHub guides, installed 6.33.0 docstrings and route definitions, and official direct dependency advisories. The public documentation domain returned 403 from the Cloud executor.",
+  "official_repo_advisories": {
+    "python-multipart": [
+      {
+        "ghsa_id": "GHSA-vffw-93wf-4j4q",
+        "severity": "low",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.0.30",
+            "vulnerable_version_range": "< 0.0.30"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-6jv3-5f52-599m",
+        "severity": "low",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.0.30",
+            "vulnerable_version_range": "< 0.0.30"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-5rvq-cxj2-64vf",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.0.30",
+            "vulnerable_version_range": "< 0.0.30"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-v9pg-7xvm-68hf",
+        "severity": "low",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.0.31",
+            "vulnerable_version_range": "< 0.0.31"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-mj87-hwqh-73pj",
+        "severity": "medium",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.0.26",
+            "vulnerable_version_range": "< 0.0.26"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-pp6c-gr5w-3c5g",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.0.27",
+            "vulnerable_version_range": "< 0.0.27"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-wp53-j4wj-2cfg",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": ">= 0.0.22",
+            "vulnerable_version_range": "<= 0.0.21"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-59g5-xgcq-4qw3",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.0.18",
+            "vulnerable_version_range": "<0.0.18"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-2jv5-9r88-3w3p",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.0.7",
+            "vulnerable_version_range": "<=0.0.6"
+          }
+        ]
+      }
+    ],
+    "gradio": [
+      {
+        "ghsa_id": "GHSA-39mp-8hj3-5c49",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "6.7",
+            "vulnerable_version_range": "< 6.7"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-h3h8-3v2v-rg7m",
+        "severity": "low",
+        "vulnerabilities": [
+          {
+            "patched_versions": "6.6.0",
+            "vulnerable_version_range": "< 6.6.0,>4.16.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-pfjf-5gxr-995x",
+        "severity": "medium",
+        "vulnerabilities": [
+          {
+            "patched_versions": "6.6.0",
+            "vulnerable_version_range": "<= 6.5.1 (or latest - found on main)"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-jmh7-g254-2cq9",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "6.6.0",
+            "vulnerable_version_range": "<= 6.5.1 (latest - issue present on main)"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-8jw3-6x8j-v96g",
+        "severity": "medium",
+        "vulnerabilities": [
+          {
+            "patched_versions": "5.31.0",
+            "vulnerable_version_range": "5.25.2"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-j2jg-fq62-7c3h",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "",
+            "vulnerable_version_range": "<5.6.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-rhm9-gp5p-5248",
+        "severity": "medium",
+        "vulnerabilities": [
+          {
+            "patched_versions": "5.5.0",
+            "vulnerable_version_range": "5.0.0 - 5.4.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-8c87-gvhj-xm8m",
+        "severity": "low",
+        "vulnerabilities": [
+          {
+            "patched_versions": "5.0",
+            "vulnerable_version_range": "< 5.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-4q3c-cj7g-jcwf",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "5.0",
+            "vulnerable_version_range": "< 5.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-26jh-r8g2-6fpr",
+        "severity": "low",
+        "vulnerabilities": [
+          {
+            "patched_versions": "5.0",
+            "vulnerable_version_range": "< 5.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-j757-pf57-f8r4",
+        "severity": "low",
+        "vulnerabilities": [
+          {
+            "patched_versions": "4.44",
+            "vulnerable_version_range": "<4.44"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-xh2x-3mrm-fwqm",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "5.0.0",
+            "vulnerable_version_range": "< 5"
+          }
+        ]
+      }
+    ],
+    "fastapi": [
+      {
+        "ghsa_id": "GHSA-f56c-v883-vx8r",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.163.2",
+            "vulnerable_version_range": ">= 0.123.2, < 0.157.0"
+          },
+          {
+            "patched_versions": "0.163.2",
+            "vulnerable_version_range": ">= 0.157.0, < 0.163.2"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-8h2j-cgx8-6xv7",
+        "severity": "medium",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.65.2",
+            "vulnerable_version_range": "<0.65.2"
+          }
+        ]
+      }
+    ],
+    "h11": [
+      {
+        "ghsa_id": "GHSA-vqfr-h8mv-ghfj",
+        "severity": "critical",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.16.0",
+            "vulnerable_version_range": "0.15.0 and earlier"
+          }
+        ]
+      }
+    ],
+    "starlette": [
+      {
+        "ghsa_id": "GHSA-jp82-jpqv-5vv3",
+        "severity": "low",
+        "vulnerabilities": [
+          {
+            "patched_versions": "1.3.0",
+            "vulnerable_version_range": "< 1.3.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-x746-7m8f-x49c",
+        "severity": "medium",
+        "vulnerabilities": [
+          {
+            "patched_versions": "1.1.0",
+            "vulnerable_version_range": "< 1.1.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-82w8-qh3p-5jfq",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "1.3.1",
+            "vulnerable_version_range": ">= 0.4.1, <1.3.1"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-86qp-5c8j-p5mr",
+        "severity": "medium",
+        "vulnerabilities": [
+          {
+            "patched_versions": "1.0.1",
+            "vulnerable_version_range": "<=1.0.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-wqp7-x3pw-xc5r",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "1.1.0",
+            "vulnerable_version_range": "< 1.1.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-7f5h-v6xp-fcq8",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.49.1",
+            "vulnerable_version_range": ">=0.39.0,<= 0.49.0"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-2c2j-9gv5-cj73",
+        "severity": "medium",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.47.2",
+            "vulnerable_version_range": "<0.47.1"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-f96h-pmfr-66vw",
+        "severity": "high",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.40.0",
+            "vulnerable_version_range": "<0.39.2"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-v5gw-mw7f-84px",
+        "severity": "low",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.27.0",
+            "vulnerable_version_range": ">=0.13.5"
+          }
+        ]
+      },
+      {
+        "ghsa_id": "GHSA-74m5-2c7w-9w3x",
+        "severity": "medium",
+        "vulnerabilities": [
+          {
+            "patched_versions": "0.25.0",
+            "vulnerable_version_range": "<0.25.0"
+          }
+        ]
+      }
+    ],
+    "httpx": [],
+    "uvicorn": []
+  },
+  "runtime_notes": "Disabled both FastAPI telemetry layers after a native telemetry API incompatibility in the initial HTTP check.",
+  "official_guide_sources": [
+    "https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/01_queuing.md",
+    "https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/07_sharing-your-app.md",
+    "https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/08_file-access.md",
+    "https://github.com/gradio-app/gradio/blob/main/guides/04_additional-features/10_environment-variables.md"
+  ]
+}

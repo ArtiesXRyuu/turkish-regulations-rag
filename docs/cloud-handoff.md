@@ -60,3 +60,7 @@ PART 06.8 continued in private PR #4 on `part-06.7-model-validation` and integra
 ## PART 07 checkpoint
 
 The `part-07-grounded-generation` branch starts from merged PART 06.8 and adds the optional local answer command. See [verified acquisition](model-acquisition.md#part-07-generation-snapshot), [evaluation commands](grounded-generation.md), and the [PART 07 acceptance matrix](../evidence/generation/acceptance-matrix.json). The historical token revocation remains unverified.
+
+## PART 08 checkpoint
+
+The `part-08-gradio-operational-security` branch builds on merged PART 07. Reuse the verified local BERT and Qwen3 snapshots. Follow the [local UI quickstart](local-ui-quickstart.md) and validate through the loopback HTTP and browser commands. The current project uses the approved synthetic corpus.

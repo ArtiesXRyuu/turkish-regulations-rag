@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "gradio": "6.33.0",
+  "port": 7860,
+  "loopback": "LISTEN 0      0      127.0.0.1:7860 0.0.0.0:*",
+  "share": false,
+  "override_test": {
+    "GRADIO_SHARE": "true",
+    "GRADIO_SERVER_NAME": "0.0.0.0",
+    "GRADIO_RUN_HISTORY": "true"
+  },
+  "initialization_ms": {
+    "setup_ms": 21114.1,
+    "retrieval_and_index_ms": 9133.0,
+    "generation_worker_load_ms": 9220.5
+  },
+  "health": {
+    "ready": true,
+    "index_ready": true,
+    "model_ready": true,
+    "mode": "LOCAL_PRETRAINED",
+    "state": "READY",
+    "live": true
+  },
+  "trace": "Socket tracing enabled during the recorded run."
+}

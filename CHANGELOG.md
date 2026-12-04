@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0.dev0
+
+- Add a loopback-only Turkish Gradio interface over the shared grounded answer service.
+- Render validated citations and approved corpus metadata with explicit readiness.
+- Bound queue admission, deny uploads and file routes, and disable history, telemetry and public sharing.
+
 ## 0.6.0.dev0
 
 - Add an opt-in pinned CPU generation worker and a synthetic Turkish answer command.
