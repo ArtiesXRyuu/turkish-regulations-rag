@@ -31,10 +31,18 @@ def main(argv: list[str] | None = None) -> int:
     from .grounded import cli as answer_cli
 
     answer_cli.register(commands)
+    from .ui import server as ui_server
+
+    ui_server.register(commands)
     args = parser.parse_args(argv)
     if args.command:
         if args.check_config is not None:
             parser.error("--check-config is a separate operation")
+        if args.command == "serve":
+            try:
+                return ui_server.run(args)
+            except (OSError, TypeError, ValueError, KeyError, ImportError, RuntimeError):
+                parser.error("Yerel arayüz başlatılamadı. UI bağımlılıklarını, ayarları ve bağlantı noktasını denetleyin.")
         if args.command == "answer":
             try:
                 return answer_cli.run(args)

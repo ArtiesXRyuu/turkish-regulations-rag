@@ -1,0 +1,204 @@
+{
+  "part": "08",
+  "version": "0.7.0.dev0",
+  "part_09_readiness": "CONDITIONAL",
+  "decision": "The measured local research UI satisfies the scoped application checks. OS-level isolation, historical token revocation and three historical optional pretrained reruns remain open.",
+  "scope": "Single local user, approved fictional sources, existing PART 07 evidence policy.",
+  "criteria": {
+    "U01": {
+      "status": "PASS",
+      "observation": "Loopback-only live Gradio with share false, Turkish interface and validated sources.",
+      "evidence": [
+        "local-ui-smoke.json",
+        "browser-visual-inspection.json",
+        "application-startup.json"
+      ]
+    },
+    "U02": {
+      "status": "PASS",
+      "observation": "Invalid questions rejected before inference. Upload and malformed multipart routes denied in actual HTTP.",
+      "evidence": [
+        "input-validation-results.json",
+        "upload-policy-results.json"
+      ]
+    },
+    "U03": {
+      "status": "PASS",
+      "observation": "No observed non-loopback connections or sensitive logging, verified history and analytics controls and safe source rendering.",
+      "evidence": [
+        "network-policy-results.json",
+        "logging-privacy-results.json",
+        "file-access-security.json"
+      ]
+    },
+    "P08-01": {
+      "status": "PASS",
+      "observation": "Verified private repository, merged base and authorized conditional transition.",
+      "evidence": [
+        "conditional-transition.json"
+      ]
+    },
+    "P08-02": {
+      "status": "PASS",
+      "observation": "Reproducible hash-locked optional Gradio profile and successful pip check.",
+      "evidence": [
+        "ui-dependency-resolution.json"
+      ]
+    },
+    "P08-03": {
+      "status": "PASS",
+      "observation": "Shared AnswerService for the existing CLI and the UI.",
+      "evidence": [
+        "regression-test-summary.json",
+        "actual-ui-inference.json"
+      ]
+    },
+    "P08-04": {
+      "status": "PASS",
+      "observation": "Real Turkish Blocks screen and browser interactions across three viewports.",
+      "evidence": [
+        "browser-visual-inspection.json"
+      ]
+    },
+    "P08-05": {
+      "status": "PASS",
+      "observation": "Validated direct and multi-source cards, exact source text and version mapping.",
+      "evidence": [
+        "source-card-validation.json"
+      ]
+    },
+    "P08-06": {
+      "status": "PASS",
+      "observation": "Live synthetic corpus counts, available source types and version display.",
+      "evidence": [
+        "index-readiness.json",
+        "browser-visual-inspection.json"
+      ]
+    },
+    "P08-07": {
+      "status": "PASS",
+      "observation": "Real pinned BERT, FAISS and Qwen3 across the live UI queue.",
+      "evidence": [
+        "actual-ui-inference.json",
+        "model-readiness.json"
+      ]
+    },
+    "P08-08": {
+      "status": "PASS",
+      "observation": "One startup load, live index and bounded shutdown releasing worker and app scratch directory.",
+      "evidence": [
+        "model-readiness.json",
+        "index-readiness.json",
+        "lifecycle-results.json"
+      ]
+    },
+    "P08-09": {
+      "status": "PASS",
+      "observation": "Ready and degraded server states observed, with index and model readiness reported independently.",
+      "evidence": [
+        "local-ui-smoke.json",
+        "timeout-recovery-results.json"
+      ]
+    },
+    "P08-10": {
+      "status": "PASS",
+      "observation": "Invalid and oversized input rejected in the transport and backed by the event validator.",
+      "evidence": [
+        "input-validation-results.json"
+      ]
+    },
+    "P08-11": {
+      "status": "PASS",
+      "observation": "Actual upload, file and fallback prediction routes denied before framework handlers.",
+      "evidence": [
+        "file-access-security.json",
+        "upload-policy-results.json"
+      ]
+    },
+    "P08-12": {
+      "status": "PASS",
+      "observation": "Loopback binding and disabled sharing verified with adverse environment overrides.",
+      "evidence": [
+        "application-startup.json"
+      ]
+    },
+    "P08-13": {
+      "status": "PASS",
+      "observation": "Escaped trusted source card content and denied unsafe source URL patterns.",
+      "evidence": [
+        "source-card-validation.json",
+        "file-access-security.json"
+      ]
+    },
+    "P08-14": {
+      "status": "PASS",
+      "observation": "Application network boundary, browser policy and zero traced non-loopback connections.",
+      "evidence": [
+        "network-policy-results.json"
+      ]
+    },
+    "P08-15": {
+      "status": "PASS",
+      "observation": "History and content logging disabled. Browser tab isolation and cleared presentation state verified.",
+      "evidence": [
+        "logging-privacy-results.json"
+      ]
+    },
+    "P08-16": {
+      "status": "PASS",
+      "observation": "One active and two waiting admissions verified. Existing native deadline and actual queue timeout simulation checked.",
+      "evidence": [
+        "queue-concurrency-results.json",
+        "timeout-recovery-results.json"
+      ]
+    },
+    "P08-17": {
+      "status": "PASS",
+      "observation": "Conflict, missing model and timeout produced controlled responses. Restart handles a failed generation worker.",
+      "evidence": [
+        "actual-ui-inference.json",
+        "timeout-recovery-results.json"
+      ]
+    },
+    "P08-18": {
+      "status": "PASS",
+      "observation": "Actual Gradio server and browser action tests with real local inference.",
+      "evidence": [
+        "local-ui-smoke.json",
+        "browser-visual-inspection.json"
+      ]
+    },
+    "P08-19": {
+      "status": "PASS",
+      "observation": "110 current contracts passed. Three historical optional model tests accounted for separately.",
+      "evidence": [
+        "regression-test-summary.json"
+      ]
+    },
+    "P08-20": {
+      "status": "PASS",
+      "observation": "Actual cold readiness, warm latency, BERT and Qwen stages, and process memory recorded.",
+      "evidence": [
+        "latency-resource-results.json"
+      ]
+    },
+    "P08-21": {
+      "status": "PASS",
+      "observation": "Scoped operational controls and licensing review documented, with private development checkpoints.",
+      "evidence": [
+        "security-verification.json",
+        "conditional-transition.json"
+      ]
+    }
+  },
+  "browser_visual_inspection": {
+    "status": "PASS",
+    "evidence": "browser-visual-inspection.json"
+  },
+  "historical_part_07_status_preserved": {
+    "P07-11": "FAIL",
+    "P07-14": "FAIL",
+    "P07-17": "BLOCKED",
+    "P07-20": "BLOCKED"
+  }
+}

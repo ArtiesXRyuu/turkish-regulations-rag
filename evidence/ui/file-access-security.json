@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "actual_http": {
+    "file": 404,
+    "file_alias": 404,
+    "non_asset_path": 404,
+    "direct_api": 404,
+    "history": 404,
+    "monitoring": 404
+  },
+  "fixture": "Harmless scratch sentinel only. No file body disclosed."
+}

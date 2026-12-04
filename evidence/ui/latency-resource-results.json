@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "cold_start_ms": {
+    "setup_ms": 21114.1,
+    "retrieval_and_index_ms": 9133.0,
+    "generation_worker_load_ms": 9220.5
+  },
+  "requests": 5,
+  "first_valid_ms": 5102.467376999812,
+  "warm_median_ms": 4525.359847500113,
+  "warm_min_ms": 4223.042543000247,
+  "warm_max_ms": 6418.431876999875,
+  "queue_wait_median_ms": 18.425240999931702,
+  "measurements": [
+    {
+      "status": "ANSWERED",
+      "handler_ms": 5071.2,
+      "retrieval_ms": 176.5,
+      "generation_ms": 4829.3,
+      "citation_ms": 0.11,
+      "verification_ms": 0.51,
+      "worker_rss_mib": 1886.5
+    },
+    {
+      "status": "ANSWERED",
+      "handler_ms": 4201.5,
+      "retrieval_ms": 82.3,
+      "generation_ms": 4091.8,
+      "citation_ms": 0.44,
+      "verification_ms": 1.02,
+      "worker_rss_mib": 1886.8
+    },
+    {
+      "status": "ANSWERED",
+      "handler_ms": 4257.5,
+      "retrieval_ms": 61.6,
+      "generation_ms": 4164.0,
+      "citation_ms": 0.51,
+      "verification_ms": 1.41,
+      "worker_rss_mib": 1893.5
+    },
+    {
+      "status": "ANSWERED",
+      "handler_ms": 6388.4,
+      "retrieval_ms": 163.9,
+      "generation_ms": 6168.6,
+      "citation_ms": 0.77,
+      "verification_ms": 1.83,
+      "worker_rss_mib": 1914.3
+    },
+    {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "handler_ms": 4728.7,
+      "retrieval_ms": 156.7,
+      "generation_ms": 4538.0,
+      "citation_ms": 0.41,
+      "verification_ms": 0.17,
+      "worker_rss_mib": 1914.3
+    },
+    {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "handler_ms": 185.0,
+      "retrieval_ms": 127.8,
+      "generation_ms": 0.0,
+      "citation_ms": 0.0,
+      "verification_ms": 0.0,
+      "worker_rss_mib": 0.0
+    },
+    {
+      "status": "AMBIGUOUS_QUESTION",
+      "handler_ms": 2.6,
+      "retrieval_ms": 0.0,
+      "generation_ms": 0.0,
+      "citation_ms": 0.0,
+      "verification_ms": 0.0,
+      "worker_rss_mib": 0.0
+    },
+    {
+      "status": "ANSWERED",
+      "handler_ms": 4110.7,
+      "retrieval_ms": 95.4,
+      "generation_ms": 3977.4,
+      "citation_ms": 0.1,
+      "verification_ms": 0.37,
+      "worker_rss_mib": 1914.3
+    },
+    {
+      "status": "ANSWERED",
+      "handler_ms": 6301.9,
+      "retrieval_ms": 92.2,
+      "generation_ms": 6161.0,
+      "citation_ms": 0.18,
+      "verification_ms": 0.74,
+      "worker_rss_mib": 1914.3
+    },
+    {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "handler_ms": 4148.7,
+      "retrieval_ms": 93.5,
+      "generation_ms": 4030.4,
+      "citation_ms": 0.15,
+      "verification_ms": 0.12,
+      "worker_rss_mib": 1914.3
+    }
+  ],
+  "resources": {
+    "application": {
+      "rss_kib": 818572,
+      "peak_rss_kib": 852956
+    },
+    "generation_worker": {
+      "rss_kib": 1948644,
+      "peak_rss_kib": 1960276
+    },
+    "cgroup_observed_bytes": 3068317696
+  },
+  "notes": "Small loopback observation under syscall tracing. Compare client elapsed with recorded handler and retrieval/generation/verification stages. Residual includes scheduling and browser/server protocol overhead.",
+  "matched_backend_only_direct_question": {
+    "total_ms": 2728.72424399975,
+    "retrieval_ms": 61.17163699991579,
+    "generation_ms": 2616.7274800000087,
+    "citation_ms": 0.7023870002740296,
+    "claim_verification_ms": 1.1639720000857778,
+    "peak_rss_mib": 1885.7265625
+  },
+  "paired_measurement_note": "Same direct question and synthetic profile. The standalone CLI was not syscall-traced; the two timings do not isolate UI overhead."
+}

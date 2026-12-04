@@ -1,0 +1,14 @@
+{
+  "python": "3.12.14",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "machine": "x86_64",
+  "cpu_quota": "200000 100000",
+  "memory_limit_bytes": 8589934592,
+  "disk": {
+    "total": 8417406976,
+    "used": 2163888128,
+    "free": 5807247360
+  },
+  "model_snapshots": "Reused verified PART 07 artifacts; no reacquisition",
+  "network": "Official PyPI/GitHub access tested at setup. Interactive HTTP bound to loopback."
+}

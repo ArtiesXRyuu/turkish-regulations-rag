@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "active_limit": 1,
+  "waiting_limit": 2,
+  "excess_response": 503,
+  "actual_integration": "A bounded test-only held backend kept one actual Gradio handler active while two HTTP requests waited. The fourth admission returned the Turkish busy message."
+}

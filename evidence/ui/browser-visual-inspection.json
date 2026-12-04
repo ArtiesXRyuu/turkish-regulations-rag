@@ -1,0 +1,35 @@
+{
+  "browser": "Chromium",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "scroll_width": 1440
+    },
+    "compact": {
+      "width": 1024,
+      "height": 768,
+      "scroll_width": 1024
+    },
+    "narrow": {
+      "width": 390,
+      "height": 844,
+      "scroll_width": 390
+    }
+  },
+  "screenshots": [
+    "screenshots/desktop-initial.png",
+    "screenshots/desktop-supported.png",
+    "screenshots/mobile-two-sources.png",
+    "screenshots/mobile-abstention.png"
+  ],
+  "clear_and_invalid_remove_prior_citations": true,
+  "keyboard_submit": true,
+  "isolated_tabs": true,
+  "local_requests": 193,
+  "external_requests": [],
+  "page_errors": [],
+  "status": "PASS",
+  "browser_network_policy": "Record and deny unexpected non-loopback URLs",
+  "scope": "Three widths, real model, no horizontal overflow, visual review of source-card readability."
+}

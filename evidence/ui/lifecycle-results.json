@@ -1,0 +1,11 @@
+{
+  "signal": "SIGTERM",
+  "stopped": true,
+  "port_released": true,
+  "temporary_removed": true,
+  "generation_worker_stopped": true,
+  "resource_tracker_active": false,
+  "elapsed_seconds": 2.4109038579999833,
+  "status": "PASS",
+  "multiple_startup_shutdown_runs": true
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "observed_http": {
+    "empty": 422,
+    "blank": 422,
+    "oversized": 422,
+    "invalid_type": 422,
+    "control_character": 422,
+    "invalid_event": 422,
+    "oversized_request": 413,
+    "malformed_json": 400
+  },
+  "script_like_question": "Soru netleştirilmeli",
+  "backend_inference_for_rejections": false
+}
