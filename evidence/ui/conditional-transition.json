@@ -1,0 +1,13 @@
+{
+  "part": "08",
+  "transition": "User-authorized conditional research interface",
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "visibility": "PRIVATE",
+  "remote_base": "733e8e4a80362b822f35099898f5a7ea628b918a",
+  "verified_ancestor": "02aff42aa5bce6a9ca8dbbd51fe4717a749c4ae9",
+  "merged_pull_request": 5,
+  "part_07_primary": {"G01": "PASS", "G02": "PASS", "G03": "PASS"},
+  "historical_open_criteria": {"P07-11": "FAIL", "P07-14": "FAIL", "P07-17": "BLOCKED", "P07-20": "BLOCKED"},
+  "research_scope": "The working grounded generation pipeline is exposed through a local approved synthetic interface. Comprehensive regulatory reliability remains unresolved.",
+  "later_plan": "PART 09 addresses the planned security and regression audit. PART 10 addresses independently reviewed quality and benchmark evaluation."
+}

@@ -1,0 +1,17 @@
+{
+  "version": "ui-v1",
+  "bind": "127.0.0.1",
+  "port": 7860,
+  "share": false,
+  "analytics": false,
+  "waiting_requests": 2,
+  "concurrency": 1,
+  "question_chars": 600,
+  "request_bytes": 8192,
+  "request_read_seconds": 5,
+  "uploads": false,
+  "serve_user_files": false,
+  "log_content": false,
+  "persist_history": false,
+  "shutdown_seconds": 40
+}
