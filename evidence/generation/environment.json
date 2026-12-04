@@ -1,0 +1,21 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "distribution": "Debian GNU/Linux 13 (trixie)",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_quota": "200000 100000",
+  "memory_limit_bytes": 8589934592,
+  "memory_current_bytes_at_resume": 2900598784,
+  "disk": {
+    "total": 8417406976,
+    "used": 1964109824,
+    "free": 6007025664
+  },
+  "observed_official_network_hosts": [
+    "huggingface.co",
+    "us.aws.cdn.hf.co"
+  ],
+  "network_configuration_source": "Existing Cloud policy plus observed official HTTPS transfer. Publisher access was exercised; full policy enumerations were not available in this session.",
+  "origin_visibility": "PRIVATE",
+  "generation_budget_headroom_bytes": 2147483648
+}

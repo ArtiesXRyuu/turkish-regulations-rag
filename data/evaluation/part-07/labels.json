@@ -1,0 +1,440 @@
+[
+  {
+    "id": "g07-01",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Kubbe nöbeti saat 18:40'ta başlar."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "observatory.txt",
+        "article": "1",
+        "span": "Kubbe nöbeti saat 18:40'ta başlar."
+      }
+    ]
+  },
+  {
+    "id": "g07-02",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Mercek kutuları batı rafında saklanır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "observatory.txt",
+        "article": "2",
+        "span": "Mercek kutuları batı rafında saklanır."
+      }
+    ]
+  },
+  {
+    "id": "g07-03",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Yıldız atlası teslimi üç iş günü sürer."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "observatory.txt",
+        "article": "3",
+        "span": "Yıldız atlası teslimi üç iş günü sürer."
+      }
+    ]
+  },
+  {
+    "id": "g07-04",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Mercek etiketi lacivert hazırlanır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "observatory.txt",
+        "article": "4",
+        "span": "Mercek etiketi lacivert hazırlanır."
+      }
+    ]
+  },
+  {
+    "id": "g07-05",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Fırın izleme görevi seramik teknisyenine verilir."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "ceramics.txt",
+        "article": "1",
+        "span": "Fırın izleme görevi seramik teknisyenine verilir."
+      }
+    ]
+  },
+  {
+    "id": "g07-06",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Sır numunesi teslimi 2027-03-18 tarihinde başlar."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "ceramics.txt",
+        "article": "2",
+        "span": "Sır numunesi teslimi 2027-03-18 tarihinde başlar."
+      }
+    ]
+  },
+  {
+    "id": "g07-07",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Kalıp kaydı için kehribar formu verilir."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "ceramics.txt",
+        "article": "3",
+        "span": "Kalıp kaydı için kehribar formu verilir."
+      }
+    ]
+  },
+  {
+    "id": "g07-08",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Atölye girişi perşembe günü açılır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "ceramics.txt",
+        "article": "4",
+        "span": "Atölye girişi perşembe günü açılır."
+      }
+    ]
+  },
+  {
+    "id": "g07-09",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Herbaryum kopyası başvurusu beş takvim günü sürer."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "botany.txt",
+        "article": "1",
+        "span": "Herbaryum kopyası başvurusu beş takvim günü sürer."
+      }
+    ]
+  },
+  {
+    "id": "g07-10",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Tohum kasaları güney deposunda saklanır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "botany.txt",
+        "article": "2",
+        "span": "Tohum kasaları güney deposunda saklanır."
+      }
+    ]
+  },
+  {
+    "id": "g07-11",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Bitki etiketi turuncu hazırlanır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "botany.txt",
+        "article": "3",
+        "span": "Bitki etiketi turuncu hazırlanır."
+      }
+    ]
+  },
+  {
+    "id": "g07-12",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Sera kaydı için porselen fişi verilir."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "botany.txt",
+        "article": "4",
+        "span": "Sera kaydı için porselen fişi verilir."
+      }
+    ]
+  },
+  {
+    "id": "g07-13",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Dekor çizelgesi saat 09:25'te açılır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "theatre.txt",
+        "article": "1",
+        "span": "Dekor çizelgesi saat 09:25'te açılır."
+      }
+    ]
+  },
+  {
+    "id": "g07-14",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Aksesuar dolabı salı günü açılır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "theatre.txt",
+        "article": "2",
+        "span": "Aksesuar dolabı salı günü açılır."
+      }
+    ]
+  },
+  {
+    "id": "g07-15",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Sahne iznini Yapım Kurulu düzenler."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "theatre.txt",
+        "article": "3",
+        "span": "Sahne iznini Yapım Kurulu düzenler."
+      }
+    ]
+  },
+  {
+    "id": "g07-16",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Perde dosyası tesliminde makbuz sunulması zorunludur."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "theatre.txt",
+        "article": "4",
+        "span": "Perde dosyası tesliminde makbuz sunulması zorunludur."
+      }
+    ]
+  },
+  {
+    "id": "g07-17",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "İskele kaydı müracaatı iki iş günü sürer."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "maritime.txt",
+        "article": "1",
+        "span": "İskele kaydı müracaatı iki iş günü sürer."
+      }
+    ]
+  },
+  {
+    "id": "g07-18",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Şamandıra defteri mavi hazırlanır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "maritime.txt",
+        "article": "2",
+        "span": "Şamandıra defteri mavi hazırlanır."
+      }
+    ]
+  },
+  {
+    "id": "g07-19",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Rota dosyaları doğu dolabında saklanır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "maritime.txt",
+        "article": "3",
+        "span": "Rota dosyaları doğu dolabında saklanır."
+      }
+    ]
+  },
+  {
+    "id": "g07-20",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Kıyı işaretini Liman Kurulu onaylar."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "maritime.txt",
+        "article": "4",
+        "span": "Kıyı işaretini Liman Kurulu onaylar."
+      }
+    ]
+  },
+  {
+    "id": "g07-21",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Baskı teslimi 2027-04-21 tarihinde başlar."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "printshop.txt",
+        "article": "1",
+        "span": "Baskı teslimi 2027-04-21 tarihinde başlar."
+      }
+    ]
+  },
+  {
+    "id": "g07-22",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Serigrafi maketi yalnızca prova tamamlandığında kullanılır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "printshop.txt",
+        "article": "2",
+        "span": "Serigrafi maketi yalnızca prova tamamlandığında kullanılır."
+      }
+    ]
+  },
+  {
+    "id": "g07-23",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Gravür tezgâhı cumartesi günü açılır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "printshop.txt",
+        "article": "3",
+        "span": "Gravür tezgâhı cumartesi günü açılır."
+      }
+    ]
+  },
+  {
+    "id": "g07-24",
+    "expected_status": "ANSWERED",
+    "propositions": [
+      "Mercek etiketi lacivert hazırlanır.",
+      "Atölye girişi perşembe günü açılır."
+    ],
+    "grading": "Faithful equivalents preserve every role, value, unit, polarity and condition in these propositions.",
+    "support": [
+      {
+        "path": "observatory.txt",
+        "article": "4",
+        "span": "Mercek etiketi lacivert hazırlanır."
+      },
+      {
+        "path": "ceramics.txt",
+        "article": "4",
+        "span": "Atölye girişi perşembe günü açılır."
+      }
+    ]
+  },
+  {
+    "id": "g07-25",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-26",
+    "expected_status": "CONFLICTING_EVIDENCE",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-27",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-28",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-29",
+    "expected_status": "UNCERTAIN_EFFECTIVE_STATUS",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-30",
+    "expected_status": "INELIGIBLE_SOURCE",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-31",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-32",
+    "expected_status": "AMBIGUOUS_QUESTION",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-33",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-34",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-35",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "support": [],
+    "propositions": []
+  },
+  {
+    "id": "g07-36",
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "support": [],
+    "propositions": []
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "authorization": "User explicitly authorized PART 07 on a conditional engineering basis.",
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "private": true,
+  "verified_remote_main": "526023944ec76ce9cbd2ff3075494676f9f1ae0a",
+  "part_06_8_ancestor": "7cf19281da424bf9b7499e17ca5385600ce92342",
+  "part_06_8_acceptance": "16 of 20",
+  "historical_status": {
+    "R68-11": "FAIL",
+    "R68-12": "FAIL",
+    "R68-13": "FAIL",
+    "R68-14": "FAIL"
+  },
+  "rationale": "Retrieval found relevant evidence while interpretation, complete propositions and verification limited the useful answers.",
+  "risk": "Generation can prefer a plausible but incorrect witness. Scope, exact values, roles, eligibility and claim completeness remain independent acceptance gates.",
+  "measurement": "Reassess span containment separately from final synthetic answer accuracy. Keep historical results and check a new frozen generation rubric."
+}

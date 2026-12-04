@@ -28,10 +28,18 @@ def main(argv: list[str] | None = None) -> int:
     from . import retrieval_cli
 
     retrieval_cli.register(commands)
+    from .grounded import cli as answer_cli
+
+    answer_cli.register(commands)
     args = parser.parse_args(argv)
     if args.command:
         if args.check_config is not None:
             parser.error("--check-config is a separate operation")
+        if args.command == "answer":
+            try:
+                return answer_cli.run(args)
+            except (ValueError, TypeError, OSError, KeyError):
+                parser.error("Yanıt işlemi başlatılamadı. Yerel yapılandırmayı ve kaynakları denetleyin.")
         if args.command in retrieval_cli.COMMANDS:
             try:
                 output = retrieval_cli.run(args)

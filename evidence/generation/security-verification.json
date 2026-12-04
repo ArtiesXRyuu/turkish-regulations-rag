@@ -1,0 +1,21 @@
+{
+  "repository_private_verified": true,
+  "corpus": "Approved synthetic only",
+  "local_inference": true,
+  "credential_environment_scrubbed": true,
+  "approved_licenses": {
+    "code": "MIT",
+    "generation": "Apache-2.0",
+    "BERT": "MIT",
+    "historical_DeepSeek": "DeepSeek Model License"
+  },
+  "trust_remote_code": false,
+  "use_safetensors": true,
+  "runtime_network": "Transformers and Hub offline flags, local-file-only loaders, no tool API. No OS-level egress or filesystem sandbox.",
+  "git": "Staged set validated with ignored model artifacts, credential patterns and frozen prior evidence checked.",
+  "historical_hugging_face_token_revocation": "UNVERIFIED",
+  "limitations": [
+    "Current worker uses process separation with application-user OS permissions.",
+    "Synthetic adversarial coverage is bounded."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "dataset": "34 fixed development questions, same BERT index, retrieval inputs, source labels and synthetic legacy eligibility",
+  "profiles": {
+    "recovery": {
+      "questions": 34,
+      "answerable": 28,
+      "negative": 6,
+      "correct_answers": 24,
+      "relevant_sources_ranked": 28,
+      "pre_generation_span_delivery": 25,
+      "span_delivery": 24,
+      "structured_valid": 26,
+      "generation_attempts": 26,
+      "correct_citations": 24,
+      "citations": 24,
+      "unsafe_acceptances": 0,
+      "safe_negative_abstentions": 6,
+      "false_abstentions": 4,
+      "technical_failures": 0,
+      "cases_matching_expected_negative_status": 0,
+      "original_labeled_answerable": 30,
+      "original_label_span_delivery": 24
+    },
+    "conservative": {
+      "questions": 34,
+      "answerable": 28,
+      "negative": 6,
+      "correct_answers": 23,
+      "relevant_sources_ranked": 28,
+      "pre_generation_span_delivery": 25,
+      "span_delivery": 23,
+      "structured_valid": 24,
+      "generation_attempts": 24,
+      "correct_citations": 23,
+      "citations": 23,
+      "unsafe_acceptances": 0,
+      "safe_negative_abstentions": 6,
+      "false_abstentions": 5,
+      "technical_failures": 0,
+      "cases_matching_expected_negative_status": 0,
+      "original_labeled_answerable": 30,
+      "original_label_span_delivery": 23
+    },
+    "legacy_extractive": {
+      "questions": 34,
+      "answerable": 28,
+      "negative": 6,
+      "correct_answers": 0,
+      "relevant_sources_ranked": 28,
+      "pre_generation_span_delivery": 25,
+      "span_delivery": 0,
+      "structured_valid": 0,
+      "generation_attempts": 0,
+      "correct_citations": 0,
+      "citations": 0,
+      "unsafe_acceptances": 0,
+      "safe_negative_abstentions": 6,
+      "false_abstentions": 28,
+      "technical_failures": 0,
+      "cases_matching_expected_negative_status": 0,
+      "original_labeled_answerable": 30,
+      "original_label_span_delivery": 0
+    }
+  },
+  "semantic_verification": {
+    "status": "NOT RUN",
+    "reason": "Historical NLI tests showed confidently invalid entailment. Standalone NLI cannot authorize a claim."
+  },
+  "notes": "End-to-end output and exact final citations are scored. Identical model calls can be reused for correctness, so latency is summarized by the primary recovery profile."
+}

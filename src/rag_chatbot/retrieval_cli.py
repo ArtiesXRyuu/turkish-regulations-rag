@@ -50,16 +50,15 @@ def run(args):
         return _run(args, workers)
 
 
-def _run(args, workers):
-    root = checked_root(Path.cwd())
-    settings, config_hash = read_json(root, args.config)
+def prepare_engine(root, config, backend_override=None, embedding_descriptor=None):
+    settings, config_hash = read_json(root, config)
     if (settings.pop("version") != "retrieval-v1" or settings.pop("device") != "cpu"
             or settings.pop("local_only") is not True
             or settings.pop("embedding_provider") != "HASH_TEST_DOUBLE"
             or settings.pop("sparse_backend") != "stdlib-bm25-positive-idf-v1"):
         raise ValueError("Unsupported retrieval configuration")
-    backend = args.backend or settings.pop("backend")
-    settings.pop("backend", None)
+    backend = backend_override or settings["backend"]
+    settings.pop("backend")
     filters = settings.pop("metadata_filters")
     if not isinstance(filters, dict):
         raise ValueError("Invalid metadata filters")
@@ -75,14 +74,22 @@ def _run(args, workers):
         raise ValueError("Frozen Part 05 corpus or chunk identity changed")
     # Each leg requests its own cutoff. The index envelope must not truncate
     # the larger experimental candidate pools before their profiles do.
-    if args.embedding_descriptor:
-        snapshot, descriptor = _snapshot(root, args.embedding_descriptor)
+    if embedding_descriptor:
+        snapshot, descriptor = _snapshot(root, embedding_descriptor)
         provider = LocalSafetensorProvider(snapshot, ModelSpec(**descriptor["spec"]), descriptor["files"], enabled=True)
     else:
         provider = HashProvider(cfg["dimension"])
     index = Index(chunks, doc_hash, provider,
                   cfg | {"dimension": provider.spec.dimension, "dense_k": 50, "sparse_k": 50}, backend=backend)
-    engine = RetrievalEngine(index)
+    return RetrievalEngine(index), profile, filters, sources, config_hash
+
+
+def _run(args, workers):
+    root = checked_root(Path.cwd())
+    engine, profile, filters, sources, config_hash = prepare_engine(
+        root, args.config, args.backend, args.embedding_descriptor,
+    )
+    index = engine.index
     real, load_status = None, None
     if args.reranker_descriptor:
         try:

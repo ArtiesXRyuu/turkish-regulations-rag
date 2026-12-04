@@ -12,14 +12,13 @@
 | 06.6 | 04.3 refinement | Pretrained Validation & Retrieval Quality Refinement | Historical partial result. Span-v2 improved development; its fresh control failed and model work was blocked |
 | 06.7 | 04.3 validation | Actual Model Validation & Evidence Generalization | Historical preservation. Span-v3 remediates known control; the original fresh R67-08 result remains FAIL |
 | 06.8 | 04.3 remediation | Actual CPU validation and structured source evidence | Model measurements and evidence contract preserved. Evidence generalization target FAIL |
-| 07 | 04.4 | LLM Integration & Grounded Generation | Blocked by evidence quality |
+| 07 | 04.4 | LLM Integration & Grounded Generation | Local CPU prototype verified on synthetic data. Historical quality targets remain open |
 | 08 | 04.5 | Gradio UI & Operational Security | Planned |
 | 09 | 05.1 | Automated Testing & Security | Planned |
 | 10 | 05.2 | RAG Benchmark & Performance | Planned |
 | 11 | 06 | Documentation & Demo | Planned |
-| 12 | 06.8 | 04.3 remediation | Actual CPU validation and structured source evidence | Model measurements and evidence contract preserved. Evidence generalization target FAIL |
-| 07 | GitHub & Release | Planned |
+| 12 | 07 | GitHub & Release | Planned |
 
 Start from the original FAISS, BM25 and Gradio design. Evaluate model, embedding, reranking and metadata choices using benchmarks, hardware, upstream documentation and licenses. Use synthetic fixtures for offline recovery. No release clearance has been granted.
 
-Part 06.5 verified Linux installations and native FAISS. Part 06.6 delivered 28/30 development answers using span-v2. Part 06.7 span-v3 delivered 19/19 on the earlier observed control and 9/26 on its own frozen control. PART 06.8 restored access to the pinned official model artifacts and verified CPU inference. Its new frozen control delivered evidence for 31/40 answerable examples with 20/20 safe negative-case abstentions. Preserve the older profiles for regression and review the failed coverage criteria before authorizing PART 07. [PART 06.8 evidence](evidence/remediation-06-8/acceptance-matrix.json)
+Part 06.5 verified Linux installations and native FAISS. Part 06.6 delivered 28/30 development answers using span-v2. Part 06.7 span-v3 delivered 19/19 on the earlier observed control and 9/26 on its own frozen control. PART 06.8 restored access to the pinned official model artifacts and verified CPU inference. Its new frozen control delivered evidence for 31/40 answerable examples with 20/20 safe negative-case abstentions. PART 07 proceeded under a conditional transition. The four historical quality failures remain recorded. [PART 06.8 evidence](evidence/remediation-06-8/acceptance-matrix.json)

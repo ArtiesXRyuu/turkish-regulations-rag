@@ -1,0 +1,11 @@
+# Independent claim verification
+
+The generation schema makes a factual claim an immutable, source-bound proposition assigned to one question requirement. The model selects IDs and cannot introduce new rendered factual sentences. Independent code derives question requirements from the original Turkish question and checks that every part has its own citation. It uses typed values, explicit roles, requested location, exact textual support, recognized conditions and time units, and a closed alias list. The source projection supplies the final wording. The existing historical NLI measurements are preserved. NLI and retrieval scores do not authorize a claim.
+
+The verifier rejects plausible unsupported model text, correct quotations assigned to unrelated parts, mixed or missing requirements, contradictory values and disallowed source versions. The conservative path keeps prior validated evidence separate from tentative recovery candidates. A minimal working-day versus calendar-day mismatch is an explicit regression alongside role, date, polarity, optionality and exception cases.
+
+Coverage remains bounded by the source-unit parser and recognized question constructions. Cross-article conditions, unresolved exceptions, lengthy clipped paragraphs and complex legal entailment can abstain. Untyped disagreements across multiple versions trigger conservative handling. The retained scope is a literal source excerpt and can include background context. These rules provide measured safeguards on synthetic data and do not establish general semantic equivalence or authoritative legal interpretation.
+
+## Injection boundaries
+
+The application filters recognizable malicious source text and suspicious formatting, isolates roles using JSON, escapes control delimiters and rejects unknown output fields and source IDs. The worker uses no external inference API or model-provided code and receives only question and permitted source fields. It scrubs inherited credential and proxy environment variables before runtime imports. The process boundary enforces deadlines. The pinned Python/Torch runtime still runs with the application user's OS permissions. There is no syscall-level filesystem or network sandbox and the observed injection cases are bounded.

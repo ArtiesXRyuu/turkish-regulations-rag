@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "version": "grounded-v1",
+    "model": "part-07-qwen3-instruct.json",
+    "device": "cpu",
+    "runtime": "transformers",
+    "context_tokens": 2048,
+    "output_tokens": 256,
+    "max_claims": 3,
+    "max_units": 12,
+    "max_documents": 6,
+    "question_chars": 600,
+    "validation_ms": 500,
+    "load_seconds": 45,
+    "timeout_seconds": 35,
+    "retry": 0,
+    "structured_output": "strict-json-v1",
+    "sampling": "greedy",
+    "context_policy": "whole-units-or-abstain",
+    "security_policy": "local-pinned-extractive-v1"
+  },
+  "configuration_sha256": "96a3885e503636fedf9081059f526a846aa77c2999a52162218b0c74f6a6d4c5",
+  "prompt_sha256": "d2873fc9ab2c18f6e7284968d7bfee2daa107327ac8af4bc3710d3eb16877225",
+  "retrieval_configuration_sha256": "8d9841ca43e5330f6b919482669cc4c42b667d14aa8395e5c90b967a2f1a85ef",
+  "as_of_frozen_control": "2026-12-03",
+  "analysis_baseline": "Greedy decoding, no retries. Count complete tokenized template before generation."
+}

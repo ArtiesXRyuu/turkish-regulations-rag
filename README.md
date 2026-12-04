@@ -52,3 +52,7 @@ See the [roadmap](ROADMAP.md) and [Cloud handoff](docs/cloud-handoff.md) for the
 ## License
 
 [MIT License](LICENSE). Newly authored application code, synthetic fixtures and original documentation only. Excluded: legacy/sanitized/, historical notebook-derived material with unresolved rights, actual regulation corpora, pretrained models, external datasets and third-party dependencies. Historical provenance must be resolved before public redistribution. See [license scope](LICENSE-SCOPE.md). All third-party terms remain applicable.
+
+## Local grounded answer prototype
+
+The PART 07 answer command uses a pinned optional CPU model and approved synthetic fixtures. See the [CLI and architecture](docs/generation-architecture.md), [model acquisition](docs/model-acquisition.md), and [evaluation evidence](evidence/generation/acceptance-matrix.json).

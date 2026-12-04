@@ -56,3 +56,7 @@ The opt-in `configs/retrieval-part-06-6.yaml` profile uses native FAISS, actual 
 ## Part 06.8
 
 PART 06.8 continued in private PR #4 on `part-06.7-model-validation` and integrated the owner-approved license changes from main. See the [acceptance matrix](../evidence/remediation-06-8/acceptance-matrix.json) and [model acquisition](model-acquisition.md).
+
+## PART 07 checkpoint
+
+The `part-07-grounded-generation` branch starts from merged PART 06.8 and adds the optional local answer command. See [verified acquisition](model-acquisition.md#part-07-generation-snapshot), [evaluation commands](grounded-generation.md), and the [PART 07 acceptance matrix](../evidence/generation/acceptance-matrix.json). The historical token revocation remains unverified.

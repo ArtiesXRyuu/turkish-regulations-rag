@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "scope": "Supported typed/structural claim contracts and observed synthetic results",
+  "actual_final_unsupported_claims": 0,
+  "actual_final_claims": 24,
+  "model_selection_is_untrusted": true,
+  "wrong_requirement_with_valid_quote_and_id": "PASS",
+  "wrong_values_rejected": [
+    "role",
+    "date",
+    "written number",
+    "working/calendar day",
+    "prohibition",
+    "exception",
+    "optional/mandatory"
+  ],
+  "partial_requires_abstention": "PASS",
+  "limitations": "Finite Turkish rule patterns. It may abstain on complex authority, exception or scope queries."
+}

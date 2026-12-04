@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "runtime_contracts_reexecuted": {
+    "unit": {
+      "passed": 69,
+      "status": "PASS"
+    },
+    "integration": {
+      "passed": 28,
+      "status": "PASS"
+    },
+    "bert": {
+      "passed": 1,
+      "status": "PASS"
+    },
+    "generation": {
+      "passed": 1,
+      "status": "PASS"
+    }
+  },
+  "current_passed": 99,
+  "current_failed": 0,
+  "historical_87_contracts_executed": 84,
+  "historical_runtime_not_run": {
+    "Qwen3-Embedding-0.6B": "BLOCKED missing local snapshot",
+    "BAAI/bge-reranker-v2-m3": "BLOCKED missing local snapshot",
+    "mDeBERTa-v3-base-mnli-xnli": "BLOCKED missing local snapshot"
+  },
+  "historical_B02_I03_H01_evidence_preserved": true,
+  "native_faiss": "Inherited native integration and actual BERT end-to-end CLI passed.",
+  "editable_package": "0.6.0.dev0. A preexisting 0.5.2.dev0 wheel shadowed the new editable package and was reversibly moved outside the checkout before the final suite."
+}

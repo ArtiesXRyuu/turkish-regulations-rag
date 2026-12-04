@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "installed": {
+    "faiss-cpu": "1.16.0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.25.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.5.0",
+    "pdfplumber": "0.11.9",
+    "python-docx": "1.2.0",
+    "openpyxl": "3.1.5"
+  },
+  "lock_sha256": {
+    "requirements-build.txt": "a9379beaec81281d1c4ee485812825abe174cf2d0dc31b62280f66ba3c353a78",
+    "requirements-documents-linux.txt": "3c87e1958fe32d7c1d2e702beec782141fb74ddcb02e44a743b35055e7f37f24",
+    "requirements-documents.txt": "acf82c6a59bc0be6c3ebdf181c7875878574f713e71acfd64481d57194792cc8",
+    "requirements-model-cpu-linux.txt": "2036c839c6c568cbfe34a23d5898769d2b2467f59253382dd623181f665bf9cd",
+    "requirements-runtime.txt": "28317eeb54fcf1f60f323892ba4743de33b71977c52ffcaa55159005acd96b51",
+    "requirements-vector-linux.txt": "f8556268f70e1ce07d8a3f489778ba9d0daed2b0f7e02dfb40de671d85ad3ca2"
+  },
+  "pip_check": "No broken requirements found.",
+  "installation": "Reused existing virtual environment and CPU dependency locks. No additional inference runtime installed."
+}

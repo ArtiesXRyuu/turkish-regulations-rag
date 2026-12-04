@@ -26,3 +26,7 @@ The profile preserves the development result at 28/30 with 4/4 unsafe abstention
 ## Part 06.8
 
 See [structured source evidence](semantic-evidence-architecture.md) for the optional source-unit, requirement, verification and decision interfaces. Historical span profiles and control manifests are preserved.
+
+## PART 07 independent verification
+
+The retrieval evidence decision and original span profiles are preserved. Grounded generation treats unresolved retrieval units as provisional candidates and validates every final answer part independently. See [claim verification](claim-verification.md).
