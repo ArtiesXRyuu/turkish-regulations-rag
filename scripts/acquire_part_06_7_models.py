@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from rag_chatbot.document_input import assert_plain, checked_root
 from rag_chatbot.model_inventory import MODELS
 
 
@@ -203,9 +204,15 @@ def _plan(root, names, models=None, prefix="part-06.7", model_limit=3 * GIB):
 def acquire(root: Path, names, *, seconds=720, workers=1, emit=None, models=None,
             prefix="part-06.7", model_limit=3 * GIB, transfer_limit=6 * GIB, headroom=GIB):
     root = root.absolute()
-    if root.resolve() != root:
-        raise ValueError("Expected a local non-symlink model directory")
+    # Windows can expand a short path alias when resolving the directory.
+    # Check lexical components for links before canonicalizing the path.
+    for path in (*root.parents, root):
+        try:
+            assert_plain(path)
+        except FileNotFoundError:
+            continue
     root.mkdir(mode=0o700, exist_ok=True)
+    root = checked_root(root)
     names = tuple(dict.fromkeys(names))
     plan = _plan(root, names, models, prefix, model_limit)
     missing = sum(size for _, _, size, _, _, snapshot, _ in plan if not snapshot.exists())
