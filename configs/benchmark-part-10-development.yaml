@@ -1,0 +1,26 @@
+{
+  "version": "part-10-development-v1",
+  "threads": 2,
+  "as_of": "2026-12-05",
+  "per_experiment_seconds": 900,
+  "overall_inference_seconds": 2700,
+  "interactive_reranker_added_p50_ms": 500,
+  "path": "recovery",
+  "generation": "configs/generation-part-07.yaml",
+  "target_thresholds": {"recall_at_10": 0.90, "citation_support": 0.95, "abstention_recall": 0.90, "unsupported_claim_rate": 0.05},
+  "selection": "Prefer complete evidence and macro Recall@10 on development under unchanged eligibility. Use nDCG@10 for close results. Keep optional reranking outside the recommended interactive profile if added median exceeds 500 ms. For comparable quality prioritize CPU cost. Use the same deep candidate size for D and E.",
+  "profiles": {
+    "A": {"embedding": "bert", "chunk": "fixed-character", "mode": "hybrid", "weights": [0.7, 0.3], "depth": 10, "heading_prefix": true},
+    "A4": {"embedding": "bert", "chunk": "fixed-character", "mode": "hybrid", "weights": [0.7, 0.3], "depth": 4, "heading_prefix": true},
+    "B": {"embedding": "bert", "chunk": "article", "mode": "dense", "weights": [0.3, 0.7], "depth": 10},
+    "B-qwen": {"embedding": "qwen", "chunk": "article", "mode": "dense", "weights": [0.3, 0.7], "depth": 10},
+    "C": {"embedding": "bert", "chunk": "article", "mode": "bm25", "weights": [0.3, 0.7], "depth": 10},
+    "D": {"embedding": "bert", "chunk": "article", "mode": "hybrid", "weights": [0.3, 0.7], "depth": 10},
+    "D-balanced": {"embedding": "bert", "chunk": "article", "mode": "hybrid", "weights": [0.5, 0.5], "depth": 10},
+    "D-dense": {"embedding": "bert", "chunk": "article", "mode": "hybrid", "weights": [0.7, 0.3], "depth": 10},
+    "D-shallow": {"embedding": "bert", "chunk": "article", "mode": "hybrid", "weights": [0.3, 0.7], "depth": 8},
+    "D-token": {"embedding": "bert", "chunk": "token", "mode": "hybrid", "weights": [0.3, 0.7], "depth": 10},
+    "D-parent": {"embedding": "bert", "chunk": "parent-child", "mode": "hybrid", "weights": [0.3, 0.7], "depth": 10},
+    "E": {"embedding": "bert", "chunk": "article", "mode": "hybrid", "weights": [0.3, 0.7], "depth": 10, "rerank": true}
+  }
+}
