@@ -24,10 +24,12 @@ def folded(text):
     return " ".join(re.findall(r"\w+", normalize("NFKC", text).replace("İ", "i").replace("I", "ı").casefold()))
 
 
-def score_citation(citation, prompt, registry, projection, label, gold):
+def score_citation(citation, prompt, context, registry, projection, label, gold):
     source = registry.get(citation["source_path"])
     left, right = citation["source_span"]
-    identifier = citation["id"] in {unit["id"] for unit in prompt}
+    identifier = (any(unit["id"] == citation["id"] and unit["document_version_id"] == citation["document_version_id"]
+                      and unit["source_span"] == citation["source_span"] for unit in context)
+                  if context is not None else citation["id"] in {unit["id"] for unit in prompt})
     version = bool(source and
                    (citation["document_id"], citation["document_version_id"]) == (source["document_id"], source["version_id"]))
     active = bool(version and source["status"] == "ACTIVE" and source["effective_from"]
@@ -58,12 +60,18 @@ def generation_case(raw, label, gold, ranking_score, registry, projection):
     status, diagnostics = raw["status"], raw["diagnostics"]
     observation = raw.get("prompt_observation") or {}
     prompt = observation.get("prompt_units", [])
-    supported_in_prompt = [
-        i for i, target in enumerate(gold)
-        if any(target["quote"] in entry["text"] or any(target["quote"] in scope for scope in entry["scope"])
-               for entry in prompt)
-    ]
-    citations = [score_citation(ref, prompt, registry, projection, label, gold) for ref in raw["citations"]]
+    context = diagnostics.get("generation_context")
+    if context is not None:
+        locations = [entry | {"source_span": interval} for entry in context
+                     for interval in (entry["source_span"], *entry["scope_spans"])]
+        supported_in_prompt = covered(locations, gold)
+    else:
+        supported_in_prompt = [
+            i for i, target in enumerate(gold)
+            if any(target["quote"] in entry["text"] or any(target["quote"] in scope for scope in entry["scope"])
+                   for entry in prompt)
+        ]
+    citations = [score_citation(ref, prompt, context, registry, projection, label, gold) for ref in raw["citations"]]
     parts = {i for ref in citations if ref["support"] == "SUPPORTED" for i in ref["supported_propositions"]}
     technical = status in TECHNICAL
     intentional = status in ABSTENTIONS - {"INVALID_MODEL_OUTPUT", "CONTEXT_BUDGET"}
@@ -105,7 +113,9 @@ def generation_case(raw, label, gold, ranking_score, registry, projection):
             "technical_failure": technical, "status_matches": status == label["expected_status"],
             "inference_requested": bool(diagnostics.get("inference_requested")), "structured_valid": diagnostics.get("output_valid"),
             "candidate_claims": diagnostics.get("candidate_claims"), "reused_generation": observation.get("reused_generation", False),
-            "required_in_prompt": len(supported_in_prompt), "observation": "prompt text match" if prompt else None,
+            "required_in_prompt": len(supported_in_prompt),
+            "observation": ("prompt version and span containment" if context is not None else
+                            "prompt text match" if prompt else None),
             "required_evidence_units": len(gold), "correct_propositions": len(parts),
             "technical_or_context_rejection": technical or status in {"INVALID_MODEL_OUTPUT", "CONTEXT_BUDGET"},
             "claims": citations, "diagnostics": diagnostics, "worker_rss_mib": raw.get("rss_mib")}
@@ -161,6 +171,7 @@ def generation_summary(rows):
     total = len(claims)
     unsupported = support["UNSUPPORTED"] + support["CONTRADICTED"]
     unresolved = support["UNRESOLVED_REVIEW_REQUIRED"] + support["PARTIALLY_SUPPORTED"]
+    times["cached_total_ms"] = distribution(r["diagnostics"]["total_ms"] for r in rows if r["reused_generation"])
     return {
         "questions": len(rows), "answerable": len(positives), "negative": len(negatives),
         "strict_complete_answer": binary(correct, len(positives)), "answer_coverage": binary(len(answers), len(rows)),
@@ -265,6 +276,9 @@ def summarize(directory, dataset, output, split):
                 raise ValueError("Resource measurement identity differs")
             latency_rows.append({"phase": phase, "profile": name, "index_ms": resource["index_construction_ms"],
                                  "index_bytes": resource["index_bytes"], "chunks": len(resource["chunk_summary"]),
+                                 "index_reused": resource.get("index_reused", False),
+                                 "parse_ms": resource.get("document_parsing_ms"),
+                                 "chunk_ms": resource.get("chunk_construction_ms"),
                                  "rss_mib": resource["rss_high_water_mib"], "model_load_ms": resource["model"]["load_ms"],
                                  "query_encode_p50_ms": (distribution(resource["query_encode_ms"]) or {}).get("p50"),
                                  "extra_reranking_p50_ms": (entry["reranker_latency_ms"] or {}).get("p50"),

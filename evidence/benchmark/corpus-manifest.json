@@ -1,0 +1,17 @@
+{
+  "files": 34,
+  "families": 32,
+  "formats": {
+    "txt": 19,
+    "pdf": 6,
+    "docx": 5,
+    "xlsx": 4
+  },
+  "projected_characters": 20020,
+  "article_locations": 78,
+  "tables": 4,
+  "active_as_of": 28,
+  "excluded_from_active": 6,
+  "designated_temporal_or_conflict_distractors": 10,
+  "registry_sha256": "babd467e9010507ef44f55ca36e6dddd66adcca7147d2aaeeba7d1cd6fa1994e"
+}

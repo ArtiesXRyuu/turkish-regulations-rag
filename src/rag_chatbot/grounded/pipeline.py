@@ -172,7 +172,7 @@ class GroundedQA:
         effective = date.fromisoformat(as_of) if as_of else date.today()
         self.as_of = effective.isoformat()
 
-    def answer(self, question, *, filters=None):
+    def answer(self, question, *, filters=None, trace_context=False):
         started = perf_counter()
         metrics = {"path": self.path, "output_valid": None}
         citations = []
@@ -285,6 +285,13 @@ class GroundedQA:
             claims = tuple(Claim(part, key) for part, key in enumerate(selected, 1))
         else:
             metrics["inference_requested"] = True
+            if trace_context:
+                metrics["generation_context"] = [
+                    {"id": source.id, "document_version_id": source.row["document_version_id"],
+                     "source_span": [source.unit.span.start, source.unit.span.end],
+                     "scope_spans": [[piece.start, piece.end] for piece in source.scope]}
+                    for source in slots.values()
+                ]
             try:
                 text, model_metrics = self.provider.score(question, len(wanted), [source.prompt() for source in slots.values()])
             except TimeoutError:

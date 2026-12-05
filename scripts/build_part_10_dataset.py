@@ -275,11 +275,20 @@ def build(root, font):
                                         "review_status": EXPECTED_REVIEW, "authoring_font_sha256": sha256(font.read_bytes())})
 
 
+def question_form(text):
+    return " ".join(normalize("NFKC", text).casefold().split())
+
+
 def validate(root, *, splits=SPLITS, parse_sources=True):
     manifest = load(root / "manifest.json")
     files = manifest["files"]
     if manifest["dataset"] != VERSION or manifest["as_of"] != AS_OF:
         raise ValueError("Unknown dataset")
+    if tuple(splits) == SPLITS:
+        for name, expected in files.items():
+            path = Path(name)
+            if path.is_absolute() or ".." in path.parts or sha256((root / path).read_bytes()) != expected:
+                raise ValueError(f"Dataset manifest entry changed: {name}")
     registry = load(root / "registry.json")
     records = {r["source_path"]: r for r in registry}
     if len(records) != len(registry):
@@ -294,6 +303,7 @@ def validate(root, *, splits=SPLITS, parse_sources=True):
         questions, labels = (load(root / name) for name in path_names)
         if ([q["id"] for q in questions] != [r["id"] for r in labels]
                 or len({q["id"] for q in questions}) != 60
+                or len({question_form(q["question"]) for q in questions}) != 60
                 or sum(r["answerable"] for r in labels) != 40):
             raise ValueError(f"Invalid split cardinality or IDs: {split}")
         partitions[split] = (questions, labels, subset)
@@ -312,12 +322,10 @@ def validate(root, *, splits=SPLITS, parse_sources=True):
                 if sum(e["grade"] == 2 for e in label["evidence"]) != len(label["propositions"]):
                     raise ValueError("Proposition and evidence count mismatch")
     if len(partitions) == 2:
-        def form(question):
-            return " ".join(normalize("NFKC", question).casefold().split())
         left, right = partitions.values()
         for lset, rset in [
             ({q["id"] for q in left[0]}, {q["id"] for q in right[0]}),
-            ({form(q["question"]) for q in left[0]}, {form(q["question"]) for q in right[0]}),
+            ({question_form(q["question"]) for q in left[0]}, {question_form(q["question"]) for q in right[0]}),
             ({r["document_id"] for r in left[2]}, {r["document_id"] for r in right[2]}),
             ({p["statement"] for a in left[1] for p in a["propositions"]},
              {p["statement"] for a in right[1] for p in a["propositions"]}),

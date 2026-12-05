@@ -7,14 +7,14 @@ import dataclasses
 import json
 import math
 import os
-import resource
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 from time import perf_counter
 
 from build_part_10_dataset import AS_OF, load, parsed, project, sha256, validate
-from evaluate_part_06_8_models import MeasuredProvider, model_descriptor
 from rag_chatbot.advanced_chunks import Strategy, build_chunks
+from rag_chatbot.document_input import assert_plain
 from rag_chatbot.embedding_providers import LocalSafetensorProvider, ModelOffsets, ModelSpec
 from rag_chatbot.grounded.local_model import LocalGeneration
 from rag_chatbot.grounded.pipeline import GroundedQA
@@ -71,6 +71,8 @@ def frozen_inputs(root, split):
 
 
 def rss():
+    import resource
+
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
 
 
@@ -79,13 +81,33 @@ def live_rss(pid):
     return next(int(line.split()[1]) / 1024 for line in lines if line.startswith("VmRSS:"))
 
 
-class HeadingProvider(MeasuredProvider):
-    def __init__(self, model, headings):
-        super().__init__(model)
+def model_descriptor(root, name):
+    descriptor, checksum = read_json(root, Path(f"part-06.7-{name}.json"), 131072)
+    return root / f"{checksum}-snapshot", descriptor, checksum
+
+
+class MeasuredProvider:
+    def __init__(self, model, headings=None):
+        self.model = model
+        self.spec = model.spec
         self.headings = headings
+        self.query_ms = []
+        self.corpus_ms = []
+        self.embed_query = lru_cache(maxsize=64)(self.encode_query)
+
+    def encode_query(self, text):
+        started = perf_counter()
+        vector = self.model.embed_query(text)
+        self.query_ms.append((perf_counter() - started) * 1000)
+        return vector
 
     def embed_documents(self, texts):
-        return super().embed_documents(tuple(heading + text for heading, text in zip(self.headings, texts, strict=True)))
+        if self.headings is not None:
+            texts = tuple(header + text for header, text in zip(self.headings, texts, strict=True))
+        started = perf_counter()
+        vectors = self.model.embed_documents(texts)
+        self.corpus_ms.append((perf_counter() - started) * 1000)
+        return vectors
 
 
 def heading(row):
@@ -130,6 +152,61 @@ class ObservedWorker:
         return text, timings
 
 
+class ObservedReranker:
+    def __init__(self, worker=None, *, records=None, model_identity=None):
+        self.worker = worker
+        self.records = records
+        self.model_identity = model_identity
+        self.last = None
+        self.spec = worker.spec if worker else None
+
+    def score(self, query, candidates):
+        key = digest_json([self.model_identity, query, candidates])
+        if self.records is None:
+            scores = self.worker.score(query, candidates)
+        else:
+            scores = self.records[key]
+        self.last = {"request_sha256": key, "scores": scores, "reused_scores": self.records is not None}
+        return scores
+
+
+def reusable_reranking(path, split, config_hash, dataset_hash, model_hash, freeze_hash, name):
+    with path.open(encoding="utf-8") as stream:
+        identity = json.loads(stream.readline())
+        rows = [json.loads(line) for line in stream]
+    if (identity["phase"], identity["profile"], identity["split"], identity["config_sha256"],
+            identity["dataset_sha256"], identity["freeze_sha256"]) != (
+            "retrieval", name, split, config_hash, dataset_hash, freeze_hash):
+        raise ValueError("Reranker source results differ from the frozen inference identity")
+    if (len(rows) != 60 or len({row["id"] for row in rows}) != 60
+            or any(row["retrieval"]["rerank_status"] != "APPLIED"
+                   or row["reranker_replay"]["model_sha256"] != model_hash for row in rows)):
+        raise ValueError("Reranker replay requires a complete successful comparison")
+    from rag_chatbot.reranking import RerankerSpec
+
+    table = {row["reranker_replay"]["request_sha256"]: row["reranker_replay"]["scores"] for row in rows}
+    observer = ObservedReranker(records=table, model_identity=model_hash)
+    observer.spec = RerankerSpec(**rows[0]["reranker_replay"]["spec"])
+    if not all(row["reranker_replay"]["spec"] == dataclasses.asdict(observer.spec) for row in rows):
+        raise ValueError("Reranker replay specification differs")
+    return observer
+
+
+def release_unloaded_model_pages(root):
+    # The previous stage can leave large clean model files charged to this
+    # cgroup. Release only pages for dedicated local model files we do not
+    # plan to load into the generator. Its mandatory headroom gate stays active.
+    for name in ("qwen", "bge-reranker"):
+        if not (root / f"part-06.7-{name}.json").is_file():
+            continue
+        snapshot, _, _ = model_descriptor(root, name)
+        assert_plain(snapshot)
+        weights = snapshot / "model.safetensors"
+        assert_plain(weights)
+        with weights.open("rb") as stream:
+            os.posix_fadvise(stream.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+
+
 def index_model(name, root):
     snapshot, descriptor, checksum = model_descriptor(root, name)
     start = perf_counter()
@@ -138,20 +215,19 @@ def index_model(name, root):
                       "load_ms": (perf_counter() - start) * 1000, "rss_after_load_mib": rss()}
 
 
-def create_engine(sources, source_hash, model, config, reranker):
+def create_index(sources, source_hash, model, config):
     chunk = config["chunk"]
     strategy = Strategy(chunk, 64, 16) if chunk in {"token", "parent-child"} else Strategy(chunk, 500, 50)
     start = perf_counter()
     manifest = build_chunks(sources, strategy, ModelOffsets(model) if chunk in {"token", "parent-child"} else None)
     chunk_ms = (perf_counter() - start) * 1000
     historical = config.get("heading_prefix", False)
-    provider = (HeadingProvider(model, [heading(row) for row in manifest["chunks"]])
-                if historical else MeasuredProvider(model))
+    provider = MeasuredProvider(model, [heading(row) for row in manifest["chunks"]] if historical else None)
     _config = load(Path("configs/indexing.yaml")) | {"dimension": provider.spec.dimension,
                "dense_k": 20, "sparse_k": 20}
     start = perf_counter()
     index = (HistoricalIndex if historical else Index)(manifest, source_hash, provider, _config, backend="faiss")
-    return ObservedEngine(index, reranker), manifest, (perf_counter() - start) * 1000, chunk_ms
+    return index, manifest, (perf_counter() - start) * 1000, chunk_ms
 
 
 def policy(config):
@@ -204,19 +280,27 @@ def previous_cases(path, identity, resume):
 
 
 def run_profile(args, benchmark, name, model, model_details, sources, questions, manifest_digest,
-                writer, reranker, generation_worker, deadline, parse_ms):
+                writer, reranker, generation_worker, deadline, parse_ms, indexes):
     import faiss
     import numpy as np
 
     config = benchmark["profiles"][name]
     identity = {"profile": name, "phase": args.phase, "split": args.split, "config_sha256": digest(args.config),
                 "dataset_sha256": manifest_digest, "model_sha256": model_details["descriptor_sha256"],
-                "freeze_sha256": digest(args.freeze) if args.freeze else None, "generation_path": benchmark["path"]}
+                "freeze_sha256": digest(args.freeze) if args.freeze else None, "generation_path": benchmark["path"],
+                "replayed_reranker_results_sha256": digest(args.rerank_reuse) if args.rerank_reuse else None}
     path = args.out / f"{args.split}-{args.phase}-{name}.jsonl"
     completed = previous_cases(path, identity, args.resume)
     if len(completed) == len(questions):
         return
-    candidate_engine, chunk_manifest, build_ms, chunk_ms = create_engine(sources, manifest_digest, model, config, reranker)
+    index_key = config["chunk"], config.get("heading_prefix", False)
+    index_reused = index_key in indexes
+    if not index_reused:
+        indexes[index_key] = create_index(sources, manifest_digest, model, config)
+    index, chunk_manifest, build_ms, chunk_ms = indexes[index_key]
+    active_reranker = reranker if config.get("rerank") else None
+    candidate_engine = ObservedEngine(index, active_reranker)
+    index.provider.embed_query.cache_clear()
     chosen = policy(config)
     filters = {"effective_on": benchmark["as_of"]}
     row_ids = candidates(candidate_engine.index.rows, filters)
@@ -266,9 +350,11 @@ def run_profile(args, benchmark, name, model, model_details, sources, questions,
                 raise TimeoutError("Configured benchmark execution budget exhausted")
             question = item["question"]
             candidate_engine.last = None
+            if active_reranker:
+                active_reranker.last = None
             if qa:
                 writer.last = None
-                value = qa.answer(question)
+                value = qa.answer(question, trace_context=True)
                 value["prompt_observation"] = writer.last
                 value["rss_mib"] = live_rss(generation_worker.process.pid) if not generation_worker.dead else None
                 result = {"id": item["id"], "generation": value}
@@ -279,27 +365,34 @@ def run_profile(args, benchmark, name, model, model_details, sources, questions,
             if record:
                 allowed(record, row_ids)
             result["retrieval"] = compact(record) if record else None
+            if active_reranker and active_reranker.last:
+                result["reranker_replay"] = active_reranker.last | {
+                    "model_sha256": active_reranker.model_identity, "spec": dataclasses.asdict(active_reranker.spec)}
             output.write(json.dumps(result, ensure_ascii=False, allow_nan=False) + "\n")
             output.flush()
     sample_query = model.embed_query(WARMUP[0])
     norms = [math.hypot(*vector) for vector in candidate_engine.index.vectors]
     resources = {
         "identity": identity, "resume_session": bool(args.resume), "profile": dataclasses.asdict(chosen),
-        "model": model_details, "document_parsing_ms": parse_ms, "chunk_construction_ms": chunk_ms,
-        "index_construction_ms": build_ms, "isolated_native_search_ms": native_samples,
+        "model": model_details, "document_parsing_ms": parse_ms, "index_reused": index_reused,
+        "chunk_construction_ms": None if index_reused else chunk_ms,
+        "index_construction_ms": None if index_reused else build_ms, "isolated_native_search_ms": native_samples,
         "isolated_query_tokenization_ms": tokenize_samples,
         "index_bytes": len(faiss.serialize_index(candidate_engine.index.dense)), "query_encode_ms": provider.query_ms,
-        "document_encode_ms": provider.corpus_ms, "warmup_searches": len(WARMUP), "warmup_retrieval_ms": warm_ms,
+        "document_encode_ms": [] if index_reused else provider.corpus_ms, "warmup_searches": len(WARMUP), "warmup_retrieval_ms": warm_ms,
         "fresh_requests": len(questions) - len(completed), "profile_total_ms": (perf_counter() - total_start) * 1000,
         "query_norm": math.hypot(*sample_query), "document_norm_range": [min(norms), max(norms)],
         "native_index": "IndexFlatIP", "faiss_version": faiss.__version__, "rss_high_water_mib": rss(),
         "chunk_sha256": digest_json(chunk_manifest), "tokenizer": chunk_manifest["tokenizer"],
         "chunk_summary": chunk_summary, "parents": len(chunk_manifest["parents"]),
-        "reranker_model_load_ms": reranker.loading_ms if reranker else None,
-        "reranker_weight_bytes": reranker.weight_bytes if reranker else None,
-        "reranker_worker_rss_mib": live_rss(reranker.process.pid) if reranker and not reranker.dead else None,
+        "reranker_model_load_ms": active_reranker.worker.loading_ms if active_reranker and active_reranker.worker else None,
+        "reranker_weight_bytes": active_reranker.worker.weight_bytes if active_reranker and active_reranker.worker else None,
+        "reranker_worker_rss_mib": (live_rss(active_reranker.worker.process.pid)
+                                    if active_reranker and active_reranker.worker and not active_reranker.worker.dead else None),
+        "reranker_reuse_file_sha256": digest(args.rerank_reuse) if args.rerank_reuse else None,
         "generator_initialization_ms": generation_worker.loading_ms if generation_worker else None,
         "generator_runtime": generation_worker.runtime if generation_worker else None,
+        "generator_warmup_ms": generation_worker.benchmark_warmup_ms if generation_worker else None,
         "generator_network_denied": generation_worker.network_denied if generation_worker else None,
     }
     suffix = f".resume-{len(completed)}" if args.resume else ""
@@ -370,22 +463,38 @@ def infer(args):
     torch.set_num_interop_threads(1)
     with contextlib.ExitStack() as stack:
         reranker = None
+        if args.rerank_reuse and (args.phase != "generation" or len(args.profiles) != 1 or not selections[0].get("rerank")):
+            raise ValueError("Reranker replay is for a single reranked generation profile")
         if any(profile.get("rerank") for profile in selections):
-            snapshot, descriptor, _ = model_descriptor(args.model_root, "bge-reranker")
-            reranker = stack.enter_context(ModelWorker(LocalBGEReranker, snapshot, descriptor,
-                                                       load_timeout=MODEL_WAIT, network_denied=True))
+            snapshot, descriptor, checksum = model_descriptor(args.model_root, "bge-reranker")
+            if args.rerank_reuse:
+                reranker = reusable_reranking(args.rerank_reuse, args.split, digest(args.config), manifest, checksum,
+                                              digest(args.freeze) if args.freeze else None, args.profiles[0])
+            else:
+                worker = stack.enter_context(ModelWorker(LocalBGEReranker, snapshot, descriptor,
+                                                         load_timeout=MODEL_WAIT, network_denied=True))
+                reranker = ObservedReranker(worker, model_identity=checksum)
         generator = None
         if args.phase == "generation":
+            if not reranker or reranker.records is not None:
+                release_unloaded_model_pages(args.model_root)
             settings = Settings(**load(Path(config["generation"])))
             descriptor, checksum = read_json(args.model_root, Path(settings.model), 131072)
             generator = stack.enter_context(ModelWorker(
                 LocalGeneration, args.model_root / f"{checksum}-snapshot", descriptor, settings,
                 load_timeout=settings.load_seconds, network_denied=True))
+            warm_started = perf_counter()
+            generator.score("Deneme başvurusu kaç gün içinde yapılır?", 1, [{
+                "id": "E1", "text": "Deneme başvurusu dört iş günü içinde yapılır.", "scope": [],
+                "article": None, "clause": None, "evidence": "verified",
+            }])
+            generator.benchmark_warmup_ms = (perf_counter() - warm_started) * 1000
         writer = ObservedWorker(generator) if generator else None
         model, identity = index_model(models.pop(), args.model_root)
+        indexes = {}
         for name in args.profiles:
             run_profile(args, config, name, model, identity, sources, questions, manifest, writer, reranker,
-                        generator, deadline, parse_ms)
+                        generator, deadline, parse_ms, indexes)
 
 
 def main():
@@ -399,6 +508,7 @@ def main():
     parser.add_argument("--freeze", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--generation-profiles", nargs="+")
+    parser.add_argument("--rerank-reuse", type=Path)
     parser.add_argument("--model-root", type=Path, default=Path(".rag-models"))
     parser.add_argument("--seconds", type=int, choices=range(1, 901), metavar="1..900", default=900)
     parser.add_argument("--resume", action="store_true")

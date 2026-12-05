@@ -1,0 +1,33 @@
+{
+  "cross_split_exact_question_matches": 0,
+  "cross_split_family_matches": 0,
+  "cross_split_exact_proposition_matches": 0,
+  "highest_question_token_jaccard": [
+    {
+      "score": 0.1875,
+      "development": "d-050",
+      "locked": "l-041"
+    },
+    {
+      "score": 0.17647058823529413,
+      "development": "d-054",
+      "locked": "l-053"
+    },
+    {
+      "score": 0.17391304347826086,
+      "development": "d-015",
+      "locked": "l-011"
+    },
+    {
+      "score": 0.16666666666666666,
+      "development": "d-019",
+      "locked": "l-031"
+    },
+    {
+      "score": 0.15789473684210525,
+      "development": "d-019",
+      "locked": "l-023"
+    }
+  ],
+  "known_dependence": "Same agent authored and audited both sets. Similar procedural syntax throughout."
+}
