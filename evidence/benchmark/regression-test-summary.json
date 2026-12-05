@@ -1,0 +1,23 @@
+{
+  "deterministic_passed": 135,
+  "deterministic_failed": 0,
+  "actual_passed": 4,
+  "actual_failed": 0,
+  "deterministic_distinct": 135,
+  "additional_benchmark_contracts": 14,
+  "actual_model_contracts": {
+    "tests.model_runtime.test_local_generation.ActualGenerationTests::test_local_turkish_answer_has_validated_citation": "PASS",
+    "tests.model_runtime.test_pretrained_snapshots.LocalPretrainedTests::test_bert_query_and_batch": "PASS",
+    "tests.model_runtime.test_pretrained_snapshots.LocalPretrainedTests::test_bge_query_passage_cpu_through_persistent_worker": "PASS",
+    "tests.model_runtime.test_pretrained_snapshots.LocalPretrainedTests::test_qwen_query_and_batch": "PASS"
+  },
+  "nli_current": "NOT RUN",
+  "nli_prior": "PASS in PART 09",
+  "seccomp_contracts": {
+    "tests.security.test_worker_isolation::test_configured_worker_cannot_reach_an_otherwise_reachable_listener": "PASS",
+    "tests.security.test_worker_isolation::test_required_policy_never_falls_back_to_an_unrestricted_worker": "PASS"
+  },
+  "package_consistency": "PASS",
+  "static_high_severity_scan": "PASS",
+  "platform": "Linux CPython 3.12.14"
+}

@@ -1,0 +1,130 @@
+{
+  "A": {
+    "chunks": 28,
+    "parents": 0,
+    "mean_chars": 371.0,
+    "tokens": {
+      "n": 28,
+      "min": 41,
+      "p50": 82.5,
+      "p95": 112,
+      "p99": 113,
+      "max": 113
+    },
+    "max_chars": 480,
+    "multiple_article_chunks": 16,
+    "reference_cue_chunks": 6,
+    "deduplicable_overlap_chars": 600,
+    "table_rows_fully_contained": 28,
+    "table_rows": 28,
+    "gold_units_selected_before_evidence_gate": 42,
+    "gold_units_preserved_by_evidence_gate": 4,
+    "recall_at_10": {
+      "count": 36.5,
+      "denominator": 40,
+      "rate": 0.9125
+    },
+    "index_bytes": 86061,
+    "index_ms": 4374.584504999802,
+    "tokenizer": null,
+    "resource_file": "evidence/benchmark/development/runs/development-retrieval-A.resources.json"
+  },
+  "D": {
+    "chunks": 62,
+    "parents": 0,
+    "mean_chars": 157.8709677419355,
+    "tokens": {
+      "n": 62,
+      "min": 11,
+      "p50": 37.0,
+      "p95": 57,
+      "p99": 62,
+      "max": 62
+    },
+    "max_chars": 259,
+    "multiple_article_chunks": 0,
+    "reference_cue_chunks": 6,
+    "deduplicable_overlap_chars": 0,
+    "table_rows_fully_contained": 20,
+    "table_rows": 28,
+    "gold_units_selected_before_evidence_gate": 44,
+    "gold_units_preserved_by_evidence_gate": 4,
+    "recall_at_10": {
+      "count": 38.0,
+      "denominator": 40,
+      "rate": 0.95
+    },
+    "index_bytes": 190509,
+    "index_ms": 5046.846489000018,
+    "tokenizer": null,
+    "resource_file": "evidence/benchmark/development/runs/development-retrieval-D.resources.json"
+  },
+  "D-token": {
+    "chunks": 46,
+    "parents": 0,
+    "mean_chars": 258.5,
+    "tokens": {
+      "n": 46,
+      "min": 26,
+      "p50": 64.0,
+      "p95": 64,
+      "p99": 64,
+      "max": 64
+    },
+    "max_chars": 323,
+    "multiple_article_chunks": 24,
+    "reference_cue_chunks": 7,
+    "deduplicable_overlap_chars": 2103,
+    "table_rows_fully_contained": 25,
+    "table_rows": 28,
+    "gold_units_selected_before_evidence_gate": 44,
+    "gold_units_preserved_by_evidence_gate": 4,
+    "recall_at_10": {
+      "count": 37.0,
+      "denominator": 40,
+      "rate": 0.925
+    },
+    "index_bytes": 141357,
+    "index_ms": 4786.21918400313,
+    "tokenizer": {
+      "id": "dbmdz/bert-base-turkish-cased",
+      "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+      "is_test_double": false
+    },
+    "resource_file": "evidence/benchmark/development/runs/development-retrieval-D-token.resources.json"
+  },
+  "D-parent": {
+    "chunks": 169,
+    "parents": 57,
+    "mean_chars": 57.01183431952663,
+    "tokens": {
+      "n": 169,
+      "min": 2,
+      "p50": 13,
+      "p95": 24,
+      "p99": 26,
+      "max": 27
+    },
+    "max_chars": 128,
+    "multiple_article_chunks": 0,
+    "reference_cue_chunks": 7,
+    "deduplicable_overlap_chars": 0,
+    "table_rows_fully_contained": 28,
+    "table_rows": 28,
+    "gold_units_selected_before_evidence_gate": 46,
+    "gold_units_preserved_by_evidence_gate": 4,
+    "recall_at_10": {
+      "count": 37.5,
+      "denominator": 40,
+      "rate": 0.9375
+    },
+    "index_bytes": 519213,
+    "index_ms": 9280.706726000062,
+    "tokenizer": {
+      "id": "dbmdz/bert-base-turkish-cased",
+      "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+      "is_test_double": false
+    },
+    "resource_file": "evidence/benchmark/development/runs/development-retrieval-D-parent.resources.json"
+  }
+}

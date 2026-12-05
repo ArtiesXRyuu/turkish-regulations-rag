@@ -72,5 +72,13 @@
   "transfer_bytes": 3500711348,
   "transfer_limit_bytes": 6979321856,
   "minimum_free_bytes": 2147483648,
-  "nli": "Inherited canonical inventory. No separate acquisition."
+  "nli": {
+    "id": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+    "license": "MIT",
+    "status": "NOT RUN",
+    "prior_validation": "evidence/testing-security/actual-model-regression.json",
+    "transfer_bytes": 0,
+    "reason": "No additional NLI signal was needed for the frozen comparative pipeline."
+  }
 }

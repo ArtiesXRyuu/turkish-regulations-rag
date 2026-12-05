@@ -58,3 +58,11 @@ Weighted rank fusion builds on the RRF rank contribution. Native similarity sear
 Retrieval coverage and answer grounding are measured separately, with a further distinction for context delivery. [RAGAS](https://arxiv.org/abs/2309.15217), [Sufficient Context](https://arxiv.org/abs/2411.06037)
 
 Model identities and intended modes are documented by their publishers. [Turkish BERT](https://huggingface.co/dbmdz/bert-base-turkish-cased), [Qwen3 Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B), [BGE reranker](https://huggingface.co/BAAI/bge-reranker-v2-m3), [mDeBERTa NLI](https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli), [Qwen3 generator](https://huggingface.co/Qwen/Qwen3-0.6B)
+
+## Locked run details
+
+Keep a copy of the final freeze record before checking out the commit it identifies. The final branch includes both this record and the results. An isolated checkout at the implementation commit avoids changing an active development branch. Pass the copied record with `--freeze` on every locked command. Preserve the same model root and explicit benchmark configuration.
+
+Run generation for profiles A, D-shallow, B, C and D in that order. Run the A, A4, B, C, D and D-shallow retrieval comparison in a BERT process. Run E retrieval separately and preserve its observed candidate score records. The single-profile E generation command accepts `--rerank-reuse /path/to/locked-test-retrieval-E.jsonl` for those exact records. The replay binds the dataset, freeze, profile, model descriptor, query and ordered candidate bytes. Fresh BGE CPU latency comes from the separate retrieval run. Execute B-qwen retrieval in a separate Qwen process. The reporter evaluates all collected cases against the locked scoring labels.
+
+The launcher releases clean cached weight pages for unloaded Qwen embedding and BGE files before a generator-only launch. This recovers memory headroom after sequential experiments while the existing mandatory worker admission check continues to run. A reused index reports its original serialized byte count and explicitly marks its build time as unavailable for that session. The benchmark can reproduce document bytes using ReportLab 4.5.1 and the exact reviewed DejaVu Sans TrueType font identified in the dataset manifest. Committed fixture bytes support normal benchmark execution without the authoring tool.

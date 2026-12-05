@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "scope": "Release and production deployment",
+  "inherited_requirements": ["P09-21", "P09-27"],
+  "research_scope": "Provisional private offline benchmark with fictional sources",
+  "independent_benchmark_review": "BLOCKED",
+  "release_published": false,
+  "repository_visibility": "PRIVATE"
+}

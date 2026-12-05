@@ -1,0 +1,22 @@
+{
+  "visibility": "PRIVATE",
+  "dataset": "Fictional approved source only",
+  "generation_model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "generator_worker_network_denied": true,
+  "reranker_worker_network_denied": true,
+  "runtime_gold_label_access": false,
+  "external_inference": false,
+  "training": false,
+  "public_hosting": false,
+  "prior_release_severity": "BLOCKED",
+  "inherited_blockers": [
+    "P09-21",
+    "P09-27"
+  ],
+  "static_high_severity_gate": "PASS",
+  "test_os_seccomp": "PASS",
+  "dependency_consistency": "PASS",
+  "free_disk_bytes": 2186702848,
+  "working_copy_decision": "Removed the task-owned PART 09 temporary clean-install venv to maintain the reviewed disk headroom.",
+  "verified_remote_sha": "8b1fbbbac41d400f8354667d9814e8737e8f8dac"
+}

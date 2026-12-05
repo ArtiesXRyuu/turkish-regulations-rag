@@ -1,0 +1,138 @@
+{
+  "E01": {
+    "status": "BLOCKED",
+    "note": "Independent human review remains pending. Provisional locked results are retained."
+  },
+  "E02": {
+    "status": "PASS",
+    "note": "Matched profiles measured on the same split, corpus, generator and verification policy."
+  },
+  "E03": {
+    "status": "PASS",
+    "note": "Quality target attainment differs from evidence and reporting completion."
+  },
+  "supporting": {
+    "P10-01": {
+      "status": "PASS",
+      "observation": "Özel depo, PR #7 ve PART 09 commit soyu doğrulandı."
+    },
+    "P10-02": {
+      "status": "PASS",
+      "observation": "Ölçütler, deney bütçesi ve geliştirme seçimi belgelendi."
+    },
+    "P10-03": {
+      "status": "PASS",
+      "observation": "Dört dosya biçiminde 34 kurgusal belge ayrıştırıldı."
+    },
+    "P10-04": {
+      "status": "PASS",
+      "observation": "120 Türkçe soru ve altın ölçüt kayda alındı."
+    },
+    "P10-05": {
+      "status": "PASS",
+      "observation": "60/60 bölme ve ayrı belge aileleri doğrulandı."
+    },
+    "P10-06": {
+      "status": "PASS",
+      "observation": "Altın alıntılar, sürümler ve karakter aralıkları ayrıştırıcıyla eşlendi."
+    },
+    "P10-07": {
+      "status": "BLOCKED",
+      "observation": "Bağımsız insan incelemesi henüz yapılmadı."
+    },
+    "P10-08": {
+      "status": "PASS",
+      "observation": "Dosya özetleri, dondurma kimliği ve altın etiket ayrımı doğrulandı."
+    },
+    "P10-09": {
+      "status": "PASS",
+      "observation": "Elde hesaplanabilir sıralama, alıntı aralığı ve çekimserlik testleri geçti."
+    },
+    "P10-10": {
+      "status": "PASS",
+      "observation": "A ve A4, gerçek BERT/FAISS/BM25 ve belgelendirilmiş varsayımlarla ölçüldü."
+    },
+    "P10-11": {
+      "status": "PASS",
+      "observation": "Sabit makale parçalarında gerçek iki embedding profili karşılaştırıldı."
+    },
+    "P10-12": {
+      "status": "PASS",
+      "observation": "Sabit karakter, madde, token ve üst-alt parça stratejileri geliştirmede ölçüldü."
+    },
+    "P10-13": {
+      "status": "PASS",
+      "observation": "Yoğun arama."
+    },
+    "P10-14": {
+      "status": "PASS",
+      "observation": "BM25."
+    },
+    "P10-15": {
+      "status": "PASS",
+      "observation": "Hibrit RRF."
+    },
+    "P10-16": {
+      "status": "PASS",
+      "observation": "Gerçek BGE, D ile aynı aday havuzunda ölçüldü."
+    },
+    "P10-17": {
+      "status": "PASS",
+      "observation": "A, B, C, D, E ve seçilen ek profil için eşlenmiş yerel üretim."
+    },
+    "P10-18": {
+      "status": "PASS",
+      "observation": "Atıf kimliği, konum, destek ve bütünlük ayrı ölçüldü."
+    },
+    "P10-19": {
+      "status": "PASS",
+      "observation": "Yayımlanan iddialar ve çözümsüz destek payı ölçüldü."
+    },
+    "P10-20": {
+      "status": "PASS",
+      "observation": "Çekimserlik matrisi, duyarlılık ve kesinlik kaydedildi."
+    },
+    "P10-21": {
+      "status": "PASS",
+      "observation": "Tarihsel vakalar korundu ve belgelenmiş nedenler incelendi."
+    },
+    "P10-22": {
+      "status": "PASS",
+      "observation": "Geliştirmede sınırlı RRF/derinlik taraması, indeks ve kesin istek yeniden kullanımı."
+    },
+    "P10-23": {
+      "status": "PASS",
+      "observation": "Profil, commit, süre sınırları ve model kimlikleri donduruldu."
+    },
+    "P10-24": {
+      "status": "PASS",
+      "observation": "Dondurulmuş 60 soru değerlendirildi."
+    },
+    "P10-25": {
+      "status": "PASS",
+      "observation": "Wilson ve eşlenmiş bootstrap, paydalarıyla hesaplandı."
+    },
+    "P10-26": {
+      "status": "PASS",
+      "observation": "CPU süreleri, RSS, indeks ve tokenizer ölçümleri kaydedildi."
+    },
+    "P10-27": {
+      "status": "PASS",
+      "observation": "Soru bazında başarısızlık aşaması, neden ve beklenen durum kaydedildi."
+    },
+    "P10-28": {
+      "status": "PASS",
+      "observation": "Eşik başarımı ve ölçme bütünlüğü ayrı raporlandı."
+    },
+    "P10-29": {
+      "status": "PASS",
+      "observation": "Modelden bağımsız regresyonlar ve kullanılan modellerin gerçek sözleşmeleri."
+    },
+    "P10-30": {
+      "status": "PASS",
+      "observation": "Yeniden üretim komutları, dondurulmuş kanıtlar ve özel GitHub dalı."
+    }
+  },
+  "part_11": "CONDITIONAL",
+  "release_gate": "BLOCKED"
+}

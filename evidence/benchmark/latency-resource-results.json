@@ -1,0 +1,246 @@
+{
+  "development": {
+    "generation-A": {
+      "path": "evidence/benchmark/development/runs/development-generation-A.resources.json",
+      "sha256": "4171a8ff1ed88749abc13b74325caa3cdb91b91c54edcf9573a0522b708c88fa",
+      "index_serialized_bytes": 86061,
+      "parent_peak_mib": 741.0390625,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "generation-C": {
+      "path": "evidence/benchmark/development/runs/development-generation-C.resources.json",
+      "sha256": "03adcb71ea9f2890fbe69cc615052a654bc2636dc5226c0c7ae5cc3edb5f0ba8",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 743.6640625,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "generation-D-shallow": {
+      "path": "evidence/benchmark/development/runs/development-generation-D-shallow.resources.json",
+      "sha256": "d263eb5cb854129490a20266f00d1b96d835d758ac263b9922e231d93b99ddca",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 745.6171875,
+      "fresh_profile_requests": 60,
+      "index_reused": true
+    },
+    "generation-D": {
+      "path": "evidence/benchmark/development/runs/development-generation-D.resources.json",
+      "sha256": "5b127e4e2c15ae50a3ca3b82a7f463b9c152616c27ea4606c8feeff0806f8a28",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 745.6171875,
+      "fresh_profile_requests": 60,
+      "index_reused": true
+    },
+    "retrieval-A": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-A.resources.json",
+      "sha256": "13a0655844491700de938f3c9fcda35f6d6492a0e33211b21a06b5f3f1828124",
+      "index_serialized_bytes": 86061,
+      "parent_peak_mib": 736.34765625,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-A4": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-A4.resources.json",
+      "sha256": "6767980adfcee4ed538337c01b9817fef5f559d6e920bfe0f0fdb4c14e7efd8f",
+      "index_serialized_bytes": 86061,
+      "parent_peak_mib": 740.30078125,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-B-qwen": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-B-qwen.resources.json",
+      "sha256": "953fb58cb6149868ea0d2efbd0323e7263bc6aca731c4bb53c0608400e683f12",
+      "index_serialized_bytes": 253997,
+      "parent_peak_mib": 3824.96484375,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-B": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-B.resources.json",
+      "sha256": "60abb3d19717939362ffca518cd684cadd097064267c9c2a11ce660b71f4e8c1",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 742.32421875,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-C": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-C.resources.json",
+      "sha256": "f167e43bc699724de041d8aaf1ab8fb9f321bcff29d969b5338d54b00c68c0a8",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 743.44921875,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-D-balanced": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-D-balanced.resources.json",
+      "sha256": "ee21ffdca4fef5a9e378296483f88592a1e977395c65c89bccd211f4f356e5a1",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 745.44921875,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-D-dense": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-D-dense.resources.json",
+      "sha256": "40562495595bad522155a6f3b64db5686bd2e2bfaf2f8ede1abdcbfbfd22eeae",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 747.07421875,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-D-parent": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-D-parent.resources.json",
+      "sha256": "b5c963f0685e7d99495f7ed4de4b359b434b5dc3cc7f9127f98e6e676bb1d15d",
+      "index_serialized_bytes": 519213,
+      "parent_peak_mib": 752.84765625,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-D-shallow": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-D-shallow.resources.json",
+      "sha256": "8c836f9336d7d6f13e8e7e1808632a31bcfd13663fa609ac6940913a39e5537d",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 748.94921875,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-D-token": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-D-token.resources.json",
+      "sha256": "425f988be71b34aa67d5ff68d4ddde47401c8a47bde75fc578b8dc8b25dd2b89",
+      "index_serialized_bytes": 141357,
+      "parent_peak_mib": 750.09765625,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-D": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-D.resources.json",
+      "sha256": "2ed1e2ccb432b61e704c36779c87f81b0fcffbb0327af8fb71fdd7a3e9a3258c",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 744.69921875,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-E": {
+      "path": "evidence/benchmark/development/runs/development-retrieval-E.resources.json",
+      "sha256": "0d07f44ba2c9fe940084d7e9784f3b93f4bbd924cbf2f2a33d7fb7015f56ee71",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 732.9296875,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    }
+  },
+  "locked-test": {
+    "generation-A": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-generation-A.resources.json",
+      "sha256": "18c6484fd5d8ee4b99de068f1bde3418545a194a360c7957e9daf56bfa02e34f",
+      "index_serialized_bytes": 86061,
+      "parent_peak_mib": 738.11328125,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "generation-B": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-generation-B.resources.json",
+      "sha256": "f2ac345f5a5464b914681ee412f8f19575e6ff8511b46e55411bd7de0f61064d",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 742.61328125,
+      "fresh_profile_requests": 60,
+      "index_reused": true
+    },
+    "generation-C": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-generation-C.resources.json",
+      "sha256": "54f695995a31a8c005403b252c875fdf8ac8728c85a0877122d39961d231bc91",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 742.61328125,
+      "fresh_profile_requests": 60,
+      "index_reused": true
+    },
+    "generation-D-shallow": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-generation-D-shallow.resources.json",
+      "sha256": "5990dd99548ffecc702d8c58de59a6c36b11b59d1918ae28742eb43563ae4df4",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 742.36328125,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "generation-D": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-generation-D.resources.json",
+      "sha256": "69f92cd20b8f16c98583be3e5230d841c3075412b3911a2cfad67442c28c54c5",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 742.98828125,
+      "fresh_profile_requests": 60,
+      "index_reused": true
+    },
+    "generation-E": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-generation-E.resources.json",
+      "sha256": "f652bcd8fd1884b09f0f645e1a47d615417a645cd5a9fdf2db611e149a8b341a",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 738.5390625,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-A": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-retrieval-A.resources.json",
+      "sha256": "b7d65a2a4c3a93609490c2c54c1de608e8a520e8b8bbaafbae6d60c80a5b9d72",
+      "index_serialized_bytes": 86061,
+      "parent_peak_mib": 735.08984375,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-A4": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-retrieval-A4.resources.json",
+      "sha256": "ec999ec2e129f2838fb28a04860795c35f9ed37cda3fca4308202f28022a8e3e",
+      "index_serialized_bytes": 86061,
+      "parent_peak_mib": 735.33984375,
+      "fresh_profile_requests": 60,
+      "index_reused": true
+    },
+    "retrieval-B-qwen": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-retrieval-B-qwen.resources.json",
+      "sha256": "54660dc972d43507b209a6c3d3811513d8291b8bcdf8c1da4c8bea18b9e1f284",
+      "index_serialized_bytes": 253997,
+      "parent_peak_mib": 3825.53125,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-B": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-retrieval-B.resources.json",
+      "sha256": "05b5864ebb9fdd17fd0e5110ab712fbecc7082b1d8181d99a3d1e344d8f1f59e",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 739.21484375,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    },
+    "retrieval-C": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-retrieval-C.resources.json",
+      "sha256": "0f5c2e347fa88a5af645e6c3cbdc1d55ac9b75d2413106eb8419d8aa892c644d",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 739.33984375,
+      "fresh_profile_requests": 60,
+      "index_reused": true
+    },
+    "retrieval-D-shallow": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-retrieval-D-shallow.resources.json",
+      "sha256": "214dd40b0c25d00139287d779d762290e595856cf32db462a7ef92113dfde20a",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 739.96484375,
+      "fresh_profile_requests": 60,
+      "index_reused": true
+    },
+    "retrieval-D": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-retrieval-D.resources.json",
+      "sha256": "526a5e379ffbbc066403cbd8d9466b47beb231fdf3bd41f833fb6e8eb9a0960b",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 739.71484375,
+      "fresh_profile_requests": 60,
+      "index_reused": true
+    },
+    "retrieval-E": {
+      "path": "evidence/benchmark/locked-test/runs/locked-test-retrieval-E.resources.json",
+      "sha256": "545f1b09aa7ae5ab8e6abd7c665427bf04ae06934beed91a3739a2c8b5c612e6",
+      "index_serialized_bytes": 190509,
+      "parent_peak_mib": 736.58984375,
+      "fresh_profile_requests": 60,
+      "index_reused": false
+    }
+  }
+}
