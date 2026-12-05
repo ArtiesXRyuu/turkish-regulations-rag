@@ -1,0 +1,50 @@
+@kayit|txt|Kesin kayıt
+Kesin kayıt için doğrulama formunu hangi birim teslim alır?|Kesin kayıt doğrulama formunu Öğrenci İşleri Dairesi teslim alır.|Öğrenci İşleri Dairesi
+İnternet kesintisi yüzünden kesin kayıt başvurusunu çevrimiçi yapamayan kişi ne yapmalı?|Sistem kesintisinde kesin kayıt başvurusu imzalı dilekçeyle elden yapılır.|imzalı dilekçe;elden
+Kesin kayıt doğrulama formunun muhatabı ve kayıt itirazı için son başvuru süresi nedir?|Kayıt itirazı, kesin kayıt doğrulamasını düzenleyen 1 inci maddeye göre yapılan bildirimi izleyen üç iş günü içinde yapılır.|üç iş günü
+Belgesi geçici olan koşullu kesin kayıtta mezuniyet doğrulaması yerine ne kabul edilir?|Koşullu kesin kayıtta yalnızca okulun imzalı geçici mezuniyet yazısı kabul edilir.|imzalı;geçici mezuniyet yazısı
+@ders|pdf|Ders ekleme ve bırakma
+Ders ekleme formunu kim onaylar?|Ders ekleme formunu akademik danışman onaylar.|akademik danışman
+Öğrenci bir dersi listesinden sildikten sonra kararından vazgeçerse nasıl ilerler?|Ders bırakma işleminin geri alınması için bölüm sekreterliğine yeniden başvurulur.|bölüm sekreterliği;yeniden
+Ders ekleme formunu kimin onayladığını ve çakışan ders kayıtlarının inceleme süresini belirtir misiniz?|Çakışan ders kayıtları, 1 inci madde uyarınca onaydan sonra iki iş günü içinde incelenir.|iki iş günü
+Çakışma halinde zorunlu staj dersiyle seçmeli program dersi arasında hangisi korunur?|Çakışma halinde zorunlu staj dersi korunur, seçmeli program dersi bırakılır.|zorunlu staj;seçmeli program;bırakılır
+@mazeret|docx|Mazeret sınavı
+Mazeret sınavı başvurusu hangi birime yapılır?|Mazeret sınavı başvurusu Fakülte Yazı İşleri Birimine yapılır.|Fakülte Yazı İşleri Birimi
+Uzun süre hastanede yatan öğrenci, mazeret sınavı başvurusu için belgeyi kimin aracılığıyla verebilir?|Yatarak tedavide mazeret sınavı belgesini öğrencinin yetkilendirdiği temsilci verebilir.|yetkilendirdiği temsilci
+Mazeret sınavı dilekçesinin nereye gideceğini ve değerlendirmenin kaç günde yapılacağını birlikte öğrenebilir miyim?|Mazeret sınavı değerlendirmesi, 1 inci maddede belirtilen birime teslimden itibaren yedi takvim günü içinde yapılır.|yedi takvim günü
+Kaçırılan kısa sınav için sağlık raporu mazeret sınavı hakkı doğurur mu?|Sağlık raporu bulunsa bile kısa sınav için mazeret sınavı açılmaz.|kısa sınav;mazeret sınavı açılmaz
+@staj|xlsx|Zorunlu staj çizelgesi
+Staj başlangıç bildirimi hangi birime verilir?|Staj başlangıç bildirimi Uygulamalı Eğitim Ofisine verilir.|Uygulamalı Eğitim Ofisi
+Staj yapılan işyeri süreç içinde değişirse eski imzalarla devam edilebilir mi?|Staj yeri değişirse yeni işyeri tarafından imzalanmış kabul formu istenir.|yeni işyeri;imzalanmış kabul formu
+Staj başlangıcını hangi ofise bildirmeli ve ara kontrol için ne kadar süre beklemeliyim?|Staj ara kontrolü, başlangıç bildiriminin verilmesinden en geç on iş günü sonra yapılır.|on iş günü
+Staj çizelgesine göre haftada üç gün çalışan öğrencinin sigorta bildirimi hangi günleri kapsar?|Haftada üç gün staj yapan öğrencinin sigorta bildirimi yalnız fiilî çalışma günlerini kapsar.|fiilî çalışma günleri
+@arsiv|docx|Arşiv belge talepleri
+Arşivdeki onaylı kayıt özetini kim hazırlar?|Onaylı arşiv kayıt özetini Belge Yönetimi Koordinatörlüğü hazırlar.|Belge Yönetimi Koordinatörlüğü
+Saklanan dosyaya bakması için bir yakınını gönderen mezun ona ne vermelidir?|Arşiv dosyasını inceleyecek temsilciye noter onaylı yetki belgesi verilmelidir.|noter onaylı;yetki belgesi
+Arşiv kayıt özetinden sorumlu birim ve mühürlü teslim süresi nedir?|Mühürlü arşiv kayıt özeti, 1 inci maddede düzenlenen hazırlama işleminden sonra dört iş günü içinde teslim edilir.|dört iş günü
+Talep edilen arşiv belgesi fiziksel koruma altındaysa orijinal nüsha verilir mi?|Koruma altındaki arşiv belgesinin aslı verilmez, okunabilir sureti verilir.|aslı verilmez;okunabilir suret
+@burs|txt|Başarı bursu yenileme
+Başarı bursunu yenilemek için belge hangi kurula iletilir?|Başarı bursu yenileme belgeleri Mali Destek Kuruluna iletilir.|Mali Destek Kurulu
+Bursu süren bir öğrenci dönem boyunca öğrenimine ara verirse ödemesi ne olur?|Kayıt dondurma süresince başarı bursu ödemeleri askıya alınır.|kayıt dondurma;askıya alınır
+Başarı bursu yenileme evrakını kim inceler ve ücret farkı itirazının süresi kaç gündür?|Başarı bursu ücret farkına itiraz, 1 inci madde kapsamında duyurudan sonra altı iş günü içinde yapılır.|altı iş günü
+Sağlık nedeniyle sınav not ortalaması düşen bursiyer için istisnanın belgesi nedir?|Sağlık nedeniyle düşen not ortalamasında istisna için sağlık kurulu raporu sunulur.|sağlık kurulu raporu
+@takvim|pdf|Akademik takvim değişikliği
+Akademik takvim değişikliğini kim ilan eder?|Akademik takvim değişikliğini Eğitim Planlama Başkanlığı ilan eder.|Eğitim Planlama Başkanlığı
+Tatil sonradan uzatılırsa dersin telafi gününü öğrenci nereden öğrenir?|Akademik tatil uzatıldığında telafi günü dersin resmî duyuru ekranında yayımlanır.|resmî duyuru ekranı
+Akademik takvim değişikliğinin ilan birimi ve yeni ilan için asgari önel nedir?|Akademik takvim değişikliği 1 inci maddedeki ilan yoluyla uygulamadan en az beş takvim günü önce duyurulur.|beş takvim günü;önce
+Afet halinde akademik takvim duyurusu için normal önel beklenir mi?|Afet halinde akademik takvim duyurusunda normal ilan öneli beklenmez.|afet;beklenmez
+@katilim|xlsx|Ders devam çizelgesi
+Ders devam çizelgesindeki eksik oturumu kim kayda geçirir?|Eksik ders oturumunu program yürütücüsü kayda geçirir.|program yürütücüsü
+Öğretim elemanı yanlış kişiyi yok yazmışsa öğrenci düzeltmeyi nereden ister?|Hatalı ders yoklamasının düzeltilmesi ders koordinasyon biriminden istenir.|ders koordinasyon birimi
+Eksik ders oturumunun kayıt sorumlusunu ve devam hatası için itiraz penceresini açıklar mısınız?|Ders devam hatasına itiraz, eksik oturum kaydından sonra iki takvim günü içinde yapılır.|iki takvim günü
+Devam çizelgesinde resmî temsil göreviyle kaçırılan ders saati devamsızlığa eklenir mi?|Resmî temsil göreviyle kaçırılan ders saati devamsızlığa eklenmez.|resmî temsil görevi;eklenmez
+@yatay|txt|Yatay geçiş ön değerlendirme
+Yatay geçiş ön değerlendirme tutanağını hangi komisyon imzalar?|Yatay geçiş ön değerlendirme tutanağını Eşdeğerlik Komisyonu imzalar.|Eşdeğerlik Komisyonu
+Önceki okulunda farklı kredi düzeni olan aday ders yükünü ne ile kanıtlar?|Yatay geçişte farklı kredi düzeni için ders iş yükü çizelgesi sunulur.|iş yükü çizelgesi
+Yatay geçiş ön değerlendirmesinde tutanağı kimin imzaladığını ve sonuç bildirim süresini söyler misiniz?|Yatay geçiş sonucu 1 inci maddede düzenlenen tutanaktan sonra sekiz iş günü içinde bildirilir.|sekiz iş günü
+Yerel kredisi belirlenemeyen yatay geçiş dersi otomatik olarak eşdeğer sayılır mı?|Yerel kredisi belirlenemeyen yatay geçiş dersi otomatik eşdeğer sayılmaz.|otomatik;eşdeğer sayılmaz
+@kutuphane|pdf|Kütüphaneler arası ödünç
+Kütüphaneler arası ödünç isteklerini hangi masa alır?|Kütüphaneler arası ödünç isteklerini Kaynak Paylaşımı Masası alır.|Kaynak Paylaşımı Masası
+Başka kurumdan getirtilen kitap okunamayacak kadar yıpranmış gelirse hangi işlem yapılır?|Kütüphaneler arası ödünç kitap hasarlı geldiyse teslim tutanağı hazırlanır.|teslim tutanağı
+Kütüphaneler arası ödünç isteğinin muhatabı ile teslim alınmayan kitabın iade süresi nedir?|Teslim alınmayan ödünç kitap, 1 inci maddedeki masaya gelişten itibaren dokuz takvim günü sonra iade edilir.|dokuz takvim günü
+Koruma koleksiyonundan gelen ödünç kitap için süre uzatılabilir mi?|Koruma koleksiyonundan gelen ödünç kitabın süresi uzatılamaz.|koruma koleksiyonu;uzatılamaz

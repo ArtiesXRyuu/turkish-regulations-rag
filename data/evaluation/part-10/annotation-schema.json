@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "question_fields": ["id", "question"],
+  "label_fields": ["id", "split", "category", "secondary_categories", "difficulty", "answerable", "expected_status", "expected_response", "propositions", "evidence", "review_status", "annotation_version", "annotation_rationale"],
+  "proposition_fields": ["statement", "required_terms", "source"],
+  "source_target_fields": ["source_path", "document_id", "version_id", "span", "quote", "grade", "article", "page", "worksheet", "row", "column"],
+  "coordinates": "Half-open character spans in the normalized, newline-joined parser projection.",
+  "grades": {"0": "irrelevant, conflicting, or ineligible", "1": "related but insufficient", "2": "direct support for a mandatory proposition"},
+  "review_status": "HUMAN_REVIEW_PENDING",
+  "label_policy": "No negative control supplies a gold support target. Conflicting and ineligible references are recorded separately."
+}

@@ -18,6 +18,7 @@ __pycache__/
 *.log
 raw/
 corpus/
+!/data/evaluation/part-10/corpus/
 data/raw/
 veri/
 ModelCache/
