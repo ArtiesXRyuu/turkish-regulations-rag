@@ -240,16 +240,15 @@ class ExperimentalLlamaRunner:
             "--repeat-penalty", "1.0",
             "-s", "42",
             "--no-display-prompt",
-            "--no-conversation",
-            "-r", "<|im_end|>",
+            "-no-cnv",
+            "--simple-io",
+            "--no-repack",
         ]
-        # llama-completion does not need --no-conversation if it's llama-completion
-        if self.executable.name == "llama-completion":
-            cmd.remove("--no-conversation")
 
         t0 = time.perf_counter()
         proc = subprocess.Popen(
             cmd,
+            stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             env=self._scrubbed_env(),
