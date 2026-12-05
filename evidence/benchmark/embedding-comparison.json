@@ -1,0 +1,442 @@
+{
+  "development": {
+    "B": {
+      "rank": {
+        "precision_at_5": {
+          "count": 7.4,
+          "denominator": 40,
+          "rate": 0.185
+        },
+        "recall_at_5": {
+          "count": 32.0,
+          "denominator": 40,
+          "rate": 0.8
+        },
+        "recall_at_10": {
+          "count": 35.0,
+          "denominator": 40,
+          "rate": 0.875
+        },
+        "mrr_at_10": {
+          "count": 25.916666666666668,
+          "denominator": 40,
+          "rate": 0.6479166666666667
+        },
+        "ndcg_at_10": {
+          "count": 23.956714425070636,
+          "denominator": 40,
+          "rate": 0.5989178606267659
+        },
+        "hit_at_1": {
+          "count": 21,
+          "denominator": 40,
+          "rate": 0.525
+        },
+        "hit_at_5": {
+          "count": 34,
+          "denominator": 40,
+          "rate": 0.85
+        },
+        "hit_at_10": {
+          "count": 37,
+          "denominator": 40,
+          "rate": 0.925
+        },
+        "complete_at_10": {
+          "count": 33,
+          "denominator": 40,
+          "rate": 0.825
+        },
+        "micro_recall_at_5": {
+          "count": 37,
+          "denominator": 50,
+          "rate": 0.74
+        },
+        "micro_recall_at_10": {
+          "count": 41,
+          "denominator": 50,
+          "rate": 0.82
+        }
+      },
+      "embedding": {
+        "model": {
+          "provider": "LOCAL_PRETRAINED",
+          "model_id": "dbmdz/bert-base-turkish-cased",
+          "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+          "dimension": 768,
+          "tokenizer_id": "dbmdz/bert-base-turkish-cased",
+          "tokenizer_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+          "max_length": 512,
+          "pooling": "mean",
+          "query_instruction": "",
+          "document_instruction": "",
+          "normalization": "l2-or-zero",
+          "metric": "inner-product",
+          "device": "cpu",
+          "runtime_version": "torch-2.15.0+cpu/transformers-5.25.0/fp32"
+        },
+        "descriptor_sha256": "151059234879b2dfc12a9ccd0141572dc261a07cceacd283d663246ef4963faf",
+        "load_ms": 2873.1469999984256,
+        "rss_after_load_mib": 347.421875
+      },
+      "vectors": {
+        "dimension": 768,
+        "query_norm": 1.0000000432591745,
+        "document_norm_range": [
+          0.9999998699809944,
+          1.0000001094726756
+        ]
+      },
+      "latency": {
+        "query_encoding_ms": {
+          "n": 60,
+          "min": 43.588901000475744,
+          "p50": 52.02298150106799,
+          "p95": 74.12141000168049,
+          "p99": 79.39973400061717,
+          "max": 79.39973400061717
+        },
+        "document_encoding_ms": {
+          "n": 1,
+          "min": 4962.418834998971,
+          "p50": 4962.418834998971,
+          "p95": 4962.418834998971,
+          "p99": 4962.418834998971,
+          "max": 4962.418834998971
+        },
+        "index_construction_ms": 4998.444557997573,
+        "index_size_bytes": 190509,
+        "peak_parent_rss_mib": 742.32421875
+      }
+    },
+    "B-qwen": {
+      "rank": {
+        "precision_at_5": {
+          "count": 10.0,
+          "denominator": 40,
+          "rate": 0.25
+        },
+        "recall_at_5": {
+          "count": 40.0,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "recall_at_10": {
+          "count": 40.0,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "mrr_at_10": {
+          "count": 36.833333333333336,
+          "denominator": 40,
+          "rate": 0.9208333333333334
+        },
+        "ndcg_at_10": {
+          "count": 35.449061552646796,
+          "denominator": 40,
+          "rate": 0.8862265388161699
+        },
+        "hit_at_1": {
+          "count": 35,
+          "denominator": 40,
+          "rate": 0.875
+        },
+        "hit_at_5": {
+          "count": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "hit_at_10": {
+          "count": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "complete_at_10": {
+          "count": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "micro_recall_at_5": {
+          "count": 50,
+          "denominator": 50,
+          "rate": 1.0
+        },
+        "micro_recall_at_10": {
+          "count": 50,
+          "denominator": 50,
+          "rate": 1.0
+        }
+      },
+      "embedding": {
+        "model": {
+          "provider": "LOCAL_PRETRAINED",
+          "model_id": "Qwen/Qwen3-Embedding-0.6B",
+          "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "dimension": 1024,
+          "tokenizer_id": "Qwen/Qwen3-Embedding-0.6B",
+          "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "max_length": 512,
+          "pooling": "last-token",
+          "query_instruction": "Instruct: Retrieve Turkish regulation passages that answer the query\nQuery: ",
+          "document_instruction": "",
+          "normalization": "l2-or-zero",
+          "metric": "inner-product",
+          "device": "cpu",
+          "runtime_version": "torch-2.15.0+cpu/transformers-5.25.0/fp32"
+        },
+        "descriptor_sha256": "1169e450b6c9576be3b63d7e44fed72531d3cdbb966c496257a3947e7e418af2",
+        "load_ms": 4423.342561000027,
+        "rss_after_load_mib": 3824.96484375
+      },
+      "vectors": {
+        "dimension": 1024,
+        "query_norm": 1.0000000069126962,
+        "document_norm_range": [
+          0.9999998876606185,
+          1.0000001381248091
+        ]
+      },
+      "latency": {
+        "query_encoding_ms": {
+          "n": 60,
+          "min": 310.36346800101455,
+          "p50": 424.7373634989344,
+          "p95": 517.7036139975826,
+          "p99": 686.8565939985274,
+          "max": 686.8565939985274
+        },
+        "document_encoding_ms": {
+          "n": 1,
+          "min": 36236.07344300035,
+          "p50": 36236.07344300035,
+          "p95": 36236.07344300035,
+          "p99": 36236.07344300035,
+          "max": 36236.07344300035
+        },
+        "index_construction_ms": 36285.14208400156,
+        "index_size_bytes": 253997,
+        "peak_parent_rss_mib": 3824.96484375
+      }
+    }
+  },
+  "locked-test": {
+    "B": {
+      "rank": {
+        "precision_at_5": {
+          "count": 7.4,
+          "denominator": 40,
+          "rate": 0.185
+        },
+        "recall_at_5": {
+          "count": 31.0,
+          "denominator": 40,
+          "rate": 0.775
+        },
+        "recall_at_10": {
+          "count": 34.0,
+          "denominator": 40,
+          "rate": 0.85
+        },
+        "mrr_at_10": {
+          "count": 26.669444444444444,
+          "denominator": 40,
+          "rate": 0.6667361111111111
+        },
+        "ndcg_at_10": {
+          "count": 23.40792678961304,
+          "denominator": 40,
+          "rate": 0.585198169740326
+        },
+        "hit_at_1": {
+          "count": 23,
+          "denominator": 40,
+          "rate": 0.575
+        },
+        "hit_at_5": {
+          "count": 32,
+          "denominator": 40,
+          "rate": 0.8
+        },
+        "hit_at_10": {
+          "count": 35,
+          "denominator": 40,
+          "rate": 0.875
+        },
+        "complete_at_10": {
+          "count": 33,
+          "denominator": 40,
+          "rate": 0.825
+        },
+        "micro_recall_at_5": {
+          "count": 37,
+          "denominator": 50,
+          "rate": 0.74
+        },
+        "micro_recall_at_10": {
+          "count": 42,
+          "denominator": 50,
+          "rate": 0.84
+        }
+      },
+      "embedding": {
+        "model": {
+          "provider": "LOCAL_PRETRAINED",
+          "model_id": "dbmdz/bert-base-turkish-cased",
+          "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+          "dimension": 768,
+          "tokenizer_id": "dbmdz/bert-base-turkish-cased",
+          "tokenizer_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+          "max_length": 512,
+          "pooling": "mean",
+          "query_instruction": "",
+          "document_instruction": "",
+          "normalization": "l2-or-zero",
+          "metric": "inner-product",
+          "device": "cpu",
+          "runtime_version": "torch-2.15.0+cpu/transformers-5.25.0/fp32"
+        },
+        "descriptor_sha256": "151059234879b2dfc12a9ccd0141572dc261a07cceacd283d663246ef4963faf",
+        "load_ms": 2774.2829660019197,
+        "rss_after_load_mib": 350.625
+      },
+      "vectors": {
+        "dimension": 768,
+        "query_norm": 1.0000000432591745,
+        "document_norm_range": [
+          0.9999998860262544,
+          1.0000001553336388
+        ]
+      },
+      "latency": {
+        "query_encoding_ms": {
+          "n": 60,
+          "min": 49.14474199904362,
+          "p50": 56.89542200161668,
+          "p95": 73.2946339994669,
+          "p99": 103.43189300328959,
+          "max": 103.43189300328959
+        },
+        "document_encoding_ms": {
+          "n": 1,
+          "min": 5073.788432000583,
+          "p50": 5073.788432000583,
+          "p95": 5073.788432000583,
+          "p99": 5073.788432000583,
+          "max": 5073.788432000583
+        },
+        "index_construction_ms": 5102.67445700083,
+        "index_size_bytes": 190509,
+        "peak_parent_rss_mib": 739.21484375
+      }
+    },
+    "B-qwen": {
+      "rank": {
+        "precision_at_5": {
+          "count": 9.600000000000001,
+          "denominator": 40,
+          "rate": 0.24000000000000005
+        },
+        "recall_at_5": {
+          "count": 38.5,
+          "denominator": 40,
+          "rate": 0.9625
+        },
+        "recall_at_10": {
+          "count": 40.0,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "mrr_at_10": {
+          "count": 38.142857142857146,
+          "denominator": 40,
+          "rate": 0.9535714285714286
+        },
+        "ndcg_at_10": {
+          "count": 33.756459520345985,
+          "denominator": 40,
+          "rate": 0.8439114880086496
+        },
+        "hit_at_1": {
+          "count": 37,
+          "denominator": 40,
+          "rate": 0.925
+        },
+        "hit_at_5": {
+          "count": 39,
+          "denominator": 40,
+          "rate": 0.975
+        },
+        "hit_at_10": {
+          "count": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "complete_at_10": {
+          "count": 40,
+          "denominator": 40,
+          "rate": 1.0
+        },
+        "micro_recall_at_5": {
+          "count": 48,
+          "denominator": 50,
+          "rate": 0.96
+        },
+        "micro_recall_at_10": {
+          "count": 50,
+          "denominator": 50,
+          "rate": 1.0
+        }
+      },
+      "embedding": {
+        "model": {
+          "provider": "LOCAL_PRETRAINED",
+          "model_id": "Qwen/Qwen3-Embedding-0.6B",
+          "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "dimension": 1024,
+          "tokenizer_id": "Qwen/Qwen3-Embedding-0.6B",
+          "tokenizer_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+          "max_length": 512,
+          "pooling": "last-token",
+          "query_instruction": "Instruct: Retrieve Turkish regulation passages that answer the query\nQuery: ",
+          "document_instruction": "",
+          "normalization": "l2-or-zero",
+          "metric": "inner-product",
+          "device": "cpu",
+          "runtime_version": "torch-2.15.0+cpu/transformers-5.25.0/fp32"
+        },
+        "descriptor_sha256": "1169e450b6c9576be3b63d7e44fed72531d3cdbb966c496257a3947e7e418af2",
+        "load_ms": 3894.0804269986984,
+        "rss_after_load_mib": 3825.53125
+      },
+      "vectors": {
+        "dimension": 1024,
+        "query_norm": 1.0000000069126962,
+        "document_norm_range": [
+          0.9999999003586475,
+          1.0000001025603173
+        ]
+      },
+      "latency": {
+        "query_encoding_ms": {
+          "n": 60,
+          "min": 321.1770340021758,
+          "p50": 420.1376405017072,
+          "p95": 508.6629610013915,
+          "p99": 565.1965350007231,
+          "max": 565.1965350007231
+        },
+        "document_encoding_ms": {
+          "n": 1,
+          "min": 34362.901148000674,
+          "p50": 34362.901148000674,
+          "p95": 34362.901148000674,
+          "p99": 34362.901148000674,
+          "max": 34362.901148000674
+        },
+        "index_construction_ms": 34400.493312001345,
+        "index_size_bytes": 253997,
+        "peak_parent_rss_mib": 3825.53125
+      }
+    }
+  }
+}

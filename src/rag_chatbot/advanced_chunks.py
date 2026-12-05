@@ -5,7 +5,7 @@ from dataclasses import asdict, dataclass
 from itertools import groupby
 from typing import Protocol
 
-from .chunking import chunk_text
+from .chunking import _windows as character_windows, chunk_text
 from .config import Runtime
 from .document_structure import Block
 from .schemas import content_digest
@@ -35,7 +35,7 @@ class Strategy:
     version: str = "chunking-v1"
 
     def __post_init__(self):
-        if self.name not in {"article", "token", "parent-child"}:
+        if self.name not in {"article", "token", "parent-child", "fixed-character"}:
             raise ValueError("Unknown chunking strategy")
         if type(self.size) is not int or type(self.overlap) is not int or not 0 <= self.overlap < self.size <= 4096:
             raise ValueError("Invalid window size or overlap")
@@ -77,7 +77,7 @@ def _chunks_for(source, strategy, tokenizer):
     record, blocks = source
     text, coordinates = project(blocks)
     output, parents = [], []
-    tokenizer_info = {"tokenizer_id": tokenizer.identity, "tokenizer_revision": tokenizer.revision} if strategy.name != "article" else {}
+    tokenizer_info = {"tokenizer_id": tokenizer.identity, "tokenizer_revision": tokenizer.revision} if strategy.name in {"token", "parent-child"} else {}
     config_hash = digest_json([asdict(strategy), tokenizer_info])
 
     def emit(start, end, *, parent=None, count=None, is_parent=False):
@@ -119,6 +119,12 @@ def _chunks_for(source, strategy, tokenizer):
             # An overlapping window can start no earlier than 50 characters before
             # this window's end. This also disambiguates repeated source phrases.
             cursor = max(start + 1, end - 50)
+    elif strategy.name == "fixed-character":
+        start = 0
+        for body in character_windows(text, strategy.size, strategy.overlap):
+            stop = start + len(body)
+            output.append(emit(start, stop))
+            start = stop - strategy.overlap
     elif strategy.name == "token":
         output.extend(emit(start, end, count=count) for start, end, count in _windows(text, tokenizer, strategy))
     else:
@@ -150,7 +156,7 @@ def build_chunks(sources, strategy: Strategy, tokenizer: OffsetTokenizer | None 
         chunks.extend(children)
         parents.extend(roots)
     validate_links(chunks, parents)
-    return {"strategy": asdict(strategy), "tokenizer": None if strategy.name == "article" else
+    return {"strategy": asdict(strategy), "tokenizer": None if strategy.name in {"article", "fixed-character"} else
             {"id": tokenizer.identity, "revision": tokenizer.revision, "is_test_double": isinstance(tokenizer, LexicalTestTokenizer)},
             "chunks": chunks, "parents": parents}
 

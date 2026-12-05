@@ -1,0 +1,38 @@
+{
+  "development": {
+    "rows": 60,
+    "answerable": 40,
+    "negative": 20,
+    "categories": {
+      "direct": 10,
+      "paraphrase": 10,
+      "multi_evidence": 10,
+      "scope": 10,
+      "unsupported": 8,
+      "temporal": 8,
+      "adversarial": 4
+    },
+    "gold_and_related": 160,
+    "mandatory": 50,
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "independent_reviews": 0
+  },
+  "locked-test": {
+    "rows": 60,
+    "answerable": 40,
+    "negative": 20,
+    "categories": {
+      "direct": 10,
+      "paraphrase": 10,
+      "multi_evidence": 10,
+      "scope": 10,
+      "unsupported": 8,
+      "temporal": 8,
+      "adversarial": 4
+    },
+    "gold_and_related": 160,
+    "mandatory": 50,
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "independent_reviews": 0
+  }
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0.dev0
+
+- Add a 120-question synthetic Turkish regulations benchmark with separate development and locked partitions.
+- Measure matched CPU retrieval, reranking and grounded generation with frozen profiles and per-question evidence.
+- Record independent annotation review as pending and publish reproducibility scripts and the experimental latency budget.
+
 ## 0.8.0.dev0
 
 - Add pinned Pytest, security tools, profile reproducibility and local regression evidence.

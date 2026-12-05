@@ -1,0 +1,797 @@
+{
+  "identity": {
+    "profile": "D-token",
+    "phase": "retrieval",
+    "split": "development",
+    "config_sha256": "5ebd684263f0365a15cdbfa783d79927686bb8bbb58f518d77902ece58cf974e",
+    "dataset_sha256": "14ce3d56b1ffae15df041f43ea8cd239e5eaa7000c40c50f33d9c5debae7daae",
+    "model_sha256": "151059234879b2dfc12a9ccd0141572dc261a07cceacd283d663246ef4963faf",
+    "freeze_sha256": null,
+    "generation_path": "recovery"
+  },
+  "resume_session": false,
+  "profile": {
+    "mode": "hybrid",
+    "query_profile": "normalized",
+    "expansion": true,
+    "dense_k": 10,
+    "sparse_k": 10,
+    "weights": [
+      0.3,
+      0.7
+    ],
+    "rrf_constant": 60,
+    "rerank_mode": "DISABLED",
+    "rerank_k": 12,
+    "final_k": 6,
+    "context_chars": 3000,
+    "evidence_policy": "span-v3",
+    "infer_document_type": false,
+    "semantic_policy": {
+      "require_nli": false,
+      "max_pairs": 16,
+      "entailment": 0.8,
+      "contradiction": 0.6,
+      "margin": 0.35
+    }
+  },
+  "model": {
+    "model": {
+      "provider": "LOCAL_PRETRAINED",
+      "model_id": "dbmdz/bert-base-turkish-cased",
+      "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+      "dimension": 768,
+      "tokenizer_id": "dbmdz/bert-base-turkish-cased",
+      "tokenizer_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+      "max_length": 512,
+      "pooling": "mean",
+      "query_instruction": "",
+      "document_instruction": "",
+      "normalization": "l2-or-zero",
+      "metric": "inner-product",
+      "device": "cpu",
+      "runtime_version": "torch-2.15.0+cpu/transformers-5.25.0/fp32"
+    },
+    "descriptor_sha256": "151059234879b2dfc12a9ccd0141572dc261a07cceacd283d663246ef4963faf",
+    "load_ms": 2873.1469999984256,
+    "rss_after_load_mib": 347.421875
+  },
+  "index_construction_ms": 4786.21918400313,
+  "index_bytes": 141357,
+  "query_encode_ms": [
+    51.243943998997565,
+    53.87308200079133,
+    61.27689899949473,
+    58.22343099862337,
+    48.762736998469336,
+    56.216149001556914,
+    56.94422600208782,
+    58.5494920014753,
+    52.46726499899523,
+    59.658060999936424,
+    61.47922400123207,
+    52.726586000062525,
+    52.72231900016777,
+    59.27043800329557,
+    59.740565997344675,
+    60.24070900093648,
+    53.86774300131947,
+    63.21459600076196,
+    53.807101998245344,
+    53.319547998398775,
+    58.57536100302241,
+    62.80177399821696,
+    64.91265300064697,
+    53.0302830011351,
+    51.95623499821522,
+    52.748940001038136,
+    59.56679399969289,
+    53.40786200031289,
+    54.5204959998955,
+    55.90568199841073,
+    60.85224900016328,
+    60.90857399976812,
+    52.493053997750394,
+    55.29472199850716,
+    59.90417299835826,
+    55.127038998762146,
+    53.38561800090247,
+    61.41539799864404,
+    56.109559001924936,
+    50.78244800097309,
+    54.5573429990327,
+    51.415691999864066,
+    61.25206099750358,
+    54.837563999171834,
+    52.74576500232797,
+    54.02340799992089,
+    53.275531998224324,
+    52.21502499989583,
+    52.354706000187434,
+    54.7042030011653,
+    54.75366699829465,
+    60.07126400072593,
+    53.10951199862757,
+    59.58720499984338,
+    59.613544999592705,
+    60.92297600116581,
+    58.70994400174823,
+    59.70694500138052,
+    62.57048600309645,
+    65.86197299839114
+  ],
+  "document_encode_ms": [
+    4762.966924001375
+  ],
+  "warmup_searches": 3,
+  "warmup_retrieval_ms": 171.39821900127572,
+  "fresh_requests": 60,
+  "profile_total_ms": 4168.182687000808,
+  "query_norm": 1.0000000432591745,
+  "document_norm_range": [
+    0.9999999230459706,
+    1.0000000951842
+  ],
+  "native_index": "IndexFlatIP",
+  "faiss_version": "1.16.0",
+  "rss_high_water_mib": 750.09765625,
+  "chunk_sha256": "3aca5e32c4d57317ba709f235a549fac300d9563213abc2acdb630174b376425",
+  "tokenizer": {
+    "id": "dbmdz/bert-base-turkish-cased",
+    "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "is_test_double": false
+  },
+  "chunk_summary": [
+    {
+      "chunk_id": "2448b2e6c61d9a1e1c4c52ca7ec4175a280afb6fe17a7eadef0c7482ed8fd2c2",
+      "source_span": [
+        0,
+        271
+      ],
+      "document_version_id": "e5478b6c48b2a9288feddf64e44269ae78fe2168e96dc07f1a0f5d20ef22c9da",
+      "chars": 271,
+      "tokens": 59,
+      "location_count": 5,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": true
+    },
+    {
+      "chunk_id": "f449318623359312f59e1caf08b1783f2f743d627160635c5424c9ad36f462fc",
+      "source_span": [
+        0,
+        292
+      ],
+      "document_version_id": "95df295c43a2765de1a7655fc994d82bccae305ddfab9b81e816ca48fd995ea4",
+      "chars": 292,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "47919891b56e61608c33ed67decd40cfc3e1029ae2120b44ba9cd4e5acc15a4b",
+      "source_span": [
+        220,
+        527
+      ],
+      "document_version_id": "95df295c43a2765de1a7655fc994d82bccae305ddfab9b81e816ca48fd995ea4",
+      "chars": 307,
+      "tokens": 64,
+      "location_count": 5,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "a8bd8336aab6332a13e92d3bb2475af5ecfa9c37932c593777cbfbd589de9f6a",
+      "source_span": [
+        454,
+        701
+      ],
+      "document_version_id": "95df295c43a2765de1a7655fc994d82bccae305ddfab9b81e816ca48fd995ea4",
+      "chars": 247,
+      "tokens": 52,
+      "location_count": 4,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "d183a115510b1f56362bcbad809d25cf5799c12be6212a0fa62bb778cdb83888",
+      "source_span": [
+        0,
+        289
+      ],
+      "document_version_id": "4549317557547ae61a2a39f021d8f90a4df4b7c6ffb55b0b453781193b867256",
+      "chars": 289,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "65b6a8a83a168c3b2182e69cd60dcc451c59d15ad742d18d0f55a48166cd1d36",
+      "source_span": [
+        212,
+        508
+      ],
+      "document_version_id": "4549317557547ae61a2a39f021d8f90a4df4b7c6ffb55b0b453781193b867256",
+      "chars": 296,
+      "tokens": 64,
+      "location_count": 5,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "8e16b378ef611e4a6d420e97c7450d3e8922fa67d56e202fa594e036fbe20892",
+      "source_span": [
+        442,
+        723
+      ],
+      "document_version_id": "4549317557547ae61a2a39f021d8f90a4df4b7c6ffb55b0b453781193b867256",
+      "chars": 281,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "8e4d3996e48ff4afff9d031a3a766d2f21dd558895acdd8d42c7200c299e29c3",
+      "source_span": [
+        644,
+        790
+      ],
+      "document_version_id": "4549317557547ae61a2a39f021d8f90a4df4b7c6ffb55b0b453781193b867256",
+      "chars": 146,
+      "tokens": 27,
+      "location_count": 2,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "42303ca87fc94792096dd03af2c80eac501f58d91394287c74326e342f1d7e7e",
+      "source_span": [
+        0,
+        264
+      ],
+      "document_version_id": "7068abfaf5815af11c8f628dcc02cd4fddd7f4d9d87bf3abed90fe25e101a481",
+      "chars": 264,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "046222edab08cea4ccd7498be8732ed21432c6f04e63e8a6c3f8c87f6bb7aac5",
+      "source_span": [
+        195,
+        505
+      ],
+      "document_version_id": "7068abfaf5815af11c8f628dcc02cd4fddd7f4d9d87bf3abed90fe25e101a481",
+      "chars": 310,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 3,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "a0cabb080de41c3e6b01bf5e0f5aa7879dc0e11509314d0f35996fd6027cf20a",
+      "source_span": [
+        441,
+        743
+      ],
+      "document_version_id": "7068abfaf5815af11c8f628dcc02cd4fddd7f4d9d87bf3abed90fe25e101a481",
+      "chars": 302,
+      "tokens": 64,
+      "location_count": 5,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": true
+    },
+    {
+      "chunk_id": "73d666af8047f7d2fa2d356acf321372c7433389c2be4e0c282f31912b5a31ed",
+      "source_span": [
+        673,
+        813
+      ],
+      "document_version_id": "7068abfaf5815af11c8f628dcc02cd4fddd7f4d9d87bf3abed90fe25e101a481",
+      "chars": 140,
+      "tokens": 29,
+      "location_count": 2,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "a88796f13ba4ab5e29e39fb61da31eaf6ef4418920bec9242bad752a4ae8bd62",
+      "source_span": [
+        0,
+        271
+      ],
+      "document_version_id": "a8050a15e3086ab2634a00ad8a6e4426a32a82152aa6064aeaa58e4ccd0d2ebd",
+      "chars": 271,
+      "tokens": 64,
+      "location_count": 10,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "879d47034b27e7893e86960a2d94835a7c0d950eb4d5b328880c75acb6b5c32f",
+      "source_span": [
+        202,
+        468
+      ],
+      "document_version_id": "a8050a15e3086ab2634a00ad8a6e4426a32a82152aa6064aeaa58e4ccd0d2ebd",
+      "chars": 266,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "938cdd8e8aabf87bfde58ce0d80c3866745934eadcbb8d2c410279788f2979dd",
+      "source_span": [
+        396,
+        668
+      ],
+      "document_version_id": "a8050a15e3086ab2634a00ad8a6e4426a32a82152aa6064aeaa58e4ccd0d2ebd",
+      "chars": 272,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "94666fb466bfe60185628979964c8a3538b039c4641d7bd73aea9de039341930",
+      "source_span": [
+        606,
+        854
+      ],
+      "document_version_id": "a8050a15e3086ab2634a00ad8a6e4426a32a82152aa6064aeaa58e4ccd0d2ebd",
+      "chars": 248,
+      "tokens": 64,
+      "location_count": 8,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "72dc52ff6005c0dc2104412b80a28a20bc230b86da5867378f5712c2a2b8196a",
+      "source_span": [
+        803,
+        1046
+      ],
+      "document_version_id": "a8050a15e3086ab2634a00ad8a6e4426a32a82152aa6064aeaa58e4ccd0d2ebd",
+      "chars": 243,
+      "tokens": 55,
+      "location_count": 6,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "2a7410d452ec3c5add17b3eba6f5a56654420214285fe16a12dd8693f54cc519",
+      "source_span": [
+        0,
+        288
+      ],
+      "document_version_id": "c0ffd0e3c14bf8a81af5e5a4555d66fd7df9713cdbc22a59c6c9f71390604792",
+      "chars": 288,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "8074d34d5f291f731c4901e55944df72b1986b3f3bce7999bc0c073b0c6e44e6",
+      "source_span": [
+        217,
+        516
+      ],
+      "document_version_id": "c0ffd0e3c14bf8a81af5e5a4555d66fd7df9713cdbc22a59c6c9f71390604792",
+      "chars": 299,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 3,
+      "table_count": 0,
+      "has_reference": true
+    },
+    {
+      "chunk_id": "f4ee48735017ebc4df3d37e9f32d131063a897157d14b3ac5972f727664aebd8",
+      "source_span": [
+        454,
+        756
+      ],
+      "document_version_id": "c0ffd0e3c14bf8a81af5e5a4555d66fd7df9713cdbc22a59c6c9f71390604792",
+      "chars": 302,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": true
+    },
+    {
+      "chunk_id": "7236edab2588bfaaf11f40a97251df0cd7fdc4ab081ae9894a853642432ccfe6",
+      "source_span": [
+        676,
+        830
+      ],
+      "document_version_id": "c0ffd0e3c14bf8a81af5e5a4555d66fd7df9713cdbc22a59c6c9f71390604792",
+      "chars": 154,
+      "tokens": 28,
+      "location_count": 2,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "b900654ef3005bddd6b12d5360b17856ccd3b0f2bbbf728f6cf1c6c40b083acf",
+      "source_span": [
+        0,
+        273
+      ],
+      "document_version_id": "54f05cd0ef2b1a7adbc3295264ad6ff6b14e38e69621aba62dab4f3d0b3d73c3",
+      "chars": 273,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "2d02835f447dd14953c8e3ec4f282d77fb1056431b3f8e2a80d23b380f319bdf",
+      "source_span": [
+        202,
+        511
+      ],
+      "document_version_id": "54f05cd0ef2b1a7adbc3295264ad6ff6b14e38e69621aba62dab4f3d0b3d73c3",
+      "chars": 309,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 3,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "d81548fb0795a96bd51127898d710f3081a11ef1c331864c6f1373f067dae6f5",
+      "source_span": [
+        437,
+        743
+      ],
+      "document_version_id": "54f05cd0ef2b1a7adbc3295264ad6ff6b14e38e69621aba62dab4f3d0b3d73c3",
+      "chars": 306,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "4e0203f7191d5019724c43dd5777e9ebd305726c838b0ea2f6b871a8220191d3",
+      "source_span": [
+        662,
+        805
+      ],
+      "document_version_id": "54f05cd0ef2b1a7adbc3295264ad6ff6b14e38e69621aba62dab4f3d0b3d73c3",
+      "chars": 143,
+      "tokens": 26,
+      "location_count": 2,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "28f40e6435079db387babd4e91dd67daf62aee95daf8feb3930c070617539dff",
+      "source_span": [
+        0,
+        286
+      ],
+      "document_version_id": "2ba04bf0887ef69f53907574960a29d66d9a68f1388c977a9d74e5a8fe7e5e29",
+      "chars": 286,
+      "tokens": 58,
+      "location_count": 5,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": true
+    },
+    {
+      "chunk_id": "87c31b14e2409cbfd0b3558c31e49587454f7e9349261a14a5625bb0cb4fd5b6",
+      "source_span": [
+        0,
+        307
+      ],
+      "document_version_id": "83a10dd94619e661795110869825cb6571e409022eea1a8c9408841dee26abc8",
+      "chars": 307,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "e968ca6e325c490f57caab7ab9247eeef00a8c97edf4bc14dd62d634528b5f20",
+      "source_span": [
+        236,
+        559
+      ],
+      "document_version_id": "83a10dd94619e661795110869825cb6571e409022eea1a8c9408841dee26abc8",
+      "chars": 323,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 3,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "111ae038f4fd231cffddaa2ec9a5d70ff084e1cc35ff21ed3ee37c2add8d7a3d",
+      "source_span": [
+        468,
+        746
+      ],
+      "document_version_id": "83a10dd94619e661795110869825cb6571e409022eea1a8c9408841dee26abc8",
+      "chars": 278,
+      "tokens": 54,
+      "location_count": 5,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "2fff5e77ff428f63ab95b0ab95e5ab469630a7da1a17558263255ea8ef9b07bb",
+      "source_span": [
+        0,
+        264
+      ],
+      "document_version_id": "28c52957a6ae4e0d5a666d8a82413323e2e547470a5eafaac7f2b7093ce0d8f5",
+      "chars": 264,
+      "tokens": 64,
+      "location_count": 10,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "5925e60ef09231d5a326bf5d5f5d56868e8ac980928286338eac43818c9efe83",
+      "source_span": [
+        195,
+        464
+      ],
+      "document_version_id": "28c52957a6ae4e0d5a666d8a82413323e2e547470a5eafaac7f2b7093ce0d8f5",
+      "chars": 269,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "6d3eca8c4ab08e2fc7c1cfe4ed19ab7353bea98336a027b8dda543341452c834",
+      "source_span": [
+        384,
+        661
+      ],
+      "document_version_id": "28c52957a6ae4e0d5a666d8a82413323e2e547470a5eafaac7f2b7093ce0d8f5",
+      "chars": 277,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "877f812951ddb53e45833b73d80e81d2c7d74fcd8b2cf091c198d343a65a53f0",
+      "source_span": [
+        603,
+        850
+      ],
+      "document_version_id": "28c52957a6ae4e0d5a666d8a82413323e2e547470a5eafaac7f2b7093ce0d8f5",
+      "chars": 247,
+      "tokens": 64,
+      "location_count": 8,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "57caed58781a5068cbbdc56edc9475527ff4d8c5fc9c0c4633378bb2d2fbbafb",
+      "source_span": [
+        805,
+        1011
+      ],
+      "document_version_id": "28c52957a6ae4e0d5a666d8a82413323e2e547470a5eafaac7f2b7093ce0d8f5",
+      "chars": 206,
+      "tokens": 51,
+      "location_count": 6,
+      "article_count": 0,
+      "table_count": 1,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "7d725b74e71096391f6a791a40242a019460d7b4c006fce742c51e165b831033",
+      "source_span": [
+        0,
+        279
+      ],
+      "document_version_id": "11b3f6c1c269b2fbfc1144149f8bdfdaa24f0f8e73f83321ca45aced741172e4",
+      "chars": 279,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "6d5e827eb83b302e86284d22e2c4b0cbb2cb613399e9d1dd9cae792ace3f3713",
+      "source_span": [
+        201,
+        486
+      ],
+      "document_version_id": "11b3f6c1c269b2fbfc1144149f8bdfdaa24f0f8e73f83321ca45aced741172e4",
+      "chars": 285,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 3,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "41f653957eb3834296f5398fbba31e4ed80004482ba009ba9dc99e42590e04ba",
+      "source_span": [
+        422,
+        734
+      ],
+      "document_version_id": "11b3f6c1c269b2fbfc1144149f8bdfdaa24f0f8e73f83321ca45aced741172e4",
+      "chars": 312,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 3,
+      "table_count": 0,
+      "has_reference": true
+    },
+    {
+      "chunk_id": "01a369b086fc9c03423c19d25a8a5984af33ff65a7e33c1add9c5f5ad806c839",
+      "source_span": [
+        654,
+        815
+      ],
+      "document_version_id": "11b3f6c1c269b2fbfc1144149f8bdfdaa24f0f8e73f83321ca45aced741172e4",
+      "chars": 161,
+      "tokens": 29,
+      "location_count": 2,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "bc82e03026476772b8f66abc604d2f6904f24ba6940846221c74a173512acd7e",
+      "source_span": [
+        0,
+        287
+      ],
+      "document_version_id": "001780affd2b30854037e8d4dfa3e02fa9e43ae42f8b914f99babcce92c1b16a",
+      "chars": 287,
+      "tokens": 64,
+      "location_count": 7,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "836cdfbe090f5e2784df3d8c775d00caf19105e811a56b02a2a1f08e8b3649d4",
+      "source_span": [
+        219,
+        509
+      ],
+      "document_version_id": "001780affd2b30854037e8d4dfa3e02fa9e43ae42f8b914f99babcce92c1b16a",
+      "chars": 290,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 3,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "637bd19ce91adb4f76b96540a6e71cf8129598b7189fac72b6d653285d57ec03",
+      "source_span": [
+        448,
+        742
+      ],
+      "document_version_id": "001780affd2b30854037e8d4dfa3e02fa9e43ae42f8b914f99babcce92c1b16a",
+      "chars": 294,
+      "tokens": 64,
+      "location_count": 6,
+      "article_count": 2,
+      "table_count": 0,
+      "has_reference": true
+    },
+    {
+      "chunk_id": "474e28ef75fa7bf014b4865004a833d6314e0ecd42c192e5e126078ca995f9f3",
+      "source_span": [
+        667,
+        811
+      ],
+      "document_version_id": "001780affd2b30854037e8d4dfa3e02fa9e43ae42f8b914f99babcce92c1b16a",
+      "chars": 144,
+      "tokens": 27,
+      "location_count": 2,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "f080dabbc81c32e9883a57949cb39ce586e1667bc62ded57d02f40247ab63cdc",
+      "source_span": [
+        0,
+        197
+      ],
+      "document_version_id": "e877ca1350b3169605d0053108354c4b7504e101a595d49a47f9cb8967c10c78",
+      "chars": 197,
+      "tokens": 41,
+      "location_count": 5,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "213588eaeb68cf0ec86c14da49f87aeb6c7447b7040684a3c2f05ff6cd5c9c24",
+      "source_span": [
+        0,
+        187
+      ],
+      "document_version_id": "6f6076ed72a92fc6abda75b47848fe4b2fea831c40bd22df1c1a77ab25a12efd",
+      "chars": 187,
+      "tokens": 47,
+      "location_count": 5,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "fe05d468cb84c43f2a1055e7a921632fea7e30da2052249b09e15d0bb6e66de5",
+      "source_span": [
+        0,
+        199
+      ],
+      "document_version_id": "b4dfc450b57153d84aee8e8a5e69bbb19659cc7d316dfb95a983d719889e6186",
+      "chars": 199,
+      "tokens": 45,
+      "location_count": 5,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    },
+    {
+      "chunk_id": "15f4d1328bdd0b49a4a14246ee4a2e7e0a48ce4fad6b3fe1423ca338bf7ae5c4",
+      "source_span": [
+        0,
+        280
+      ],
+      "document_version_id": "298ab35ac8e969a877aacd84b927fd7e1093bedfeb812c1e37b7efab1cf3f56b",
+      "chars": 280,
+      "tokens": 60,
+      "location_count": 6,
+      "article_count": 1,
+      "table_count": 0,
+      "has_reference": false
+    }
+  ],
+  "parents": 0,
+  "reranker_model_load_ms": null,
+  "reranker_weight_bytes": null,
+  "reranker_worker_rss_mib": null,
+  "generator_initialization_ms": null,
+  "generator_runtime": null,
+  "generator_network_denied": null
+}

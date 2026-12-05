@@ -9,6 +9,8 @@ import subprocess
 
 HISTORICAL_BASE = "2f7e83a9763d37a2025d2fe232d8e870c62a307b"
 EVIDENCE = "evidence/testing-security/"
+PART_09_MERGE = "063cdf0d05e6f5618320594116e7c0a97d51ad30"
+BENCHMARK = ("evidence/benchmark/", "data/evaluation/part-10/")
 PATTERNS = {
     "hugging_face": rb"\bhf_[a-zA-Z0-9]{30,}\b",
     "github": rb"\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{40,})\b",
@@ -84,8 +86,9 @@ def check(include_history):
     protected = [
         name for name in git("diff", "--name-only", HISTORICAL_BASE, "--", "evidence", "data/evaluation",
                              "LICENSE", "LICENSE-SCOPE.md").decode().splitlines()
-        if not name.startswith(EVIDENCE)
+        if not name.startswith((EVIDENCE, *BENCHMARK))
     ]
+    protected.extend(git("diff", "--name-only", PART_09_MERGE, "--", EVIDENCE).decode().splitlines())
     historical_findings, history_count = history() if include_history else ([], 0)
     return {"status": "FAIL" if findings or historical_findings or violations or protected else "PASS",
             "tracked_files": len(tracked), "json_count": json_count, "reachable_history_blobs": history_count,

@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "annotation_status": "HUMAN_REVIEW_PENDING",
+  "machine_authored_questions": 120,
+  "machine_checked_questions": 120,
+  "independent_reviewed_questions": 0,
+  "human_approvals": 0,
+  "human_corrections": 0,
+  "independent_reviewers": 0,
+  "agreement": null,
+  "adjudication": null,
+  "review_files": [
+    "data/evaluation/part-10/development-review.csv",
+    "data/evaluation/part-10/locked-test-review.csv"
+  ],
+  "procedure": "Review exact source version and complete qualifiers before adjudication. Corrected published labels require a new dataset version."
+}

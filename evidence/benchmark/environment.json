@@ -1,0 +1,27 @@
+{
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "python": "3.12.14",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpu_max": "200000 100000",
+  "memory_max_bytes": 8589934592,
+  "available_memory_kib": 8414860,
+  "disk_available_after_acquisition_bytes": 2209206272,
+  "gpu": null,
+  "threads": 2,
+  "package_versions": {
+    "turkish-regulations-rag": "0.9.0.dev0",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.25.0",
+    "faiss-cpu": "1.16.0",
+    "numpy": "2.5.5",
+    "gradio": "6.33.0",
+    "pdfplumber": "0.11.9",
+    "python-docx": "1.2.0",
+    "openpyxl": "3.1.5"
+  },
+  "provider_network_policy": "restricted",
+  "generation_reranking_worker_network_policy": "seccomp deny",
+  "embedding": "local files only and offline flags",
+  "filesystem_os_isolation": "BLOCKED from PART 09"
+}

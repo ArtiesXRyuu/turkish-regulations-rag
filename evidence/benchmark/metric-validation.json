@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "hand_calculated_metric_contracts": 7,
+  "protocol_and_reporting_contracts": 6,
+  "document_integrity_contracts": 1,
+  "dataset_rebuild_byte_identical": true,
+  "dataset_manifest_sha256": "14ce3d56b1ffae15df041f43ea8cd239e5eaa7000c40c50f33d9c5debae7daae",
+  "frozen_report_profile_counts_verified": true,
+  "raw_results_preserved": true
+}

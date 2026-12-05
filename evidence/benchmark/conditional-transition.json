@@ -1,0 +1,17 @@
+{
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "visibility": "PRIVATE",
+  "part_09_pr": 7,
+  "main_merge": "063cdf0d05e6f5618320594116e7c0a97d51ad30",
+  "part_09_commit": "5709885185eb9d6074d93f5f66e774583789cbb1",
+  "part_09_commit_in_main": true,
+  "git_tree_clean_at_start": true,
+  "initial_version": "0.8.0.dev0",
+  "new_version": "0.9.0.dev0",
+  "release_status": "BLOCKED",
+  "inherited_open": [
+    "P09-21",
+    "P09-27"
+  ],
+  "scope": "Private synthetic benchmark, local CPU, provisional machine-authored annotations"
+}

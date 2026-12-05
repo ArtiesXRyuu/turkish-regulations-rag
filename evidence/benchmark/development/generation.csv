@@ -1,0 +1,5 @@
+profile,observed,strict_complete_answer,groundedness,citation_support,abstention_recall,unsupported_claim_rate,strict_complete_answer_n,groundedness_n,citation_support_n,abstention_recall_n,unsupported_claim_rate_n,p50_ms,p95_ms
+A,60,0.1,1.0,1.0,0.9,0.0,40,4,4,20,4,233.44743449888483,3487.8319360032037
+C,60,0.1,1.0,1.0,0.95,0.0,40,4,4,20,4,125.24143049995473,5625.459721999505
+D-shallow,60,0.1,1.0,1.0,1.0,0.0,40,4,4,20,4,194.7813020015019,5113.695738000388
+D,60,0.1,1.0,1.0,0.95,0.0,40,4,4,20,4,199.9887475012656,6275.943283999368

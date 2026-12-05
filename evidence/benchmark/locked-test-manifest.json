@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "frozen_test_cases": 60,
+  "locked_retrieval_profiles": 8,
+  "locked_generation_profiles": 6,
+  "completed_locked_retrieval_questions": 480,
+  "completed_locked_generation_questions": 360,
+  "rerank_replay_verified_generation_rows": 60,
+  "fresh_bge_score_rows": 60,
+  "unplanned_locked_reexecutions": 0,
+  "freeze_sha256": "62fd92a286cf83a47d1f961f2cf3d1296a37659f27deb30dde5a2aee9cf944a4"
+}

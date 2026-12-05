@@ -1,0 +1,21 @@
+{
+  "max_inference_seconds": 2700,
+  "max_single_invocation_seconds": 900,
+  "target_thresholds": {
+    "recall_at_10": 0.9,
+    "citation_support": 0.95,
+    "abstention_recall": 0.9,
+    "unsupported_claim_rate": 0.05
+  },
+  "config_selection": "Prefer complete evidence and macro Recall@10 on development under unchanged eligibility. Use nDCG@10 for close results. Keep optional reranking outside the recommended interactive profile if added median exceeds 500 ms. For comparable quality prioritize CPU cost. Use the same deep candidate size for D and E.",
+  "evaluation_as_of": "2026-12-05",
+  "metric_spec": "docs/benchmark-part-10.md",
+  "fixed_split": [
+    60,
+    60
+  ],
+  "scoring": "Post-inference exact source alignment and Turkish proposition rubrics",
+  "external_inference": false,
+  "model_training": false,
+  "release_action": false
+}

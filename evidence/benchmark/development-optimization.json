@@ -1,0 +1,45 @@
+{
+  "decision": "D-shallow",
+  "evidence": "development/summary.json",
+  "safety": "unchanged verifier and eligibility; no unsafe negative answer in compared development profiles",
+  "development_recall_at_10": 1.0,
+  "strict_answer_correctness": [
+    4,
+    40
+  ],
+  "deliberate_abstention": [
+    20,
+    20
+  ],
+  "retrieval_and_generation_latency_p95_budgets_ms": [
+    200,
+    8000
+  ],
+  "index_reuse": "Reuse one compatible article-aware index for C, D and D-shallow in generation. Fresh query cache per profile. Exact prompt replay is recorded separately.",
+  "reranker": "BGE matched 60/60 D candidate pools, added median exceeds interactive 500 ms",
+  "qwen_embedding": "Dense development Recall@10 improved to 1.0, 424.7 ms median encoding compared with 52.0 ms for BERT. BERT retained for the interactive research profile.",
+  "development_startup_interruption": "Generation worker headroom check rejected a launch with 5.32 GB of cached files charged to the cgroup. No benchmark question executed. Releasing clean file-backed pages for unloaded exact snapshots recovered the launch without modifying the model headroom requirement.",
+  "configuration": {
+    "native_index": "FAISS IndexFlatIP",
+    "sparse": "stdlib BM25",
+    "rrf_constant": 60,
+    "modern_expansion": true,
+    "historical_expansion": false,
+    "final_k": 6,
+    "context_chars": 3000,
+    "rerank_prefix_depth": 12,
+    "comparison_depth": 10,
+    "char_window": [
+      500,
+      50
+    ],
+    "token_window": [
+      64,
+      16
+    ],
+    "evidence_policy": "span-v3",
+    "generation_safety": "current GroundedQA independent source and claim validation",
+    "runtime": "local verified safetensors on Linux CPU, seccomp for generation and BGE",
+    "measurement": "uncached query encoding per profile; exact request generation and BGE replay recorded"
+  }
+}

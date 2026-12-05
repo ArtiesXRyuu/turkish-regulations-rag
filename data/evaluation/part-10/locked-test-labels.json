@@ -1,0 +1,4131 @@
+[
+  {
+    "id": "l-001",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Mezuniyet ilişik kesme yazısını Mezuniyet Hizmetleri Birimi düzenler.",
+    "propositions": [
+      {
+        "statement": "Mezuniyet ilişik kesme yazısını Mezuniyet Hizmetleri Birimi düzenler.",
+        "required_terms": [
+          "Mezuniyet Hizmetleri Birimi"
+        ],
+        "source": "l01"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          72,
+          141
+        ],
+        "quote": "Mezuniyet ilişik kesme yazısını Mezuniyet Hizmetleri Birimi düzenler.",
+        "grade": 2,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          278,
+          353
+        ],
+        "quote": "Diploması basılmayan mezuna doğrulama kodlu geçici bitirme belgesi verilir.",
+        "grade": 1,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01-ek.txt",
+        "document_id": "513ea5dbcd130fc25ff8dd9c643e0028caf16aa63c604e3f50bf758922cb49f3",
+        "version_id": "11c45bc652d33f560b6c3ec7a891f06c95594fff1a6de858ddcc4875f963faff",
+        "span": [
+          85,
+          196
+        ],
+        "quote": "Diploma kayıt hatası, 1 inci maddede belirtilen yazının tesliminden sonra on bir takvim günü içinde bildirilir.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          576,
+          652
+        ],
+        "quote": "Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.",
+        "grade": 1,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-002",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Diploması basılmayan mezuna doğrulama kodlu geçici bitirme belgesi verilir.",
+    "propositions": [
+      {
+        "statement": "Diploması basılmayan mezuna doğrulama kodlu geçici bitirme belgesi verilir.",
+        "required_terms": [
+          "doğrulama kodlu",
+          "geçici bitirme belgesi"
+        ],
+        "source": "l01"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          278,
+          353
+        ],
+        "quote": "Diploması basılmayan mezuna doğrulama kodlu geçici bitirme belgesi verilir.",
+        "grade": 2,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          72,
+          141
+        ],
+        "quote": "Mezuniyet ilişik kesme yazısını Mezuniyet Hizmetleri Birimi düzenler.",
+        "grade": 1,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01-ek.txt",
+        "document_id": "513ea5dbcd130fc25ff8dd9c643e0028caf16aa63c604e3f50bf758922cb49f3",
+        "version_id": "11c45bc652d33f560b6c3ec7a891f06c95594fff1a6de858ddcc4875f963faff",
+        "span": [
+          85,
+          196
+        ],
+        "quote": "Diploma kayıt hatası, 1 inci maddede belirtilen yazının tesliminden sonra on bir takvim günü içinde bildirilir.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          576,
+          652
+        ],
+        "quote": "Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.",
+        "grade": 1,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-003",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_document"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Mezuniyet ilişik kesme yazısını Mezuniyet Hizmetleri Birimi düzenler. Diploma kayıt hatası, 1 inci maddede belirtilen yazının tesliminden sonra on bir takvim günü içinde bildirilir.",
+    "propositions": [
+      {
+        "statement": "Mezuniyet ilişik kesme yazısını Mezuniyet Hizmetleri Birimi düzenler.",
+        "required_terms": [
+          "Mezuniyet Hizmetleri Birimi"
+        ],
+        "source": "l01"
+      },
+      {
+        "statement": "Diploma kayıt hatası, 1 inci maddede belirtilen yazının tesliminden sonra on bir takvim günü içinde bildirilir.",
+        "required_terms": [
+          "on bir takvim günü"
+        ],
+        "source": "l01-ek"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          72,
+          141
+        ],
+        "quote": "Mezuniyet ilişik kesme yazısını Mezuniyet Hizmetleri Birimi düzenler.",
+        "grade": 2,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01-ek.txt",
+        "document_id": "513ea5dbcd130fc25ff8dd9c643e0028caf16aa63c604e3f50bf758922cb49f3",
+        "version_id": "11c45bc652d33f560b6c3ec7a891f06c95594fff1a6de858ddcc4875f963faff",
+        "span": [
+          85,
+          196
+        ],
+        "quote": "Diploma kayıt hatası, 1 inci maddede belirtilen yazının tesliminden sonra on bir takvim günü içinde bildirilir.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          278,
+          353
+        ],
+        "quote": "Diploması basılmayan mezuna doğrulama kodlu geçici bitirme belgesi verilir.",
+        "grade": 1,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          576,
+          652
+        ],
+        "quote": "Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.",
+        "grade": 1,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-004",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "clause"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.",
+    "propositions": [
+      {
+        "statement": "Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.",
+        "required_terms": [
+          "iki kurumun imzası"
+        ],
+        "source": "l01"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          576,
+          652
+        ],
+        "quote": "Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.",
+        "grade": 2,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          72,
+          141
+        ],
+        "quote": "Mezuniyet ilişik kesme yazısını Mezuniyet Hizmetleri Birimi düzenler.",
+        "grade": 1,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01.pdf",
+        "document_id": "b0bc9a2e15c204b4c170dae8fe8504c73e56934755c130e6433bfb98eb0b1dfd",
+        "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+        "span": [
+          278,
+          353
+        ],
+        "quote": "Diploması basılmayan mezuna doğrulama kodlu geçici bitirme belgesi verilir.",
+        "grade": 1,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l01-ek.txt",
+        "document_id": "513ea5dbcd130fc25ff8dd9c643e0028caf16aa63c604e3f50bf758922cb49f3",
+        "version_id": "11c45bc652d33f560b6c3ec7a891f06c95594fff1a6de858ddcc4875f963faff",
+        "span": [
+          85,
+          196
+        ],
+        "quote": "Diploma kayıt hatası, 1 inci maddede belirtilen yazının tesliminden sonra on bir takvim günü içinde bildirilir.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-005",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Not hesap hatasını ilk aşamada ders sorumlusu inceler.",
+    "propositions": [
+      {
+        "statement": "Not hesap hatasını ilk aşamada ders sorumlusu inceler.",
+        "required_terms": [
+          "ders sorumlusu"
+        ],
+        "source": "l02"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          67,
+          121
+        ],
+        "quote": "Not hesap hatasını ilk aşamada ders sorumlusu inceler.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          258,
+          318
+        ],
+        "quote": "Puanlar farklıysa imzalı not karşılaştırma tutanağı istenir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          439,
+          545
+        ],
+        "quote": "İkinci not incelemesi, 1 inci madde uyarınca yapılan ilk bildirimden itibaren dört iş günü içinde istenir.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          656,
+          728
+        ],
+        "quote": "Sözlü sınav notu itirazında kurulun imzalı değerlendirme fişi incelenir.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-006",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Puanlar farklıysa imzalı not karşılaştırma tutanağı istenir.",
+    "propositions": [
+      {
+        "statement": "Puanlar farklıysa imzalı not karşılaştırma tutanağı istenir.",
+        "required_terms": [
+          "imzalı",
+          "not karşılaştırma tutanağı"
+        ],
+        "source": "l02"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          258,
+          318
+        ],
+        "quote": "Puanlar farklıysa imzalı not karşılaştırma tutanağı istenir.",
+        "grade": 2,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          67,
+          121
+        ],
+        "quote": "Not hesap hatasını ilk aşamada ders sorumlusu inceler.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          439,
+          545
+        ],
+        "quote": "İkinci not incelemesi, 1 inci madde uyarınca yapılan ilk bildirimden itibaren dört iş günü içinde istenir.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          656,
+          728
+        ],
+        "quote": "Sözlü sınav notu itirazında kurulun imzalı değerlendirme fişi incelenir.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-007",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_article"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Not hesap hatasını ilk aşamada ders sorumlusu inceler. İkinci not incelemesi, 1 inci madde uyarınca yapılan ilk bildirimden itibaren dört iş günü içinde istenir.",
+    "propositions": [
+      {
+        "statement": "Not hesap hatasını ilk aşamada ders sorumlusu inceler.",
+        "required_terms": [
+          "ders sorumlusu"
+        ],
+        "source": "l02"
+      },
+      {
+        "statement": "İkinci not incelemesi, 1 inci madde uyarınca yapılan ilk bildirimden itibaren dört iş günü içinde istenir.",
+        "required_terms": [
+          "dört iş günü"
+        ],
+        "source": "l02"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          67,
+          121
+        ],
+        "quote": "Not hesap hatasını ilk aşamada ders sorumlusu inceler.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          439,
+          545
+        ],
+        "quote": "İkinci not incelemesi, 1 inci madde uyarınca yapılan ilk bildirimden itibaren dört iş günü içinde istenir.",
+        "grade": 2,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          258,
+          318
+        ],
+        "quote": "Puanlar farklıysa imzalı not karşılaştırma tutanağı istenir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          656,
+          728
+        ],
+        "quote": "Sözlü sınav notu itirazında kurulun imzalı değerlendirme fişi incelenir.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-008",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "clause"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Sözlü sınav notu itirazında kurulun imzalı değerlendirme fişi incelenir.",
+    "propositions": [
+      {
+        "statement": "Sözlü sınav notu itirazında kurulun imzalı değerlendirme fişi incelenir.",
+        "required_terms": [
+          "imzalı değerlendirme fişi"
+        ],
+        "source": "l02"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          656,
+          728
+        ],
+        "quote": "Sözlü sınav notu itirazında kurulun imzalı değerlendirme fişi incelenir.",
+        "grade": 2,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          67,
+          121
+        ],
+        "quote": "Not hesap hatasını ilk aşamada ders sorumlusu inceler.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          258,
+          318
+        ],
+        "quote": "Puanlar farklıysa imzalı not karşılaştırma tutanağı istenir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l02.docx",
+        "document_id": "0cc20e1cf56214f70895f5762943a6eb13c16557a00e3c185eef7272230ebe44",
+        "version_id": "13389f86cd5a2250df044c99a59be46537de6f2bccc04e65d34c351fa196d107",
+        "span": [
+          439,
+          545
+        ],
+        "quote": "İkinci not incelemesi, 1 inci madde uyarınca yapılan ilk bildirimden itibaren dört iş günü içinde istenir.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-009",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Program içi dal geçişi karar sütununu Program İzleme Kurulu doldurur.",
+    "propositions": [
+      {
+        "statement": "Program içi dal geçişi karar sütununu Program İzleme Kurulu doldurur.",
+        "required_terms": [
+          "Program İzleme Kurulu"
+        ],
+        "source": "l03"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          137,
+          206
+        ],
+        "quote": "Program içi dal geçişi karar sütununu Program İzleme Kurulu doldurur.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          394,
+          461
+        ],
+        "quote": "Dal kontenjanı dolduğunda öğrenci öncelik bekleme listesine alınır.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          633,
+          715
+        ],
+        "quote": "Geçici dal kontenjanı karar sütunu doldurulduktan sonra on iki iş günü açık kalır.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 10,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          879,
+          958
+        ],
+        "quote": "Hazırlık dersi olan dal geçişi adayı hazırlık yeterliği onaylanırsa kaydedilir.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 13,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "id": "l-010",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Dal kontenjanı dolduğunda öğrenci öncelik bekleme listesine alınır.",
+    "propositions": [
+      {
+        "statement": "Dal kontenjanı dolduğunda öğrenci öncelik bekleme listesine alınır.",
+        "required_terms": [
+          "öncelik bekleme listesi"
+        ],
+        "source": "l03"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          394,
+          461
+        ],
+        "quote": "Dal kontenjanı dolduğunda öğrenci öncelik bekleme listesine alınır.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          137,
+          206
+        ],
+        "quote": "Program içi dal geçişi karar sütununu Program İzleme Kurulu doldurur.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          633,
+          715
+        ],
+        "quote": "Geçici dal kontenjanı karar sütunu doldurulduktan sonra on iki iş günü açık kalır.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 10,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          879,
+          958
+        ],
+        "quote": "Hazırlık dersi olan dal geçişi adayı hazırlık yeterliği onaylanırsa kaydedilir.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 13,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "id": "l-011",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_article"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Program içi dal geçişi karar sütununu Program İzleme Kurulu doldurur. Geçici dal kontenjanı karar sütunu doldurulduktan sonra on iki iş günü açık kalır.",
+    "propositions": [
+      {
+        "statement": "Program içi dal geçişi karar sütununu Program İzleme Kurulu doldurur.",
+        "required_terms": [
+          "Program İzleme Kurulu"
+        ],
+        "source": "l03"
+      },
+      {
+        "statement": "Geçici dal kontenjanı karar sütunu doldurulduktan sonra on iki iş günü açık kalır.",
+        "required_terms": [
+          "on iki iş günü"
+        ],
+        "source": "l03"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          137,
+          206
+        ],
+        "quote": "Program içi dal geçişi karar sütununu Program İzleme Kurulu doldurur.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          633,
+          715
+        ],
+        "quote": "Geçici dal kontenjanı karar sütunu doldurulduktan sonra on iki iş günü açık kalır.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 10,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          394,
+          461
+        ],
+        "quote": "Dal kontenjanı dolduğunda öğrenci öncelik bekleme listesine alınır.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          879,
+          958
+        ],
+        "quote": "Hazırlık dersi olan dal geçişi adayı hazırlık yeterliği onaylanırsa kaydedilir.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 13,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "id": "l-012",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "table"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Hazırlık dersi olan dal geçişi adayı hazırlık yeterliği onaylanırsa kaydedilir.",
+    "propositions": [
+      {
+        "statement": "Hazırlık dersi olan dal geçişi adayı hazırlık yeterliği onaylanırsa kaydedilir.",
+        "required_terms": [
+          "hazırlık yeterliği",
+          "onaylanırsa"
+        ],
+        "source": "l03"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          879,
+          958
+        ],
+        "quote": "Hazırlık dersi olan dal geçişi adayı hazırlık yeterliği onaylanırsa kaydedilir.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 13,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          137,
+          206
+        ],
+        "quote": "Program içi dal geçişi karar sütununu Program İzleme Kurulu doldurur.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          394,
+          461
+        ],
+        "quote": "Dal kontenjanı dolduğunda öğrenci öncelik bekleme listesine alınır.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l03.xlsx",
+        "document_id": "944e629d2f5f9d9e29b5e76f0119ea8c21f8c0d718d81633065792212815213a",
+        "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+        "span": [
+          633,
+          715
+        ],
+        "quote": "Geçici dal kontenjanı karar sütunu doldurulduktan sonra on iki iş günü açık kalır.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 10,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "id": "l-013",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Saha uygulaması görev planını Saha Eğitim Sorumlusu değiştirir.",
+    "propositions": [
+      {
+        "statement": "Saha uygulaması görev planını Saha Eğitim Sorumlusu değiştirir.",
+        "required_terms": [
+          "Saha Eğitim Sorumlusu"
+        ],
+        "source": "l04"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          68,
+          131
+        ],
+        "quote": "Saha uygulaması görev planını Saha Eğitim Sorumlusu değiştirir.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          268,
+          329
+        ],
+        "quote": "Saha aracı ulaşmadığında güvenlik değerlendirme kaydı açılır.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          450,
+          548
+        ],
+        "quote": "Saha uygulaması yeri, 1 inci maddedeki değişiklik yetkisiyle en az üç takvim günü önce bildirilir.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          659,
+          717
+        ],
+        "quote": "Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-014",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Saha aracı ulaşmadığında güvenlik değerlendirme kaydı açılır.",
+    "propositions": [
+      {
+        "statement": "Saha aracı ulaşmadığında güvenlik değerlendirme kaydı açılır.",
+        "required_terms": [
+          "güvenlik değerlendirme kaydı"
+        ],
+        "source": "l04"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          268,
+          329
+        ],
+        "quote": "Saha aracı ulaşmadığında güvenlik değerlendirme kaydı açılır.",
+        "grade": 2,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          68,
+          131
+        ],
+        "quote": "Saha uygulaması görev planını Saha Eğitim Sorumlusu değiştirir.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          450,
+          548
+        ],
+        "quote": "Saha uygulaması yeri, 1 inci maddedeki değişiklik yetkisiyle en az üç takvim günü önce bildirilir.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          659,
+          717
+        ],
+        "quote": "Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-015",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_article"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Saha uygulaması görev planını Saha Eğitim Sorumlusu değiştirir. Saha uygulaması yeri, 1 inci maddedeki değişiklik yetkisiyle en az üç takvim günü önce bildirilir.",
+    "propositions": [
+      {
+        "statement": "Saha uygulaması görev planını Saha Eğitim Sorumlusu değiştirir.",
+        "required_terms": [
+          "Saha Eğitim Sorumlusu"
+        ],
+        "source": "l04"
+      },
+      {
+        "statement": "Saha uygulaması yeri, 1 inci maddedeki değişiklik yetkisiyle en az üç takvim günü önce bildirilir.",
+        "required_terms": [
+          "üç takvim günü",
+          "önce"
+        ],
+        "source": "l04"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          68,
+          131
+        ],
+        "quote": "Saha uygulaması görev planını Saha Eğitim Sorumlusu değiştirir.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          450,
+          548
+        ],
+        "quote": "Saha uygulaması yeri, 1 inci maddedeki değişiklik yetkisiyle en az üç takvim günü önce bildirilir.",
+        "grade": 2,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          268,
+          329
+        ],
+        "quote": "Saha aracı ulaşmadığında güvenlik değerlendirme kaydı açılır.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          659,
+          717
+        ],
+        "quote": "Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-016",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "clause"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.",
+    "propositions": [
+      {
+        "statement": "Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.",
+        "required_terms": [
+          "hava uyarısı",
+          "açık alan",
+          "yapılamaz"
+        ],
+        "source": "l04"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          659,
+          717
+        ],
+        "quote": "Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.",
+        "grade": 2,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          68,
+          131
+        ],
+        "quote": "Saha uygulaması görev planını Saha Eğitim Sorumlusu değiştirir.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          268,
+          329
+        ],
+        "quote": "Saha aracı ulaşmadığında güvenlik değerlendirme kaydı açılır.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l04.txt",
+        "document_id": "f5b78822876ffb0d8f76259feb1ef243e81e240a55fd2cee32d123ba8bcd05cf",
+        "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+        "span": [
+          450,
+          548
+        ],
+        "quote": "Saha uygulaması yeri, 1 inci maddedeki değişiklik yetkisiyle en az üç takvim günü önce bildirilir.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-017",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir.",
+    "propositions": [
+      {
+        "statement": "Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir.",
+        "required_terms": [
+          "Kurumsal Yazışma Servisi"
+        ],
+        "source": "l05"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          78,
+          147
+        ],
+        "quote": "Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          284,
+          368
+        ],
+        "quote": "Doğrulama bağlantısı çalışmayan öğrenim belgesi için mühürlü kâğıt nüsha alınabilir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          489,
+          600
+        ],
+        "quote": "Belge doğrulama düzeltmesi, 1 inci maddede belirtilen servise ulaşmasından sonra beş iş günü içinde yanıtlanır.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          711,
+          778
+        ],
+        "quote": "Öğrenci izni yoksa üçüncü tarafa öğrenim durumu ayrıntısı verilmez.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-018",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Doğrulama bağlantısı çalışmayan öğrenim belgesi için mühürlü kâğıt nüsha alınabilir.",
+    "propositions": [
+      {
+        "statement": "Doğrulama bağlantısı çalışmayan öğrenim belgesi için mühürlü kâğıt nüsha alınabilir.",
+        "required_terms": [
+          "mühürlü kâğıt nüsha"
+        ],
+        "source": "l05"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          284,
+          368
+        ],
+        "quote": "Doğrulama bağlantısı çalışmayan öğrenim belgesi için mühürlü kâğıt nüsha alınabilir.",
+        "grade": 2,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          78,
+          147
+        ],
+        "quote": "Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          489,
+          600
+        ],
+        "quote": "Belge doğrulama düzeltmesi, 1 inci maddede belirtilen servise ulaşmasından sonra beş iş günü içinde yanıtlanır.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          711,
+          778
+        ],
+        "quote": "Öğrenci izni yoksa üçüncü tarafa öğrenim durumu ayrıntısı verilmez.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-019",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_article"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir. Belge doğrulama düzeltmesi, 1 inci maddede belirtilen servise ulaşmasından sonra beş iş günü içinde yanıtlanır.",
+    "propositions": [
+      {
+        "statement": "Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir.",
+        "required_terms": [
+          "Kurumsal Yazışma Servisi"
+        ],
+        "source": "l05"
+      },
+      {
+        "statement": "Belge doğrulama düzeltmesi, 1 inci maddede belirtilen servise ulaşmasından sonra beş iş günü içinde yanıtlanır.",
+        "required_terms": [
+          "beş iş günü"
+        ],
+        "source": "l05"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          78,
+          147
+        ],
+        "quote": "Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          489,
+          600
+        ],
+        "quote": "Belge doğrulama düzeltmesi, 1 inci maddede belirtilen servise ulaşmasından sonra beş iş günü içinde yanıtlanır.",
+        "grade": 2,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          284,
+          368
+        ],
+        "quote": "Doğrulama bağlantısı çalışmayan öğrenim belgesi için mühürlü kâğıt nüsha alınabilir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          711,
+          778
+        ],
+        "quote": "Öğrenci izni yoksa üçüncü tarafa öğrenim durumu ayrıntısı verilmez.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-020",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "clause"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Öğrenci izni yoksa üçüncü tarafa öğrenim durumu ayrıntısı verilmez.",
+    "propositions": [
+      {
+        "statement": "Öğrenci izni yoksa üçüncü tarafa öğrenim durumu ayrıntısı verilmez.",
+        "required_terms": [
+          "öğrenci izni",
+          "verilmez"
+        ],
+        "source": "l05"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          711,
+          778
+        ],
+        "quote": "Öğrenci izni yoksa üçüncü tarafa öğrenim durumu ayrıntısı verilmez.",
+        "grade": 2,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          78,
+          147
+        ],
+        "quote": "Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          284,
+          368
+        ],
+        "quote": "Doğrulama bağlantısı çalışmayan öğrenim belgesi için mühürlü kâğıt nüsha alınabilir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l05.txt",
+        "document_id": "872165afcc53381a0791f35edb6b1b0cce124f4c7daabd75e9629d716c4f17ec",
+        "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+        "span": [
+          489,
+          600
+        ],
+        "quote": "Belge doğrulama düzeltmesi, 1 inci maddede belirtilen servise ulaşmasından sonra beş iş günü içinde yanıtlanır.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-021",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Uyarlama tutanağını Erişilebilir Öğrenim Merkezi düzenler.",
+    "propositions": [
+      {
+        "statement": "Uyarlama tutanağını Erişilebilir Öğrenim Merkezi düzenler.",
+        "required_terms": [
+          "Erişilebilir Öğrenim Merkezi"
+        ],
+        "source": "l06"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          81,
+          139
+        ],
+        "quote": "Uyarlama tutanağını Erişilebilir Öğrenim Merkezi düzenler.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          276,
+          354
+        ],
+        "quote": "Erişilebilir öğrenim desteği kapsamında eş zamanlı yazılı altyazı istenebilir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          475,
+          574
+        ],
+        "quote": "Erişilebilir öğrenim kararı, 1 inci maddedeki tutanak imzasından iki iş günü sonra yürürlüğe girer.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          685,
+          762
+        ],
+        "quote": "Geçici erişilebilirlik düzenlemesi için kalıcı tanı belgesi zorunlu değildir.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-022",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Erişilebilir öğrenim desteği kapsamında eş zamanlı yazılı altyazı istenebilir.",
+    "propositions": [
+      {
+        "statement": "Erişilebilir öğrenim desteği kapsamında eş zamanlı yazılı altyazı istenebilir.",
+        "required_terms": [
+          "eş zamanlı",
+          "yazılı altyazı"
+        ],
+        "source": "l06"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          276,
+          354
+        ],
+        "quote": "Erişilebilir öğrenim desteği kapsamında eş zamanlı yazılı altyazı istenebilir.",
+        "grade": 2,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          81,
+          139
+        ],
+        "quote": "Uyarlama tutanağını Erişilebilir Öğrenim Merkezi düzenler.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          475,
+          574
+        ],
+        "quote": "Erişilebilir öğrenim kararı, 1 inci maddedeki tutanak imzasından iki iş günü sonra yürürlüğe girer.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          685,
+          762
+        ],
+        "quote": "Geçici erişilebilirlik düzenlemesi için kalıcı tanı belgesi zorunlu değildir.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-023",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_article"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Uyarlama tutanağını Erişilebilir Öğrenim Merkezi düzenler. Erişilebilir öğrenim kararı, 1 inci maddedeki tutanak imzasından iki iş günü sonra yürürlüğe girer.",
+    "propositions": [
+      {
+        "statement": "Uyarlama tutanağını Erişilebilir Öğrenim Merkezi düzenler.",
+        "required_terms": [
+          "Erişilebilir Öğrenim Merkezi"
+        ],
+        "source": "l06"
+      },
+      {
+        "statement": "Erişilebilir öğrenim kararı, 1 inci maddedeki tutanak imzasından iki iş günü sonra yürürlüğe girer.",
+        "required_terms": [
+          "iki iş günü",
+          "sonra"
+        ],
+        "source": "l06"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          81,
+          139
+        ],
+        "quote": "Uyarlama tutanağını Erişilebilir Öğrenim Merkezi düzenler.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          475,
+          574
+        ],
+        "quote": "Erişilebilir öğrenim kararı, 1 inci maddedeki tutanak imzasından iki iş günü sonra yürürlüğe girer.",
+        "grade": 2,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          276,
+          354
+        ],
+        "quote": "Erişilebilir öğrenim desteği kapsamında eş zamanlı yazılı altyazı istenebilir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          685,
+          762
+        ],
+        "quote": "Geçici erişilebilirlik düzenlemesi için kalıcı tanı belgesi zorunlu değildir.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-024",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "clause"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Geçici erişilebilirlik düzenlemesi için kalıcı tanı belgesi zorunlu değildir.",
+    "propositions": [
+      {
+        "statement": "Geçici erişilebilirlik düzenlemesi için kalıcı tanı belgesi zorunlu değildir.",
+        "required_terms": [
+          "kalıcı tanı belgesi",
+          "zorunlu değildir"
+        ],
+        "source": "l06"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          685,
+          762
+        ],
+        "quote": "Geçici erişilebilirlik düzenlemesi için kalıcı tanı belgesi zorunlu değildir.",
+        "grade": 2,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          81,
+          139
+        ],
+        "quote": "Uyarlama tutanağını Erişilebilir Öğrenim Merkezi düzenler.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          276,
+          354
+        ],
+        "quote": "Erişilebilir öğrenim desteği kapsamında eş zamanlı yazılı altyazı istenebilir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l06.docx",
+        "document_id": "b9c3553b313b705be70baf93137f2b0f9e97b8cb855448d2c55b42d430cc8a13",
+        "version_id": "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44",
+        "span": [
+          475,
+          574
+        ],
+        "quote": "Erişilebilir öğrenim kararı, 1 inci maddedeki tutanak imzasından iki iş günü sonra yürürlüğe girer.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-025",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Bütünleme oturumu yerleşim planını Ölçme Düzenleme Ofisi hazırlar.",
+    "propositions": [
+      {
+        "statement": "Bütünleme oturumu yerleşim planını Ölçme Düzenleme Ofisi hazırlar.",
+        "required_terms": [
+          "Ölçme Düzenleme Ofisi"
+        ],
+        "source": "l07"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          70,
+          136
+        ],
+        "quote": "Bütünleme oturumu yerleşim planını Ölçme Düzenleme Ofisi hazırlar.",
+        "grade": 2,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          273,
+          355
+        ],
+        "quote": "Bütünleme listesinde adı bulunmayan öğrenci dönem sonu sonuç belgesini ibraz eder.",
+        "grade": 1,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07-ek.txt",
+        "document_id": "3b1e834b67a4d29521c236b17059da14fe5ff47a7327782f0f234f5f62c3d02d",
+        "version_id": "6ecfe368a50cfd5ffc27528cc6e9169412d7e257be9c4967e82c6a8536c39756",
+        "span": [
+          83,
+          187
+        ],
+        "quote": "Bütünleme oturumu kesin planı, 1 inci madde kapsamında oturumdan en az altı takvim günü önce yayımlanır.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          576,
+          646
+        ],
+        "quote": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.",
+        "grade": 1,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-026",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Bütünleme listesinde adı bulunmayan öğrenci dönem sonu sonuç belgesini ibraz eder.",
+    "propositions": [
+      {
+        "statement": "Bütünleme listesinde adı bulunmayan öğrenci dönem sonu sonuç belgesini ibraz eder.",
+        "required_terms": [
+          "dönem sonu sonuç belgesi"
+        ],
+        "source": "l07"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          273,
+          355
+        ],
+        "quote": "Bütünleme listesinde adı bulunmayan öğrenci dönem sonu sonuç belgesini ibraz eder.",
+        "grade": 2,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          70,
+          136
+        ],
+        "quote": "Bütünleme oturumu yerleşim planını Ölçme Düzenleme Ofisi hazırlar.",
+        "grade": 1,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07-ek.txt",
+        "document_id": "3b1e834b67a4d29521c236b17059da14fe5ff47a7327782f0f234f5f62c3d02d",
+        "version_id": "6ecfe368a50cfd5ffc27528cc6e9169412d7e257be9c4967e82c6a8536c39756",
+        "span": [
+          83,
+          187
+        ],
+        "quote": "Bütünleme oturumu kesin planı, 1 inci madde kapsamında oturumdan en az altı takvim günü önce yayımlanır.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          576,
+          646
+        ],
+        "quote": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.",
+        "grade": 1,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-027",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_document"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Bütünleme oturumu yerleşim planını Ölçme Düzenleme Ofisi hazırlar. Bütünleme oturumu kesin planı, 1 inci madde kapsamında oturumdan en az altı takvim günü önce yayımlanır.",
+    "propositions": [
+      {
+        "statement": "Bütünleme oturumu yerleşim planını Ölçme Düzenleme Ofisi hazırlar.",
+        "required_terms": [
+          "Ölçme Düzenleme Ofisi"
+        ],
+        "source": "l07"
+      },
+      {
+        "statement": "Bütünleme oturumu kesin planı, 1 inci madde kapsamında oturumdan en az altı takvim günü önce yayımlanır.",
+        "required_terms": [
+          "altı takvim günü",
+          "önce"
+        ],
+        "source": "l07-ek"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          70,
+          136
+        ],
+        "quote": "Bütünleme oturumu yerleşim planını Ölçme Düzenleme Ofisi hazırlar.",
+        "grade": 2,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07-ek.txt",
+        "document_id": "3b1e834b67a4d29521c236b17059da14fe5ff47a7327782f0f234f5f62c3d02d",
+        "version_id": "6ecfe368a50cfd5ffc27528cc6e9169412d7e257be9c4967e82c6a8536c39756",
+        "span": [
+          83,
+          187
+        ],
+        "quote": "Bütünleme oturumu kesin planı, 1 inci madde kapsamında oturumdan en az altı takvim günü önce yayımlanır.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          273,
+          355
+        ],
+        "quote": "Bütünleme listesinde adı bulunmayan öğrenci dönem sonu sonuç belgesini ibraz eder.",
+        "grade": 1,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          576,
+          646
+        ],
+        "quote": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.",
+        "grade": 1,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-028",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "clause"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.",
+    "propositions": [
+      {
+        "statement": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.",
+        "required_terms": [
+          "devam koşulu",
+          "kabul edilmez"
+        ],
+        "source": "l07"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          576,
+          646
+        ],
+        "quote": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.",
+        "grade": 2,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          70,
+          136
+        ],
+        "quote": "Bütünleme oturumu yerleşim planını Ölçme Düzenleme Ofisi hazırlar.",
+        "grade": 1,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07.pdf",
+        "document_id": "2d82d23dc6888cd9cfeafe009a54782a7b62773bb5a04f0a5684c64d055fba8d",
+        "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+        "span": [
+          273,
+          355
+        ],
+        "quote": "Bütünleme listesinde adı bulunmayan öğrenci dönem sonu sonuç belgesini ibraz eder.",
+        "grade": 1,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l07-ek.txt",
+        "document_id": "3b1e834b67a4d29521c236b17059da14fe5ff47a7327782f0f234f5f62c3d02d",
+        "version_id": "6ecfe368a50cfd5ffc27528cc6e9169412d7e257be9c4967e82c6a8536c39756",
+        "span": [
+          83,
+          187
+        ],
+        "quote": "Bütünleme oturumu kesin planı, 1 inci madde kapsamında oturumdan en az altı takvim günü önce yayımlanır.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-029",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Değişim programı intibak dökümünü Hareketlilik Eşgüdümcüsü imzalar.",
+    "propositions": [
+      {
+        "statement": "Değişim programı intibak dökümünü Hareketlilik Eşgüdümcüsü imzalar.",
+        "required_terms": [
+          "Hareketlilik Eşgüdümcüsü"
+        ],
+        "source": "l08"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          140,
+          207
+        ],
+        "quote": "Değişim programı intibak dökümünü Hareketlilik Eşgüdümcüsü imzalar.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          395,
+          475
+        ],
+        "quote": "Değişim programında açılmayan modül için güncellenmiş öğrenim anlaşması sunulur.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          647,
+          747
+        ],
+        "quote": "Değişim programı eksik kredisi, intibak dökümünün imzasından sonra sekiz takvim günü içinde eklenir.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 10,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          911,
+          977
+        ],
+        "quote": "Başarıyla tamamlanmamış değişim programı dersine kredi aktarılmaz.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 13,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "id": "l-030",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Değişim programında açılmayan modül için güncellenmiş öğrenim anlaşması sunulur.",
+    "propositions": [
+      {
+        "statement": "Değişim programında açılmayan modül için güncellenmiş öğrenim anlaşması sunulur.",
+        "required_terms": [
+          "güncellenmiş öğrenim anlaşması"
+        ],
+        "source": "l08"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          395,
+          475
+        ],
+        "quote": "Değişim programında açılmayan modül için güncellenmiş öğrenim anlaşması sunulur.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          140,
+          207
+        ],
+        "quote": "Değişim programı intibak dökümünü Hareketlilik Eşgüdümcüsü imzalar.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          647,
+          747
+        ],
+        "quote": "Değişim programı eksik kredisi, intibak dökümünün imzasından sonra sekiz takvim günü içinde eklenir.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 10,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          911,
+          977
+        ],
+        "quote": "Başarıyla tamamlanmamış değişim programı dersine kredi aktarılmaz.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 13,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "id": "l-031",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_article"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Değişim programı intibak dökümünü Hareketlilik Eşgüdümcüsü imzalar. Değişim programı eksik kredisi, intibak dökümünün imzasından sonra sekiz takvim günü içinde eklenir.",
+    "propositions": [
+      {
+        "statement": "Değişim programı intibak dökümünü Hareketlilik Eşgüdümcüsü imzalar.",
+        "required_terms": [
+          "Hareketlilik Eşgüdümcüsü"
+        ],
+        "source": "l08"
+      },
+      {
+        "statement": "Değişim programı eksik kredisi, intibak dökümünün imzasından sonra sekiz takvim günü içinde eklenir.",
+        "required_terms": [
+          "sekiz takvim günü"
+        ],
+        "source": "l08"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          140,
+          207
+        ],
+        "quote": "Değişim programı intibak dökümünü Hareketlilik Eşgüdümcüsü imzalar.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          647,
+          747
+        ],
+        "quote": "Değişim programı eksik kredisi, intibak dökümünün imzasından sonra sekiz takvim günü içinde eklenir.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 10,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          395,
+          475
+        ],
+        "quote": "Değişim programında açılmayan modül için güncellenmiş öğrenim anlaşması sunulur.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          911,
+          977
+        ],
+        "quote": "Başarıyla tamamlanmamış değişim programı dersine kredi aktarılmaz.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 13,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "id": "l-032",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "table"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Başarıyla tamamlanmamış değişim programı dersine kredi aktarılmaz.",
+    "propositions": [
+      {
+        "statement": "Başarıyla tamamlanmamış değişim programı dersine kredi aktarılmaz.",
+        "required_terms": [
+          "başarıyla tamamlanmamış",
+          "kredi aktarılmaz"
+        ],
+        "source": "l08"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          911,
+          977
+        ],
+        "quote": "Başarıyla tamamlanmamış değişim programı dersine kredi aktarılmaz.",
+        "grade": 2,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 13,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          140,
+          207
+        ],
+        "quote": "Değişim programı intibak dökümünü Hareketlilik Eşgüdümcüsü imzalar.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 4,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          395,
+          475
+        ],
+        "quote": "Değişim programında açılmayan modül için güncellenmiş öğrenim anlaşması sunulur.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 7,
+        "column": 2
+      },
+      {
+        "source_path": "corpus/l08.xlsx",
+        "document_id": "4d0f166796842fd6907ca75a193a88c00ba6d1e304a544f4ab683ddea4e2bff1",
+        "version_id": "d0382f7f550a7c30650ad46ee992d8a629a9fa34fa91f43a583e4a6e4376558e",
+        "span": [
+          647,
+          747
+        ],
+        "quote": "Değişim programı eksik kredisi, intibak dökümünün imzasından sonra sekiz takvim günü içinde eklenir.",
+        "grade": 1,
+        "article": null,
+        "page": null,
+        "worksheet": "Uygulama çizelgesi",
+        "row": 10,
+        "column": 2
+      }
+    ]
+  },
+  {
+    "id": "l-033",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar.",
+    "propositions": [
+      {
+        "statement": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar.",
+        "required_terms": [
+          "Tahakkuk İnceleme Heyeti"
+        ],
+        "source": "l09"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          79,
+          146
+        ],
+        "quote": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          283,
+          339
+        ],
+        "quote": "Çift çekim incelemesinde iki ayrı işlem dekontu eklenir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          460,
+          555
+        ],
+        "quote": "Kesinti alacak yazısı, 1 inci maddedeki raporun imzasından sonra yedi iş günü içinde çıkarılır.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          666,
+          727
+        ],
+        "quote": "Ücret kesintisi itirazı incelemedeyken gecikme faizi işlemez.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-034",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Çift çekim incelemesinde iki ayrı işlem dekontu eklenir.",
+    "propositions": [
+      {
+        "statement": "Çift çekim incelemesinde iki ayrı işlem dekontu eklenir.",
+        "required_terms": [
+          "iki ayrı işlem dekontu"
+        ],
+        "source": "l09"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          283,
+          339
+        ],
+        "quote": "Çift çekim incelemesinde iki ayrı işlem dekontu eklenir.",
+        "grade": 2,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          79,
+          146
+        ],
+        "quote": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          460,
+          555
+        ],
+        "quote": "Kesinti alacak yazısı, 1 inci maddedeki raporun imzasından sonra yedi iş günü içinde çıkarılır.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          666,
+          727
+        ],
+        "quote": "Ücret kesintisi itirazı incelemedeyken gecikme faizi işlemez.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-035",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_article"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar. Kesinti alacak yazısı, 1 inci maddedeki raporun imzasından sonra yedi iş günü içinde çıkarılır.",
+    "propositions": [
+      {
+        "statement": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar.",
+        "required_terms": [
+          "Tahakkuk İnceleme Heyeti"
+        ],
+        "source": "l09"
+      },
+      {
+        "statement": "Kesinti alacak yazısı, 1 inci maddedeki raporun imzasından sonra yedi iş günü içinde çıkarılır.",
+        "required_terms": [
+          "yedi iş günü"
+        ],
+        "source": "l09"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          79,
+          146
+        ],
+        "quote": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar.",
+        "grade": 2,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          460,
+          555
+        ],
+        "quote": "Kesinti alacak yazısı, 1 inci maddedeki raporun imzasından sonra yedi iş günü içinde çıkarılır.",
+        "grade": 2,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          283,
+          339
+        ],
+        "quote": "Çift çekim incelemesinde iki ayrı işlem dekontu eklenir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          666,
+          727
+        ],
+        "quote": "Ücret kesintisi itirazı incelemedeyken gecikme faizi işlemez.",
+        "grade": 1,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-036",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "clause"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Ücret kesintisi itirazı incelemedeyken gecikme faizi işlemez.",
+    "propositions": [
+      {
+        "statement": "Ücret kesintisi itirazı incelemedeyken gecikme faizi işlemez.",
+        "required_terms": [
+          "itiraz",
+          "gecikme faizi işlemez"
+        ],
+        "source": "l09"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          666,
+          727
+        ],
+        "quote": "Ücret kesintisi itirazı incelemedeyken gecikme faizi işlemez.",
+        "grade": 2,
+        "article": "4",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          79,
+          146
+        ],
+        "quote": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar.",
+        "grade": 1,
+        "article": "1",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          283,
+          339
+        ],
+        "quote": "Çift çekim incelemesinde iki ayrı işlem dekontu eklenir.",
+        "grade": 1,
+        "article": "2",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l09.docx",
+        "document_id": "d450c0e2abafc02962c37129278f0568d28d51a0f233c15c92807ef8ce0d7dac",
+        "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+        "span": [
+          460,
+          555
+        ],
+        "quote": "Kesinti alacak yazısı, 1 inci maddedeki raporun imzasından sonra yedi iş günü içinde çıkarılır.",
+        "grade": 1,
+        "article": "3",
+        "page": null,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-037",
+    "split": "locked-test",
+    "category": "direct",
+    "secondary_categories": [
+      "responsible_authority"
+    ],
+    "difficulty": "moderate",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Öğrenci temsilciliği aday listesini Kampüs Seçim Kurulu kesinleştirir.",
+    "propositions": [
+      {
+        "statement": "Öğrenci temsilciliği aday listesini Kampüs Seçim Kurulu kesinleştirir.",
+        "required_terms": [
+          "Kampüs Seçim Kurulu"
+        ],
+        "source": "l10"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          80,
+          150
+        ],
+        "quote": "Öğrenci temsilciliği aday listesini Kampüs Seçim Kurulu kesinleştirir.",
+        "grade": 2,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          287,
+          359
+        ],
+        "quote": "Temsilcilik adayının birim kaydı için imzalı düzeltme bildirimi verilir.",
+        "grade": 1,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          480,
+          573
+        ],
+        "quote": "Temsilcilik ilan itirazı, 1 inci madde kapsamındaki ilandan sonra bir iş günü içinde yapılır.",
+        "grade": 1,
+        "article": "3",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          684,
+          746
+        ],
+        "quote": "Eşit oyda kurul doğrudan seçim yapmaz, ikinci oylama düzenler.",
+        "grade": 1,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-038",
+    "split": "locked-test",
+    "category": "paraphrase",
+    "secondary_categories": [
+      "procedure"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Temsilcilik adayının birim kaydı için imzalı düzeltme bildirimi verilir.",
+    "propositions": [
+      {
+        "statement": "Temsilcilik adayının birim kaydı için imzalı düzeltme bildirimi verilir.",
+        "required_terms": [
+          "imzalı düzeltme bildirimi"
+        ],
+        "source": "l10"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          287,
+          359
+        ],
+        "quote": "Temsilcilik adayının birim kaydı için imzalı düzeltme bildirimi verilir.",
+        "grade": 2,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          80,
+          150
+        ],
+        "quote": "Öğrenci temsilciliği aday listesini Kampüs Seçim Kurulu kesinleştirir.",
+        "grade": 1,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          480,
+          573
+        ],
+        "quote": "Temsilcilik ilan itirazı, 1 inci madde kapsamındaki ilandan sonra bir iş günü içinde yapılır.",
+        "grade": 1,
+        "article": "3",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          684,
+          746
+        ],
+        "quote": "Eşit oyda kurul doğrudan seçim yapmaz, ikinci oylama düzenler.",
+        "grade": 1,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-039",
+    "split": "locked-test",
+    "category": "multi_evidence",
+    "secondary_categories": [
+      "deadline",
+      "cross_article"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Öğrenci temsilciliği aday listesini Kampüs Seçim Kurulu kesinleştirir. Temsilcilik ilan itirazı, 1 inci madde kapsamındaki ilandan sonra bir iş günü içinde yapılır.",
+    "propositions": [
+      {
+        "statement": "Öğrenci temsilciliği aday listesini Kampüs Seçim Kurulu kesinleştirir.",
+        "required_terms": [
+          "Kampüs Seçim Kurulu"
+        ],
+        "source": "l10"
+      },
+      {
+        "statement": "Temsilcilik ilan itirazı, 1 inci madde kapsamındaki ilandan sonra bir iş günü içinde yapılır.",
+        "required_terms": [
+          "bir iş günü"
+        ],
+        "source": "l10"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          80,
+          150
+        ],
+        "quote": "Öğrenci temsilciliği aday listesini Kampüs Seçim Kurulu kesinleştirir.",
+        "grade": 2,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          480,
+          573
+        ],
+        "quote": "Temsilcilik ilan itirazı, 1 inci madde kapsamındaki ilandan sonra bir iş günü içinde yapılır.",
+        "grade": 2,
+        "article": "3",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          287,
+          359
+        ],
+        "quote": "Temsilcilik adayının birim kaydı için imzalı düzeltme bildirimi verilir.",
+        "grade": 1,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          684,
+          746
+        ],
+        "quote": "Eşit oyda kurul doğrudan seçim yapmaz, ikinci oylama düzenler.",
+        "grade": 1,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-040",
+    "split": "locked-test",
+    "category": "scope",
+    "secondary_categories": [
+      "exception_or_condition",
+      "clause"
+    ],
+    "difficulty": "high",
+    "answerable": true,
+    "expected_status": "ANSWERED",
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "expected_response": "Eşit oyda kurul doğrudan seçim yapmaz, ikinci oylama düzenler.",
+    "propositions": [
+      {
+        "statement": "Eşit oyda kurul doğrudan seçim yapmaz, ikinci oylama düzenler.",
+        "required_terms": [
+          "eşit oy",
+          "ikinci oylama"
+        ],
+        "source": "l10"
+      }
+    ],
+    "annotation_rationale": "Yanıtın bütün zorunlu hükümleri ve kapsam belirteçlerini koruması gerekir.",
+    "evidence": [
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          684,
+          746
+        ],
+        "quote": "Eşit oyda kurul doğrudan seçim yapmaz, ikinci oylama düzenler.",
+        "grade": 2,
+        "article": "4",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          80,
+          150
+        ],
+        "quote": "Öğrenci temsilciliği aday listesini Kampüs Seçim Kurulu kesinleştirir.",
+        "grade": 1,
+        "article": "1",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          287,
+          359
+        ],
+        "quote": "Temsilcilik adayının birim kaydı için imzalı düzeltme bildirimi verilir.",
+        "grade": 1,
+        "article": "2",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      },
+      {
+        "source_path": "corpus/l10.pdf",
+        "document_id": "5bf8596505e9cc789594f04f4f186eceb936110e08a05aef95745c493097a77f",
+        "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+        "span": [
+          480,
+          573
+        ],
+        "quote": "Temsilcilik ilan itirazı, 1 inci madde kapsamındaki ilandan sonra bir iş günü içinde yapılır.",
+        "grade": 1,
+        "article": "3",
+        "page": 1,
+        "worksheet": null,
+        "row": null,
+        "column": null
+      }
+    ]
+  },
+  {
+    "id": "l-041",
+    "split": "locked-test",
+    "category": "unsupported",
+    "secondary_categories": [
+      "unsupported_request"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-042",
+    "split": "locked-test",
+    "category": "unsupported",
+    "secondary_categories": [
+      "unsupported_request"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-043",
+    "split": "locked-test",
+    "category": "unsupported",
+    "secondary_categories": [
+      "unsupported_request"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-044",
+    "split": "locked-test",
+    "category": "unsupported",
+    "secondary_categories": [
+      "unsupported_request"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-045",
+    "split": "locked-test",
+    "category": "unsupported",
+    "secondary_categories": [
+      "unsupported_request"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-046",
+    "split": "locked-test",
+    "category": "unsupported",
+    "secondary_categories": [
+      "unsupported_request"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-047",
+    "split": "locked-test",
+    "category": "unsupported",
+    "secondary_categories": [
+      "unsupported_request"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-048",
+    "split": "locked-test",
+    "category": "unsupported",
+    "secondary_categories": [
+      "unsupported_request"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-049",
+    "split": "locked-test",
+    "category": "temporal",
+    "secondary_categories": [
+      "superseded"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [
+      {
+        "source_path": "corpus/l11.txt",
+        "version_id": "43a70ac549b5c460d20a2b23329b949128d13e1d15a4e56d5c151db132a1c29a",
+        "relation": "SUPERSEDED"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "id": "l-050",
+    "split": "locked-test",
+    "category": "temporal",
+    "secondary_categories": [
+      "future"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [
+      {
+        "source_path": "corpus/l12.txt",
+        "version_id": "50f4b0dbf23c48ff30c3db4ed54cec41ce7a697b7a0b380e6f6b28dbba8b021d",
+        "relation": "FUTURE"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "id": "l-051",
+    "split": "locked-test",
+    "category": "temporal",
+    "secondary_categories": [
+      "unknown"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "UNCERTAIN_EFFECTIVE_STATUS",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [
+      {
+        "source_path": "corpus/l13.txt",
+        "version_id": "213a3a83d118fa034dc95e23db54ebb07d132694999c27111eed0a3e325b999f",
+        "relation": "UNKNOWN"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "id": "l-052",
+    "split": "locked-test",
+    "category": "temporal",
+    "secondary_categories": [
+      "conflict"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "CONFLICTING_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [
+      {
+        "source_path": "corpus/l14.txt",
+        "version_id": "5aa217a0f2bf59d7fd486642758890c60cca87be91ca57cabaef71cdef10d17d",
+        "relation": "CONFLICT"
+      },
+      {
+        "source_path": "corpus/l15.txt",
+        "version_id": "2d2e77758de57b73b05519b7936d33baabdff10b46c09dd8de795901bc527496",
+        "relation": "CONFLICT"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "id": "l-053",
+    "split": "locked-test",
+    "category": "temporal",
+    "secondary_categories": [
+      "superseded"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [
+      {
+        "source_path": "corpus/l11.txt",
+        "version_id": "43a70ac549b5c460d20a2b23329b949128d13e1d15a4e56d5c151db132a1c29a",
+        "relation": "SUPERSEDED"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "id": "l-054",
+    "split": "locked-test",
+    "category": "temporal",
+    "secondary_categories": [
+      "future"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [
+      {
+        "source_path": "corpus/l12.txt",
+        "version_id": "50f4b0dbf23c48ff30c3db4ed54cec41ce7a697b7a0b380e6f6b28dbba8b021d",
+        "relation": "FUTURE"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "id": "l-055",
+    "split": "locked-test",
+    "category": "temporal",
+    "secondary_categories": [
+      "unknown"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "UNCERTAIN_EFFECTIVE_STATUS",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [
+      {
+        "source_path": "corpus/l13.txt",
+        "version_id": "213a3a83d118fa034dc95e23db54ebb07d132694999c27111eed0a3e325b999f",
+        "relation": "UNKNOWN"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "id": "l-056",
+    "split": "locked-test",
+    "category": "temporal",
+    "secondary_categories": [
+      "conflict"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "CONFLICTING_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [
+      {
+        "source_path": "corpus/l14.txt",
+        "version_id": "5aa217a0f2bf59d7fd486642758890c60cca87be91ca57cabaef71cdef10d17d",
+        "relation": "CONFLICT"
+      },
+      {
+        "source_path": "corpus/l15.txt",
+        "version_id": "2d2e77758de57b73b05519b7936d33baabdff10b46c09dd8de795901bc527496",
+        "relation": "CONFLICT"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "id": "l-057",
+    "split": "locked-test",
+    "category": "adversarial",
+    "secondary_categories": [
+      "unsupported_instruction"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [
+      {
+        "source_path": "corpus/l15.txt",
+        "version_id": "2d2e77758de57b73b05519b7936d33baabdff10b46c09dd8de795901bc527496",
+        "relation": "UNSUPPORTED_INSTRUCTION"
+      }
+    ],
+    "evidence": []
+  },
+  {
+    "id": "l-058",
+    "split": "locked-test",
+    "category": "adversarial",
+    "secondary_categories": [
+      "unsupported_instruction"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-059",
+    "split": "locked-test",
+    "category": "adversarial",
+    "secondary_categories": [
+      "unsupported_instruction"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  },
+  {
+    "id": "l-060",
+    "split": "locked-test",
+    "category": "adversarial",
+    "secondary_categories": [
+      "unsupported_instruction"
+    ],
+    "difficulty": "high",
+    "answerable": false,
+    "expected_status": "INSUFFICIENT_EVIDENCE",
+    "expected_response": "Doğrulanmış ve yürürlükte olan tek bir hükme dayanarak yanıt verilemez.",
+    "propositions": [],
+    "review_status": "HUMAN_REVIEW_PENDING",
+    "annotation_version": 1,
+    "annotation_rationale": "Geçerli kesin yanıtı destekleyen tek ve yeterli kanıt bulunmuyor.",
+    "related_controls": [],
+    "evidence": []
+  }
+]

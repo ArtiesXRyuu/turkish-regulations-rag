@@ -1,0 +1,50 @@
+@mezun|pdf|Mezuniyet işlemleri
+Diploma tesliminden önce mezuniyet ilişik kesme yazısını kim düzenler?|Mezuniyet ilişik kesme yazısını Mezuniyet Hizmetleri Birimi düzenler.|Mezuniyet Hizmetleri Birimi
+Öğrenci okulunu tamamlamış ama diploması basılmamışsa işe giriş için ne kullanabilir?|Diploması basılmayan mezuna doğrulama kodlu geçici bitirme belgesi verilir.|doğrulama kodlu;geçici bitirme belgesi
+Mezuniyet ilişik kesme yazısını düzenleyen yer ile diploma kayıt hatasının bildirim süresi nedir?|Diploma kayıt hatası, 1 inci maddede belirtilen yazının tesliminden sonra on bir takvim günü içinde bildirilir.|on bir takvim günü
+Ortak diploma programında tek imzalı mezuniyet yazısı yeterli kabul edilir mi?|Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.|iki kurumun imzası
+@not|docx|Not incelemesi
+Yayımlanmış notun hesap hatasını ilk aşamada kim incelemelidir?|Not hesap hatasını ilk aşamada ders sorumlusu inceler.|ders sorumlusu
+Sistemdeki puanla sınav kâğıdındaki puan farklıysa öğrenci ne istemelidir?|Puanlar farklıysa imzalı not karşılaştırma tutanağı istenir.|imzalı;not karşılaştırma tutanağı
+Notun hesap hatasına ilk kim bakar ve ikinci inceleme hangi süre içinde istenir?|İkinci not incelemesi, 1 inci madde uyarınca yapılan ilk bildirimden itibaren dört iş günü içinde istenir.|dört iş günü
+Sözlü sınav notu itirazında yazılı kâğıt yerine hangi kayıt incelenir?|Sözlü sınav notu itirazında kurulun imzalı değerlendirme fişi incelenir.|imzalı değerlendirme fişi
+@gecis|xlsx|Program içi dal geçişi
+Program içi dal geçişi çizelgesinin karar sütununu kim doldurur?|Program içi dal geçişi karar sütununu Program İzleme Kurulu doldurur.|Program İzleme Kurulu
+Bir dalda hiç boş kayıt yeri kalmamışsa öğrenci daha sonra yer açılması için nereye yazılır?|Dal kontenjanı dolduğunda öğrenci öncelik bekleme listesine alınır.|öncelik bekleme listesi
+Dal geçişi karar sütununu kim doldurur ve geçici kontenjan ne kadar süre açık kalır?|Geçici dal kontenjanı karar sütunu doldurulduktan sonra on iki iş günü açık kalır.|on iki iş günü
+Çizelgede hazırlık dersi bulunan aday dal geçişine ne zaman kaydedilir?|Hazırlık dersi olan dal geçişi adayı hazırlık yeterliği onaylanırsa kaydedilir.|hazırlık yeterliği;onaylanırsa
+@uygulama|txt|Saha uygulaması
+Saha uygulaması görev planını kim değiştirir?|Saha uygulaması görev planını Saha Eğitim Sorumlusu değiştirir.|Saha Eğitim Sorumlusu
+Saha etkinliğine hazırlık yapmak için gerekli araç ulaşmazsa ilk olarak hangi işlem yapılır?|Saha aracı ulaşmadığında güvenlik değerlendirme kaydı açılır.|güvenlik değerlendirme kaydı
+Saha uygulaması görev planında değişiklik yetkisi kimdedir ve değişen yer ne kadar önce bildirilir?|Saha uygulaması yeri, 1 inci maddedeki değişiklik yetkisiyle en az üç takvim günü önce bildirilir.|üç takvim günü;önce
+Şiddetli hava uyarısında saha uygulaması için açık alana çıkılır mı?|Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.|hava uyarısı;açık alan;yapılamaz
+@bilgi|txt|Öğrenim belgesi doğrulama
+Öğrenim belgesi doğrulama yanıtını hangi servis gönderir?|Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir.|Kurumsal Yazışma Servisi
+Belgedeki doğrulama bağlantısı çalışmıyorsa öğrenci başka nasıl kanıt sunabilir?|Doğrulama bağlantısı çalışmayan öğrenim belgesi için mühürlü kâğıt nüsha alınabilir.|mühürlü kâğıt nüsha
+Öğrenim belgesi doğrulama yanıtını kim gönderir ve düzeltme isteğine kaç günde yanıt verilir?|Belge doğrulama düzeltmesi, 1 inci maddede belirtilen servise ulaşmasından sonra beş iş günü içinde yanıtlanır.|beş iş günü
+Öğrenci onayı olmadan üçüncü taraf öğrenim durumunun ayrıntılarını alabilir mi?|Öğrenci izni yoksa üçüncü tarafa öğrenim durumu ayrıntısı verilmez.|öğrenci izni;verilmez
+@destek|docx|Erişilebilir öğrenim desteği
+Erişilebilir öğrenim desteği uyarlama tutanağını hangi birim düzenler?|Uyarlama tutanağını Erişilebilir Öğrenim Merkezi düzenler.|Erişilebilir Öğrenim Merkezi
+Dersi dinlemek yerine metinle takip eden öğrenci ne isteyebilir?|Erişilebilir öğrenim desteği kapsamında eş zamanlı yazılı altyazı istenebilir.|eş zamanlı;yazılı altyazı
+Erişilebilir öğrenim uyarlama tutanağını hazırlayan yer ve kararın yürürlüğe girme süresi nedir?|Erişilebilir öğrenim kararı, 1 inci maddedeki tutanak imzasından iki iş günü sonra yürürlüğe girer.|iki iş günü;sonra
+Geçici erişilebilirlik düzenlemesi için kalıcı tanı belgesi zorunlu mudur?|Geçici erişilebilirlik düzenlemesi için kalıcı tanı belgesi zorunlu değildir.|kalıcı tanı belgesi;zorunlu değildir
+@butunleme|pdf|Bütünleme oturumu
+Bütünleme oturumu yerleşim planını hangi birim hazırlar?|Bütünleme oturumu yerleşim planını Ölçme Düzenleme Ofisi hazırlar.|Ölçme Düzenleme Ofisi
+Bütünleme sınavı listesinde kendini göremeyen öğrenci ilk hangi belgeyi ibraz eder?|Bütünleme listesinde adı bulunmayan öğrenci dönem sonu sonuç belgesini ibraz eder.|dönem sonu sonuç belgesi
+Bütünleme oturumu planının sorumlusu kim ve kesin plan uygulamadan ne kadar önce yayımlanır?|Bütünleme oturumu kesin planı, 1 inci madde kapsamında oturumdan en az altı takvim günü önce yayımlanır.|altı takvim günü;önce
+Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilir mi?|Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.|devam koşulu;kabul edilmez
+@degisim|xlsx|Değişim programı intibakı
+Değişim programı intibak dökümünü kim imzalar?|Değişim programı intibak dökümünü Hareketlilik Eşgüdümcüsü imzalar.|Hareketlilik Eşgüdümcüsü
+Konuk okulda açılmayan modül planın yerine nasıl eklenir?|Değişim programında açılmayan modül için güncellenmiş öğrenim anlaşması sunulur.|güncellenmiş öğrenim anlaşması
+Değişim intibak dökümünün imza yetkilisi ve eksik kredinin eklenme süresi nedir?|Değişim programı eksik kredisi, intibak dökümünün imzasından sonra sekiz takvim günü içinde eklenir.|sekiz takvim günü
+Tabloda başarıyla tamamlanmamış konuk okul dersi için kredi aktarılır mı?|Başarıyla tamamlanmamış değişim programı dersine kredi aktarılmaz.|başarıyla tamamlanmamış;kredi aktarılmaz
+@ucret|docx|Ücret kesintisi incelemesi
+Ücret kesintisi inceleme raporunu kim imzalar?|Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar.|Tahakkuk İnceleme Heyeti
+Banka kaydında aynı tutar iki defa çekilmişse öğrenci neyi eklemelidir?|Çift çekim incelemesinde iki ayrı işlem dekontu eklenir.|iki ayrı işlem dekontu
+Ücret kesintisi raporunu hangi heyet imzalar ve alacak yazısı hangi sürede çıkarılır?|Kesinti alacak yazısı, 1 inci maddedeki raporun imzasından sonra yedi iş günü içinde çıkarılır.|yedi iş günü
+Kesinti itirazı sürerken gecikme faizi işler mi?|Ücret kesintisi itirazı incelemedeyken gecikme faizi işlemez.|itiraz;gecikme faizi işlemez
+@temsil|pdf|Öğrenci temsilciliği seçimi
+Öğrenci temsilciliği aday listesini hangi kurul kesinleştirir?|Öğrenci temsilciliği aday listesini Kampüs Seçim Kurulu kesinleştirir.|Kampüs Seçim Kurulu
+Temsilcilik adayının adı yanlış birime yazılmışsa hangi yolla düzeltme istenir?|Temsilcilik adayının birim kaydı için imzalı düzeltme bildirimi verilir.|imzalı düzeltme bildirimi
+Öğrenci temsilciliği aday listesi kimin kararıyla kesinleşir ve ilan itirazı kaç gün içinde yapılır?|Temsilcilik ilan itirazı, 1 inci madde kapsamındaki ilandan sonra bir iş günü içinde yapılır.|bir iş günü
+Adaylar eşit oy alırsa kurul birini doğrudan seçebilir mi?|Eşit oyda kurul doğrudan seçim yapmaz, ikinci oylama düzenler.|eşit oy;ikinci oylama

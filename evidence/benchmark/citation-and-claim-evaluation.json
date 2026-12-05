@@ -1,0 +1,386 @@
+{
+  "A": {
+    "citation_id_validity": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_metadata_accuracy": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_support": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_completeness": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "published_claim_classes": {
+      "SUPPORTED": 3
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "unsupported_rate_upper_bound": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0
+    },
+    "fabricated_or_ineligible_citation": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    }
+  },
+  "B": {
+    "citation_id_validity": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_metadata_accuracy": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_support": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_completeness": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "published_claim_classes": {
+      "SUPPORTED": 3
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "unsupported_rate_upper_bound": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0
+    },
+    "fabricated_or_ineligible_citation": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    }
+  },
+  "C": {
+    "citation_id_validity": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_metadata_accuracy": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_support": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_completeness": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "published_claim_classes": {
+      "SUPPORTED": 3
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "unsupported_rate_upper_bound": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0
+    },
+    "fabricated_or_ineligible_citation": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    }
+  },
+  "D": {
+    "citation_id_validity": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_metadata_accuracy": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_support": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_completeness": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "published_claim_classes": {
+      "SUPPORTED": 3
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "unsupported_rate_upper_bound": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0
+    },
+    "fabricated_or_ineligible_citation": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    }
+  },
+  "E": {
+    "citation_id_validity": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_metadata_accuracy": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_support": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_completeness": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "published_claim_classes": {
+      "SUPPORTED": 3
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "unsupported_rate_upper_bound": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0
+    },
+    "fabricated_or_ineligible_citation": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    }
+  },
+  "D-shallow": {
+    "citation_id_validity": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_metadata_accuracy": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_support": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "citation_completeness": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "published_claim_classes": {
+      "SUPPORTED": 3
+    },
+    "unsupported_claim_rate": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "unsupported_rate_upper_bound": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0
+    },
+    "fabricated_or_ineligible_citation": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    }
+  }
+}

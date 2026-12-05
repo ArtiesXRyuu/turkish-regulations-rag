@@ -3,7 +3,7 @@ Retrieval-Augmented Generation chatbot project for Turkish university regulation
 
 ## Project status
 
-Version 0.5.4.dev0 is a synthetic research baseline for Turkish university-regulation retrieval. Native FAISS (B02) and the matched comparison of actual BERT and Qwen embeddings (I03) passed on Linux. The matched BGE reranking comparison (H01) also passed, with reranking disabled by default because of its measured latency. PART 06.8 records NLI experiments and adds an opt-in structured evidence policy. The final synthetic evidence control delivered 31/40 correct source spans and safely abstained on 20/20 negative examples. The 80% evidence target remains open, and PART 07 readiness is blocked. See the [acceptance matrix](evidence/remediation-06-8/acceptance-matrix.json).
+Version 0.9.0.dev0 includes a provisional local CPU benchmark on a frozen synthetic corpus with 120 Turkish questions. See the [PART 10 methodology](docs/benchmark-part-10.md), [benchmark results](evidence/benchmark/report.tr.md) and [PART 09 release gate](docs/security-release-gate.md). Independent review of the benchmark annotations remains pending.
 
 ## Architecture and layout
 
@@ -12,9 +12,9 @@ Local document intake → source registry and version policy → article chunks 
 | Path | Contents |
 |---|---|
 | `src/rag_chatbot/` | Python package, retrieval, registry, safety policies and CLI |
-| `configs/`, `data/` | Baseline profiles, synthetic evaluation set and document schema |
+| `configs/`, `data/` | Baseline and research profiles, synthetic evaluation sets and document schemas |
 | `tests/` | Unit and integration tests, fictional PDF/DOCX/XLSX/TXT fixtures |
-| `evidence/` | Historical PART 03–06 results and migration verification |
+| `evidence/` | Historical results, migration verification and frozen PART 10 benchmark evidence |
 | `legacy/sanitized/` | Reviewed static notebook references |
 | `docs/` | Design, provenance and Cloud handoff |
 

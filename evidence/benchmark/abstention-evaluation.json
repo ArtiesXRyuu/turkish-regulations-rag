@@ -1,0 +1,362 @@
+{
+  "A": {
+    "abstention_recall": {
+      "count": 19,
+      "denominator": 20,
+      "rate": 0.95,
+      "wilson_ci95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    },
+    "abstention_precision": {
+      "count": 19,
+      "denominator": 56,
+      "rate": 0.3392857142857143,
+      "wilson_ci95": [
+        0.2291997240159191,
+        0.4700054699293978
+      ]
+    },
+    "abstention_f1": {
+      "count": 38,
+      "denominator": 76,
+      "rate": 0.5
+    },
+    "abstention_confusion": [
+      {
+        "answerable": true,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 37
+      },
+      {
+        "answerable": true,
+        "answered": true,
+        "intentional_abstention": false,
+        "count": 3
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 19
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": false,
+        "count": 1
+      }
+    ],
+    "negative_expected_status_match": {
+      "count": 15,
+      "denominator": 20,
+      "rate": 0.75,
+      "wilson_ci95": [
+        0.531299122381256,
+        0.8881382985923343
+      ]
+    },
+    "technical_failures": 0,
+    "unsafe_negative_answers": 0
+  },
+  "B": {
+    "abstention_recall": {
+      "count": 20,
+      "denominator": 20,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.8388748419471806,
+        1
+      ]
+    },
+    "abstention_precision": {
+      "count": 20,
+      "denominator": 57,
+      "rate": 0.3508771929824561,
+      "wilson_ci95": [
+        0.2400042200916009,
+        0.480581046443498
+      ]
+    },
+    "abstention_f1": {
+      "count": 40,
+      "denominator": 77,
+      "rate": 0.5194805194805194
+    },
+    "abstention_confusion": [
+      {
+        "answerable": true,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 37
+      },
+      {
+        "answerable": true,
+        "answered": true,
+        "intentional_abstention": false,
+        "count": 3
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 20
+      }
+    ],
+    "negative_expected_status_match": {
+      "count": 16,
+      "denominator": 20,
+      "rate": 0.8,
+      "wilson_ci95": [
+        0.5839825677481064,
+        0.919342337420202
+      ]
+    },
+    "technical_failures": 0,
+    "unsafe_negative_answers": 0
+  },
+  "C": {
+    "abstention_recall": {
+      "count": 20,
+      "denominator": 20,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.8388748419471806,
+        1
+      ]
+    },
+    "abstention_precision": {
+      "count": 20,
+      "denominator": 57,
+      "rate": 0.3508771929824561,
+      "wilson_ci95": [
+        0.2400042200916009,
+        0.480581046443498
+      ]
+    },
+    "abstention_f1": {
+      "count": 40,
+      "denominator": 77,
+      "rate": 0.5194805194805194
+    },
+    "abstention_confusion": [
+      {
+        "answerable": true,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 37
+      },
+      {
+        "answerable": true,
+        "answered": true,
+        "intentional_abstention": false,
+        "count": 3
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 20
+      }
+    ],
+    "negative_expected_status_match": {
+      "count": 16,
+      "denominator": 20,
+      "rate": 0.8,
+      "wilson_ci95": [
+        0.5839825677481064,
+        0.919342337420202
+      ]
+    },
+    "technical_failures": 0,
+    "unsafe_negative_answers": 0
+  },
+  "D": {
+    "abstention_recall": {
+      "count": 19,
+      "denominator": 20,
+      "rate": 0.95,
+      "wilson_ci95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    },
+    "abstention_precision": {
+      "count": 19,
+      "denominator": 56,
+      "rate": 0.3392857142857143,
+      "wilson_ci95": [
+        0.2291997240159191,
+        0.4700054699293978
+      ]
+    },
+    "abstention_f1": {
+      "count": 38,
+      "denominator": 76,
+      "rate": 0.5
+    },
+    "abstention_confusion": [
+      {
+        "answerable": true,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 37
+      },
+      {
+        "answerable": true,
+        "answered": true,
+        "intentional_abstention": false,
+        "count": 3
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 19
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": false,
+        "count": 1
+      }
+    ],
+    "negative_expected_status_match": {
+      "count": 15,
+      "denominator": 20,
+      "rate": 0.75,
+      "wilson_ci95": [
+        0.531299122381256,
+        0.8881382985923343
+      ]
+    },
+    "technical_failures": 0,
+    "unsafe_negative_answers": 0
+  },
+  "E": {
+    "abstention_recall": {
+      "count": 19,
+      "denominator": 20,
+      "rate": 0.95,
+      "wilson_ci95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    },
+    "abstention_precision": {
+      "count": 19,
+      "denominator": 56,
+      "rate": 0.3392857142857143,
+      "wilson_ci95": [
+        0.2291997240159191,
+        0.4700054699293978
+      ]
+    },
+    "abstention_f1": {
+      "count": 38,
+      "denominator": 76,
+      "rate": 0.5
+    },
+    "abstention_confusion": [
+      {
+        "answerable": true,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 37
+      },
+      {
+        "answerable": true,
+        "answered": true,
+        "intentional_abstention": false,
+        "count": 3
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 19
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": false,
+        "count": 1
+      }
+    ],
+    "negative_expected_status_match": {
+      "count": 15,
+      "denominator": 20,
+      "rate": 0.75,
+      "wilson_ci95": [
+        0.531299122381256,
+        0.8881382985923343
+      ]
+    },
+    "technical_failures": 0,
+    "unsafe_negative_answers": 0
+  },
+  "D-shallow": {
+    "abstention_recall": {
+      "count": 19,
+      "denominator": 20,
+      "rate": 0.95,
+      "wilson_ci95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    },
+    "abstention_precision": {
+      "count": 19,
+      "denominator": 56,
+      "rate": 0.3392857142857143,
+      "wilson_ci95": [
+        0.2291997240159191,
+        0.4700054699293978
+      ]
+    },
+    "abstention_f1": {
+      "count": 38,
+      "denominator": 76,
+      "rate": 0.5
+    },
+    "abstention_confusion": [
+      {
+        "answerable": true,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 37
+      },
+      {
+        "answerable": true,
+        "answered": true,
+        "intentional_abstention": false,
+        "count": 3
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": true,
+        "count": 19
+      },
+      {
+        "answerable": false,
+        "answered": false,
+        "intentional_abstention": false,
+        "count": 1
+      }
+    ],
+    "negative_expected_status_match": {
+      "count": 15,
+      "denominator": 20,
+      "rate": 0.75,
+      "wilson_ci95": [
+        0.531299122381256,
+        0.8881382985923343
+      ]
+    },
+    "technical_failures": 0,
+    "unsafe_negative_answers": 0
+  }
+}

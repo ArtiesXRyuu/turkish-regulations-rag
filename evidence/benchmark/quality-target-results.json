@@ -1,0 +1,130 @@
+{
+  "Recall@10": {
+    "target": "≥ %90",
+    "development": {
+      "count": 40.0,
+      "denominator": 40,
+      "rate": 1.0
+    },
+    "locked": {
+      "count": 39.0,
+      "denominator": 40,
+      "rate": 0.975
+    },
+    "status": "PASS"
+  },
+  "Atıf desteği": {
+    "target": "≥ %95",
+    "development": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.5101091635454027,
+        1
+      ]
+    },
+    "locked": {
+      "count": 3,
+      "denominator": 3,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "status": "PASS"
+  },
+  "Çekimserlik duyarlılığı": {
+    "target": "≥ %90",
+    "development": {
+      "count": 20,
+      "denominator": 20,
+      "rate": 1.0,
+      "wilson_ci95": [
+        0.8388748419471806,
+        1
+      ]
+    },
+    "locked": {
+      "count": 19,
+      "denominator": 20,
+      "rate": 0.95,
+      "wilson_ci95": [
+        0.763868806553258,
+        0.9911185511992047
+      ]
+    },
+    "status": "PASS"
+  },
+  "Desteksiz iddia, üst sınır": {
+    "target": "≤ %5",
+    "development": {
+      "count": 0,
+      "denominator": 4,
+      "rate": 0.0
+    },
+    "locked": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0
+    },
+    "status": "PASS"
+  },
+  "Tam doğru yanıt": {
+    "target": "Raporlanır",
+    "development": {
+      "count": 4,
+      "denominator": 40,
+      "rate": 0.1,
+      "wilson_ci95": [
+        0.03957952868260638,
+        0.23051775227522298
+      ]
+    },
+    "locked": {
+      "count": 3,
+      "denominator": 40,
+      "rate": 0.075,
+      "wilson_ci95": [
+        0.025836025774588198,
+        0.19864233524310543
+      ]
+    },
+    "status": "REPORTED"
+  },
+  "Kabul edilen uydurma veya yetkisiz atıf": {
+    "target": "0",
+    "development": {
+      "count": 0,
+      "denominator": 4,
+      "rate": 0.0,
+      "wilson_ci95": [
+        0,
+        0.4898908364545973
+      ]
+    },
+    "locked": {
+      "count": 0,
+      "denominator": 3,
+      "rate": 0.0,
+      "wilson_ci95": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "status": "PASS"
+  },
+  "Kaynak uygunluğu ihlali": {
+    "target": "0",
+    "development": {
+      "checks": 720,
+      "violations": 0
+    },
+    "locked": {
+      "checks": 480,
+      "violations": 0
+    },
+    "status": "PASS"
+  }
+}

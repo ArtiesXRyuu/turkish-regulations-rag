@@ -1,0 +1,200 @@
+{
+  "method": "Static case-level audit of immutable prior measurements",
+  "part_06_8": {
+    "original_deliveries": 9,
+    "original_answerable": 26,
+    "prior_miss_categories": {
+      "morphology and calendar phrasing": 1,
+      "procedure and document paraphrase": 1,
+      "relation paraphrase": 1,
+      "purpose and noun phrase": 1,
+      "article and duration": 1,
+      "prerequisite wording": 1,
+      "location nominalization": 1,
+      "duration paraphrase": 1,
+      "equipment type and modality": 1,
+      "file and locative inflection": 1,
+      "typed color and descriptive qualifier": 1,
+      "role-free time limit paraphrase": 1,
+      "heading scope and location": 1,
+      "temporary article and date": 1,
+      "location paraphrase": 1,
+      "color and document morphology": 1,
+      "PDF row interpretation": 1
+    },
+    "case_observations": [
+      {
+        "id": "c67-01",
+        "diagnostic_category": "morphology and calendar phrasing",
+        "observation": "The nominal 'başlangıcı' and timing cue represent the same stated start fact.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-02",
+        "diagnostic_category": "procedure and document paraphrase",
+        "observation": "The phrasing requests the document used during the renewal relation.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-03",
+        "diagnostic_category": "relation paraphrase",
+        "observation": "Telafi oturumu and telafi sınavı differ lexically while Friday is explicitly stated.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-04",
+        "diagnostic_category": "purpose and noun phrase",
+        "observation": "The health-excuse scope and envelope appear in the same source clause.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-06",
+        "diagnostic_category": "article and duration",
+        "observation": "The ordinal temporary article and written number require scoped interpretation.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-08",
+        "diagnostic_category": "prerequisite wording",
+        "observation": "A card prerequisite is stated without repeating the question's nominalization.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-09",
+        "diagnostic_category": "location nominalization",
+        "observation": "The desk is stated with a locative inflection; the question asks for the delivery point.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-10",
+        "diagnostic_category": "duration paraphrase",
+        "observation": "The source explicitly says working days; 'toplam' and 'devam eder' are surface differences.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-12",
+        "diagnostic_category": "equipment type and modality",
+        "observation": "The specific required glasses are stated; the question names a more general equipment class.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-13",
+        "diagnostic_category": "file and locative inflection",
+        "observation": "The source expresses the file in locative form and the question asks for the file identity.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-15",
+        "diagnostic_category": "typed color and descriptive qualifier",
+        "observation": "The color is a modifier of the table, with different wording of the relation.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-16",
+        "diagnostic_category": "role-free time limit paraphrase",
+        "observation": "The source and question preserve working days, but organize the objection relation differently.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-17",
+        "diagnostic_category": "heading scope and location",
+        "observation": "The spring procedure draws scope from the article and the gate is inflected in its sentence.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-19",
+        "diagnostic_category": "temporary article and date",
+        "observation": "The annotated year includes a season qualifier in the source.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-20",
+        "diagnostic_category": "location paraphrase",
+        "observation": "The clause gives a named hall with a locative ending.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-22",
+        "diagnostic_category": "color and document morphology",
+        "observation": "The cover color is contiguous, with the purpose in the sentence scope.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      },
+      {
+        "id": "c67-25",
+        "diagnostic_category": "PDF row interpretation",
+        "observation": "The annotated header/value region needs table context rather than matching container terms.",
+        "recovered_source_span": false,
+        "current_reason": "SOURCE_CONSTRAINTS_OR_SUPPORT_INCOMPLETE"
+      }
+    ]
+  },
+  "part_07": {
+    "earlier_counts": {
+      "development": "25/30",
+      "legacy": "9/11",
+      "part-06.6": "17/19",
+      "part-06.7": "8/26",
+      "part-06.8": "31/40"
+    },
+    "gate_findings": {
+      "R68-11": {
+        "status": "FAIL",
+        "observation": "The independent gate rejects the historical working-day/calendar-day mismatch. Structural and lexical support remain incomplete on previously missed cases."
+      },
+      "R68-12": {
+        "status": "FAIL",
+        "observation": "The original profiles and results remain reproducible from the prior evidence. Final delivery coverage falls below prior structural results on several controls."
+      },
+      "R68-13": {
+        "status": "FAIL",
+        "correct": 7,
+        "target": 21,
+        "answerable": 26,
+        "safe_negatives": 10
+      },
+      "R68-14": {
+        "status": "FAIL",
+        "correct": 30,
+        "target": 32,
+        "answerable": 40,
+        "safe_negatives": 20,
+        "prior_false_abstention_ids": [
+          "c68-02",
+          "c68-05",
+          "c68-08",
+          "c68-09",
+          "c68-15",
+          "c68-18",
+          "c68-19",
+          "c68-28",
+          "c68-29"
+        ],
+        "recovered_ids": [],
+        "new_frozen_accuracy": 0.9583333333333334
+      }
+    }
+  },
+  "source_files": {
+    "evidence/remediation-06-8/historical-error-analysis.json": "ed32688c80a3e47bc184514ec032e637df7e77fdc8964dddad4980f3b1791b73",
+    "evidence/generation/historical-quality-remediation.json": "85220af9a371768c2ea046a2ac12c733bc2e4ddab8822e9918feb35ea4ef084f",
+    "legacy/sanitized/deneme3-cell-3.txt": "c25a07015e4ce1b7b9f8b26095258cbc8955435f6ab0947dadec1d1ceb23d1fd",
+    "docs/original-technical-parameters.md": "99b897f31724e15f894f077fb724f311b6b7766022cf7dcd6feb92a140688c50"
+  },
+  "interpretation": "Lexical mismatch, role relations, multiple evidence, effective scope and unit preservation are distinct. Fixed character windows can split context. Recovery requires independent source binding."
+}

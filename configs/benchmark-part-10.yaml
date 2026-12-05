@@ -1,0 +1,133 @@
+{
+  "version": "part-10-frozen-v1",
+  "threads": 2,
+  "as_of": "2026-12-05",
+  "per_experiment_seconds": 900,
+  "overall_inference_seconds": 2700,
+  "interactive_reranker_added_p50_ms": 500,
+  "path": "recovery",
+  "generation": "configs/generation-part-07.yaml",
+  "target_thresholds": {
+    "recall_at_10": 0.9,
+    "citation_support": 0.95,
+    "abstention_recall": 0.9,
+    "unsupported_claim_rate": 0.05
+  },
+  "selection": "Prefer complete evidence and macro Recall@10 on development under unchanged eligibility. Use nDCG@10 for close results. Keep optional reranking outside the recommended interactive profile if added median exceeds 500 ms. For comparable quality prioritize CPU cost. Use the same deep candidate size for D and E.",
+  "profiles": {
+    "A": {
+      "embedding": "bert",
+      "chunk": "fixed-character",
+      "mode": "hybrid",
+      "weights": [
+        0.7,
+        0.3
+      ],
+      "depth": 10,
+      "heading_prefix": true
+    },
+    "A4": {
+      "embedding": "bert",
+      "chunk": "fixed-character",
+      "mode": "hybrid",
+      "weights": [
+        0.7,
+        0.3
+      ],
+      "depth": 4,
+      "heading_prefix": true
+    },
+    "B": {
+      "embedding": "bert",
+      "chunk": "article",
+      "mode": "dense",
+      "weights": [
+        0.3,
+        0.7
+      ],
+      "depth": 10
+    },
+    "B-qwen": {
+      "embedding": "qwen",
+      "chunk": "article",
+      "mode": "dense",
+      "weights": [
+        0.3,
+        0.7
+      ],
+      "depth": 10
+    },
+    "C": {
+      "embedding": "bert",
+      "chunk": "article",
+      "mode": "bm25",
+      "weights": [
+        0.3,
+        0.7
+      ],
+      "depth": 10
+    },
+    "D": {
+      "embedding": "bert",
+      "chunk": "article",
+      "mode": "hybrid",
+      "weights": [
+        0.3,
+        0.7
+      ],
+      "depth": 10
+    },
+    "D-shallow": {
+      "embedding": "bert",
+      "chunk": "article",
+      "mode": "hybrid",
+      "weights": [
+        0.3,
+        0.7
+      ],
+      "depth": 8
+    },
+    "E": {
+      "embedding": "bert",
+      "chunk": "article",
+      "mode": "hybrid",
+      "weights": [
+        0.3,
+        0.7
+      ],
+      "depth": 10,
+      "rerank": true
+    }
+  },
+  "recommended": "D-shallow",
+  "research_only": true,
+  "profile_selection_basis": "Development D-shallow recovered all 50 mandatory spans across 40 answerable questions and abstained deliberately on 20/20 negatives. Strict correctness remained 4/40 across A, C, D and D-shallow. Compared with D, p95 end-to-end fell from 6276 ms to 5114 ms under the recorded development protocol. Use BERT for interactive CPU experiments. Keep E and Qwen embedding as comparative profiles.",
+  "interactive_budgets": {
+    "retrieval_p95_ms": 200,
+    "end_to_end_p95_ms": 8000,
+    "added_reranking_p50_ms": 500
+  },
+  "materialized_profile_contract": {
+    "native_index": "FAISS IndexFlatIP",
+    "sparse": "stdlib BM25",
+    "rrf_constant": 60,
+    "modern_expansion": true,
+    "historical_expansion": false,
+    "final_k": 6,
+    "context_chars": 3000,
+    "rerank_prefix_depth": 12,
+    "comparison_depth": 10,
+    "char_window": [
+      500,
+      50
+    ],
+    "token_window": [
+      64,
+      16
+    ],
+    "evidence_policy": "span-v3",
+    "generation_safety": "current GroundedQA independent source and claim validation",
+    "runtime": "local verified safetensors on Linux CPU, seccomp for generation and BGE",
+    "measurement": "uncached query encoding per profile; exact request generation and BGE replay recorded"
+  }
+}

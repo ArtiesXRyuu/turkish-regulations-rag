@@ -1,0 +1,27 @@
+{
+  "id": "historical-reconstruction-v1",
+  "profiles": {"A": {"dense_k": 10, "sparse_k": 10}, "A4": {"dense_k": 4, "sparse_k": 4}},
+  "supported_historical_parameters": {
+    "chunk_chars": 500,
+    "overlap_chars": 50,
+    "heading_prefix": true,
+    "bert_family": "dbmdz/bert-base-turkish-cased",
+    "dense": "FAISS",
+    "sparse": "BM25",
+    "dense_weight": 0.7,
+    "sparse_weight": 0.3,
+    "reranking": false
+  },
+  "controlled_substitutions": {
+    "chunker": "Reviewed local fixed character windows, newline and word boundaries. Original LangChain recursive separator implementation and dependency revision are unknown.",
+    "heading_prefix": "Format category and synthetic filename. Prefix stays outside exact source offsets.",
+    "parser": "Current safe parsers and normalized source projections for all profiles.",
+    "bert": "Pinned b6e1de16c983e0f2c70664591ea3f22810072608, mean pooling and normalized vectors.",
+    "faiss": "IndexFlatIP on L2-normalized vectors.",
+    "sparse_and_fusion": "Project BM25 and weighted RRF with constant 60.",
+    "generation": "Same pinned Qwen3-0.6B generator and independent claim checks used for all profiles.",
+    "context": "Current bounded source-unit context. The original effective final context size is unknown."
+  },
+  "original_deepseek_7b_execution": "NOT RUN",
+  "static_sources": ["legacy/sanitized/deneme3-cell-3.txt", "legacy/sanitized/deneme3-cell-6.txt", "docs/original-technical-parameters.md"]
+}
