@@ -1,0 +1,7 @@
+{
+  "phase": "PART-10.1a",
+  "executed_on_local_32gb_workstation": false,
+  "cloud_vm_sufficient_for_quantized_m3_m4": true,
+  "fallback_runbook": "docs/local-model-diagnostic-fallback.md",
+  "purpose": "Documents offline full-precision Safetensors parity check on a 32 GiB RAM Linux workstation if needed before PART 10.1b."
+}

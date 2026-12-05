@@ -1,0 +1,23 @@
+{
+  "phase04_qwen3_0_6b": {
+    "O3_verifier_accepted": 3,
+    "O3_false_rejection_rate_on_correct": 0.7692,
+    "O4_verifier_accepted": 2,
+    "O4_false_rejection_rate_on_correct": 0.8333,
+    "O6_verifier_false_positives": 0
+  },
+  "m3_qwen3_1_7b": {
+    "O3_verifier_accepted": 3,
+    "O3_false_rejection_rate_on_correct": 0.85,
+    "O4_verifier_accepted": 1,
+    "O4_false_rejection_rate_on_correct": 0.9167,
+    "O6_verifier_false_positives": 0
+  },
+  "m4_qwen3_4b": {
+    "O3_verifier_accepted": 4,
+    "O3_false_rejection_rate_on_correct": 0.8462,
+    "O4_verifier_accepted": 1,
+    "O4_false_rejection_rate_on_correct": 0.9333,
+    "O6_verifier_false_positives": 0
+  }
+}

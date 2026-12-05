@@ -1,6 +1,6 @@
 {
   "phase": "PART-10.1a",
-  "cumulative_transfer_bytes": 1858235348,
+  "cumulative_transfer_bytes": 4355515604,
   "transfer_limit_bytes": 6979321856,
   "runtime": {
     "repo": "ggml-org/llama.cpp",
@@ -19,6 +19,17 @@
       "quantization": "Q8_0",
       "size_bytes": 1834426016,
       "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+      "verified": true,
+      "preflight_safe": true
+    },
+    "qwen3-4b-q4_k_m": {
+      "model_id": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "filename": "Qwen3-4B-Q4_K_M.gguf",
+      "license": "apache-2.0",
+      "quantization": "Q4_K_M",
+      "size_bytes": 2497280256,
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
       "verified": true,
       "preflight_safe": true
     }

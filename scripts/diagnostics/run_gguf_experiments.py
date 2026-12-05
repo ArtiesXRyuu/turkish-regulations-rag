@@ -466,11 +466,11 @@ def main() -> None:
     elif args.stage == "smoke-m4":
         run_smoke(ctx, "qwen3-4b-q4_k_m", "m4-qwen3-4b")
     elif args.stage == "m4-o3":
-        run_condition(ctx, "qwen3-4b-q4_k_m", m4_out, "O3", timeout_seconds=120, limit=args.limit)
+        run_condition(ctx, "qwen3-4b-q4_k_m", m4_out, "O3", timeout_seconds=150, limit=args.limit)
     elif args.stage == "m4-o4":
-        run_condition(ctx, "qwen3-4b-q4_k_m", m4_out, "O4", timeout_seconds=120, limit=args.limit)
+        run_condition(ctx, "qwen3-4b-q4_k_m", m4_out, "O4", timeout_seconds=150, limit=args.limit)
     elif args.stage == "m4-o6":
-        run_condition(ctx, "qwen3-4b-q4_k_m", m4_out, "O6", timeout_seconds=120, limit=args.limit)
+        run_condition(ctx, "qwen3-4b-q4_k_m", m4_out, "O6", timeout_seconds=150, limit=args.limit)
 
 
 if __name__ == "__main__":
