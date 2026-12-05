@@ -1,0 +1,119 @@
+{
+  "repository": {
+    "slug": "ArtiesXRyuu/turkish-regulations-rag",
+    "visibility": "PRIVATE",
+    "default_branch": "main",
+    "handoff_branch": "handoff/part-10-antigravity",
+    "main_commit": "b7c5cba600998fbd32bb89715dc9795b8654400b",
+    "main_tree": "41311cf5d980423fb872b8dc499af1daad9a1a0c",
+    "main_tracked_files": 583,
+    "part_10_head": "e47d366636f59bfc0e08e8aa18745d649ef4e8fb",
+    "part_10_pr": 8,
+    "version": "0.9.0.dev0"
+  },
+  "source": [
+    "src/rag_chatbot",
+    "src/rag_chatbot/grounded",
+    "src/rag_chatbot/grounded/pipeline.py",
+    "src/rag_chatbot/ui",
+    "src/rag_chatbot/evaluation",
+    "scripts",
+    "tests",
+    ".github/workflows/ci.yml"
+  ],
+  "configs": [
+    "configs/indexing.yaml",
+    "configs/retrieval-part-06-8.yaml",
+    "configs/generation-part-07.yaml",
+    "configs/ui-part-08.yaml",
+    "configs/benchmark-part-10-development.yaml",
+    "configs/benchmark-part-10.yaml"
+  ],
+  "historical_evidence": [
+    "evidence/migration",
+    "evidence/remediation",
+    "evidence/remediation-06-6",
+    "evidence/remediation-06-7",
+    "evidence/remediation-06-8",
+    "evidence/generation",
+    "evidence/ui",
+    "evidence/testing-security"
+  ],
+  "benchmark": {
+    "dataset": "data/evaluation/part-10",
+    "evidence": "evidence/benchmark",
+    "freeze": "evidence/benchmark/final-freeze.json",
+    "locked_summary": "evidence/benchmark/locked-test/summary.json",
+    "failures": "evidence/benchmark/locked-test/failures.csv",
+    "selected_profile": "D-shallow",
+    "quality": {
+      "complete_retrieval": [
+        39,
+        40
+      ],
+      "complete_context": [
+        6,
+        40
+      ],
+      "complete_grounded_answer": [
+        3,
+        40
+      ],
+      "appropriate_abstention": [
+        19,
+        20
+      ],
+      "abstention_precision": [
+        19,
+        56
+      ],
+      "false_abstentions": 37,
+      "citation_support": [
+        3,
+        3
+      ],
+      "end_to_end_p95_ms": 4860.188080998341
+    }
+  },
+  "known_quality_blockers": [
+    "Evidence selection or context delivery for complex Turkish questions",
+    "High false abstention on answerable cases",
+    "Pending independent human annotation review",
+    "Overconfident NLI on working-day versus calendar-day contrast"
+  ],
+  "known_security_blockers": [
+    "P09-21 operating-system filesystem confinement",
+    "P09-27 historical Hugging Face token revocation",
+    "Gradio CSP review",
+    "Real-document rights, privacy and redistribution review"
+  ],
+  "release_status": "BLOCKED",
+  "test_commands": {
+    "model_free": "python -I -m pytest -m 'model_free and not os_isolation' --require-optional",
+    "seccomp": "python -I -m pytest -m os_isolation --require-optional",
+    "actual_model": "python -I -m pytest --actual-model tests/model_runtime",
+    "benchmark_validate": "python scripts/benchmark_part_10.py validate --dataset data/evaluation/part-10",
+    "repository_scan": "python -I scripts/check_repository_security.py --history"
+  },
+  "model_descriptors": [
+    "part-06.7-bert.json",
+    "part-06.7-qwen.json",
+    "part-06.7-bge-reranker.json",
+    "part-06.7-nli.json",
+    "part-07-qwen3-instruct.json"
+  ],
+  "model_verification": [
+    "evidence/benchmark/model-artifact-manifest.json",
+    "evidence/testing-security/actual-model-regression.json"
+  ],
+  "documentation": [
+    "docs/engineering-handoff-part-10.md",
+    "docs/handoff/technical-plan.md",
+    "docs/original-technical-parameters.md",
+    "docs/reproducible-installation.md",
+    "docs/model-acquisition.md",
+    "docs/local-ui-quickstart.md",
+    "docs/benchmark-part-10.md",
+    "docs/security-release-gate.md"
+  ]
+}
