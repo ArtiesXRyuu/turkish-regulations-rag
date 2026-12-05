@@ -16,6 +16,8 @@
 | 08 | 04.5 | Gradio UI & Operational Security | Local synthetic research UI implemented. Acceptance and security scope recorded |
 | 09 | 05.1 | Automated Testing & Security | Verified scoped Linux and model regression. See the PART 09 release gate |
 | 10 | 05.2 | RAG Benchmark & Performance | Provisional synthetic benchmark measured. Independent human review pending |
+| 10.1a | 05.2 remediation | Controlled Model Selection, Task Reformulation & Oracle Diagnostics | Diagnostics complete (CONDITIONAL); Qwen3-4B-GGUF:Q4_K_M selected as PART 10.1b development target under revised decoupled Candidate B |
+| 10.1b | 05.2 remediation | Decoupled Candidate B Evidence Architecture & Hybrid Verification | Planned (requires explicit authorization) |
 | 11 | 06 | Documentation & Demo | Planned |
 | 12 | 07 | GitHub & Release | Planned |
 

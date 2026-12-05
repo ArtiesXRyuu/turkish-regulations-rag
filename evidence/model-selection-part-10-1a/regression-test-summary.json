@@ -1,0 +1,22 @@
+{
+  "phase": "PART-10.1a",
+  "new_unit_tests": {
+    "file": "tests/unit/test_part_10_1a_diagnostics.py",
+    "passed": 7,
+    "failed": 0
+  },
+  "regression_suite_model_free_non_ui": {
+    "command": ".venv/bin/python -I -m pytest -m \"model_free and not os_isolation\" --ignore=tests/ui/test_local_ui.py --require-optional -q",
+    "passed": 136,
+    "subtests_passed": 123,
+    "deselected": 7,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "ui_tests_note": {
+    "file": "tests/ui/test_local_ui.py",
+    "status": "SKIPPED_MISSING_OPTIONAL_UVICORN",
+    "count": 4,
+    "reason": "Optional Gradio/uvicorn UI profile was not installed in the CPU diagnostic virtual environment; no UI files were modified."
+  }
+}

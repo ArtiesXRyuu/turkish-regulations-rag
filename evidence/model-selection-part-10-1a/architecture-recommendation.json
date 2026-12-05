@@ -1,0 +1,30 @@
+{
+  "phase": "PART-10.1a",
+  "selected_architecture": "Revised Decoupled Candidate B (Four-Stage Evidence Architecture)",
+  "design_document": "docs/candidate-b-implementation-design.md",
+  "implemented_in_part_10_1a": false,
+  "requires_part_10_1b_authorization": true,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "High-Recall Retrieval & Requirement Decomposition",
+      "details": "Retain D-shallow hybrid FAISS+BM25 (40/40 Recall@10) and decompose multi-part questions into explicit requirements."
+    },
+    {
+      "stage": 2,
+      "name": "Concise Per-Requirement Selection (No E1 Anchor)",
+      "details": "Select concise propositions per requirement using neutral IDs and balanced multi-slot examples, avoiding monolithic bundle stuffing."
+    },
+    {
+      "stage": 3,
+      "name": "Deterministic Post-Selection Scope-Bundle Expansion",
+      "details": "Attach document metadata, effective status, sibling conditions/exceptions, and resolved cross-references deterministically after selection."
+    },
+    {
+      "stage": 4,
+      "name": "Dedicated Yes/No Polarity + Independent Hybrid Factual Verifier",
+      "details": "Run dedicated polarity only on yes/no questions over selected bundles; enforce deterministic citation, temporal, unit, authority, and exception gates plus decoupled semantic entailment."
+    }
+  ],
+  "production_files_modified_in_part_10_1a": []
+}

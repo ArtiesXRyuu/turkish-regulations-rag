@@ -1,0 +1,27 @@
+{
+  "phase": "PART-10.1a",
+  "command": ".venv/bin/python -I scripts/check_repository_security.py --history",
+  "status": "PASS",
+  "findings": [],
+  "prohibited_files": [],
+  "changed_protected_files": [],
+  "controls_verified": {
+    "repository_visibility": "PRIVATE",
+    "production_safetensors_only_preserved": true,
+    "production_trust_remote_code_false": true,
+    "production_local_files_only_true": true,
+    "experimental_llama_cpp_sha256_verified": true,
+    "experimental_gguf_sha256_verified": true,
+    "experimental_seccomp_network_denied": true,
+    "historical_hf_token_unused": true,
+    "no_model_weights_in_git": true,
+    "part_10_benchmark_and_earlier_evidence_frozen": true
+  },
+  "open_release_blockers": [
+    "P09-21 (filesystem confinement)",
+    "P09-27 (platform scope)",
+    "Independent human annotation review",
+    "Gradio CSP hardening",
+    "Document rights and privacy clearance"
+  ]
+}

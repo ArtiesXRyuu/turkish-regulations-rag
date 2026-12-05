@@ -1,0 +1,31 @@
+{
+  "phase": "PART-10.1a",
+  "note": "Procedural completion is separated strictly from standalone model quality-objective achievement.",
+  "criteria": [
+    {"id": "A10A-01", "name": "Repository baseline, branch, and PRIVATE visibility verified", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/repository-verification.json"},
+    {"id": "A10A-02", "name": "All 13 PHASE 04 evidence files + 3 sanitized scripts preserved with SHA-256 manifest", "status": "PASS", "evidence": "evidence/oracle-diagnostics/phase-04/manifest.json"},
+    {"id": "A10A-03", "name": "PHASE 04 methodology & polarity ambiguities audited (MA-01..MA-05)", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/methodology-audit.json"},
+    {"id": "A10A-04", "name": "Host CPU/RAM/ISA/disk environment measured", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/environment.json"},
+    {"id": "A10A-05", "name": "Candidate model inventory & feasibility verified from official metadata", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/candidate-model-inventory.json"},
+    {"id": "A10A-06", "name": "Resource preflight gate enforced (RAM, disk, <=6.5 GiB transfer)", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/model-resource-preflight.json"},
+    {"id": "A10A-07", "name": "Experimental runtime isolated outside src/rag_chatbot/ with seccomp network denial", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/runtime-selection.json"},
+    {"id": "A10A-08", "name": "Pinned llama.cpp b13019 and official GGUF SHA-256 verified before execution", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/artifact-verification.json"},
+    {"id": "A10A-09", "name": "Experiment M0 exact PHASE 04 reproduction (8/8 ans + 4/4 neg)", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/m0-reference-reproduction.json"},
+    {"id": "A10A-10", "name": "Experiment M1 controlled position & identifier bias (48 paired runs)", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/m1-position-bias-results.jsonl"},
+    {"id": "A10A-11", "name": "Experiment M2 Qwen3-0.6B task reformulation screening (M2-A..M2-D)", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/m2-task-formulation-results.jsonl"},
+    {"id": "A10A-12", "name": "Experiment M3 Qwen3-1.7B-GGUF:Q8_0 smoke + full O3/O4/O6 (100 runs)", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/m3-qwen3-1-7b-results.jsonl"},
+    {"id": "A10A-13", "name": "Conditional Experiment M4 Qwen3-4B-GGUF:Q4_K_M triggered and completed (100 runs)", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/m4-qwen3-4b-results.jsonl"},
+    {"id": "A10A-14", "name": "Existing verifier audit (O5) executed across all models", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/verifier-comparison.json"},
+    {"id": "A10A-15", "name": "Paired statistical analysis (Wilson 95% CI, exact McNemar, paired bootstrap)", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/statistical-analysis.json"},
+    {"id": "A10A-16", "name": "Section 24 standalone quality target: O3 >= 32/40", "status": "FAIL", "detail": "Best achieved: 26/40 (65.0%) on Qwen3-4B-GGUF:Q4_K_M"},
+    {"id": "A10A-17", "name": "Section 24 standalone quality target: O4 >= 32/40", "status": "FAIL", "detail": "Best achieved: 15/40 (37.5%) on Qwen3-4B due to monolithic bundle prompt anti-pattern"},
+    {"id": "A10A-18", "name": "Section 24 standalone quality target: multi_evidence >= 7/10", "status": "FAIL", "detail": "Best achieved: 3/10 on Qwen3-1.7B and Qwen3-4B; requires per-requirement decomposition"},
+    {"id": "A10A-19", "name": "Section 24 standalone quality target: polarity >= 80%", "status": "PARTIAL", "detail": "M2-D isolated polarity 6/7 (85.7%) PASS; joint O4 polarity 1/7 FAIL due to wrong-source selection"},
+    {"id": "A10A-20", "name": "Section 24 standalone quality target: O6 raw abstention >= 16/20", "status": "FAIL", "detail": "Best raw abstention: 7/20 (35.0%) on Qwen3-4B; 0/20 verifier FP confirms hybrid verifier is mandatory"},
+    {"id": "A10A-21", "name": "Section 24 standalone quality target: valid JSON >= 95%", "status": "PASS", "detail": "O3 valid JSON: Qwen3-1.7B 38/40 (95.0%), Qwen3-4B 40/40 (100.0%)"},
+    {"id": "A10A-22", "name": "Deterministic model-free unit tests added and passing (136 passed)", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/regression-test-summary.json"},
+    {"id": "A10A-23", "name": "Repository security and reachable history check PASS", "status": "PASS", "evidence": "evidence/model-selection-part-10-1a/security-verification.json"},
+    {"id": "A10A-24", "name": "English documentation, revised Candidate B design, ROADMAP & CHANGELOG updated (version kept 0.9.0.dev0)", "status": "PASS", "evidence": "docs/model-selection-part-10-1a.md"},
+    {"id": "A10A-25", "name": "Single draft PR created on branch part-10-1-model-selection without modifying production src/", "status": "PASS", "detail": "Draft PR because Section 24 standalone quality objectives remain unresolved prior to PART 10.1b decoupling"}
+  ]
+}

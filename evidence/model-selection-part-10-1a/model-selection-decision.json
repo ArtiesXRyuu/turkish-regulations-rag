@@ -1,0 +1,54 @@
+{
+  "phase": "PART-10.1a",
+  "readiness_verdict": "CONDITIONAL",
+  "release_gate": "BLOCKED",
+  "baseline_model_verdict": {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "decision": "REJECTED_AS_SOLE_SELECTOR_ABSTAINER",
+    "evidence": {
+      "O3_complete_set": "13/40 (32.5%)",
+      "O4_complete_set": "12/40 (30.0%)",
+      "O6_raw_abstention": "0/20 (0.0%)",
+      "M1_bias": "Identifier/example-anchoring bias (A: 7/10 E1; B reversed E1-last: 0/12 first-pos, 5/12 E1; C neutral S1..Sk: 2/10 S1, accuracy still 3/12)",
+      "M2_reformulation": "M2-A 1/12, M2-B oracle_top3 3/12, M2-C 0/12, all 0/6 negative abstention; M2-D standalone polarity 6/7 yes/no but 0/5 non-yes/no"
+    }
+  },
+  "recommended_development_target": {
+    "model_id": "Qwen/Qwen3-4B-GGUF",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "filename": "Qwen3-4B-Q4_K_M.gguf",
+    "quantization": "Q4_K_M",
+    "license": "apache-2.0",
+    "measured_peak_rss_mib": 2815.41,
+    "measured_o3_p50_ms": 65595.62,
+    "measured_o3_p95_ms": 77868.79,
+    "measured_o3_complete_set": "26/40 (65.0%, 23/30 = 76.7% single-evidence, 3/10 multi_evidence, 40/40 valid JSON; McNemar p=0.000977 vs 0.6B)",
+    "measured_o4_complete_set": "15/40 (37.5%, degraded by monolithic bundle prompt without decomposed parts)",
+    "measured_o6_raw_abstention": "7/20 (35.0%; McNemar p=0.0156 vs 0.6B; 0/20 verifier false positives)",
+    "conditions_for_part_10_1b": [
+      "Decouple per-requirement concise selection from post-selection scope expansion and polarity classification",
+      "Replace legacy brittle verifier (84.6% false rejection on 4B O3) with independent hybrid deterministic + semantic verifier",
+      "Formalize GGUF artifact descriptor pinning and persistent seccomp-isolated worker lifecycle before any production adoption",
+      "Profile latency on target multi-core CPU workstation (2-vCPU VM p50 65.6s exceeds 8s production p95 reference)"
+    ]
+  },
+  "lightweight_cpu_fallback": {
+    "model_id": "Qwen/Qwen3-1.7B-GGUF",
+    "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "filename": "Qwen3-1.7B-Q8_0.gguf",
+    "quantization": "Q8_0",
+    "measured_peak_rss_mib": 2091.45,
+    "measured_o3_p50_ms": 35080.92,
+    "measured_o3_complete_set": "20/40 (50.0%)",
+    "measured_o6_raw_abstention": "4/20 (20.0%)",
+    "role": "Fallback candidate if latency dominates after decoupled Candidate B verification is implemented"
+  },
+  "section_24_objectives_status": {
+    "o3_min_32_of_40": "UNMET (best: 26/40 on Qwen3-4B)",
+    "o4_min_32_of_40": "UNMET (best: 15/40 on Qwen3-4B; monolithic prompt anti-pattern identified)",
+    "multi_evidence_min_7_of_10": "UNMET (best: 3/10 on Qwen3-1.7B and Qwen3-4B; motivates per-requirement decomposition)",
+    "polarity_min_80_pct": "MET_ISOLATED_ONLY (M2-D 6/7 = 85.7% on gold evidence; joint O4 1/7 due to wrong-source selection)",
+    "o6_abstention_min_16_of_20": "UNMET_RAW_MODEL (best: 7/20 on Qwen3-4B; 0/20 verifier false positives proves hybrid verifier is mandatory)",
+    "valid_json_min_95_pct": "MET_ON_O3 (Qwen3-1.7B 38/40 = 95.0%, Qwen3-4B 40/40 = 100.0%)"
+  }
+}
