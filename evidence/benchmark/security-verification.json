@@ -18,5 +18,7 @@
   "dependency_consistency": "PASS",
   "free_disk_bytes": 2186702848,
   "working_copy_decision": "Removed the task-owned PART 09 temporary clean-install venv to maintain the reviewed disk headroom.",
-  "verified_remote_sha": "8b1fbbbac41d400f8354667d9814e8737e8f8dac"
+  "verified_remote_sha": "8b1fbbbac41d400f8354667d9814e8737e8f8dac",
+  "pr_url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/8",
+  "verified_results_commit": "72c7dd503c49ccc65f781daef06122d2b459e3b4"
 }

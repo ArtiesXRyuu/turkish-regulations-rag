@@ -73,6 +73,8 @@ Seçilen profilin birim bazında Recall@10 sonucu 98.0 % (49/50), tam kanıt k
 
 Seçilen profildeki başarısızlık aşamaları `evidence_selection_or_context` 33, `generation_or_factual_gate` 4, `retrieval` 1, `abstention_status` 4. Beklenen negatif durumla birebir eşleşme 75.0 % (15/20). Bir sorunun yararlı ve kasıtlı çekimserliği, kesin durum kodunu doğru belirlemesinden ayrı ölçüldü. Kapsam veya çıktı sınırından reddedilen sonuçlara çekimserlik başarısı verilmedi. Kaynağı doğrulanmış fakat soru rubriğiyle uyumu belirlenemeyen iddialar çözümsüz olarak paydada kaldı. [Başarısız vaka listesi](locked-test/failures.csv) · [Atıf ve iddialar](citation-and-claim-evaluation.json) · [Çekimserlik matrisi](abstention-evaluation.json)
 
+Dört sayısal hedef geçici nokta tahminleriyle karşılandı. Atıf desteği ve desteksiz iddia oranı üç yayımlanmış iddiaya dayanıyor. %80 geliştirme amaçlı tam doğruluk düzeyine erişilemedi. Kilitli testte altı profil de 3/40 tam doğru yanıt verdi.
+
 Aşağıdaki vaka örnekleri kurgusaldır.
 
 - **Doğru tek kaynak, l-017, D-shallow, kilitli test.** Öğrenim belgesi doğrulama yanıtını hangi servis gönderir? Yanıt olarak “MADDE 1 — Görev ve kapsam — Öğrenim belgesi doğrulama yanıtını Kurumsal Yazışma Servisi gönderir. [E1]” kaydedildi.
@@ -133,4 +135,4 @@ Veri seti `data/evaluation/part-10` altında. Çalıştırma ve puanlama betikle
 
 **PART 11 geçiş değerlendirmesi CONDITIONAL.** Bu değerlendirme yalnızca mevcut araştırma sonuçlarının belgelenmesini ve sınırlı gösterim çalışmasının kullanıcı kararıyla ele alınmasını kapsar. Tam bilimsel doğrulama bağımsız insan incelemesini gerektirir. Sürüm ve üretim kullanımı kararları **BLOCKED**. Uygulanabilir sonraki araştırma, kaynak kapsamı ile rol eşlemesinde genel kurallar geliştirmeyi ve insan incelemesinden geçmiş yeni bir sürümle doğrulamayı gerektirir.
 
-Dondurulmuş uygulama SHA `8b1fbbbac41d400f8354667d9814e8737e8f8dac`. Uzak uygulama kontrol noktası `8b1fbbbac41d400f8354667d9814e8737e8f8dac`. [Taslak çalışma kaydı](https://github.com/ArtiesXRyuu/turkish-regulations-rag/compare/main...part-10-rag-benchmark-performance)
+Dondurulmuş uygulama SHA `8b1fbbbac41d400f8354667d9814e8737e8f8dac`. GitHub’da doğrulanan deney sonuçları commit’i `72c7dd503c49ccc65f781daef06122d2b459e3b4`. [Taslak çalışma kaydı](https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/8)
