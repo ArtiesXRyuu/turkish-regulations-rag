@@ -1,0 +1,10 @@
+{
+  "o2_raw_correct_rate": 0.775,
+  "o3_raw_correct_rate": 0.325,
+  "o4_raw_correct_rate": 0.3,
+  "o6_raw_abstention_rate": 0.0,
+  "decision_band": "<60%: CONSIDER_STRONGER_LOCAL_MODEL",
+  "verifier_false_rejection_o2": 0.871,
+  "verifier_false_rejection_o3": 0.7692,
+  "verifier_false_rejection_o4": 0.8333
+}

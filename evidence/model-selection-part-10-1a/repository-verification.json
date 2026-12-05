@@ -1,0 +1,22 @@
+{
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "visibility": "PRIVATE",
+  "default_branch": "main",
+  "main_commit": "27613d47d062adf76009ef42043309d21977e3ff",
+  "working_branch": "part-10-1-model-selection",
+  "package_version": "0.9.0.dev0",
+  "merged_prs": [
+    {
+      "number": 8,
+      "state": "MERGED",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/8"
+    },
+    {
+      "number": 9,
+      "state": "MERGED",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/9"
+    }
+  ],
+  "phase04_artifacts_available": true,
+  "phase04_evidence_files_verified": 13
+}
