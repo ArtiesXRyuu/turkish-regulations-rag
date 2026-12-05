@@ -1,0 +1,74 @@
+name: Model-free verification
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-free-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+  OMP_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+
+jobs:
+  deterministic:
+    name: ${{ matrix.os }} / Python 3.12
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out source and evidence ancestry
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Install core and test environment
+        run: |
+          python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes -r requirements-build-locked.txt -r requirements-test.txt
+          python -m pip --isolated install --no-deps --no-build-isolation --no-index .
+          python -m pip check
+      - name: Verify unit contracts
+        if: runner.os == 'Linux'
+        run: python -I -m pytest -m unit --require-optional
+      - name: Verify portable unit contracts
+        if: runner.os == 'Windows'
+        run: python -I -m pytest -m "unit and not linux" --require-optional
+      - name: Install Linux integration and UI dependencies
+        if: runner.os == 'Linux'
+        run: |
+          python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes -r requirements-documents-linux.txt -r requirements-vector-linux.txt -r requirements-ui-linux.txt -r requirements-security-linux.txt
+          python -m pip check
+      - name: Install Windows document and vector dependencies
+        if: runner.os == 'Windows'
+        run: |
+          python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes -r requirements-documents-vector-windows.txt
+          python -m pip check
+      - name: Verify Linux integration, security and actual local test-double UI
+        if: runner.os == 'Linux'
+        run: python -I -m pytest -m "(integration or security or e2e) and not os_isolation" --require-optional
+      - name: Verify Windows integration and portable security boundaries
+        if: runner.os == 'Windows'
+        run: python -I -m pytest -m "(integration or security) and not linux" --require-optional
+      - name: Validate JSON, protected historical inputs and redacted secret checks
+        run: python -I scripts/check_repository_security.py --history
+      - name: Gate high-severity static findings
+        if: runner.os == 'Linux'
+        run: python -m bandit -q -lll -r src scripts

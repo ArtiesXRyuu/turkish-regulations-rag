@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "pytest": "9.2.0",
+  "initial_base": "2f7e83a9763d37a2025d2fe232d8e870c62a307b",
+  "runs": [
+    {
+      "command": "pytest -m 'not actual_model' --require-optional --cov --cov-report=json",
+      "exit": 0,
+      "counts": {
+        "tests": 108,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 108,
+        "junit_result_events": 231
+      }
+    },
+    {
+      "command": "pytest --actual-model tests/model_runtime -k 'bert or local_turkish'",
+      "exit": 0,
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "junit_result_events": 2
+      }
+    }
+  ],
+  "selection": "Three optional model tests intentionally not selected in this initial replay; tracked separately.",
+  "migration_fix": "Added existing unit-helper import location to pytest pythonpath after initial importlib collection error.",
+  "counting": "Contract totals come from the Pytest terminal summary. JUnit counts include unittest subtest result events."
+}

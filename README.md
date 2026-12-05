@@ -60,3 +60,7 @@ The PART 07 answer command uses a pinned optional CPU model and approved synthet
 ## Local Turkish research interface
 
 PART 08 adds an optional loopback Gradio interface with validated source cards, corpus visibility and local CPU inference. Start with the [local UI quickstart](docs/local-ui-quickstart.md). See [operational security](docs/operational-security.md) and the [PART 08 evidence](evidence/ui/acceptance-matrix.json).
+
+## Testing and security
+
+Use the [Pytest and runtime profiles](docs/testing-strategy.md), [reproducible clean installs](docs/reproducible-installation.md) and [PART 09 evidence](evidence/testing-security/acceptance-matrix.json).

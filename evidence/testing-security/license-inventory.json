@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "tool": "cyclonedx-bom 9.0.2",
+  "schema": "1.6",
+  "validated": true,
+  "component_count": 80,
+  "software_license": "MIT",
+  "scope": "Clean installed Linux CPU/UI profile with test tools",
+  "components_with_license_metadata": 78,
+  "limitations": "Missing or ambiguous upstream license metadata requires manual review before redistribution.",
+  "selected_runtime_and_tool_licenses": [
+    {
+      "package": "faiss-cpu",
+      "version": "1.16.0",
+      "declared_license": "MIT",
+      "source": "https://pypi.org/project/faiss-cpu/1.16.0/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "torch",
+      "version": "2.15.0+cpu",
+      "declared_license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+      "source": "https://pypi.org/project/torch/2.15.0/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "transformers",
+      "version": "5.25.0",
+      "declared_license": "Apache 2.0 License",
+      "source": "https://pypi.org/project/transformers/5.25.0/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "tokenizers",
+      "version": "0.23.3",
+      "declared_license": "Apache Software License",
+      "source": "https://pypi.org/project/tokenizers/0.23.3/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "safetensors",
+      "version": "0.8.0",
+      "declared_license": "Apache Software License",
+      "source": "https://pypi.org/project/safetensors/0.8.0/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "gradio",
+      "version": "6.33.0",
+      "declared_license": "Apache-2.0",
+      "source": "https://pypi.org/project/gradio/6.33.0/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "pdfplumber",
+      "version": "0.11.9",
+      "declared_license": "MIT License",
+      "source": "https://pypi.org/project/pdfplumber/0.11.9/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "python-docx",
+      "version": "1.2.0",
+      "declared_license": "MIT",
+      "source": "https://pypi.org/project/python-docx/1.2.0/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "openpyxl",
+      "version": "3.1.5",
+      "declared_license": "MIT",
+      "source": "https://pypi.org/project/openpyxl/3.1.5/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "pytest",
+      "version": "9.2.0",
+      "declared_license": "MIT",
+      "source": "https://pypi.org/project/pytest/9.2.0/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "pytest-cov",
+      "version": "7.1.0",
+      "declared_license": "MIT",
+      "source": "https://pypi.org/project/pytest-cov/7.1.0/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "coverage",
+      "version": "7.18.0",
+      "declared_license": "Apache-2.0",
+      "source": "https://pypi.org/project/coverage/7.18.0/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "pip-audit",
+      "version": "2.10.1",
+      "declared_license": "Apache Software License",
+      "source": "https://pypi.org/project/pip-audit/2.10.1/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "bandit",
+      "version": "1.9.4",
+      "declared_license": "Apache-2.0",
+      "source": "https://pypi.org/project/bandit/1.9.4/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    },
+    {
+      "package": "cyclonedx-bom",
+      "version": "9.0.2",
+      "declared_license": "Apache-2.0",
+      "source": "https://pypi.org/project/cyclonedx-bom/9.0.2/",
+      "verification": "Metadata of the verified installed distribution archive",
+      "redistribution": "Follow upstream license and preserve required notices; unresolved metadata requires review."
+    }
+  ]
+}

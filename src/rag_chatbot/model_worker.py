@@ -3,11 +3,20 @@
 from multiprocessing import get_context
 from threading import Lock
 
+from .worker_isolation import IsolationUnavailable, deny_worker_network
 
-def _serve(connection, factory, arguments):
+
+def _serve(connection, factory, arguments, network_denied):
     try:
+        if network_denied:
+            try:
+                deny_worker_network()
+            except IsolationUnavailable:
+                connection.send(("isolation_failed", None))
+                return
         model = factory(*arguments, enabled=True)
         metadata = {key: getattr(model, key, None) for key in ("spec", "loading_ms", "weight_bytes", "runtime")}
+        metadata["network_denied"] = network_denied
         connection.send(("ok", metadata))
         while True:
             arguments = connection.recv()
@@ -31,10 +40,10 @@ def _serve(connection, factory, arguments):
 
 
 class ModelWorker:
-    def __init__(self, factory, *arguments, load_timeout=90):
+    def __init__(self, factory, *arguments, load_timeout=90, network_denied=False):
         context = get_context("spawn")
         self.connection, child = context.Pipe()
-        self.process = context.Process(target=_serve, args=(child, factory, arguments), daemon=True)
+        self.process = context.Process(target=_serve, args=(child, factory, arguments, network_denied), daemon=True)
         self.lock = Lock()
         self.process.start()
         child.close()
@@ -45,6 +54,7 @@ class ModelWorker:
             self.loading_ms = metadata["loading_ms"]
             self.weight_bytes = metadata["weight_bytes"]
             self.runtime = metadata["runtime"]
+            self.network_denied = metadata["network_denied"]
         except BaseException:
             self.close()
             raise
@@ -56,6 +66,8 @@ class ModelWorker:
             status, result = self.connection.recv()
         except (OSError, EOFError) as error:
             raise RuntimeError(f"{stage} worker exited") from error
+        if status == "isolation_failed":
+            raise IsolationUnavailable("The worker network policy is unavailable")
         if status == "cooperative_timeout":
             raise TimeoutError(f"{stage} exceeded its cooperative deadline")
         if status != "ok":

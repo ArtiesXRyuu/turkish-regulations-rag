@@ -56,7 +56,7 @@ def configure_environment(temp_dir):
 def restrict_python_network(on_denied):
     """Prevent non-loopback Python socket calls in this dedicated CLI process."""
     def loopback(host):
-        if host in (None, "", "localhost", b"localhost"):
+        if host in ("localhost", b"localhost"):
             return True
         try:
             return ipaddress.ip_address(host).is_loopback
@@ -65,7 +65,7 @@ def restrict_python_network(on_denied):
 
     def guard(event, args):
         if event == "socket.getaddrinfo":
-            allowed = loopback(args[0])
+            allowed = args[0] is None or loopback(args[0])
         elif event in {"socket.connect", "socket.sendto", "socket.bind"}:
             sock, address = args
             allowed = sock.family not in (socket.AF_INET, socket.AF_INET6) or loopback(address[0])
@@ -83,6 +83,13 @@ async def _reply(send, status, message):
     await send({"type": "http.response.start", "status": status,
                 "headers": [(b"content-type", b"application/json; charset=utf-8"), *_HEADERS]})
     await send({"type": "http.response.body", "body": content})
+
+
+def _unique_object(pairs):
+    value = dict(pairs)
+    if len(value) != len(pairs):
+        raise ValueError("Duplicate JSON keys")
+    return value
 
 
 def _asset(path):
@@ -105,6 +112,9 @@ class LocalBoundary:
                 await send({"type": "websocket.close", "code": 1008})
             return
         headers = dict(scope["headers"])
+        if any(sum(name == field for name, _ in scope["headers"]) > 1
+               for field in (b"host", b"origin", b"content-type", b"content-length")):
+            return await _reply(send, 400, "İstek başlıkları geçersiz.")
         host = headers.get(b"host")
         origin = headers.get(b"origin")
         if host not in self.hosts or (origin is not None and origin != b"http://" + host):
@@ -118,8 +128,11 @@ class LocalBoundary:
         is_heartbeat = path.startswith(_HEARTBEAT) and _SESSION.fullmatch(path[len(_HEARTBEAT):])
         if method not in {"GET", "HEAD"} or not (path in _GET or is_heartbeat or _asset(path)):
             return await _reply(send, 404, "Bu işlem kullanılamıyor.")
-        if len(scope["query_string"]) > 256:
+        query = scope["query_string"]
+        if len(query) > 256:
             return await _reply(send, 400, "İstek geçersiz.")
+        if path == "/gradio_api/queue/data" and not re.fullmatch(rb"session_hash=[A-Za-z0-9_-]{8,64}", query):
+            return await _reply(send, 400, "Oturum bilgisi geçersiz.")
         return await self.app(scope, receive, self._secure_send(send))
 
     @staticmethod
@@ -156,7 +169,7 @@ class LocalBoundary:
         except TimeoutError:
             return await _reply(send, 408, "İstek zaman sınırını aştı.")
         try:
-            payload = json.loads(body)
+            payload = json.loads(body, object_pairs_hook=_unique_object)
         except (UnicodeError, ValueError, RecursionError):
             return await _reply(send, 400, "İstek geçersiz.")
         if (type(payload) is not dict or not set(payload) <= {"fn_index", "data", "event_data", "session_hash", "trigger_id"}

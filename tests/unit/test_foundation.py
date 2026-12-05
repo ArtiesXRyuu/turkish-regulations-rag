@@ -95,10 +95,10 @@ class FoundationTests(unittest.TestCase):
 
     def test_cli(self):
         command = [sys.executable, "-I", "-m", "rag_chatbot"]
-        result = subprocess.run([*command, "--help"], capture_output=True, text=True)
+        result = subprocess.run([*command, "--help"], capture_output=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("--check-config", result.stdout)
-        result = subprocess.run([*command, "--check-config", str(PROJECT / "configs" / "baseline.yaml")], capture_output=True, text=True)
+        result = subprocess.run([*command, "--check-config", str(PROJECT / "configs" / "baseline.yaml")], capture_output=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("500/50", result.stdout)
 

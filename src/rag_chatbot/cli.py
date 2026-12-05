@@ -2,12 +2,18 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .config import load_runtime
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Terminal and redirected output use the same encoding on Windows.
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(prog="rag-chatbot", description="Offline RAG development tools")
     parser.add_argument("--check-config", type=Path, metavar="PATH", help="validate a local baseline configuration")
     commands = parser.add_subparsers(dest="command")

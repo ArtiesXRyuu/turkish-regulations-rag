@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "mechanism": "Linux libseccomp applied before the local generation factory",
+  "command": "pytest --require-optional tests/security/test_worker_isolation.py",
+  "control": "Ordinary spawned worker connected to a harmless reachable loopback listener.",
+  "restricted": "New connection failed with EPERM under kernel enforcement. Pipe IPC remained functional.",
+  "fail_closed": "Required policy unavailable left the worker and QA uninitialized.",
+  "actual_gradio": "Local pretrained CPU UI reached READY with worker_network_denied true, served validated answers."
+}

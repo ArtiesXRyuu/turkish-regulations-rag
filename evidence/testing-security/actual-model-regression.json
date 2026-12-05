@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "five_pinned_local_models": 5,
+  "exact_execution_profiles": {
+    "reused_bert_and_generation": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    },
+    "qwen_embedding_retest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    "bge_retest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1
+    },
+    "qwen_and_mdeberta_recovery": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 2
+    }
+  },
+  "acquisition": [
+    {
+      "name": "qwen",
+      "status": "PASS",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license": "Apache-2.0",
+      "descriptor": "part-06.7-qwen.json",
+      "descriptor_sha256": "1169e450b6c9576be3b63d7e44fed72531d3cdbb966c496257a3947e7e418af2",
+      "snapshot_bytes": 1207469240,
+      "transfer_bytes": 1207469240,
+      "reused": false,
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ]
+    },
+    {
+      "name": "nli",
+      "status": "PASS",
+      "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+      "license": "MIT",
+      "descriptor": "part-06.7-nli.json",
+      "descriptor_sha256": "23356dad755b8b5245d0339b1ae60bdad745c032a24c434cbb661e635977fcfc",
+      "snapshot_bytes": 578291098,
+      "transfer_bytes": 578291098,
+      "reused": false,
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ]
+    },
+    {
+      "name": "bge-reranker",
+      "status": "PASS",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+      "license": "Apache-2.0",
+      "descriptor": "part-06.7-bge-reranker.json",
+      "descriptor_sha256": "0faac0645666492d4847b8dfb935f33c1dedaff89529b6be4dbcb4feea0efc25",
+      "snapshot_bytes": 2293242108,
+      "transfer_bytes": 2293242108,
+      "reused": false,
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ]
+    },
+    {
+      "name": "qwen",
+      "status": "PASS",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license": "Apache-2.0",
+      "descriptor": "part-06.7-qwen.json",
+      "descriptor_sha256": "1169e450b6c9576be3b63d7e44fed72531d3cdbb966c496257a3947e7e418af2",
+      "snapshot_bytes": 1207469240,
+      "transfer_bytes": 1207469240,
+      "reused": false,
+      "hosts": [
+        "huggingface.co",
+        "us.aws.cdn.hf.co"
+      ]
+    }
+  ],
+  "new_transfer_bytes": 5286471686,
+  "budget_gib": 6.5,
+  "notes": "BERT and Qwen generation reused existing snapshots. Qwen embedding was reacquired once more to retest the stricter auxiliary inventory. Optical reranking and NLI quality experiments were not repeated. Temporary BGE and Qwen snapshots were removed after verified execution.",
+  "nli_limit": "Successful genuine model execution does not promote NLI to a trusted factual authority."
+}

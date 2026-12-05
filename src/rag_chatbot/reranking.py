@@ -1,6 +1,5 @@
 """Bounded candidate scoring. Local pretrained execution is explicitly opt-in."""
 
-import hashlib
 import math
 import os
 import shutil
@@ -10,7 +9,8 @@ from pathlib import Path
 from time import perf_counter
 from typing import Protocol
 
-from .document_input import assert_plain, checked_root
+from .document_input import checked_root
+from .model_inventory import MODELS, artifact_hashes, verify_artifacts
 from .embeddings import tokens
 
 
@@ -98,25 +98,11 @@ class LocalBGEReranker:
             raise ValueError("Insufficient verified free disk for CPU reranking")
         if _available_memory() < 5 * 1024**3:
             raise ValueError("Insufficient verified available memory for CPU reranking")
-        files = descriptor["files"]
-        allowed = {"model.safetensors", "config.json", "tokenizer.json", "tokenizer_config.json",
-                   "special_tokens_map.json", "sentencepiece.bpe.model"}
-        mandatory = {"model.safetensors", "config.json", "tokenizer.json"}
-        if (set(files) - allowed or not mandatory <= files.keys()
-                or set(files) != {path.name for path in root.iterdir()}
-                or files["model.safetensors"] != self.weight_hash):
+        inventory = MODELS["bge-reranker"]
+        if descriptor.get("license") != inventory["license"] or descriptor.get("files") != artifact_hashes(inventory["files"]):
             raise ValueError("Unapproved reranker snapshot inventory")
-        total_bytes = 0
-        for name, digest in sorted(files.items()):
-            path = root / name
-            size = assert_plain(path).st_size
-            total_bytes += size
-            if (not path.is_file() or total_bytes > 3 * 1024**3
-                    or name != "model.safetensors" and size > 20_000_000):
-                raise ValueError("Reranker artifact budget exceeded")
-            with path.open("rb") as stream:
-                if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
-                    raise ValueError("Reranker file checksum mismatch")
+        root = verify_artifacts(root, inventory["files"])
+        total_bytes = sum(size for size, _ in inventory["files"].values())
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 

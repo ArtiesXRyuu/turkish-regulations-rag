@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Validate tracked evidence and scan text locally without reporting secret values."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+
+HISTORICAL_BASE = "2f7e83a9763d37a2025d2fe232d8e870c62a307b"
+EVIDENCE = "evidence/testing-security/"
+PATTERNS = {
+    "hugging_face": rb"\bhf_[a-zA-Z0-9]{30,}\b",
+    "github": rb"\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{40,})\b",
+    "private_key": rb"-----BEGIN [A-Z ]{0,30}PRIVATE KEY-----",
+    "openai_key": rb"\bsk-(?:proj-)?[a-zA-Z0-9_-]{30,}\b",
+    "aws_key": rb"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b",
+    "signed_url": rb"[?&](?:X-Amz-Signature|X-Goog-Signature|Signature)=[A-Fa-f0-9]{24,}",
+    "url_credentials": rb"https?://[^\s/@:]{2,}:[^\s/@]{12,}@",
+    "credential_assignment": rb"(?im)^\s*(?:export\s+)?(?:password|api[_-]?key|auth[_-]?token)\s*[:=]\s*['\"]?[a-zA-Z0-9_./+=-]{20,}['\"]?\s*$",
+    "authorization_bearer": rb"(?i)\bAuthorization\s*:\s*Bearer\s+[a-zA-Z0-9_.-]{30,}",
+}
+SENSITIVE_PATH = re.compile(
+    r"(?i)(?:^|/)(?:\.env(?:\.[^/]+)?|\.rag-models|\.venv|models|raw)(?:$|/)"
+    r"|\.(?:safetensors|gguf|faiss|pem|key|pkl|pickle|joblib|pt|pth)$"
+)
+
+
+def git(*args):
+    return subprocess.run(["git", *args], capture_output=True, check=True).stdout
+
+
+def scan_content(raw, path, scope):
+    if b"\0" in raw:
+        return []
+    return [
+        {"rule": name, "scope": scope, "path": path, "line": raw.count(b"\n", 0, match.start()) + 1}
+        for name, pattern in PATTERNS.items() for match in re.finditer(pattern, raw)
+    ]
+
+
+def history():
+    paths = {}
+    for entry in git("rev-list", "--objects", "HEAD", HISTORICAL_BASE).splitlines():
+        object_id, _, name = entry.partition(b" ")
+        if name:
+            paths[object_id] = name.decode("utf-8", errors="replace")
+    findings = []
+    count = 0
+    # Request object type and length first so binary or non-blob objects can be
+    # consumed without displaying content on the terminal.
+    result = subprocess.run(["git", "cat-file", "--batch"], input=b"\n".join(paths) + b"\n",
+                            capture_output=True, check=True).stdout
+    stream = memoryview(result)
+    position = 0
+    for object_id, path in paths.items():
+        header_end = result.index(b"\n", position)
+        fields = result[position:header_end].split()
+        if len(fields) != 3 or fields[0] != object_id:
+            raise ValueError("Git object stream is inconsistent")
+        size = int(fields[2])
+        position = header_end + 1
+        if fields[1] == b"blob":
+            count += 1
+            findings.extend(scan_content(stream[position:position+size].tobytes(), path, "reachable_history"))
+        position += size + 1
+    return findings, count
+
+
+def check(include_history):
+    tracked = [Path(name) for name in git("ls-files", "-z").decode().rstrip("\0").split("\0")]
+    findings = []
+    violations = []
+    json_count = 0
+    for path in tracked:
+        name = path.as_posix()
+        if SENSITIVE_PATH.search(name) and name != ".env.example":
+            violations.append(name)
+        raw = path.read_bytes()
+        findings.extend(scan_content(raw, name, "tracked"))
+        if path.suffix == ".json":
+            json.loads(raw)
+            json_count += 1
+    protected = [
+        name for name in git("diff", "--name-only", HISTORICAL_BASE, "--", "evidence", "data/evaluation",
+                             "LICENSE", "LICENSE-SCOPE.md").decode().splitlines()
+        if not name.startswith(EVIDENCE)
+    ]
+    historical_findings, history_count = history() if include_history else ([], 0)
+    return {"status": "FAIL" if findings or historical_findings or violations or protected else "PASS",
+            "tracked_files": len(tracked), "json_count": json_count, "reachable_history_blobs": history_count,
+            "findings": findings + historical_findings, "prohibited_files": violations, "changed_protected_files": protected}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--history", action="store_true", help="include reachable historical blobs")
+    args = parser.parse_args()
+    result = check(args.history)
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return int(result["status"] != "PASS")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "command": "python -B scripts/check_part_08_ui.py --port 7860",
+  "actual_http_contracts": {
+    "empty": 422,
+    "blank": 422,
+    "oversized": 422,
+    "invalid_type": 422,
+    "control_character": 422,
+    "invalid_event": 422,
+    "file": 404,
+    "file_alias": 404,
+    "non_asset_path": 404,
+    "upload": 404,
+    "upload_oversized": 404,
+    "upload_malformed": 404,
+    "multipart_to_queue": 415,
+    "oversized_request": 413,
+    "malformed_json": 400,
+    "host": 403,
+    "origin": 403,
+    "direct_api": 404,
+    "history": 404,
+    "monitoring": 404
+  },
+  "browser_observations": {
+    "local_requests": 193,
+    "unexpected_external_requests": 0,
+    "page_errors": 0,
+    "keyboard_and_tabs": true
+  },
+  "synthetic_log_markers": 5,
+  "observed_log_markers": 0,
+  "new_defensive_request_checks": [
+    "duplicate JSON fields",
+    "duplicate relevant headers",
+    "bounded canonical queue session"
+  ]
+}

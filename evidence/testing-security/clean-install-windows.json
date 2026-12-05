@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "platform": "Windows x86_64, CPython 3.12",
+  "wheel_resolution": "PASS",
+  "resolved": 16,
+  "lock": "requirements-documents-vector-windows.txt",
+  "records": [
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "wheel": "cffi-2.1.1-cp312-cp312-win_amd64.whl"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "wheel": "charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl"
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "wheel": "cryptography-50.0.2-cp311-abi3-win_amd64.whl"
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "wheel": "et_xmlfile-2.0.0-py3-none-any.whl"
+    },
+    {
+      "name": "lxml",
+      "version": "6.1.1",
+      "wheel": "lxml-6.1.1-cp312-cp312-win_amd64.whl"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "wheel": "openpyxl-3.1.5-py2.py3-none-any.whl"
+    },
+    {
+      "name": "pdfminer.six",
+      "version": "20251230",
+      "wheel": "pdfminer_six-20251230-py3-none-any.whl"
+    },
+    {
+      "name": "pdfplumber",
+      "version": "0.11.9",
+      "wheel": "pdfplumber-0.11.9-py3-none-any.whl"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "wheel": "pillow-13.0.0-cp312-cp312-win_amd64.whl"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "wheel": "pycparser-3.12-py3-none-any.whl"
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.13.0",
+      "wheel": "pypdfium2-5.13.0-py3-none-win_amd64.whl"
+    },
+    {
+      "name": "python-docx",
+      "version": "1.2.0",
+      "wheel": "python_docx-1.2.0-py3-none-any.whl"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "wheel": "typing_extensions-4.16.0-py3-none-any.whl"
+    },
+    {
+      "name": "faiss-cpu",
+      "version": "1.16.0",
+      "wheel": "faiss_cpu-1.16.0-cp312-cp312-win_amd64.whl"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "wheel": "numpy-2.5.5-cp312-cp312-win_amd64.whl"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "wheel": "packaging-26.4-py3-none-any.whl"
+    }
+  ],
+  "execution_reason": "Actual GitHub-hosted Windows x64 runner after the portability corrections.",
+  "command": "pip install --dry-run --ignore-installed --only-binary=:all: --platform win_amd64 --implementation cp --abi cp312 --python-version 3.12",
+  "run_url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/actions/runs/47437843989",
+  "job": {
+    "name": "windows-latest / Python 3.12",
+    "outcome": "success",
+    "tests": {
+      "portable_unit": 75,
+      "integration_and_security": 38
+    },
+    "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/actions/runs/47437843989/job/145407482780"
+  },
+  "scope": "Fresh build and test tooling, portable unit tests, actual native FAISS/document and security contracts. Pretrained generation uses the separately verified Linux profile."
+}

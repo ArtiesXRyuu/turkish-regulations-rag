@@ -1,0 +1,31 @@
+{
+  "python": "3.12.14",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "architecture": "x86_64",
+  "kernel": "6.18.64",
+  "cpu_quota": "200000 100000",
+  "memory_limit_bytes": 8589934592,
+  "free_disk_bytes_after_clean_install": 4119576576,
+  "initial_package": "0.7.0.dev0 editable checkout",
+  "clean_package": "0.8.0.dev0 standard local wheel",
+  "lock_sha256": {
+    "requirements-build.txt": "a9379beaec81281d1c4ee485812825abe174cf2d0dc31b62280f66ba3c353a78",
+    "requirements-documents-linux.txt": "3c87e1958fe32d7c1d2e702beec782141fb74ddcb02e44a743b35055e7f37f24",
+    "requirements-documents.txt": "acf82c6a59bc0be6c3ebdf181c7875878574f713e71acfd64481d57194792cc8",
+    "requirements-model-cpu-linux.txt": "2036c839c6c568cbfe34a23d5898769d2b2467f59253382dd623181f665bf9cd",
+    "requirements-runtime.txt": "28317eeb54fcf1f60f323892ba4743de33b71977c52ffcaa55159005acd96b51",
+    "requirements-vector-linux.txt": "f8556268f70e1ce07d8a3f489778ba9d0daed2b0f7e02dfb40de671d85ad3ca2",
+    "requirements-build-locked.txt": "7e781ed4c6cb810430c8a138fd8b0f01f11c60ce7850bfa86875be3fe02c2737",
+    "requirements-security-linux.txt": "ad7fc47ffb75fe1a8e48ff70db51731695db2f79eb713c98cb64208f8effeb83",
+    "requirements-documents-vector-windows.txt": "1af9f8103f88687aa6fe3bd012024228e5603ca0b5ac56a6b2ae72959150ce1b",
+    "requirements-test.txt": "cb4066c103b51771fd0346f9c454846ea56f6f9e1a53b9bd8b11acf4a8593e23",
+    "requirements-ui-linux.txt": "13a657a86a0e443ac45ff69fd01e439079e4128f11e48280fde7d91230b8bdca"
+  },
+  "browser": "Installed local Chromium via Playwright",
+  "official_setup_endpoints": [
+    "PyPI",
+    "Hugging Face",
+    "PyTorch CPU index"
+  ],
+  "inference": "local offline"
+}

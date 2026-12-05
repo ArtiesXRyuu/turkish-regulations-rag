@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "fresh_venv": true,
+  "installed_project_version": "0.8.0.dev0",
+  "source_checkout": "Clean git archive of the hardened source",
+  "profiles": {
+    "core": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 76,
+      "junit_result_events": 182
+    },
+    "document_faiss": {
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 28,
+      "junit_result_events": 45
+    },
+    "complete_model_free": {
+      "tests": 121,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 121,
+      "junit_result_events": 244
+    }
+  },
+  "commands": [
+    "python -m venv <new-env>",
+    "pip install --require-hashes -r requirements-build-locked.txt -r requirements-test.txt",
+    "pip install --no-deps --no-build-isolation --no-index .",
+    "pip check",
+    "pip install --require-hashes -r requirements-documents-linux.txt -r requirements-vector-linux.txt",
+    "pip install --require-hashes -r requirements-model-cpu-linux.txt",
+    "pip install --require-hashes -r requirements-ui-linux.txt"
+  ],
+  "installed_source_verified": "Clean virtual environment site-packages, rather than the original editable checkout.",
+  "portable_wheel_retest": "The final source was reinstalled in the clean Linux environment. All 121 deterministic contracts passed."
+}

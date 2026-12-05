@@ -7,6 +7,7 @@ from time import perf_counter
 from ..document_input import checked_root
 from ..model_worker import ModelWorker
 from ..retrieval_cli import _snapshot, prepare_engine
+from ..worker_isolation import IsolationUnavailable
 from .local_model import LocalGeneration
 from .pipeline import GroundedQA, result
 
@@ -33,7 +34,7 @@ class AnswerService:
         self.failure = status, reason
 
     def start(self, config, backend, embedding_descriptor, generation_descriptor, *,
-              path="recovery", allow_undated=False, filters=(), strict=False):
+              path="recovery", allow_undated=False, filters=(), strict=False, network_denied=False):
         if self.state != "NOT_INITIALIZED":
             raise RuntimeError("Answer service may only be initialized once")
         if self.mode == "DISABLED":
@@ -44,6 +45,8 @@ class AnswerService:
             return self
         if self.mode != "LOCAL_PRETRAINED" and generation_descriptor:
             raise ValueError("A generation descriptor requires explicit local mode")
+        if network_denied and self.mode != "LOCAL_PRETRAINED":
+            raise ValueError("Worker network isolation requires local model execution")
         self.state = "LOADING"
         started = perf_counter()
         try:
@@ -70,8 +73,11 @@ class AnswerService:
             try:
                 self.worker = self.resources.enter_context(ModelWorker(
                     LocalGeneration, *_snapshot(self.root, generation_descriptor or self.settings.model),
-                    self.settings, load_timeout=self.settings.load_seconds,
+                    self.settings, load_timeout=self.settings.load_seconds, network_denied=network_denied,
                 ))
+            except IsolationUnavailable:
+                self._unavailable("MODEL_UNAVAILABLE", "WORKER_ISOLATION_UNAVAILABLE")
+                return self
             except TimeoutError:
                 self._unavailable("MODEL_UNAVAILABLE", "LOCAL_MODEL_LOAD_DEADLINE", "TIMEOUT")
                 return self
@@ -105,6 +111,7 @@ class AnswerService:
             "embedding_model": self.index.spec.model_id if self.index else None,
             "generation_model": "Qwen/Qwen3-0.6B" if worker_ready else None,
             "device": "cpu", "startup_ms": dict(self.startup_ms),
+            "worker_network_denied": bool(worker_ready and getattr(self.worker, "network_denied", False)),
         }
 
     def close(self):

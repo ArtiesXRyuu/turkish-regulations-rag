@@ -11,3 +11,7 @@ Default logs are bounded to readiness, status codes and timings. Access logs, te
 Application route and Python network controls do not constitute OS-level isolation. Native process filesystem permissions and the historical Hugging Face token revocation remain open. Broader package review, attack resistance and historical optional pretrained regression are deferred to the planned scope. The application uses synthetic sources, so coverage and prototype performance remain distinct from legal reliability.
 
 [Official Gradio file access](https://www.gradio.app/guides/file-access) · [Environment settings](https://www.gradio.app/guides/environment-variables) · [Share behavior](https://www.gradio.app/guides/understanding-gradio-share-links)
+
+## Optional Linux worker network policy
+
+PART 09 provides a fail-closed network-denial profile for the generation worker. Keep the UI bound to loopback and see [runtime isolation](runtime-isolation.md) for enforced scope and the filesystem limitation.

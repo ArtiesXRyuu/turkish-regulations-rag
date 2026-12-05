@@ -1,6 +1,8 @@
 """Bounded local input and Open XML container preflight."""
 
+import errno
 import io
+import os
 import re
 import stat
 import zipfile
@@ -52,23 +54,55 @@ def checked_root(root: Path) -> Path:
     return root.resolve(strict=True)
 
 
+def _bounded_stream(stream, maximum):
+    info = os.fstat(stream.fileno())
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError("Expected a regular local file")
+    if info.st_size > maximum:
+        raise LimitExceeded("File size limit exceeded")
+    data = stream.read(maximum + 1)
+    if len(data) > maximum:
+        raise LimitExceeded("File size limit exceeded")
+    return data
+
+
+def _read_descriptor(base, relative, maximum):
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    directory = os.open(base.anchor, flags)
+    try:
+        for part in (*base.parts[1:], *relative.parts[:-1]):
+            child = os.open(part, flags, dir_fd=directory)
+            os.close(directory)
+            directory = child
+        descriptor = os.open(relative.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+        with os.fdopen(descriptor, "rb") as stream:
+            return _bounded_stream(stream, maximum)
+    except OSError as error:
+        if error.errno in {errno.ELOOP, errno.ENOTDIR}:
+            raise ValueError("Linked paths are forbidden") from None
+        raise
+    finally:
+        os.close(directory)
+
+
 def read_local(root: Path, relative: Path, maximum: int) -> bytes:
-    if relative.anchor or not relative.parts or any(p in {".", ".."} or ":" in p for p in relative.parts):
+    if relative.anchor or not relative.parts or any(
+        p in {".", ".."} or ":" in p or "\\" in p or "\x00" in p for p in relative.parts
+    ):
         raise ValueError("Expected a relative path within the authorized root")
     base = checked_root(root)
+    if os.open in os.supports_dir_fd and hasattr(os, "O_NOFOLLOW"):
+        return _read_descriptor(base, relative, maximum)
     candidate = base
     for part in relative.parts:
         candidate /= part
         info = assert_plain(candidate)
     if not stat.S_ISREG(info.st_mode) or not candidate.resolve(strict=True).is_relative_to(base):
         raise ValueError("Expected a regular file within the authorized root")
-    if info.st_size > maximum:
-        raise LimitExceeded("File size limit exceeded")
     with candidate.open("rb") as stream:
-        data = stream.read(maximum + 1)
-    if len(data) > maximum:
-        raise LimitExceeded("File size limit exceeded")
-    return data
+        if not os.path.samestat(info, os.fstat(stream.fileno())):
+            raise ValueError("Local file changed before opening")
+        return _bounded_stream(stream, maximum)
 
 
 def _reject(*_):

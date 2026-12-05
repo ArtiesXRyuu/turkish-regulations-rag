@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0.dev0
+
+- Add pinned Pytest, security tools, profile reproducibility and local regression evidence.
+- Harden local descriptor reads, model artifact pinning, request parsing and optional Linux worker networking.
+- Document unresolved filesystem confinement, platform scope and release gates.
+
 ## 0.7.0.dev0
 
 - Add a loopback-only Turkish Gradio interface over the shared grounded answer service.

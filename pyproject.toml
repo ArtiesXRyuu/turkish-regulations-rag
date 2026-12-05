@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "turkish-regulations-rag"
-version = "0.7.0.dev0"
+version = "0.8.0.dev0"
 description = "Offline synthetic baseline for Turkish regulation retrieval"
 requires-python = ">=3.12,<3.13"
 dependencies = []
 
 [project.optional-dependencies]
-test = []
+test = ["pytest==9.2.0", "pytest-cov==7.1.0"]
 ui = ["gradio==6.33.0"]
 documents = ["pdfplumber==0.11.9", "python-docx==1.2.0", "openpyxl==3.1.5"]
 
@@ -19,3 +19,33 @@ rag-chatbot = "rag_chatbot.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "9.2"
+testpaths = ["tests"]
+pythonpath = [".", "tests/unit"]
+addopts = "--strict-markers --strict-config --import-mode=importlib"
+junit_family = "xunit2"
+markers = [
+    "unit: lightweight contracts without optional model weights",
+    "integration: composed backend contract",
+    "e2e: actual local application test",
+    "security: defensive boundary contract",
+    "model_free: no pretrained weights",
+    "documents: optional document parsing dependencies",
+    "native_faiss: actual native FAISS dependency",
+    "actual_model: opt-in local pretrained model",
+    "browser: actual local browser",
+    "network: controlled local networking",
+    "os_isolation: worker-level operating-system enforcement",
+    "windows: Windows-specific execution",
+    "linux: Linux-specific execution",
+    "slow: opt-in heavyweight execution",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["rag_chatbot"]
+
+[tool.coverage.report]
+show_missing = true
