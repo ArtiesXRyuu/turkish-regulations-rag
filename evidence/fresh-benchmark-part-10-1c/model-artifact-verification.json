@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "2026-12-06T09:03:32.321213+00:00",
+  "new_models_acquired": false,
+  "bert_embedding_model": {
+    "model_id": "dbmdz/bert-base-turkish-cased",
+    "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "dimension": 768,
+    "snapshot_checksum": "151059234879b2dfc12a9ccd0141572dc261a07cceacd283d663246ef4963faf",
+    "verified_files": 4,
+    "status": "PASS"
+  },
+  "gguf_generation_model": {
+    "model_key": "qwen3-1.7b-q8_0",
+    "model_id": "Qwen/Qwen3-1.7B-GGUF",
+    "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "filename": "Qwen3-1.7B-Q8_0.gguf",
+    "size_bytes": 1834426016,
+    "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "verified": true
+  },
+  "llama_cpp_runtime": {
+    "release": {
+      "repo": "ggml-org/llama.cpp",
+      "tag": "b13019",
+      "asset": "llama-b13019-bin-ubuntu-x64.tar.gz",
+      "size_bytes": 23809332,
+      "sha256": "f9f088c9ec75e5a6efbd601edaabba8007d047ceba416d02200c9d02c5812c16"
+    },
+    "runtime_dir_name": "llama-b13019",
+    "verified": true
+  },
+  "seccomp_network_denial_probe": "EPERM_DENIED",
+  "seccomp_verified": true,
+  "status": "PASS"
+}
