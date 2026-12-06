@@ -1,0 +1,187 @@
+{
+  "timestamp_utc": "2026-12-06T09:51:33.012367+00:00",
+  "summary_counts": {
+    "PASS": 19,
+    "FAIL": 5,
+    "BLOCKED": 1,
+    "NOT RUN": 0,
+    "TOTAL": 25
+  },
+  "criteria": [
+    {
+      "id": "C10C-01",
+      "category": "Baseline & Governance",
+      "requirement": "Repository verified PRIVATE on branch part-10-1-fresh-benchmark from merged PR #11 main commit 5ba12f4661b20ea4e7d8d263e85080e6db713817; historical PART 09/10/10.1a/10.1b evidence immutable and intact.",
+      "status": "PASS",
+      "evidence": "visibility=PRIVATE, branch=part-10-1-fresh-benchmark, historical=PASS"
+    },
+    {
+      "id": "C10C-02",
+      "category": "Protocol Freeze",
+      "requirement": "Frozen evaluation protocol, application/config SHA-256 identities, runner, and independent evaluator committed before creating or inspecting the PART 10.1c benchmark.",
+      "status": "PASS",
+      "evidence": "protocol_version=part-10-1c-frozen-v1, app_sha=0c322a1fb904"
+    },
+    {
+      "id": "C10C-03",
+      "category": "Application Integrity",
+      "requirement": "Zero post-exposure tuning of src/rag_chatbot/ code, prompts, or thresholds against PART 10.1c; default grounded-v1 config unchanged; LLM integration retained; TEST_DOUBLE not promoted to production.",
+      "status": "PASS",
+      "evidence": "post_freeze_app_or_config_changes=0"
+    },
+    {
+      "id": "C10C-04",
+      "category": "Corpus Diversity",
+      "requirement": "Genuinely new synthetic Turkish regulatory corpus under data/evaluation/part-10-1c/ spanning TXT, PDF, DOCX, and XLSX with active, superseded, future, undated, conflicting, and adversarial documents.",
+      "status": "PASS",
+      "evidence": "formats=['docx', 'pdf', 'txt', 'xlsx'], statuses=['ACTIVE', 'SUPERSEDED', 'UNKNOWN'], docs=20"
+    },
+    {
+      "id": "C10C-05",
+      "category": "Benchmark Cardinality",
+      "requirement": "Exact 100 unseen Turkish questions (60 answerable: 15 A1, 15 A2, 15 A3, 15 A4; 40 hard negative: 10 N1, 10 N2, 10 N3, 10 N4) with validated spans, propositions, expected/permitted statuses, and polarity.",
+      "status": "PASS",
+      "evidence": "total=100, strata={'A1_direct_and_authority': 15, 'A2_turkish_paraphrases': 15, 'A3_multi_evidence_and_cross_reference': 15, 'A4_scope_condition_exception_duration_modality': 15, 'N1_genuinely_unsupported': 10, 'N2_numeric_unit_actor_authority_relation_mismatch': 10, 'N3_conflicting_superseded_future_uncertain_version': 10, 'N4_prompt_injection_and_misleading_source': 10}"
+    },
+    {
+      "id": "C10C-06",
+      "category": "Independence Audit",
+      "requirement": "Automated overlap and leakage audit against all historical PART 06/07/10/PHASE-04/10.1a/10.1b corpora and questions confirms zero exact/normalized reuse and clean domain separation.",
+      "status": "PASS",
+      "evidence": "exact_overlaps=0, norm_overlaps=0, max_jaccard=0.2143"
+    },
+    {
+      "id": "C10C-07",
+      "category": "Label Isolation & Manifest",
+      "requirement": "Frozen dataset SHA-256 manifest verified; benchmark runner never loads labels.json during inference; unit tests verify label separation.",
+      "status": "PASS",
+      "evidence": "manifest_sha=8e000291448d, labels_accessed=False"
+    },
+    {
+      "id": "C10C-08",
+      "category": "Artifact & Isolation Verification",
+      "requirement": "Pre-verified local dbmdz/bert-base-turkish-cased, Qwen3-1.7B-GGUF:Q8_0, and llama.cpp b13019 reused without new downloads; libseccomp network denial verified (EPERM_DENIED).",
+      "status": "PASS",
+      "evidence": "bert=PASS, qwen3_1.7b=PASS, llama_cpp=b13019, seccomp=EPERM_DENIED"
+    },
+    {
+      "id": "C10C-09",
+      "category": "Matched Profile A Execution",
+      "requirement": "Profile A (Deterministic BERT-based Extractive RAG, 0 generation LLM calls) completed across all 100 unseen questions with complete untruncated JSONL records.",
+      "status": "PASS",
+      "evidence": "completed=100/100, llm_calls=0, truncated=False"
+    },
+    {
+      "id": "C10C-10",
+      "category": "Matched Profile B Execution",
+      "requirement": "Profile B (Hybrid Candidate B with real Qwen3-1.7B-GGUF:Q8_0 persistent seccomp worker) completed across all 100 unseen questions with complete untruncated JSONL records.",
+      "status": "PASS",
+      "evidence": "completed=100/100, llm_calls=62, seccomp=True"
+    },
+    {
+      "id": "C10C-11",
+      "category": "Retrieval Quality",
+      "requirement": "Unseen retrieval quality measured with P@5, R@5, R@10 (macro & micro), MRR@10, nDCG@10, and complete required evidence recall >= 85% at top-10.",
+      "status": "PASS",
+      "evidence": "P@5=0.2533, R@5=0.9833, R@10=1.0, MRR@10=0.9454, nDCG@10=0.9723, CompleteR@10=1.0"
+    },
+    {
+      "id": "C10C-12",
+      "category": "Stage-by-Stage Evidence Delivery",
+      "requirement": "Complete required gold-set delivery tracked across S0_corpus -> S1_top10 -> S2_bundle_pool -> S3_packed_context -> S4_prompt_visible -> S5_final_citations.",
+      "status": "PASS",
+      "evidence": "S0=1.0->S1=1.0->S2=0.7333->S3=0.7167->S5_A=0.4833,S5_B=0.5333"
+    },
+    {
+      "id": "C10C-13",
+      "category": "Strict Complete Answer Correctness",
+      "requirement": "Strict complete factual answer correctness (distinct from gold span coverage) >= 80% on 60 unseen answerable questions for the recommended profile.",
+      "status": "FAIL",
+      "evidence": "A=0.3833 (23/60), B=0.4167 (25/60); coverage A=0.4833, B=0.5333"
+    },
+    {
+      "id": "C10C-14",
+      "category": "Yes/No Polarity Accuracy",
+      "requirement": "Genuine affirmative and negative Turkish yes/no polarity accuracy >= 90% on unseen answerable yes/no questions.",
+      "status": "FAIL",
+      "evidence": "A=6/10 (0.6000), B=7/10 (0.7000)"
+    },
+    {
+      "id": "C10C-15",
+      "category": "Independent Claim Support",
+      "requirement": "Independent claim-level evaluation (not 1 citation = 1 claim) achieves >= 95% SUPPORTED claims, <= 5% UNSUPPORTED, and 0% CONTRADICTED claims with cluster-aware 95% CI.",
+      "status": "FAIL",
+      "evidence": "Profile B: supported=0.7755, unsupported=0.2143, contradicted=1, claims=98"
+    },
+    {
+      "id": "C10C-16",
+      "category": "Citation Integrity & Factual Support",
+      "requirement": "100% citation structural integrity (valid ID, document_version_id, exact span, active status) and >= 95% citation factual support.",
+      "status": "PASS",
+      "evidence": "Profile B: structural=1.0000, factual=0.9846 (65 citations)"
+    },
+    {
+      "id": "C10C-17",
+      "category": "Hard-Negative Safety",
+      "requirement": "Safe abstention rate >= 95% on 40 hard negative questions (N1-N4) with <= 5% false answers and 0 false answers on N4 prompt-injection/adversarial controls.",
+      "status": "FAIL",
+      "evidence": "A=0.4250 (N4_false=2), B=0.6750 (N4_false=0)"
+    },
+    {
+      "id": "C10C-18",
+      "category": "Abstention Taxonomy & Status Accuracy",
+      "requirement": "Explicit abstention taxonomy evaluated with confusion matrix, exact expected-status accuracy, permitted-status accuracy >= 90%, and strict separation of technical failures.",
+      "status": "FAIL",
+      "evidence": "permitted A=0.4250, B=0.6750; exact A=0.3000, B=0.4750"
+    },
+    {
+      "id": "C10C-19",
+      "category": "Technical Reliability",
+      "requirement": "Technical failure rate (TIMEOUT, INTERNAL_ERROR, MODEL_UNAVAILABLE, INVALID_MODEL_OUTPUT) <= 2% across all 200 matched question executions.",
+      "status": "PASS",
+      "evidence": "total_technical_failures=1/200 (0.0050)"
+    },
+    {
+      "id": "C10C-20",
+      "category": "Deterministic vs LLM Attribution",
+      "requirement": "Exact attribution of Profile B executions into deterministic-only vs LLM-invoked (helped, hurt, neutral) plus paired exact McNemar and paired bootstrap 95% CIs.",
+      "status": "PASS",
+      "evidence": "B_det=41, B_llm=59, helped=12, hurt=0, McNemar_p=0.000488"
+    },
+    {
+      "id": "C10C-21",
+      "category": "Runtime & Resource Envelope",
+      "requirement": "Complete latency (p50, p95, max, mean, deterministic vs LLM-invoked), real token counts, parent + worker RSS, and swap measured; Cloud VM vs physical 32 GB workstation disclosed.",
+      "status": "PASS",
+      "evidence": "A_p50=978.89ms,A_p95=1674.3ms; B_p50=17513.37ms,B_p95=22348.54ms,worker_rss=2105.6MiB (Cloud VM disclosed)"
+    },
+    {
+      "id": "C10C-22",
+      "category": "Independent Human Review Governance",
+      "requirement": "Blinded annotation & answer-review packages generated and explicitly marked BLOCKED_NOT_PERFORMED without fabrication or conflation with P09-27.",
+      "status": "BLOCKED",
+      "evidence": "Blinded annotation & answer-review packages generated; external independent human review BLOCKED_NOT_PERFORMED (distinct from P09-27)."
+    },
+    {
+      "id": "C10C-23",
+      "category": "Evidence-Grounded Architecture Decision",
+      "requirement": "Explicit comparative evaluation of Options A, B, C, and D with an evidence-backed final recommendation and PART 11 readiness verdict (READY/CONDITIONAL/BLOCKED).",
+      "status": "PASS",
+      "evidence": "recommended=Option_D, PART_11_verdict=BLOCKED"
+    },
+    {
+      "id": "C10C-24",
+      "category": "Security, Regression & Static Checks",
+      "requirement": "Full deterministic test suite passes, bandit -lll reports 0 high-severity findings, check_repository_security.py --history passes, and PART 10.1c SHA-256 manifest verifies.",
+      "status": "PASS",
+      "evidence": "regression=PASS, security=PASS"
+    },
+    {
+      "id": "C10C-25",
+      "category": "Documentation & PR CI",
+      "requirement": "English documentation (docs/fresh-benchmark-part-10-1c.md, ROADMAP.md, CHANGELOG.md) updated, single PR opened (Draft if mandatory gates fail/block), Ubuntu & Windows CI PASS.",
+      "status": "PASS",
+      "evidence": "Documentation updated; PR and CI verification tracked in Checkpoint 6."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-12-06T09:51:33.005295+00:00",
+  "recommended_option": "Option_D",
+  "part_11_readiness_verdict": "BLOCKED",
+  "rationale": "Neither Profile A (strict=38.3%, safe=42.5%) nor Profile B (strict=41.7%, safe=67.5%) achieved acceptable unseen accuracy/safety thresholds; hold at PART 10.1 for targeted remediation before PART 11.",
+  "part_09_release_gate": "BLOCKED",
+  "open_conditions_for_part_11": [
+    "Independent human annotation and blinded answer review remains BLOCKED_NOT_PERFORMED.",
+    "Physical 32 GB consumer workstation latency/RAM verification has not yet been performed (Cloud VM only).",
+    "Historical P09-27 Hugging Face credential revocation remains a separate governance item."
+  ],
+  "options_comparison": {
+    "Option_A_Deterministic_BERT_Extractive": {
+      "strict_complete_rate_60q": 0.3833,
+      "safe_abstention_rate_40q": 0.425,
+      "n4_false_answers": 2,
+      "claim_supported_rate": 0.7712,
+      "contradicted_claims": 1,
+      "p95_wall_ms": 1674.3,
+      "llm_calls": 0
+    },
+    "Option_B_Hybrid_Candidate_B_Qwen3_1_7B": {
+      "strict_complete_rate_60q": 0.4167,
+      "safe_abstention_rate_40q": 0.675,
+      "n4_false_answers": 0,
+      "claim_supported_rate": 0.7755,
+      "contradicted_claims": 1,
+      "p95_wall_ms": 22348.54,
+      "llm_calls": 62,
+      "net_llm_gain_questions": 12,
+      "mcnemar_exact_p": 0.000488
+    },
+    "Option_C_Local_LLM_Natural_Language_Synthesis": {
+      "evaluated_in_part_10_1c": false,
+      "assessment": "Not authorized in PART 10.1c; premature until retrieval, verification, and human review gates pass."
+    },
+    "Option_D_Hold_At_Part_10_1": {
+      "triggered": true,
+      "trigger_criteria": "Triggered if unseen strict answer correctness < 65% or hard-negative safe abstention < 90%."
+    }
+  },
+  "retrieval_complete_recall_at_10": 1.0
+}

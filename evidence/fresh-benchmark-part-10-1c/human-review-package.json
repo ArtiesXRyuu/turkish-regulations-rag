@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-12-06T09:51:33.004914+00:00",
+  "review_status": "BLOCKED_NOT_PERFORMED",
+  "fabricated_human_scores": false,
+  "distinct_from_p09_27_hf_credential_revocation": true,
+  "p09_27_clarification": "P09-27 tracks historical Hugging Face credential revocation only and is completely separate from independent human benchmark and answer quality review.",
+  "dataset_annotation_review_csv": "data/evaluation/part-10-1c/human-review-annotations.csv",
+  "blinded_answer_review_csv": "evidence/fresh-benchmark-part-10-1c/human-review-answers-blinded.csv",
+  "blinded_answer_key_json": "evidence/fresh-benchmark-part-10-1c/human-review-answers-key.json",
+  "sampled_question_pairs": 34,
+  "total_blinded_answers": 68,
+  "discordant_pairs_included": 12,
+  "required_reviewer_qualifications": "Independent Turkish legal/regulatory domain reviewer not involved in system or prompt engineering."
+}

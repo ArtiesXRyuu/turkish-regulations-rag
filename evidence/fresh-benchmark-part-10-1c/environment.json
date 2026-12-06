@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-12-06T09:03:24.628545+00:00",
+  "execution_host_type": "cloud_linux_vm",
+  "physical_32gb_workstation_tested": false,
+  "host_disclosure": "Executed on an isolated Cloud Ubuntu 24.04 Linux VM, NOT on a physical 32 GB consumer workstation. Latency and memory measurements reflect this Cloud VM.",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "kernel": "6.18.65",
+  "python_executable": "/home/antigravity/ArtiesXRyuu/turkish-regulations-rag/.venv/bin/python",
+  "python_version": "3.12.16",
+  "system_resources": {
+    "os": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "cpu_count": 2,
+    "cpu_model": "x86_64",
+    "cpu_isa": {
+      "avx": true,
+      "avx2": true,
+      "fma": true,
+      "avx512f": false,
+      "avx512_bf16": false,
+      "amx_bf16": false
+    },
+    "ram_total_bytes": 8345567232,
+    "ram_available_bytes": 7697580032,
+    "swap_total_bytes": 8589930496,
+    "disk_free_bytes": 82633953280
+  },
+  "packages": {
+    "rag-chatbot": null,
+    "torch": "2.15.0+cpu",
+    "transformers": "5.25.0",
+    "faiss-cpu": "1.16.0",
+    "gradio": "6.33.0",
+    "pdfplumber": "0.11.9",
+    "pdfminer.six": "20251230",
+    "python-docx": "1.2.0",
+    "openpyxl": "3.1.5",
+    "pytest": "9.2.0",
+    "bandit": "1.9.4",
+    "PyYAML": "6.0.4"
+  }
+}

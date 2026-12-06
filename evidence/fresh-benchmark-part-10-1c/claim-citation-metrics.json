@@ -1,0 +1,67 @@
+{
+  "timestamp_utc": "2026-12-06T09:51:32.155962+00:00",
+  "profile_a_deterministic": {
+    "answered_responses_evaluated": 75,
+    "total_atomic_claims": 118,
+    "avg_claims_per_answered_response": 1.57,
+    "claim_counts": {
+      "SUPPORTED": 91,
+      "UNSUPPORTED": 26,
+      "CONTRADICTED": 1,
+      "UNCERTAIN": 0
+    },
+    "claim_rates": {
+      "supported_rate": 0.7712,
+      "supported_cluster_ci95": [
+        0.6912,
+        0.8598
+      ],
+      "unsupported_rate": 0.2203,
+      "unsupported_cluster_ci95": [
+        0.1364,
+        0.2985
+      ],
+      "contradicted_rate": 0.0085,
+      "uncertain_rate": 0.0
+    },
+    "answer_level_fully_supported": 59,
+    "answer_level_fully_supported_rate": 0.7867,
+    "citations_total": 78,
+    "citation_structural_valid": 78,
+    "citation_structural_integrity_rate": 1.0,
+    "citation_factual_supported": 77,
+    "citation_factual_support_rate": 0.9872
+  },
+  "profile_b_hybrid": {
+    "answered_responses_evaluated": 63,
+    "total_atomic_claims": 98,
+    "avg_claims_per_answered_response": 1.56,
+    "claim_counts": {
+      "SUPPORTED": 76,
+      "UNSUPPORTED": 21,
+      "CONTRADICTED": 1,
+      "UNCERTAIN": 0
+    },
+    "claim_rates": {
+      "supported_rate": 0.7755,
+      "supported_cluster_ci95": [
+        0.6881,
+        0.8667
+      ],
+      "unsupported_rate": 0.2143,
+      "unsupported_cluster_ci95": [
+        0.125,
+        0.3019
+      ],
+      "contradicted_rate": 0.0102,
+      "uncertain_rate": 0.0
+    },
+    "answer_level_fully_supported": 50,
+    "answer_level_fully_supported_rate": 0.7937,
+    "citations_total": 65,
+    "citation_structural_valid": 65,
+    "citation_structural_integrity_rate": 1.0,
+    "citation_factual_supported": 64,
+    "citation_factual_support_rate": 0.9846
+  }
+}

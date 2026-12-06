@@ -1,0 +1,33 @@
+{
+  "dataset_version": "turkish-regulations-part-10-1c-v1",
+  "as_of": "2026-12-06",
+  "total_documents": 20,
+  "total_questions": 100,
+  "files": {
+    "annotation-schema.json": "ec4793a1239c7d1495bee23f99f390f787d0b5eb8c0789097c86da98c3cf6a2d",
+    "corpus/c01-ek.txt": "f023d83a6e216f89f8fe4e7a4d8376b4a5a11ff40887e9d98aada77f1c3735d2",
+    "corpus/c01.txt": "121f087f00f2103669058c90d3e2d9c9960dff1b5395d6f75ddbd58949d71a22",
+    "corpus/c02.pdf": "a75feff9b8f291f5494308517fa7f55e1138417fc75520da5a20e8279863d41a",
+    "corpus/c03.docx": "4ef0862facc61276a15c65241da31ad4e0c511556193dbf0bb914c64744ac7b9",
+    "corpus/c04.xlsx": "148ea814845ac90cf15cc86c7856ae7b9d27c45acecdf5f698cf6dba517c3806",
+    "corpus/c05.docx": "6fa6647034c1aa65e575918150411f0a391cd06695f909f6fb0cfbdc894d46f9",
+    "corpus/c06.txt": "b8482edfbaa7d841816610b799d1f6d03558fe6fa0ffce73f0f8e792c75cd77e",
+    "corpus/c07-ek.txt": "d04e1715496e314c979804738e46b5a505fb231b9fd52ee088f486f46f907721",
+    "corpus/c07.pdf": "7c203e8f75c4be7a0cd84e6b94f833d67629616171632f19e28c0ff15807a0e2",
+    "corpus/c08.xlsx": "8e945bee14d38838d28276e5d91f47d0a1a83c057ed8f93b26ff634bd219167f",
+    "corpus/c09.docx": "36cec1b2eabc3c9d5eb23c65b1a69ca2e218a68f67dcfaa5faeff0ea8486aec9",
+    "corpus/c10.pdf": "1a5fc94a3c3bc674b9c72fbfc90eeea7c28f45435bbe9ed114481c1afa9499fc",
+    "corpus/c11.txt": "9f732eb95ba6608554bb0f0a42609eaf0d6b0d9d6e9967a6d8175eaad1694e1c",
+    "corpus/c12.txt": "00b73796d560075d33b7aab34c16f643fb6324ba4558e6aca514adba25c2db56",
+    "corpus/c13.txt": "336fc6f74a3223d3a299b0a151dd81364695954e2fef4bfb53c65ece4b3638b3",
+    "corpus/c14.pdf": "f72d506500a50e5330b01105f15069d7f1b0564af37e9f0615deab843b10506e",
+    "corpus/c15.txt": "b43126edf1b83f15eb3975031ed24ee5c5d398b82ab4d45dd13038f4a8ead3f6",
+    "corpus/c16.txt": "d41e37cd27c666dd7ebd6b690f641052af09f84d4e5ac5b5aebd1d931692067e",
+    "corpus/c17.txt": "337ef8e8c114c419ccdfe1b67cbf48ca6d2260270d308479703b94309cf9bec1",
+    "corpus/c18.txt": "9cf57db2c647e7fc566d98c1e435992353961dadce0013723dff285a19e3c52f",
+    "human-review-annotations.csv": "27c6bde1bc76c8c87ede012cce9455da3861caaf664117ee054882f842356746",
+    "labels.json": "231ef42fea7b741648172ecb496c77d67be98073c4c2fc28bd8160c315463818",
+    "questions.json": "6e1dc6fe2007dda6577d4663a223a7b94293777bf86adb4e75589fabe9e40408",
+    "registry.json": "89d28d2cb4421af7f8b42caee26158c6ba7e1b018cf9d80a19e1bf419000f49e"
+  }
+}

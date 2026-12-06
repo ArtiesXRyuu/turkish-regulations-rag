@@ -1,0 +1,140 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /FirstChar 32 /LastChar 255 /Widths [600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600] /Encoding 4 0 R /ToUnicode 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /Ccedilla 129 /Gbreve 130 /Idotaccent 131 /Odieresis 132 /Scedilla 133 /Udieresis 134 /ccedilla 135 /gbreve 136 /dotlessi 137 /odieresis 138 /scedilla 139 /udieresis 140 /acircumflex 141 /icircumflex 142 /ucircumflex 143 /Acircumflex 144 /emdash 145 /endash 146 /quotedblleft 147 /quotedblright 148 /quoteleft 149 /quoteright 150 /degree] >>
+endobj
+5 0 obj
+<< /Length 594 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TurkishPart101c def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+23 beginbfchar
+<80> <00C7>
+<81> <011E>
+<82> <0130>
+<83> <00D6>
+<84> <015E>
+<85> <00DC>
+<86> <00E7>
+<87> <011F>
+<88> <0131>
+<89> <00F6>
+<8A> <015F>
+<8B> <00FC>
+<8C> <00E2>
+<8D> <00EE>
+<8E> <00FB>
+<8F> <00C2>
+<90> <2014>
+<91> <2013>
+<92> <201C>
+<93> <201D>
+<94> <2018>
+<95> <2019>
+<96> <00B0>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2257 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(KURGUSAL TEST BELGES\202) Tj
+T* (\200INAR \205N\202VERS\202TES\202 ARA\204TIRMA LABORATUVARI G\205VENL\202\201\202 VE C\202HAZ KULLANIM Y\203NERGES\202) Tj
+T* () Tj
+T* (Madde 1 - Ama\206 ve kapsam) Tj
+T* (\(1\) Bu y\211nerge, Kurgusal \200\210nar \205niversitesi ara\212t\210rma laboratuvarlar\210nda i\212 g\213venli\207i, koruyucu donan\210m,) Tj
+T* (\206al\210\212ma saatleri ve cihaz kullan\210m usullerini d\213zenler.) Tj
+T* () Tj
+T* (Madde 2 - Ki\212isel koruyucu donan\210m zorunlulu\207u) Tj
+T* (\(1\) Ara\212t\210rma laboratuvar\210na giren her kullan\210c\210, deney t\213r\213ne uygun laboratuvar \211nl\213\207\213, koruyucu g\211zl\213k) Tj
+T* (ve nitril eldiven kullanmak zorundad\210r.) Tj
+T* (\(2\) Koruyucu donan\210m\210n\210 kullanmayan ki\212ilerin laboratuvar alan\210na al\210nmas\210na izin verilmez; yaln\210zca) Tj
+T* (bilgisayar sim\213lasyon odas\210nda y\213r\213t\213len masa ba\212\210 \206al\210\212malar bu zorunluluktan muaft\210r.) Tj
+T* () Tj
+T* (Madde 3 - Yaln\210z \206al\210\212ma yasa\207\210 ve gece \206al\210\212ma izni) Tj
+T* (\(1\) Tehlikeli kimyasal veya y\213ksek voltajl\210 cihazlar\210n kullan\210ld\210\207\210 laboratuvarlarda mesai saatleri) Tj
+T* (d\210\212\210nda tek ba\212\210na \206al\210\212\210lmas\210 kesinlikle yasakt\210r.) Tj
+T* (\(2\) Hafta i\206i 19.00 sonras\210 veya hafta sonu laboratuvarda \206al\210\212abilmek i\206in en az 48 saat \211nceden) Tj
+T* (Laboratuvar Sorumlusu ile B\211l\213m Ba\212kan\210n\210n ortak yaz\210l\210 gece \206al\210\212ma izni al\210nmas\210 gerekir.) Tj
+T* (\(3\) Gece \206al\210\212ma izni verilen oturumlarda en az iki yetkili ara\212t\210rmac\210n\210n laboratuvarda ayn\210 anda) Tj
+T* (bulunmas\210 \212artt\210r.) Tj
+T* () Tj
+T* (Madde 4 - Cihaz kullan\210m yetkisi ve \211n e\207itim) Tj
+T* (\(1\) Y\213ksek hassasiyetli analiz cihazlar\210 yaln\210zca y\210ll\210k G\213venlik ve Cihaz Kullan\210m Sertifikas\210n\210) Tj
+T* (tamamlam\210\212 kullan\210c\210lar taraf\210ndan i\212letilebilir.) Tj
+T* (\(2\) Cihaz kullan\210m randevular\210, Laboratuvar Y\211netim Sistemi \213zerinden en fazla 14 g\213n \211nceden) Tj
+T* (olu\212turulur.) Tj
+T* () Tj
+T* (Madde 5 - Cihaz ar\210za bildirimi ve yetkili sorumlu) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1009 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(\(1\) Laboratuvar cihazlar\210nda tespit edilen herhangi bir ar\210za, kalibrasyon sapmas\210 veya g\213venlik ihlali) Tj
+T* (en ge\206 4 saat i\206inde Laboratuvar Teknik Sorumlusuna yaz\210l\210 olarak bildirilir.) Tj
+T* (\(2\) Ar\210zal\210 oldu\207u bildirilen cihaz, Laboratuvar Teknik Sorumlusu taraf\210ndan bak\210m onay\210 verilmeden) Tj
+T* (yeniden \206al\210\212t\210r\210lamaz.) Tj
+T* () Tj
+T* (Madde 6 - Kimyasal d\211k\213lme ve acil durum kayd\210) Tj
+T* (\(1\) K\213\206\213k \211l\206ekli kimyasal d\211k\213lmelerde acil m\213dahale kiti kullan\210l\210r ve olay ayn\210 g\213n \202\212 Sa\207l\210\207\210 ve) Tj
+T* (G\213venli\207i Koordinat\211rl\213\207\213ne raporlan\210r.) Tj
+T* (\(2\) Laboratuvar i\206inde yiyecek ve i\206ecek bulundurulmas\210 ile t\213ketilmesi yasakt\210r.) Tj
+T* () Tj
+T* (Madde 7 - Y\213r\213tme) Tj
+T* (\(1\) Bu y\211nerge h\213k\213mlerini Ara\212t\210rma Laboratuvarlar\210 Koordinat\211rl\213\207\213 y\213r\213t\213r.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000001162 00000 n 
+0000001587 00000 n 
+0000002231 00000 n 
+0000002357 00000 n 
+0000004665 00000 n 
+0000004791 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+5851
+%%EOF

@@ -1,0 +1,18 @@
+{
+  "timestamp_utc": "2026-12-06T09:51:29.967905+00:00",
+  "bandit_command": ".venv/bin/bandit -q -lll -r src scripts",
+  "bandit_exit_code": 0,
+  "bandit_high_severity_findings": 0,
+  "repo_security_command": ".venv/bin/python scripts/check_repository_security.py --history",
+  "repo_security_exit_code": 0,
+  "repo_security_result": {
+    "status": "PASS",
+    "tracked_files": 755,
+    "json_count": 379,
+    "reachable_history_blobs": 951,
+    "findings": [],
+    "prohibited_files": [],
+    "changed_protected_files": []
+  },
+  "status": "PASS"
+}

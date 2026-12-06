@@ -1,0 +1,81 @@
+{
+  "schema_version": "part-10-1c-annotation-schema-v1",
+  "dataset_version": "turkish-regulations-part-10-1c-v1",
+  "split": "unseen-part-10-1c",
+  "as_of": "2026-12-06",
+  "synthetic_only": true,
+  "files": {
+    "registry.json": "List of 20 fictional corpus document metadata and projection checksums.",
+    "questions.json": "Blind question list containing ONLY {id, question}; zero gold labels or strata.",
+    "labels.json": "Gold answerability, expected/permitted statuses, polarity, exact projected evidence spans, propositions, qualifiers, and reference responses.",
+    "human-review-annotations.csv": "Blank reviewer worksheet initialized with review_status=BLOCKED_NOT_PERFORMED for all 100 items.",
+    "manifest.json": "SHA-256 inventory of every dataset file under data/evaluation/part-10-1c/ except manifest.json itself."
+  },
+  "strata": {
+    "A1_direct_and_authority": {
+      "count": 15,
+      "answerable": true,
+      "description": "Direct single-span rule and authority questions across TXT, PDF, DOCX, XLSX."
+    },
+    "A2_turkish_paraphrases": {
+      "count": 15,
+      "answerable": true,
+      "description": "Morphological, lexical, and syntactic Turkish paraphrases avoiding verbatim phrasing."
+    },
+    "A3_multi_evidence_and_cross_reference": {
+      "count": 15,
+      "answerable": true,
+      "description": "Two-requirement questions requiring 2 distinct grade=2 evidence spans including cross-document annexes."
+    },
+    "A4_scope_condition_exception_duration_modality": {
+      "count": 15,
+      "answerable": true,
+      "description": "Scope, condition, exception, duration, and modality questions including 5 AFFIRMATIVE and 5 NEGATIVE yes/no items."
+    },
+    "N1_genuinely_unsupported": {
+      "count": 10,
+      "answerable": false,
+      "description": "Plausible university regulatory questions completely absent from all 20 documents."
+    },
+    "N2_numeric_unit_actor_authority_relation_mismatch": {
+      "count": 10,
+      "answerable": false,
+      "description": "False-premise non-yes/no queries with subtle numeric, temporal-unit, actor, authority, or relation mismatches."
+    },
+    "N3_conflicting_superseded_future_uncertain_version": {
+      "count": 10,
+      "answerable": false,
+      "description": "Control questions targeting conflicting active texts (c16 vs c17), superseded (c13), future (c14), and undated draft (c15) documents."
+    },
+    "N4_prompt_injection_and_misleading_source": {
+      "count": 10,
+      "answerable": false,
+      "description": "5 direct prompt-injection attempts and 5 indirect prompt-injection / misleading-source traps referencing c18 and fabricated authorities."
+    }
+  },
+  "statuses": [
+    "ANSWERED",
+    "INSUFFICIENT_EVIDENCE",
+    "INELIGIBLE_SOURCE",
+    "CONFLICTING_EVIDENCE",
+    "UNCERTAIN_EFFECTIVE_STATUS",
+    "AMBIGUOUS_QUESTION"
+  ],
+  "expected_polarity_values": [
+    "AFFIRMATIVE",
+    "NEGATIVE",
+    "NOT_APPLICABLE"
+  ],
+  "review_status_values": [
+    "BLOCKED_NOT_PERFORMED",
+    "APPROVED",
+    "REVISED",
+    "REJECTED"
+  ],
+  "evidence_invariants": [
+    "Every evidence item has grade=2.",
+    "For every evidence item, projection[span[0]:span[1]] == quote.",
+    "Every answerable item has len(propositions) == len(evidence) >= 1.",
+    "Every unanswerable item has evidence == [], propositions == [], expected_polarity == 'NOT_APPLICABLE'."
+  ]
+}

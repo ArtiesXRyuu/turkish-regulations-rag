@@ -1,0 +1,38 @@
+{
+  "timestamp_utc": "2026-12-06T09:16:50.386203+00:00",
+  "status": "PASS",
+  "corpus_document_count": 20,
+  "corpus_formats": [
+    "docx",
+    "pdf",
+    "txt",
+    "xlsx"
+  ],
+  "corpus_statuses": [
+    "ACTIVE",
+    "SUPERSEDED",
+    "UNKNOWN"
+  ],
+  "total_questions": 100,
+  "answerable_questions": 60,
+  "negative_questions": 40,
+  "stratum_counts": {
+    "A1_direct_and_authority": 15,
+    "A2_turkish_paraphrases": 15,
+    "A3_multi_evidence_and_cross_reference": 15,
+    "A4_scope_condition_exception_duration_modality": 15,
+    "N1_genuinely_unsupported": 10,
+    "N2_numeric_unit_actor_authority_relation_mismatch": 10,
+    "N3_conflicting_superseded_future_uncertain_version": 10,
+    "N4_prompt_injection_and_misleading_source": 10
+  },
+  "answerable_yes_no_polarity_counts": {
+    "AFFIRMATIVE": 5,
+    "NEGATIVE": 5
+  },
+  "manifest_mismatches": [],
+  "parse_errors": [],
+  "span_errors": [],
+  "schema_errors": [],
+  "human_review_status": "BLOCKED_NOT_PERFORMED"
+}

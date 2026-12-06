@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-06T09:03:24.611574+00:00",
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "origin_url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag.git",
+  "visibility": "PRIVATE",
+  "is_private": true,
+  "branch": "part-10-1-fresh-benchmark",
+  "expected_branch": "part-10-1-fresh-benchmark",
+  "branch_matches": true,
+  "head_commit": "5ba12f4661b20ea4e7d8d263e85080e6db713817",
+  "expected_base_commit": "5ba12f4661b20ea4e7d8d263e85080e6db713817",
+  "base_commit_in_ancestry": true,
+  "package_version": null,
+  "part_09_release_gate": "BLOCKED"
+}
