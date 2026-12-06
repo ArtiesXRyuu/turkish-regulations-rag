@@ -1,11 +1,11 @@
 {
-  "schema_version": "part-10-1b-evidence-manifest-v2",
-  "timestamp": "2026-12-06T07:09:18.286572+00:00",
+  "schema_version": "part-10-1b-evidence-manifest-v3",
+  "timestamp": "2026-12-06T07:57:31.916676+00:00",
   "file_count": 36,
   "files": {
     "evidence/architecture-remediation-part-10-1b/acceptance-matrix.json": {
-      "size_bytes": 17123,
-      "sha256": "c89724b697f6b69a64dee83e82eaaa50d3c9dc5df77e669bf41f7add09ace45d"
+      "size_bytes": 16164,
+      "sha256": "f8f4aebb0fe23d919e5ad163dd7662824299f38da22203b6bc78ba5191a38f8a"
     },
     "evidence/architecture-remediation-part-10-1b/actual-gguf-service-cli-ui-verification.json": {
       "size_bytes": 3805,

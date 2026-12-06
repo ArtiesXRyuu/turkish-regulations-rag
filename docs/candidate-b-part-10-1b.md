@@ -71,8 +71,8 @@ Following final hardening (PR #11 reconciliation), all completed raw `E4`/`E6` J
 
 ## 4. Known Limitations & Unmet Objectives
 
-1. **Interactive 2-vCPU Latency (`B10B-24` `NOT_MET`):** Hardened `Qwen3-1.7B-Q8_0` invokes the LLM on `31/60` questions, resulting in `p50 = 12.56 s` and `p95 = 15.72 s` (`> 8.0 s` target) on 2 AVX2 vCPUs (`deterministic-only p50 = 358.97 ms`, `LLM-only p50 = 13.73 s`).
-2. **Independent Human Semantic Adjudication (`BLOCKED_NOT_PERFORMED`):** Strict automated correctness (`36/40 = 90.0%`) and individual claim support (`46/46 = 100.0%`) remain provisional pending independent human review (`B10B-20`, `B10B-22` `CONDITIONAL`).
-3. **Observed Development Split & Polarity Sensitivity (`B10B-19` `CONDITIONAL`):** Hardened overall yes/no polarity is `6/7 (85.71%)` due to conservative abstention on `d-012` (`6/6 = 100%` among answered yes/no, `0` inversions). Unseen generalization and paraphrase recall (`7/10 = 70.0%`) must be measured in **PART 10.1c** on a fresh 100-question locked benchmark.
-4. **Standalone Order Sensitivity (`B10B-16` `CONDITIONAL`):** Standalone `Qwen3-4B` exhibited `3/6` invariance under reversed slot order even with neutral `S1..S3` IDs.
+1. **Interactive 2-vCPU Latency (`B10B-24` `FAIL`):** Hardened `Qwen3-1.7B-Q8_0` invokes the LLM on `31/60` questions, resulting in `p50 = 12.56 s` and `p95 = 15.72 s` (`> 8.0 s` target) on 2 AVX2 vCPUs (`deterministic-only p50 = 358.97 ms`, `LLM-only p50 = 13.73 s`).
+2. **Independent Human Semantic Adjudication (`B10B-21` & `B10B-23` `BLOCKED`):** Automated strict correctness (`36/40 = 90.0%`, `multi_evidence = 10/10`) and individual citation/claim support (`46/46 = 100.0%`, `0.0%` unsupported) remain provisional pending independent human semantic review (`BLOCKED_NOT_PERFORMED`).
+3. **Observed Development Split & Polarity Sensitivity (`B10B-14`):** Hardened overall yes/no polarity is `6/7 (85.71%)` due to conservative abstention on `d-012` (`6/6 = 100%` among answered yes/no, `0` inversions). Unseen generalization and paraphrase recall (`7/10 = 70.0%`) must be measured in **PART 10.1c** on a fresh 100-question locked benchmark.
+4. **Standalone Order Sensitivity (`B10B-12`):** Standalone `Qwen3-4B` exhibited `3/6` invariance under reversed slot order even with neutral `S1..S3` IDs.
 5. **Release Gate Remains `BLOCKED`:** `P09-21`, `P09-27`, human review, real document rights, and production Gradio CSP hardening remain unresolved.
