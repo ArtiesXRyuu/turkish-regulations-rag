@@ -550,7 +550,12 @@ class LocalGGUFGeneration:
             out_limit = int(max_tokens or count_or_max_tokens or self.spec.output_tokens)
 
         out_limit = min(out_limit, int(self.spec.output_tokens))
-        deadline = perf_counter() + float(deadline_seconds or getattr(self.spec, "timeout_seconds", 60))
+        cap_seconds = float(getattr(self.spec, "timeout_seconds", 60))
+        if deadline_seconds is not None:
+            cap_seconds = min(cap_seconds, float(deadline_seconds))
+        if cap_seconds <= 0:
+            raise TimeoutError("Generation exceeded total request deadline")
+        deadline = perf_counter() + cap_seconds
 
         t_tok = perf_counter()
         prompt = format_qwen3_chatml(msgs)
@@ -559,6 +564,9 @@ class LocalGGUFGeneration:
         n_in = len(toks)
         metrics: dict[str, Any] = {
             "input_tokens": n_in,
+            "prompt_tokens": n_in,
+            "context_tokens": int(self.spec.context_tokens),
+            "tokenizer": "llama.cpp-gguf-vocab",
             "tokenization_ms": round(tok_ms, 2),
             "persistent_worker": True,
         }

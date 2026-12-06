@@ -21,6 +21,7 @@ import tarfile
 import tempfile
 import time
 import unittest
+from unittest import mock
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -40,10 +41,12 @@ from rag_chatbot.factual_verification import (
     is_adversarial_prompt_injection,
     resolve_grounded_polarity,
     verify_proposal,
+    verify_rendered_answer_grounding,
     verify_single_claim,
 )
 from rag_chatbot.grounded.candidate_b import (
     CandidateBQA,
+    attach_traceable_qualifiers,
     parse_joint_proposal,
     parse_per_req_proposal,
     parse_polarity_output,
@@ -61,7 +64,7 @@ from rag_chatbot.grounded.service import AnswerService, CANDIDATE_B_CONFIG, GENE
 from rag_chatbot.grounded.settings import Settings
 from rag_chatbot.index_lifecycle import Index
 from rag_chatbot.indexing_corpus import read_json
-from rag_chatbot.model_worker import ModelWorker
+from rag_chatbot.model_worker import IsolationUnavailable, ModelWorker
 from rag_chatbot.question_analysis import analyze_question, normalize_turkish, turkish_stems
 from rag_chatbot.retrieval_engine import RetrievalEngine, RetrievalProfile
 from rag_chatbot.ui.rendering import cards
@@ -567,3 +570,368 @@ class LinuxWorkerSeccompAndTimeoutTests(unittest.TestCase):
             with self.assertRaises(TimeoutError):
                 worker2.score("sleep")
             self.assertTrue(worker2.dead)
+
+
+class _SlowProvider:
+    """Provider double that sleeps per call to exercise total request deadline enforcement."""
+
+    def __init__(self, delay_seconds: float, responses: list[str]):
+        self.delay_seconds = delay_seconds
+        self._responses = list(responses)
+        self.calls = 0
+        self.runtime = {"revision": "slow-test"}
+
+    def score(self, _messages, _max_tokens=64, deadline_seconds=None):
+        self.calls += 1
+        if deadline_seconds is not None and deadline_seconds <= 0:
+            raise TimeoutError("TOTAL_REQUEST_DEADLINE")
+        time.sleep(self.delay_seconds)
+        out = self._responses.pop(0) if self._responses else '{"status":"abstain"}'
+        return out, {"generation_ms": self.delay_seconds * 1000.0}
+
+
+@pytest.mark.unit
+class FactualSafetyCounterfactualTests(unittest.TestCase):
+    """Counterfactual factual safety tests covering all six high-risk failure modes."""
+
+    def test_cf1_same_topic_wrong_requested_relation_rejected_even_with_high_similarity(self):
+        src = _make_source("cf1", "Burs başvurusu değerlendirme komisyonunca incelenir ve puanlanır.")
+        engine, _ = _build_fixture(src)
+        bundle = next(b for b in build_evidence_bundles(engine.index.rows) if "komisyonunca" in b.unit.span.text)
+        an = analyze_question("Burs başvurusu hangi tarihe kadar uzatılır?")
+        v = verify_single_claim(
+            an.requirements[0], "S1", bundle, as_of="2026-04-20", allow_undated=False, dense_similarity=0.95
+        )
+        self.assertFalse(v.supported)
+
+    def test_cf2_correct_institution_wrong_action_rejected(self):
+        src = _make_source("cf2", "Öğrenci İşleri Dairesi kesin kayıt doğrulama formunu teslim alır.")
+        engine, _ = _build_fixture(src)
+        bundle = next(b for b in build_evidence_bundles(engine.index.rows) if "doğrulama formunu" in b.unit.span.text)
+        an = analyze_question("Kayıt silme kararını Öğrenci İşleri Dairesi mi verir?")
+        v = verify_single_claim(
+            an.requirements[0], "S1", bundle, as_of="2026-04-20", allow_undated=False, dense_similarity=0.90
+        )
+        self.assertFalse(v.supported)
+        self.assertEqual(v.reason, "ACTION_RELATION_MISMATCH")
+
+    def test_cf3_correct_number_wrong_condition_or_unit_rejected(self):
+        src_cond = _make_source("cf3-cond", "Normal dönemde sınav duyurusu beş iş günü önce ilan edilir.")
+        src_unit = _make_source("cf3-unit", "İtiraz dilekçesi beş takvim günü içinde teslim edilir.")
+        engine, _ = _build_fixture(src_cond, src_unit)
+        bundles = build_evidence_bundles(engine.index.rows)
+        b_cond = next(b for b in bundles if "Normal dönemde" in b.unit.span.text)
+        b_unit = next(b for b in bundles if "takvim günü" in b.unit.span.text)
+
+        an_cond = analyze_question("Afet halinde sınav duyurusu beş iş günü önce mi ilan edilir?")
+        v_cond = verify_single_claim(
+            an_cond.requirements[0], "S1", b_cond, as_of="2026-04-20", allow_undated=False, dense_similarity=0.90
+        )
+        self.assertFalse(v_cond.supported)
+        self.assertEqual(v_cond.reason, "CONDITION_MISMATCH")
+
+        an_unit = analyze_question("İtiraz dilekçesi beş iş günü içinde mi teslim edilir?")
+        v_unit = verify_single_claim(
+            an_unit.requirements[0], "S1", b_unit, as_of="2026-04-20", allow_undated=False, dense_similarity=0.90
+        )
+        self.assertFalse(v_unit.supported)
+        self.assertEqual(v_unit.reason, "DAY_KIND_MISMATCH")
+
+    def test_cf4_relevant_text_unsupported_practical_conclusion_rejected(self):
+        src = _make_source("cf4", "Ders ekleme başvurusu reddedilen öğrenci bölüm başkanlığına itiraz edebilir.")
+        engine, _ = _build_fixture(src)
+        bundle = next(b for b in build_evidence_bundles(engine.index.rows) if "itiraz edebilir" in b.unit.span.text)
+        an = analyze_question("Ders ekleme isteği reddedilirse öğrenci harç iadesi talep edebilir mi?")
+        v = verify_single_claim(
+            an.requirements[0], "S1", bundle, as_of="2026-04-20", allow_undated=False, dense_similarity=0.88
+        )
+        self.assertFalse(v.supported)
+
+    def test_cf5_gold_citation_with_extra_unsupported_statement_rejected_by_render_verifier(self):
+        src = _make_source("cf5", "Mazeret sınavı başvurusu üç iş günü içinde bölüm sekreterliğine yapılır.")
+        engine, _ = _build_fixture(src)
+        bundle = next(b for b in build_evidence_bundles(engine.index.rows) if "üç iş günü" in b.unit.span.text)
+        an = analyze_question("Mazeret sınavı başvurusu kaç iş günü içinde yapılır?")
+        ver = verify_proposal(an, [{"part": 1, "id": "S1"}], {"S1": bundle}, as_of="2026-04-20", allow_undated=False)
+        self.assertTrue(ver.authorized)
+        enriched = attach_traceable_qualifiers(ver.citations, {"S1": bundle})
+        clean_answer = render_candidate_b_answer(an, ver, {"S1": bundle})
+        ok_clean, reason_clean = verify_rendered_answer_grounding(clean_answer, enriched)
+        self.assertTrue(ok_clean, msg=f"unexpected failure: {reason_clean}")
+
+        # Inject extra unsupported sentence alongside the valid gold citation
+        polluted_line = clean_answer + "\nAyrıca başvuru ücreti iade edilmez."
+        ok_polluted, reason_polluted = verify_rendered_answer_grounding(polluted_line, enriched)
+        self.assertFalse(ok_polluted)
+        self.assertEqual(reason_polluted, "UNGROUNDED_EXTRA_STATEMENT")
+
+        # Inject extra unsupported prose inside a cited line
+        polluted_inline = (
+            "Mazeret sınavı başvurusu üç iş günü içinde bölüm sekreterliğine yapılır. "
+            "(Desteklenmeyen ek ücret kuralı uygulanır.) [S1]"
+        )
+        ok_inline, reason_inline = verify_rendered_answer_grounding(polluted_inline, enriched)
+        self.assertFalse(ok_inline)
+        self.assertEqual(reason_inline, "UNSUPPORTED_ADDITIONAL_PROSE")
+
+    def test_cf6_exception_for_different_actor_rejected(self):
+        src = _make_source("cf6", "Lisansüstü öğrenciler için yabancı dil muafiyeti uygulanır.")
+        engine, _ = _build_fixture(src)
+        bundle = next(b for b in build_evidence_bundles(engine.index.rows) if "Lisansüstü" in b.unit.span.text)
+        an = analyze_question("Lisans öğrencisi için yabancı dil muafiyeti var mı?")
+        v = verify_single_claim(
+            an.requirements[0], "S1", bundle, as_of="2026-04-20", allow_undated=False, dense_similarity=0.92
+        )
+        self.assertFalse(v.supported)
+        self.assertEqual(v.reason, "ACTOR_SCOPE_MISMATCH")
+
+
+@pytest.mark.unit
+class HardenedPolarityAndConflictTests(unittest.TestCase):
+    def test_scoped_polarity_ignores_negation_in_unrelated_clause(self):
+        # 1) Single-unit multi-clause sentence with affirmative main clause + negated unrelated fee clause
+        src_semi = _make_source("pol-semi", "Öğrenci başvuru yapabilir; ancak başvuru ücreti iade edilmez.")
+        eng_semi, _ = _build_fixture(src_semi)
+        b_semi = next(b for b in build_evidence_bundles(eng_semi.index.rows) if "yapabilir" in b.unit.span.text)
+        an = analyze_question("Öğrenci başvuru yapabilir mi?")
+        self.assertEqual(resolve_grounded_polarity(an.requirements[0], b_semi), ("AFFIRMATIVE", True))
+        an_fee = analyze_question("Başvuru ücreti iade edilir mi?")
+        self.assertEqual(resolve_grounded_polarity(an_fee.requirements[0], b_semi), ("NEGATIVE", True))
+
+        # 2) Two-sentence paragraph: unrelated second sentence negation must NOT flip first sentence's AFFIRMATIVE
+        src = _make_source("pol-1", "Öğrenci başvuru yapabilir. Başvuru ücreti iade edilmez.")
+        engine, _ = _build_fixture(src)
+        bundles = build_evidence_bundles(engine.index.rows)
+        b_apply = next(b for b in bundles if "yapabilir" in b.unit.span.text)
+        b_fee = next(b for b in bundles if "iade edilmez" in b.unit.span.text)
+        self.assertEqual(resolve_grounded_polarity(an.requirements[0], b_apply), ("AFFIRMATIVE", True))
+        # Querying fee refund against the fee sentence returns NEGATIVE
+        self.assertEqual(resolve_grounded_polarity(an_fee.requirements[0], b_fee), ("NEGATIVE", True))
+        # Querying fee refund against an unrelated single-sentence bundle with no refund rule fails closed
+        src_only = _make_source("pol-only", "Öğrenci başvuru yapabilir.")
+        eng_only, _ = _build_fixture(src_only)
+        b_only = next(b for b in build_evidence_bundles(eng_only.index.rows) if "yapabilir" in b.unit.span.text)
+        self.assertEqual(resolve_grounded_polarity(an_fee.requirements[0], b_only), ("UNCERTAIN", False))
+
+    def test_negative_question_and_compound_predicate_and_conditional_prohibition(self):
+        s_neg = _make_source("pol-nq", "Afet halinde normal ilan öneli beklenmez.")
+        s_cond = _make_source("pol-cp", "Süre bitiminden sonra başvuru yapılamaz.")
+        engine, _ = _build_fixture(s_neg, s_cond)
+        bundles = build_evidence_bundles(engine.index.rows)
+        b_neg = next(b for b in bundles if "beklenmez" in b.unit.span.text)
+        b_cond = next(b for b in bundles if "Süre bitiminden" in b.unit.span.text)
+
+        # Negative question matching negative statement -> AFFIRMATIVE confirmation
+        an_nq = analyze_question("Afet halinde normal ilan öneli beklenmez mi?")
+        pol_nq, ok_nq = resolve_grounded_polarity(an_nq.requirements[0], b_neg)
+        self.assertEqual((pol_nq, ok_nq), ("AFFIRMATIVE", True))
+
+        # Compound mixed yes/no predicate -> fail closed UNCERTAIN
+        an_comp = analyze_question("Öğrenci başvuru yapabilir ve ücret iadesi alamaz mı?")
+        pol_comp, ok_comp = resolve_grounded_polarity(an_comp.requirements[0], b_neg)
+        self.assertEqual((pol_comp, ok_comp), ("UNCERTAIN", False))
+
+        # Conditional prohibition ("Süre bitiminden sonra") does NOT make unconditional question NEGATIVE
+        an_uncond = analyze_question("Başvuru yapılabilir mi?")
+        pol_uncond, ok_uncond = resolve_grounded_polarity(an_uncond.requirements[0], b_cond)
+        self.assertEqual((pol_uncond, ok_uncond), ("UNCERTAIN", False))
+
+    def test_cross_document_authority_modality_and_same_document_conflicts(self):
+        # 1. Cross-document conflicting authorities
+        a1 = _make_source("auth-1", "Kayıt dondurma başvurusunu Öğrenci İşleri Dairesi onaylar.", title="Yönerge A")
+        a2 = _make_source("auth-2", "Kayıt dondurma başvurusunu Fakülte Dekanlığı onaylar.", title="Yönerge B")
+        eng_a, _ = _build_fixture(a1, a2)
+        an_a = analyze_question("Kayıt dondurma başvurusunu hangi birim onaylar?")
+        has_c, reason = detect_active_conflicts(
+            an_a, build_evidence_bundles(eng_a.index.rows), as_of="2026-04-20", allow_undated=False
+        )
+        self.assertTrue(has_c)
+        self.assertEqual(reason, "CONFLICTING_ACTIVE_AUTHORITIES")
+
+        # 2. Cross-document conflicting modalities (permitted vs prohibited)
+        m1 = _make_source("mod-1", "Kısa sınav için mazeret sınavı açılabilir.", title="Yönerge M1")
+        m2 = _make_source("mod-2", "Kısa sınav için mazeret sınavı açılamaz.", title="Yönerge M2")
+        eng_m, _ = _build_fixture(m1, m2)
+        an_m = analyze_question("Kısa sınav için mazeret sınavı açılır mı?")
+        has_cm, reason_m = detect_active_conflicts(
+            an_m, build_evidence_bundles(eng_m.index.rows), as_of="2026-04-20", allow_undated=False
+        )
+        self.assertTrue(has_cm)
+        self.assertEqual(reason_m, "CONFLICTING_ACTIVE_MODALITIES")
+
+        # 3. Same-document conflicting durations across distinct articles (without exception cue)
+        raw_same = (
+            "KURGUSAL TEST BELGESİ\n\n"
+            "MADDE 4 — Genel Süre\n(1) Kayıp kitap bedeli üç iş günü içinde ödenir.\n\n"
+            "MADDE 9 — Ödeme Süresi\n(1) Kayıp kitap bedeli yedi iş günü içinde ödenir."
+        ).encode("utf-8")
+        ident = digest_json("same-doc-conflict")
+        parsed = parse_bytes(ident, "txt", raw_same, Limits())
+        row = {
+            "source_path": "synthetic/same-doc-conflict.txt",
+            "title": "Aynı Belge Çelişki Yönergesi",
+            "document_type": "txt",
+            "document_id": ident,
+            "version_id": digest_json([ident, parsed.sha256]),
+            "sha256": parsed.sha256,
+            "institution": "Synthetic",
+            "status": "ACTIVE",
+            "effective_from": "2026-01-01",
+            "effective_to": None,
+            "source_url": None,
+            "synthetic": True,
+            "eligibility_status": "TEST_ONLY",
+        }
+        eng_s, _ = _build_fixture((row, parsed.blocks))
+        an_s = analyze_question("Kayıp kitap bedeli kaç iş günü içinde ödenir?")
+        has_cs, reason_s = detect_active_conflicts(
+            an_s, build_evidence_bundles(eng_s.index.rows), as_of="2026-04-20", allow_undated=False
+        )
+        self.assertTrue(has_cs)
+        self.assertEqual(reason_s, "DISAGREEING_ACTIVE_DURATIONS")
+
+        # 4. General rule + scoped exception ("Ancak afet halinde...") must NOT false-positive as conflict
+        g1 = _make_source("gen-1", "Sınav duyurusu yedi iş günü önce ilan edilir.", title="Takvim Yönergesi", article="1")
+        g2 = _make_source(
+            "gen-2",
+            "Ancak afet halinde sınav duyurusu iki iş günü önce ilan edilir.",
+            title="Takvim Yönergesi Ek",
+            article="2",
+        )
+        eng_g, _ = _build_fixture(g1, g2)
+        an_g = analyze_question("Sınav duyurusu kaç iş günü önce ilan edilir?")
+        has_cg, _ = detect_active_conflicts(
+            an_g, build_evidence_bundles(eng_g.index.rows), as_of="2026-04-20", allow_undated=False
+        )
+        self.assertFalse(has_cg)
+
+
+@pytest.mark.unit
+@pytest.mark.security
+class ContextDeliveryAndDeadlineSecurityTests(unittest.TestCase):
+    def test_out_of_prompt_id_rejected_as_invalid_model_output(self):
+        # Distinct non-conflicting topics so conflict screening does not short-circuit before LLM selection
+        topics = [
+            "Bölüm kayıt işlemi üç iş günü içinde tamamlanır.",
+            "Sınav itiraz dilekçesi beş iş günü içinde verilir.",
+            "Staj raporu on iş günü içinde teslim edilir.",
+            "Kütüphane ödünç kitabı on dört gün içinde iade edilir.",
+            "Burs başvuru dosyası yedi iş günü içinde değerlendirilir.",
+            "Mezuniyet ilişik kesme işlemi iki iş günü içinde sonuçlanır.",
+        ]
+        sources = [_make_source(f"oop-{i}", txt) for i, txt in enumerate(topics)]
+        engine, profile = _build_fixture(*sources)
+        cfg = Settings(**read_json(ROOT, CANDIDATE_B_CONFIG)[0])
+        # per_requirement prompt exposes at most top-3 slots; S4 exists in packed context but NOT in prompt!
+        provider = _StaticProvider(['{"status":"answer","id":"S4"}'])
+        qa = CandidateBQA(
+            engine, profile, cfg, "LOCAL_PRETRAINED", provider,
+            selection_strategy="per_requirement", as_of="2026-04-20", max_context_units=6,
+        )
+        res = qa.answer("Bölüm kayıt işlemi kaç iş günü içinde tamamlanır?")
+        self.assertEqual(res["status"], "INVALID_MODEL_OUTPUT")
+        self.assertEqual(res["reason"], "OUT_OF_PROMPT_ID")
+        self.assertEqual(res["citations"], [])
+
+    def test_unresolved_essential_cross_reference_fails_closed(self):
+        src = _make_source("xref-unres", "Ek ödeme tutarı 99 uncu maddeye göre belirlenir.")
+        engine, _ = _build_fixture(src)
+        bundle = next(b for b in build_evidence_bundles(engine.index.rows) if "99 uncu maddeye" in b.unit.span.text)
+        self.assertIn("99", bundle.unresolved_references)
+        an = analyze_question("Ek ödeme tutarı ne kadardır?")
+        v = verify_single_claim(an.requirements[0], "S1", bundle, as_of="2026-04-20", allow_undated=False)
+        self.assertFalse(v.supported)
+        self.assertEqual(v.reason, "UNRESOLVED_ESSENTIAL_CROSS_REFERENCE")
+
+    def test_excel_unrelated_rows_do_not_attach_as_sibling_qualifiers(self):
+        ident = digest_json("xl-scoping-doc")
+        blocks = (
+            Block("table_cell", "Çizelge satırı 2", "Çizelge satırı 2",
+                  table="t1", worksheet="Kurallar", row=2, column=1),
+            Block("table_cell", "(1) Staj başlangıcı kariyer ofisine bildirilir.",
+                  "(1) Staj başlangıcı kariyer ofisine bildirilir.",
+                  table="t1", worksheet="Kurallar", row=2, column=2),
+            Block("table_cell", "Çizelge satırı 3", "Çizelge satırı 3",
+                  table="t1", worksheet="Kurallar", row=3, column=1),
+            Block("table_cell", "(2) Belirtilen istisna yalnızca zorunlu stajlarda uygulanır.",
+                  "(2) Belirtilen istisna yalnızca zorunlu stajlarda uygulanır.",
+                  table="t1", worksheet="Kurallar", row=3, column=2),
+            Block("table_cell", "Çizelge satırı 12", "Çizelge satırı 12",
+                  table="t1", worksheet="Kurallar", row=12, column=1),
+            Block("table_cell", "(2) Belirtilen istisna yalnızca zorunlu staj komisyonunca verilir.",
+                  "(2) Belirtilen istisna yalnızca zorunlu staj komisyonunca verilir.",
+                  table="t1", worksheet="Kurallar", row=12, column=2),
+        )
+        row_meta = {
+            "source_path": "synthetic/tablo.xlsx",
+            "title": "Sentetik Çizelge",
+            "document_type": "xlsx",
+            "document_id": ident,
+            "version_id": digest_json([ident, "v1"]),
+            "sha256": digest_json("xl-body"),
+            "institution": "Synthetic",
+            "status": "ACTIVE",
+            "effective_from": "2026-01-01",
+            "effective_to": None,
+            "source_url": None,
+            "synthetic": True,
+            "eligibility_status": "TEST_ONLY",
+        }
+        engine, _ = _build_fixture((row_meta, blocks))
+        bundles = build_evidence_bundles(engine.index.rows)
+        b_row2 = next(b for b in bundles if "Çizelge satırı 2" in b.unit.span.text)
+        # Immediate next back-referential row 3 attaches; distant row 12 MUST NOT attach!
+        qual_texts = [q.text for q in b_row2.sibling_qualifiers]
+        self.assertTrue(any("Çizelge satırı 3" in t for t in qual_texts))
+        self.assertFalse(any("Çizelge satırı 12" in t for t in qual_texts))
+
+    def test_candidate_b_service_enforces_mandatory_seccomp_fail_closed(self):
+        opt_in = Settings(**read_json(ROOT, CANDIDATE_B_CONFIG)[0])
+        engine, profile = _build_fixture(_make_source("sec-1", "Kayıt yenilemede mercan belgesi verilir."))
+        captured: dict[str, object] = {}
+
+        def _fake_worker(*_args, **kwargs):
+            captured.update(kwargs)
+            raise IsolationUnavailable("libseccomp unavailable in test")
+
+        with (
+            mock.patch(
+                "rag_chatbot.grounded.service.prepare_engine",
+                return_value=(engine, profile, {}, {}, {}),
+            ),
+            mock.patch(
+                "rag_chatbot.grounded.service.resolve_local_gguf_artifacts",
+                return_value=(Path("/tmp/rt"), Path("/tmp/model.gguf"), "qwen3-1.7b-q8_0"),
+            ),
+            mock.patch("rag_chatbot.grounded.service.ModelWorker", side_effect=_fake_worker),
+        ):
+            with AnswerService(ROOT, opt_in, "LOCAL_PRETRAINED") as svc:
+                # Even when caller passes network_denied=False, Candidate B MUST enforce network_denied=True!
+                svc.start(
+                    RETRIEVAL_CONFIG, "python-test-double", "part-06.7-bert.json", None,
+                    allow_undated=True, network_denied=False,
+                )
+                self.assertEqual(captured.get("network_denied"), True)
+                self.assertEqual(svc.state, "MODEL_UNAVAILABLE")
+                res = svc.answer("Kayıt yenilemede hangi belge verilir?")
+                self.assertEqual(res["status"], "MODEL_UNAVAILABLE")
+                self.assertEqual(res["reason"], "WORKER_ISOLATION_UNAVAILABLE")
+
+    def test_total_request_deadline_enforced_across_multiple_calls(self):
+        s1 = _make_source("dl-1", "Geçiş aşamasında müracaat beş iş günü açıktır.")
+        s2 = _make_source("dl-2", "Teslim alındısı öğrenci işleri birimince düzenlenir.")
+        engine, profile = _build_fixture(s1, s2)
+        raw_cfg = read_json(ROOT, CANDIDATE_B_CONFIG)[0]
+        raw_cfg["timeout_seconds"] = 1
+        cfg = Settings(**raw_cfg)
+        # First call sleeps 1.1s, exhausting the 1s total request deadline before the second requirement call
+        provider = _SlowProvider(1.1, ['{"status":"answer","id":"S1"}', '{"status":"answer","id":"S2"}'])
+        qa = CandidateBQA(
+            engine, profile, cfg, "LOCAL_PRETRAINED", provider,
+            selection_strategy="per_requirement", as_of="2026-04-20",
+        )
+        res = qa.answer("Geçiş aşamasında müracaat kaç iş günü açık ve teslim alındısı hangi birimce düzenlenir?")
+        self.assertEqual(res["status"], "TIMEOUT")
+        self.assertEqual(res["citations"], [])
+        self.assertEqual(provider.calls, 1)
+

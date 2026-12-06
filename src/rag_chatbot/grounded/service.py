@@ -79,9 +79,11 @@ class AnswerService:
                     runtime_dir, model_path, model_key = resolve_local_gguf_artifacts(
                         self.root, generation_descriptor or self.settings.model
                     )
+                    # Candidate B local GGUF policy strictly requires kernel worker network denial;
+                    # fail closed with WORKER_ISOLATION_UNAVAILABLE if libseccomp cannot be applied.
                     self.worker = self.resources.enter_context(ModelWorker(
                         LocalGGUFGeneration, runtime_dir, model_path, model_key, self.settings,
-                        load_timeout=self.settings.load_seconds, network_denied=network_denied,
+                        load_timeout=self.settings.load_seconds, network_denied=True,
                     ))
                 else:
                     self.worker = self.resources.enter_context(ModelWorker(

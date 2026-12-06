@@ -304,10 +304,10 @@ class QuestionAnalysis:
 def _classify_answer_type(clause_text: str, is_yes_no: bool) -> str:
     if is_yes_no:
         return "polarity"
-    if _AMOUNT_CUE.search(clause_text):
-        return "amount"
     if _DURATION_CUE.search(clause_text):
         return "duration"
+    if _AMOUNT_CUE.search(clause_text):
+        return "amount"
     if _AUTHORITY_CUE.search(clause_text):
         return "authority"
     if _DATE_TIME_CUE.search(clause_text):

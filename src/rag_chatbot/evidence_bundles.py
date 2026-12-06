@@ -38,8 +38,14 @@ _NEGATION_RE = re.compile(
 _MODALITY_PATTERNS = {
     "required": re.compile(r"\b(?:zorunlu\w*|mecburi\w*|gerekir|gereklidir|gerekli|şarttır|vermelidir|yapmalıdır|alınır|yapılır)\b"),
     "optional": re.compile(r"\b(?:isteğe\s+bağlı\w*|ihtiyari\w*)\b"),
-    "prohibited": re.compile(r"\b(?:yasak\w*|izin\s+verilmez|yapılamaz|kullanılamaz|açılmaz|verilmez|uzatılmaz|sayılmaz|eklenmez|kabul\s+edilmez)\b"),
-    "permitted": re.compile(r"\b(?:serbest\w*|izin\s+verilir|yapılabilir|kullanılabilir|verebilir|edilebilir|uzatılabilir)\b"),
+    "prohibited": re.compile(
+        r"\b(?:yasak\w*|izin\s+verilmez|yapılamaz|kullanılamaz|açılmaz|verilmez|uzatılmaz|sayılmaz|eklenmez|kabul\s+edilmez|"
+        r"[a-zçğıöşü]{3,}(?:amaz|emez))\b"
+    ),
+    "permitted": re.compile(
+        r"\b(?:serbest\w*|izin\s+verilir|yapılabilir|kullanılabilir|verebilir|edilebilir|uzatılabilir|"
+        r"[a-zçğıöşü]{3,}(?:abilir|ebilir))\b"
+    ),
 }
 _DURATION_RE = re.compile(
     r"\b(?:\d+|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|on\s+iki|on\s+beş|yirmi|otuz|kırk|elli|altmış|doksan)\s+"
@@ -108,6 +114,10 @@ class EvidenceBundle:
     features: LegalFeatures
     stems: frozenset[str]
     full_text: str
+
+    @property
+    def unresolved_references(self) -> tuple[str, ...]:
+        return tuple(x.referenced_article for x in self.cross_references if not x.resolved)
 
     def to_source(self, presentation_id: str, *, verified: bool = False) -> Source:
         return Source(presentation_id, self.row, self.unit, self.scope, verified)
@@ -236,13 +246,41 @@ def build_evidence_bundles(rows: list[dict[str, Any]]) -> list[EvidenceBundle]:
             continue
         seen_keys.add(key)
         scope_spans = {(s.start, s.end) for s in scope}
-        # Attach sibling sentences in the same article & paragraph that carry conditions/exceptions/qualifiers
+        # Attach sibling qualifiers strictly within the same governing legal scope:
+        # - Narrative articles (article is not None): same (version, article, paragraph) carrying a qualifier
+        #   that either starts with a linking qualifier/exception cue or shares specific stems with this unit.
+        # - Tabular/Excel rows (article is None): ONLY an immediately following row that explicitly
+        #   back-references the preceding rule (e.g. "belirtilen istisna", "bu hüküm").
         siblings: list[Span] = []
+        unit_norm = normalize_turkish(unit.span.text)
+        unit_row_m = re.search(r"çizelge\s+satırı\s+(\d+)", unit_norm)
+        unit_row_num = int(unit_row_m.group(1)) if unit_row_m else None
+        unit_core_stems = text_stems(unit.span.text, include_equivalents=False)
         for other in by_ver_art_para.get((row["document_version_id"], unit.article, unit.paragraph), ()):
             if other.span == unit.span or (other.span.start, other.span.end) in scope_spans:
                 continue
-            if _QUALIFIER_RE.search(normalize_turkish(other.span.text)) or _NEGATION_RE.search(normalize_turkish(other.span.text)):
-                siblings.append(other.span)
+            other_norm = normalize_turkish(other.span.text)
+            if unit.article is None:
+                other_row_m = re.search(r"çizelge\s+satırı\s+(\d+)", other_norm)
+                other_row_num = int(other_row_m.group(1)) if other_row_m else None
+                is_next_row = (
+                    unit_row_num is not None
+                    and other_row_num is not None
+                    and other_row_num == unit_row_num + 1
+                )
+                is_backref = bool(
+                    re.search(r"\b(?:belirtilen\s+istisna|bu\s+hüküm|bu\s+kural|bu\s+istisna|yukarıdaki)\b", other_norm)
+                )
+                if is_next_row and is_backref:
+                    siblings.append(other.span)
+            else:
+                if _QUALIFIER_RE.search(other_norm) or _NEGATION_RE.search(other_norm):
+                    other_stems = text_stems(other.span.text, include_equivalents=False)
+                    if (
+                        re.search(r"^(?:\(\d+\)\s*)?(?:ancak|yalnızca|sadece|bu\s+hüküm|istisna|hariç)", other_norm)
+                        or len(unit_core_stems & other_stems) >= 2
+                    ):
+                        siblings.append(other.span)
         # Resolve 1-hop cross-references safely (no cycles, same document -> same family -> cross-doc active)
         xrefs: list[CrossRefLink] = []
         seen_ref_arts: set[str] = set()

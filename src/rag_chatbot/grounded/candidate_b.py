@@ -31,6 +31,7 @@ from ..factual_verification import (
     is_adversarial_prompt_injection,
     resolve_grounded_polarity,
     verify_proposal,
+    verify_rendered_answer_grounding,
     verify_single_claim,
 )
 from ..index_lifecycle import _matches
@@ -124,36 +125,55 @@ def parse_polarity_output(text: str | None) -> str:
     return obj["polarity"]
 
 
+def attach_traceable_qualifiers(
+    citations: tuple[dict[str, Any], ...] | list[dict[str, Any]],
+    slots: dict[str, EvidenceBundle],
+) -> list[dict[str, Any]]:
+    """Return citation dicts enriched with explicit traceable source_span records for governing qualifiers."""
+    enriched: list[dict[str, Any]] = []
+    for cit in citations:
+        item = dict(cit)
+        bundle = slots.get(cit["id"])
+        quals: list[dict[str, Any]] = []
+        if bundle and bundle.sibling_qualifiers:
+            q = bundle.sibling_qualifiers[0]
+            if q.text not in cit.get("quote", ""):
+                quals.append({"source_span": [q.start, q.end], "text": q.text})
+        item["qualifiers"] = quals
+        enriched.append(item)
+    return enriched
+
+
 def render_candidate_b_answer(
     analysis: QuestionAnalysis,
     verification: VerificationResult,
     slots: dict[str, EvidenceBundle],
+    enriched_citations: list[dict[str, Any]] | None = None,
 ) -> str:
-    """Render concise, source-grounded Turkish answer preserving qualifiers, polarity, and exact citations."""
+    """Render concise, source-grounded Turkish answer preserving traceable qualifiers, polarity, and citations."""
+    cits = enriched_citations if enriched_citations is not None else attach_traceable_qualifiers(verification.citations, slots)
     lines: list[str] = []
     if analysis.is_yes_no and verification.polarity in {"AFFIRMATIVE", "NEGATIVE"}:
         prefix = "Evet." if verification.polarity == "AFFIRMATIVE" else "Hayır."
     else:
         prefix = ""
 
-    for idx, cit in enumerate(verification.citations):
+    for idx, cit in enumerate(cits):
         sid = cit["id"]
-        bundle = slots.get(sid)
         scope_text = " ".join(piece["text"] for piece in cit["scope"])
         proposition = cit["quote"]
         body = f"{scope_text} — {proposition}" if scope_text else proposition
-        # Include governing sibling qualifier if concise and relevant
-        if bundle and bundle.sibling_qualifiers:
-            qual = bundle.sibling_qualifiers[0].text
-            if qual not in body:
-                body = f"{body} ({qual})"
+        for qual in cit.get("qualifiers", ()):
+            q_text = qual["text"]
+            if q_text and q_text not in body:
+                body = f"{body} ({q_text})"
         if idx == 0 and prefix:
             lines.append(f"{prefix} {body} [{sid}]")
         else:
             lines.append(f"{body} [{sid}]")
 
     caveat = "Bu yanıt kurgusal test kaynaklarına dayanır."
-    if any(cit["effective_status"] == "UNKNOWN" for cit in verification.citations):
+    if any(cit["effective_status"] == "UNKNOWN" for cit in cits):
         caveat += " Kaynağın yürürlük durumu doğrulanmamıştır."
     return "\n".join([*lines, "", caveat])
 
@@ -407,7 +427,8 @@ class CandidateBQA:
                 if sid is not None:
                     sim_by_req_slot[(req.requirement_id, sid)] = rc.dense_similarity
 
-        # Stage 5: Bounded Evidence Selection (TEST_DOUBLE or LOCAL_PRETRAINED)
+        # Stage 5: Bounded Evidence Selection (TEST_DOUBLE or LOCAL_PRETRAINED) with total request deadline
+        request_deadline = started + float(self.settings.timeout_seconds)
         t_sel = perf_counter()
         claims: list[dict[str, Any]] = []
         if self.mode == "TEST_DOUBLE":
@@ -429,7 +450,8 @@ class CandidateBQA:
                 metrics["deterministic_requirements"] += 1
         else:
             sel_err = self._select_with_local_model(
-                analysis, packed, ret_data["per_requirement"], effective, allow_undated, article_filter, claims, metrics
+                analysis, packed, ret_data["per_requirement"], effective, allow_undated, article_filter,
+                claims, metrics, request_deadline,
             )
             if sel_err is not None:
                 return finish(sel_err[0], sel_err[1])
@@ -449,14 +471,19 @@ class CandidateBQA:
                     {"question": analysis.original, "evidence": bundle.concise_view(claims[0]["id"])},
                 )
                 try:
-                    pol_raw, pol_m = self.provider.score(pol_msgs, 24)
+                    pol_raw, pol_m = self._call_provider(pol_msgs, 24, request_deadline)
                     metrics["model_calls"] += 1
                     metrics["raw_model_outputs"].append({"stage": "polarity", "raw": pol_raw})
-                    if isinstance(pol_m, dict) and pol_m.get("peak_rss_mib"):
-                        metrics["peak_rss_mib"] = max(metrics.get("peak_rss_mib", 0.0), float(pol_m["peak_rss_mib"]))
+                    if isinstance(pol_m, dict):
+                        if pol_m.get("peak_rss_mib"):
+                            metrics["peak_rss_mib"] = max(metrics.get("peak_rss_mib", 0.0), float(pol_m["peak_rss_mib"]))
+                        if pol_m.get("prompt_tokens"):
+                            metrics["prompt_tokens_total"] = int(metrics.get("prompt_tokens_total", 0)) + int(pol_m["prompt_tokens"])
+                    if pol_raw is None:
+                        return finish("CONTEXT_BUDGET", "TOKEN_BUDGET")
                     claims[0]["polarity"] = parse_polarity_output(pol_raw)
                 except TimeoutError:
-                    return finish("TIMEOUT", "LOCAL_GENERATION_DEADLINE")
+                    return finish("TIMEOUT", "TOTAL_REQUEST_DEADLINE")
                 except (OSError, RuntimeError):
                     return finish("INTERNAL_ERROR", "LOCAL_GENERATION_WORKER_FAILED")
                 except ValueError:
@@ -493,11 +520,26 @@ class CandidateBQA:
         if not verification.authorized:
             return finish(verification.status, verification.reason)
 
-        # Stage 8: Grounded Turkish Answer Rendering
+        # Stage 8: Grounded Turkish Answer Rendering + Traceable Span Verification
         t_ren = perf_counter()
-        rendered = render_candidate_b_answer(analysis, verification, packed.slots)
+        enriched_citations = attach_traceable_qualifiers(verification.citations, packed.slots)
+        rendered = render_candidate_b_answer(analysis, verification, packed.slots, enriched_citations)
+        grounded_ok, grounded_err = verify_rendered_answer_grounding(rendered, enriched_citations)
         metrics["rendering_ms"] = round((perf_counter() - t_ren) * 1000, 2)
-        return finish("ANSWERED", answer_text=rendered, citations=list(verification.citations))
+        if not grounded_ok:
+            return finish("INSUFFICIENT_EVIDENCE", grounded_err or "UNGROUNDED_RENDERED_OUTPUT")
+        return finish("ANSWERED", answer_text=rendered, citations=enriched_citations)
+
+    def _call_provider(self, msgs: list[dict[str, str]], max_tokens: int, request_deadline: float) -> tuple[str | None, dict[str, Any]]:
+        """Invoke generation worker enforcing the remaining total request deadline."""
+        remaining = request_deadline - perf_counter()
+        if remaining <= 0.05:
+            raise TimeoutError("Total request deadline exceeded before worker call")
+        try:
+            return self.provider.score(msgs, max_tokens, timeout=remaining)
+        except TypeError:
+            # Test doubles that implement score(msgs, max_tokens) without timeout kwarg
+            return self.provider.score(msgs, max_tokens)
 
     def _select_with_local_model(
         self,
@@ -509,10 +551,11 @@ class CandidateBQA:
         article_filter: str | None,
         out_claims: list[dict[str, Any]],
         metrics: dict[str, Any],
+        request_deadline: float,
     ) -> tuple[str, str] | None:
+        metrics["prompt_visible_ids"] = {}
+
         if self.selection_strategy == "hybrid_disambiguate":
-            # Deterministic fast-path ONLY when a requirement has an unambiguous positively-verified winner;
-            # invoke persistent LLM worker whenever multiple candidates remain plausible or ambiguous!
             used: set[str] = set()
             unresolved_reqs: list[InformationRequirement] = []
             for req in analysis.requirements:
@@ -531,20 +574,21 @@ class CandidateBQA:
                 metrics["output_valid"] = True
                 out_claims.sort(key=lambda c: c["part"])
                 return None
-            # Run bounded per-requirement LLM selection ONLY on ambiguous/unverified requirements
             for req in unresolved_reqs:
                 cand_ids = [sid for sid in packed.per_requirement_slot_ids.get(req.requirement_id, []) if sid not in used]
                 if not cand_ids:
                     cand_ids = [sid for sid in packed.slots if sid not in used]
-                cand_payloads = [packed.slots[sid].concise_view(sid) for sid in cand_ids[:3]]
+                visible_ids = cand_ids[:3]
+                metrics["prompt_visible_ids"][f"req_{req.requirement_id}"] = list(visible_ids)
+                cand_payloads = [packed.slots[sid].concise_view(sid) for sid in visible_ids]
                 msgs = _safe_json_messages(
                     PER_REQ_CONCISE_SYSTEM,
                     {"question": analysis.original, "requirement": req.text, "sources": cand_payloads},
                 )
                 try:
-                    raw, m = self.provider.score(msgs, 48)
+                    raw, m = self._call_provider(msgs, 48, request_deadline)
                 except TimeoutError:
-                    return ("TIMEOUT", "LOCAL_GENERATION_DEADLINE")
+                    return ("TIMEOUT", "TOTAL_REQUEST_DEADLINE")
                 except (OSError, RuntimeError):
                     return ("INTERNAL_ERROR", "LOCAL_GENERATION_WORKER_FAILED")
                 metrics["model_calls"] += 1
@@ -552,6 +596,8 @@ class CandidateBQA:
                 if isinstance(m, dict):
                     metrics["generation_ms"] = round(metrics.get("generation_ms", 0.0) + float(m.get("generation_ms", 0.0)), 2)
                     metrics["prompt_eval_ms"] = round(metrics.get("prompt_eval_ms", 0.0) + float(m.get("prompt_eval_ms", 0.0)), 2)
+                    if m.get("prompt_tokens"):
+                        metrics["prompt_tokens_total"] = int(metrics.get("prompt_tokens_total", 0)) + int(m["prompt_tokens"])
                     if m.get("peak_rss_mib"):
                         metrics["peak_rss_mib"] = max(metrics.get("peak_rss_mib", 0.0), float(m["peak_rss_mib"]))
                 if raw is None:
@@ -565,6 +611,9 @@ class CandidateBQA:
                 if st == "abstain" or sid is None:
                     out_claims.clear()
                     return None
+                if sid not in visible_ids:
+                    metrics["output_valid"] = False
+                    return ("INVALID_MODEL_OUTPUT", "OUT_OF_PROMPT_ID")
                 used.add(sid)
                 out_claims.append({"part": req.requirement_id, "id": sid})
             out_claims.sort(key=lambda c: c["part"])
@@ -576,15 +625,17 @@ class CandidateBQA:
                 cand_ids = [sid for sid in packed.per_requirement_slot_ids.get(req.requirement_id, []) if sid not in used]
                 if not cand_ids:
                     cand_ids = [sid for sid in packed.slots if sid not in used]
-                cand_payloads = [packed.slots[sid].concise_view(sid) for sid in cand_ids[:3]]
+                visible_ids = cand_ids[:3]
+                metrics["prompt_visible_ids"][f"req_{req.requirement_id}"] = list(visible_ids)
+                cand_payloads = [packed.slots[sid].concise_view(sid) for sid in visible_ids]
                 msgs = _safe_json_messages(
                     PER_REQ_CONCISE_SYSTEM,
                     {"question": analysis.original, "requirement": req.text, "sources": cand_payloads},
                 )
                 try:
-                    raw, m = self.provider.score(msgs, 48)
+                    raw, m = self._call_provider(msgs, 48, request_deadline)
                 except TimeoutError:
-                    return ("TIMEOUT", "LOCAL_GENERATION_DEADLINE")
+                    return ("TIMEOUT", "TOTAL_REQUEST_DEADLINE")
                 except (OSError, RuntimeError):
                     return ("INTERNAL_ERROR", "LOCAL_GENERATION_WORKER_FAILED")
                 metrics["model_calls"] += 1
@@ -592,6 +643,8 @@ class CandidateBQA:
                 if isinstance(m, dict):
                     metrics["generation_ms"] = round(metrics.get("generation_ms", 0.0) + float(m.get("generation_ms", 0.0)), 2)
                     metrics["prompt_eval_ms"] = round(metrics.get("prompt_eval_ms", 0.0) + float(m.get("prompt_eval_ms", 0.0)), 2)
+                    if m.get("prompt_tokens"):
+                        metrics["prompt_tokens_total"] = int(metrics.get("prompt_tokens_total", 0)) + int(m["prompt_tokens"])
                     if m.get("peak_rss_mib"):
                         metrics["peak_rss_mib"] = max(metrics.get("peak_rss_mib", 0.0), float(m["peak_rss_mib"]))
                 if raw is None:
@@ -605,25 +658,31 @@ class CandidateBQA:
                 if st == "abstain" or sid is None:
                     out_claims.clear()
                     return None
+                if sid not in visible_ids:
+                    metrics["output_valid"] = False
+                    return ("INVALID_MODEL_OUTPUT", "OUT_OF_PROMPT_ID")
                 used.add(sid)
                 out_claims.append({"part": req.requirement_id, "id": sid})
             out_claims.sort(key=lambda c: c["part"])
             return None
 
         # Strategy A: joint_concise
+        visible_payloads = packed.concise_payloads[:4]
+        visible_ids = [item["id"] for item in visible_payloads]
+        metrics["prompt_visible_ids"]["joint"] = list(visible_ids)
         msgs = _safe_json_messages(
             JOINT_CONCISE_SYSTEM,
             {
                 "question": analysis.original,
                 "required_parts": len(analysis.requirements),
                 "parts": [r.text for r in analysis.requirements],
-                "sources": packed.concise_payloads[:4],
+                "sources": visible_payloads,
             },
         )
         try:
-            raw, m = self.provider.score(msgs, 64)
+            raw, m = self._call_provider(msgs, 64, request_deadline)
         except TimeoutError:
-            return ("TIMEOUT", "LOCAL_GENERATION_DEADLINE")
+            return ("TIMEOUT", "TOTAL_REQUEST_DEADLINE")
         except (OSError, RuntimeError):
             return ("INTERNAL_ERROR", "LOCAL_GENERATION_WORKER_FAILED")
         metrics["model_calls"] += 1
@@ -631,6 +690,8 @@ class CandidateBQA:
         if isinstance(m, dict):
             metrics["generation_ms"] = round(float(m.get("generation_ms", 0.0)), 2)
             metrics["prompt_eval_ms"] = round(float(m.get("prompt_eval_ms", 0.0)), 2)
+            if m.get("prompt_tokens"):
+                metrics["prompt_tokens_total"] = int(m["prompt_tokens"])
             if m.get("peak_rss_mib"):
                 metrics["peak_rss_mib"] = float(m["peak_rss_mib"])
         if raw is None:
@@ -642,5 +703,8 @@ class CandidateBQA:
             return ("INVALID_MODEL_OUTPUT", "CANDIDATE_SCHEMA")
         metrics["output_valid"] = True
         if st == "answer":
+            if any(c["id"] not in visible_ids for c in parsed_claims):
+                metrics["output_valid"] = False
+                return ("INVALID_MODEL_OUTPUT", "OUT_OF_PROMPT_ID")
             out_claims.extend(parsed_claims)
         return None
