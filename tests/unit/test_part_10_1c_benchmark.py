@@ -61,6 +61,7 @@ def test_part_10_1c_dataset_manifest_and_cardinality() -> None:
 
 
 @pytest.mark.model_free
+@pytest.mark.documents
 def test_part_10_1c_corpus_parsing_and_exact_spans() -> None:
     registry = json.loads((DATASET_ROOT / "registry.json").read_text(encoding="utf-8"))
     labels = json.loads((DATASET_ROOT / "labels.json").read_text(encoding="utf-8"))
