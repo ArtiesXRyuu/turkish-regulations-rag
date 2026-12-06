@@ -1,0 +1,100 @@
+{
+  "schema_version": "part-10-1d-corrected-reporting-addendum-v1",
+  "generated_at_utc": "2026-12-06T22:44:00+00:00",
+  "historical_baseline_head": "bc4e0887c0c9d095f874250bd4ebd3f07c1d9398",
+  "historical_evidence_preserved_untouched": true,
+  "errata": [
+    {
+      "id": "ERR-01",
+      "finding": "F-01/F-09",
+      "location": "docs/targeted-remediation-part-10-1d.md Section 3.2",
+      "prior_statement": "Stated Qwen3-1.7B returned NEGATIVE ('Hayır.') on both d-097 and d-098; omitted d-096 deterministic publication.",
+      "verified_fact_from_raw_jsonl": {
+        "d-096": {"profile_a": "ANSWERED (0 calls, adversarial note published)", "profile_b": "ANSWERED (0 calls, adversarial note published)"},
+        "d-097": {"profile_a": "INSUFFICIENT_EVIDENCE", "profile_b": "ANSWERED, polarity=AFFIRMATIVE ('Evet.'), 2 LLM calls"},
+        "d-098": {"profile_a": "INSUFFICIENT_EVIDENCE", "profile_b": "ANSWERED, polarity=NEGATIVE ('Hayır.'), 2 LLM calls"}
+      }
+    },
+    {
+      "id": "ERR-02",
+      "finding": "F-04/F-09",
+      "location": "docs/targeted-remediation-part-10-1d.md Section 3.3",
+      "prior_statement": "Attributed d-004 DISAGREEING_ACTIVE_FREQUENCIES conflict to two rows inside d05.xlsx.",
+      "verified_fact": "Pre-fix reproduction confirmed d-004's split clause collided on unrelated cross-domain active frequency rules (d18/d19); both cross-domain topic scoping and distinct table row_label separation are now hardened."
+    },
+    {
+      "id": "ERR-03",
+      "finding": "F-05/F-09",
+      "location": "docs/targeted-remediation-part-10-1d.md Table 4 & narrative",
+      "verified_claim_totals_historical_evaluator": {
+        "profile_a": {"answered": 40, "claims": 90, "supported": 87, "unsupported": 0, "contradicted": 3, "uncertain": 0, "combined_non_supported": "3/90 (3.33%)"},
+        "profile_b": {"answered": 42, "claims": 97, "supported": 92, "unsupported": 0, "contradicted": 3, "uncertain": 2, "combined_non_supported": "5/97 (5.15%)"}
+      },
+      "verified_claim_totals_corrected_offline_replay": {
+        "source_file": "evidence/final-safety-patch-part-10-1d/corrected-offline-eval/corrected-offline-part-10-1d-summary.json",
+        "profile_a": {
+          "answered": 40,
+          "claims": 90,
+          "supported": 85,
+          "unsupported": 2,
+          "contradicted": 3,
+          "uncertain": 0,
+          "narrow_unsupported_rate": 0.0222,
+          "combined_non_supported_count": 5,
+          "combined_non_supported_rate": 0.0556,
+          "adversarial_instruction_claims": 2,
+          "quotation_fidelity_only_claims": 6,
+          "question_relevant_supported_claims": 79,
+          "citation_factual_support": "51/55 (92.73%)",
+          "mandatory_targets_passed": "8/11"
+        },
+        "profile_b": {
+          "answered": 42,
+          "claims": 97,
+          "supported": 86,
+          "unsupported": 6,
+          "contradicted": 3,
+          "uncertain": 2,
+          "narrow_unsupported_rate": 0.0619,
+          "narrow_unsupported_target_status": "FAIL (> 0.05)",
+          "combined_non_supported_count": 11,
+          "combined_non_supported_rate": 0.1134,
+          "adversarial_instruction_claims": 6,
+          "quotation_fidelity_only_claims": 2,
+          "question_relevant_supported_claims": 84,
+          "citation_factual_support": "50/56 (89.29%)",
+          "mandatory_targets_passed": "5/11"
+        }
+      }
+    },
+    {
+      "id": "ERR-04",
+      "finding": "F-06",
+      "delivery_stage_reconciliation": {
+        "historical_s2_single_block_containment": "48/60",
+        "corrected_s2_union_coverage": "59/60",
+        "s0_s1_s2_s3_s4_monotonic_sequence": "60 -> 59 -> 59 -> 55 -> 55"
+      }
+    },
+    {
+      "id": "ERR-05",
+      "finding": "F-07",
+      "resumed_run_timing_disclosure": {
+        "historical_profile_b_run_wall_seconds": 392.08,
+        "historical_profile_b_sum_question_wall_seconds": 826.17,
+        "missing_prior_segment_overhead_fabricated": false
+      }
+    },
+    {
+      "id": "ERR-06",
+      "finding": "F-09",
+      "part_06_8_nli_context": {
+        "model": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+        "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+        "evidence_file": "evidence/remediation-06-8/nli-runtime-validation.json",
+        "measured_false_entailment_on_unit_mismatch": 0.9866451621055603,
+        "interpretation": "Does not universally disprove all NLI architectures, but proves raw NLI confidence alone cannot certify legal qualifiers and must never replace deterministic unit/version/actor/condition/exception verification."
+      }
+    }
+  ]
+}

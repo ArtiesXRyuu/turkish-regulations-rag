@@ -11,7 +11,14 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 
 from ..grounded.gguf_runtime import ALLOWED_GGUF_MODELS
-from ..grounded.service import AnswerService, BERT_DESCRIPTOR, CANDIDATE_B_CONFIG, GENERATION_CONFIG, RETRIEVAL_CONFIG
+from ..grounded.service import (
+    AnswerService,
+    BERT_DESCRIPTOR,
+    CANDIDATE_B_CONFIG,
+    DETERMINISTIC_RESEARCH_CONFIG,
+    GENERATION_CONFIG,
+    RETRIEVAL_CONFIG,
+)
 from ..grounded.settings import Settings
 from ..indexing_corpus import read_json
 from .presentation import CSS, build_ui
@@ -24,12 +31,16 @@ DEFAULT_CONFIG = Path("configs/ui-part-08.yaml")
 
 def register(commands):
     command = commands.add_parser("serve", help="Yerel Gradio araştırma arayüzünü başlat")
-    command.add_argument("--mode", choices=("LOCAL_PRETRAINED", "TEST_DOUBLE", "DISABLED"), default="LOCAL_PRETRAINED")
+    command.add_argument(
+        "--mode",
+        choices=("LOCAL_PRETRAINED", "DETERMINISTIC_EXTRACTIVE", "TEST_DOUBLE", "DISABLED"),
+        default="LOCAL_PRETRAINED",
+    )
     command.add_argument("--ui-config", type=Path, default=DEFAULT_CONFIG)
     command.add_argument("--retrieval-config", choices=(str(RETRIEVAL_CONFIG),), default=str(RETRIEVAL_CONFIG))
     command.add_argument(
         "--generation-config",
-        choices=(str(GENERATION_CONFIG), str(CANDIDATE_B_CONFIG)),
+        choices=(str(GENERATION_CONFIG), str(CANDIDATE_B_CONFIG), str(DETERMINISTIC_RESEARCH_CONFIG)),
         default=str(GENERATION_CONFIG),
     )
     command.add_argument("--embedding-descriptor", choices=(BERT_DESCRIPTOR,))
@@ -109,8 +120,11 @@ def _serve(args):
         settings = replace(settings, port=args.port)
     generation = Settings(**read_json(Path.cwd(), Path(args.generation_config))[0])
     settings = replace(settings, question_chars=min(settings.question_chars, generation.question_chars))
-    real = args.mode == "LOCAL_PRETRAINED"
-    if not real and (args.embedding_descriptor or args.generation_descriptor or args.deny_worker_network):
+    real_gen = args.mode == "LOCAL_PRETRAINED"
+    real_retrieval = args.mode in {"LOCAL_PRETRAINED", "DETERMINISTIC_EXTRACTIVE"}
+    if not real_retrieval and args.embedding_descriptor:
+        raise ValueError("Embedding descriptors require local pretrained or deterministic extractive mode")
+    if not real_gen and (args.generation_descriptor or args.deny_worker_network):
         raise ValueError("Model descriptors require local pretrained mode")
     if version("gradio") != "6.33.0":
         raise RuntimeError("Install the pinned Gradio UI profile")
@@ -130,10 +144,14 @@ def _serve(args):
         import uvicorn
 
         with AnswerService(root, generation, args.mode) as service:
-            service.start(Path(args.retrieval_config), "faiss" if real else "python-test-double",
-                          args.embedding_descriptor or (BERT_DESCRIPTOR if real else None),
-                          args.generation_descriptor or (generation.model if real else None),
-                          allow_undated=args.allow_undated_fixtures, network_denied=args.deny_worker_network)
+            service.start(
+                Path(args.retrieval_config),
+                "faiss" if real_retrieval else "python-test-double",
+                args.embedding_descriptor or (BERT_DESCRIPTOR if real_retrieval else None),
+                args.generation_descriptor or (generation.model if real_gen else None),
+                allow_undated=args.allow_undated_fixtures,
+                network_denied=args.deny_worker_network,
+            )
             app = create_app(service, settings, args.allow_undated_fixtures, (root, Path.home(), Path(temp)),
                              cleanup=temporary.cleanup)
             config = uvicorn.Config(

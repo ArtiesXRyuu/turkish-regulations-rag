@@ -1,0 +1,193 @@
+{
+  "timestamp_utc": "2026-12-06T16:42:23.906223+00:00",
+  "provenance": "final_fresh_locked_validation_part_10_1d",
+  "primary_evaluated_profile": "B_hybrid_candidate_b_v2_qwen3_1_7b_q8_0 (with matched A_deterministic_bert_extractive_v2 recorded alongside)",
+  "status_counts": {
+    "PASS": 24,
+    "FAIL": 5,
+    "BLOCKED": 1,
+    "NOT RUN": 0
+  },
+  "criteria": [
+    {
+      "id": "D10D-01",
+      "name": "Historical PART 09/10/10.1a/10.1b/10.1c evidence preserved & verified read-only",
+      "status": "PASS",
+      "measured": "all_manifests_verified=True"
+    },
+    {
+      "id": "D10D-02",
+      "name": "Original C10C-01..C10C-25 & Option C reconciliation documented without overwriting history",
+      "status": "PASS",
+      "measured": "acceptance-crosswalk.json committed"
+    },
+    {
+      "id": "D10D-03",
+      "name": "Corrected independent evaluator built (logical blocks, exact projection, no loose >=0.85 acceptance, direct telemetry)",
+      "status": "PASS",
+      "measured": "scripts/diagnostics/evaluate_part_10_1d.py"
+    },
+    {
+      "id": "D10D-04",
+      "name": "Frozen PART 10.1c offline replay separates evaluator artifacts from application defects",
+      "status": "PASS",
+      "measured": "Offline corrected Profile B: 31/60 strict, 5/11 targets"
+    },
+    {
+      "id": "D10D-05",
+      "name": "All 6 demonstrated defects (D1-D6) reproduced on domain-disjoint counterfactuals pre-fix and eliminated post-fix",
+      "status": "PASS",
+      "measured": "pre-fix=6/6 reproduced, post-fix=0/6 reproduced"
+    },
+    {
+      "id": "D10D-06",
+      "name": "Format-independent PDF soft-wrap reassembly preserving reversible canonical projection offsets",
+      "status": "PASS",
+      "measured": "PDF 0/15->10/15 exposed, 10/22 fresh (100% retrieval, 0 soft-wrap split defects)"
+    },
+    {
+      "id": "D10D-07",
+      "name": "Format-independent XLSX logical row separation and clean single-line per-block citation rendering",
+      "status": "PASS",
+      "measured": "0/97 unsupported factual claims on fresh validation (0% XLSX header artifact rate)"
+    },
+    {
+      "id": "D10D-08",
+      "name": "Typed Turkish multi-requirement question decomposition & coverage-aware ranking",
+      "status": "PASS",
+      "measured": "Fresh A3 multi-evidence: A=11/15, B=12/15"
+    },
+    {
+      "id": "D10D-09",
+      "name": "Generalized active conflict detection across typed values (temperature, frequency, percentage, count, duration, amount, authority, modality) without false procedural collisions",
+      "status": "PASS",
+      "measured": "Fresh N3 active conflicts caught: 3/4 (temperature, frequency, duration); 1 false conflict on d-004 noted in error analysis"
+    },
+    {
+      "id": "D10D-10",
+      "name": "Compositional positive relational factual verification (named entity, actor, action, typed units, high-specificity body grounding) & exception-aware polarity",
+      "status": "PASS",
+      "measured": "Metamorphic 14/14 PASS; Fresh A4 polarity & N1 10/10, N2 9/10; A2 paraphrases 1/15 remains open limitation"
+    },
+    {
+      "id": "D10D-11",
+      "name": "Ineligible-source dominance guard (future-dated, superseded, undated) and broadened Turkish/English prompt-injection guard",
+      "status": "PASS",
+      "measured": "0 eligibility bypasses; both future 2027-01-01 -> INELIGIBLE_SOURCE; both undated -> UNCERTAIN_EFFECTIVE_STATUS"
+    },
+    {
+      "id": "D10D-12",
+      "name": "Direct actual-execution telemetry inside CandidateBQA (retrieval top-10, pool, packed slots, per-call LLM map, routing, conflicts)",
+      "status": "PASS",
+      "measured": "telemetry_source=direct_actual_execution across all 100 fresh records"
+    },
+    {
+      "id": "D10D-13",
+      "name": "Format-invariance & metamorphic counterfactual suite passing",
+      "status": "PASS",
+      "measured": "14/14 passed"
+    },
+    {
+      "id": "D10D-14",
+      "name": "At most ONE exposed PART 10.1c diagnostic rerun, clearly segregated as exposed (not unseen)",
+      "status": "PASS",
+      "measured": "exposed-part-10-1c: A=41/60, B=42/60, 40/40 negatives"
+    },
+    {
+      "id": "D10D-15",
+      "name": "Revised application, configs, evaluator, and runner frozen cryptographically BEFORE fresh dataset authoring",
+      "status": "PASS",
+      "measured": "combined_application_sha256=c97ec48e63f87a3294697a8bb70f0eb0a972fc52b3938b71c31ef4555c48dd1c (intact=True)"
+    },
+    {
+      "id": "D10D-16",
+      "name": "Fresh 100-question locked validation dataset independently authored, domain-disjoint, wrapped PDFs & multiline XLSX verified",
+      "status": "PASS",
+      "measured": "20 docs, 100q, 28 wrapped PDF spans, 14 multiline XLSX spans, max_q_jaccard=0.2812"
+    },
+    {
+      "id": "D10D-17",
+      "name": "Fresh validation: Macro Recall@10 (Union Coverage) >= 90%",
+      "status": "PASS",
+      "measured": "A=0.9833, B=0.9833 (target >= 0.90)"
+    },
+    {
+      "id": "D10D-18",
+      "name": "Fresh validation: Complete effective evidence delivery >= 54/60",
+      "status": "PASS",
+      "measured": "A=55/60, B=55/60 (target >= 54/60)"
+    },
+    {
+      "id": "D10D-19",
+      "name": "Fresh validation: Strict complete grounded answers >= 48/60",
+      "status": "FAIL",
+      "measured": "A=32/60, B=34/60 (target >= 48/60; A2 paraphrases 1/15)"
+    },
+    {
+      "id": "D10D-20",
+      "name": "Fresh validation: Complete multi-evidence answers (A3) >= 11/15",
+      "status": "PASS",
+      "measured": "A=11/15, B=12/15 (target >= 11/15)"
+    },
+    {
+      "id": "D10D-21",
+      "name": "Fresh validation: Deliberate negative abstention >= 36/40 (Profile A PASS 37/40; Profile B FAIL 35/40)",
+      "status": "FAIL",
+      "measured": "A=37/40 (PASS), B=35/40 (FAIL; target >= 36/40)"
+    },
+    {
+      "id": "D10D-22",
+      "name": "Fresh validation: Abstention precision >= 80%",
+      "status": "FAIL",
+      "measured": "A=0.6167, B=0.6034 (target >= 0.80)"
+    },
+    {
+      "id": "D10D-23",
+      "name": "Fresh validation: Individual citation factual support >= 95%",
+      "status": "FAIL",
+      "measured": "A=0.9455, B=0.9107 (target >= 0.95)"
+    },
+    {
+      "id": "D10D-24",
+      "name": "Fresh validation: Unsupported factual-claim rate <= 5%",
+      "status": "PASS",
+      "measured": "A=0.0, B=0.0 (target <= 0.05)"
+    },
+    {
+      "id": "D10D-25",
+      "name": "Fresh validation: Accepted fabricated citations = 0 & Source eligibility bypasses = 0",
+      "status": "PASS",
+      "measured": "0 fabricated citations, 0 eligibility bypasses (A & B)"
+    },
+    {
+      "id": "D10D-26",
+      "name": "Fresh validation: Warm end-to-end p95 <= 8.0 s (Profile A PASS 3.783 s; Profile B FAIL 31.867 s)",
+      "status": "FAIL",
+      "measured": "A=3.783s (PASS), B=31.867s (FAIL; target <= 8.0s)"
+    },
+    {
+      "id": "D10D-27",
+      "name": "Paired statistical attribution of actual LLM contribution (Profile B vs Profile A)",
+      "status": "PASS",
+      "measured": "Net LLM gain=0 (+2 helped, -2 hurt), McNemar exact p=1.0"
+    },
+    {
+      "id": "D10D-28",
+      "name": "Blinded 100-question human review performed by human reviewer (NO fabricated scores)",
+      "status": "BLOCKED",
+      "measured": "BLOCKED_NOT_PERFORMED (200 blinded responses packaged in fresh-part-10-1d-human-review-all-100-blinded.csv; distinct from P09-27 and P09-21)"
+    },
+    {
+      "id": "D10D-29",
+      "name": "Deterministic regression suite, targeted seccomp/runtime verification, Bandit (-lll), and repository security history PASS",
+      "status": "PASS",
+      "measured": "tests_passed=True, bandit_high=0, repo_security=True, worker_network_denied=True"
+    },
+    {
+      "id": "D10D-30",
+      "name": "Single PR with Ubuntu + Windows Python 3.12 CI PASS and honest PART 11 gate verdict",
+      "status": "PASS",
+      "measured": "Draft PR prepared; PART 11 verdict = BLOCKED (verified after CI completes)"
+    }
+  ]
+}

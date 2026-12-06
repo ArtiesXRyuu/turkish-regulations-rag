@@ -1,0 +1,65 @@
+{
+  "schema_version": "part-10-1d-safety-patch-regression-summary-v1",
+  "generated_at_utc": "2026-12-06T22:47:40+00:00",
+  "environment": "Linux Ubuntu 24.04, CPython 3.12.16, remote 2-vCPU / 8 GB RAM VM",
+  "suites": {
+    "model_free_deterministic": {
+      "command": ".venv/bin/pytest -m \"model_free and not os_isolation\" --require-optional -q",
+      "exit_code": 0,
+      "passed": 214,
+      "subtests_passed": 150,
+      "failed": 0,
+      "skipped": 0,
+      "deselected": 7,
+      "duration_seconds": 40.71
+    },
+    "unit_core_only_ci_selector": {
+      "command": ".venv/bin/pytest -m unit --require-optional -q",
+      "exit_code": 0,
+      "passed": 163,
+      "subtests_passed": 133,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 8.37
+    },
+    "integration_security_e2e_ci_selector": {
+      "command": ".venv/bin/pytest -m \"(integration or security or e2e) and not os_isolation\" --require-optional -q",
+      "exit_code": 0,
+      "passed": 67,
+      "subtests_passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 35.06
+    },
+    "candidate_b_seccomp_and_network_unit": {
+      "command": ".venv/bin/pytest tests/unit/test_part_10_1b_candidate_b.py -k \"seccomp or network\" -q",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "deselected": 36,
+      "duration_seconds": 2.21
+    },
+    "os_isolation_security": {
+      "command": ".venv/bin/pytest tests/security/test_worker_isolation.py -v",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "duration_seconds": 0.84
+    }
+  },
+  "deselected_tests_disclosure": {
+    "total_deselected_by_model_free_filter": 7,
+    "executed_separately_and_passed": [
+      "tests/security/test_worker_isolation.py::test_configured_worker_cannot_reach_an_otherwise_reachable_listener",
+      "tests/security/test_worker_isolation.py::test_required_policy_never_falls_back_to_an_unrestricted_worker"
+    ],
+    "not_executed_under_path_b_zero_download_boundary": [
+      "tests/model_runtime/test_local_generation.py::ActualGenerationTests::test_local_turkish_answer_has_validated_citation",
+      "tests/model_runtime/test_pretrained_snapshots.py::LocalPretrainedTests::test_bert_query_and_batch",
+      "tests/model_runtime/test_pretrained_snapshots.py::LocalPretrainedTests::test_bge_query_passage_cpu_through_persistent_worker",
+      "tests/model_runtime/test_pretrained_snapshots.py::LocalPretrainedTests::test_nli_entailment_contradiction_and_neutral",
+      "tests/model_runtime/test_pretrained_snapshots.py::LocalPretrainedTests::test_qwen_query_and_batch"
+    ],
+    "note": "Pinned dbmdz/bert-base-turkish-cased + FAISS + Qwen3-1.7B-GGUF:Q8_0 were separately verified via post-fix-reproduction.json, deterministic-profile-service-verification.json, and targeted-model-smoke-results.json (<=12 budget)."
+  }
+}

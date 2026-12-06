@@ -1,0 +1,52 @@
+{
+  "schema_version": "part-10-1d-remaining-limitations-v1",
+  "generated_at_utc": "2026-12-06T22:44:00+00:00",
+  "delivery_classification": "EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE",
+  "production_readiness": "BLOCKED",
+  "part_09_release_gate": "BLOCKED",
+  "part_11_authorization_status": "BLOCKED",
+  "limitations": [
+    {
+      "id": "LIM-01",
+      "category": "generalization_quality",
+      "status": "DEFERRED",
+      "description": "Zero-lexical-overlap Turkish paraphrases (frozen PART 10.1d A2 stratum: 1/15 strict despite 15/15 R@10 retrieval) remain unresolved because Path B intentionally preserves deterministic lexical/relational grounding rather than weakening negative safety or acquiring new NLI/reranker models."
+    },
+    {
+      "id": "LIM-02",
+      "category": "evaluation_scope",
+      "status": "DEFERRED",
+      "description": "No new full unseen 100-question benchmark was authored or executed for the Path B patched revision. Frozen PART 10.1d metrics (69/100, p95) apply strictly to pre-patch commit bc4e0887; Path B verification consists of unit/contract/metamorphic tests, corrected offline replay, exposed-case reproduction, and <=12 bounded live hybrid smoke calls."
+    },
+    {
+      "id": "LIM-03",
+      "category": "human_review",
+      "status": "BLOCKED",
+      "description": "Blinded 100-question human review (200 blinded responses in evidence/targeted-remediation-part-10-1d/fresh-validation-eval/fresh-part-10-1d-human-review-all-100-blinded.csv) remains BLOCKED_NOT_PERFORMED."
+    },
+    {
+      "id": "LIM-04",
+      "category": "hardware_environment",
+      "status": "DEFERRED",
+      "description": "All measurements were executed on the remote 2-vCPU / 8 GB RAM Linux VM (Ubuntu 24.04, CPython 3.12). Physical 32 GB Linux workstation runtime verification has not been executed."
+    },
+    {
+      "id": "LIM-05",
+      "category": "security_release_blockers",
+      "status": "BLOCKED",
+      "description": "PART 09 P09-27 (historical Hugging Face credential revocation verification) and P09-21 (OS-level filesystem confinement beyond libseccomp network denial) remain unresolved release blockers."
+    },
+    {
+      "id": "LIM-06",
+      "category": "hybrid_model_latency_and_utility",
+      "status": "DEFERRED",
+      "description": "Qwen3-1.7B-GGUF:Q8_0 achieved +0 net strict questions on the frozen 100q benchmark (McNemar p=1.0) at 8.4x higher warm p95 CPU latency (31.867 s vs 3.783 s); it is NOT promoted to production. The opt-in DETERMINISTIC_EXTRACTIVE profile is the recommended research-prototype mode."
+    },
+    {
+      "id": "LIM-07",
+      "category": "corpus_and_rights",
+      "status": "BLOCKED",
+      "description": "Only synthetic test fixtures are authorized in this repository; real university/municipal regulation ingestion requires documented document rights, privacy review, and separate authorization."
+    }
+  ]
+}

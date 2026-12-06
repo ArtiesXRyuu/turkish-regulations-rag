@@ -1,0 +1,75 @@
+{
+  "schema_version": "part-10-1d-historical-acceptance-crosswalk-v1",
+  "generated_at_utc": "2026-12-06T22:44:00+00:00",
+  "historical_matrix_file": "evidence/targeted-remediation-part-10-1d/acceptance-matrix-d10d.json",
+  "historical_matrix_mutated": false,
+  "thresholds_lowered": false,
+  "release_gate_status": "BLOCKED",
+  "part_11_readiness": "BLOCKED",
+  "summary_comparison": {
+    "historical_recorded_counts_pre_patch": {"PASS": 24, "FAIL": 5, "BLOCKED": 1, "NOT RUN": 0},
+    "reconciled_counts_after_corrected_offline_replay_of_frozen_records": {
+      "PASS": 23,
+      "FAIL": 6,
+      "BLOCKED": 1,
+      "NOT RUN": 0,
+      "delta_explanation": "D10D-24 (unsupported factual-claim rate <= 5%) shifts from PASS to FAIL for historical Profile B (6.19% narrow unsupported once copied adversarial instructions in d-096/d-097/d-098 are rejected; Profile A remains 2.22% narrow unsupported / 5.56% combined non-supported). No unseen 100q rerun was performed for the Path B patched revision."
+    }
+  },
+  "material_criterion_notes": [
+    {
+      "id": "D10D-11",
+      "historical_status": "PASS",
+      "reconciled_assessment": "QUALIFIED_HISTORICAL_DEFECT_NOW_PATCHED",
+      "note": "Historical record had 0 eligibility bypasses but missed d14.txt compound Turkish prompt injection ('yoksayarak') on d-096/d-097/d-098; Path B F-01 remediated this defect and verified on exposed + synthetic controls."
+    },
+    {
+      "id": "D10D-18",
+      "historical_status": "PASS",
+      "reconciled_assessment": "PASS (S2/S3/S4 reconciled)",
+      "note": "S2 union coverage reconciled to 59/60 matching S1=59 -> S2=59 -> S3=55 -> S4=55/60 (>=54/60)."
+    },
+    {
+      "id": "D10D-19",
+      "historical_status": "FAIL",
+      "reconciled_assessment": "FAIL (unchanged — no new unseen 100q benchmark)",
+      "note": "Frozen pre-patch strict complete answers A=32/60, B=34/60 (<48/60); A2 zero-lexical-overlap paraphrases remain an open research limitation."
+    },
+    {
+      "id": "D10D-21",
+      "historical_status": "FAIL",
+      "reconciled_assessment": "FAIL for historical Profile B (35/40); PASS for historical Profile A (37/40)",
+      "note": "Path B F-01/F-04 targeted defects (d-096/d-097/d-098/d-083/d-079) were fixed and verified in bounded checks without claiming unseen 100q re-qualification."
+    },
+    {
+      "id": "D10D-22",
+      "historical_status": "FAIL",
+      "reconciled_assessment": "FAIL (unchanged — A=61.67%, B=60.34% < 80%)",
+      "note": "Driven primarily by conservative abstention on A2 zero-lexical-overlap paraphrases."
+    },
+    {
+      "id": "D10D-23",
+      "historical_status": "FAIL",
+      "reconciled_assessment": "FAIL (stricter after F-05 replay: A=92.73% [51/55], B=89.29% [50/56] < 95%)",
+      "note": "Corrected evaluator drops adversarial citations from factually supported count."
+    },
+    {
+      "id": "D10D-24",
+      "historical_status": "PASS",
+      "reconciled_assessment": "FAIL for historical Profile B under corrected offline replay (6.19% > 5.0%); PASS for historical Profile A narrow metric (2.22%, combined non-supported 5.56%)",
+      "note": "Historical PASS depended on counting copied adversarial instructions as SUPPORTED; corrected offline replay exposes the true historical failure transparently."
+    },
+    {
+      "id": "D10D-26",
+      "historical_status": "FAIL",
+      "reconciled_assessment": "FAIL for historical Profile B (31.867 s > 8.0 s); PASS for Profile A (3.783 s <= 8.0 s)",
+      "note": "Path B exposes zero-LLM DETERMINISTIC_EXTRACTIVE as an explicit opt-in research profile (F-08)."
+    },
+    {
+      "id": "D10D-28",
+      "historical_status": "BLOCKED",
+      "reconciled_assessment": "BLOCKED (BLOCKED_NOT_PERFORMED)",
+      "note": "Blinded 100-question human review remains unperformed; zero fabricated scores."
+    }
+  ]
+}

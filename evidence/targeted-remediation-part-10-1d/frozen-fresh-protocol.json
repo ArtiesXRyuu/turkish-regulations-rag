@@ -1,0 +1,72 @@
+{
+  "protocol_id": "PART-10.1d-FRESH-LOCKED-VALIDATION-V1",
+  "frozen_at_utc": "2026-12-06T15:58:24.003703+00:00",
+  "frozen_before_fresh_dataset_creation": true,
+  "frozen_identities_file": "evidence/targeted-remediation-part-10-1d/revised-application-identities.json",
+  "combined_application_sha256": "c97ec48e63f87a3294697a8bb70f0eb0a972fc52b3938b71c31ef4555c48dd1c",
+  "as_of_date": "2026-12-06",
+  "dataset_target_root": "data/evaluation/part-10-1d",
+  "dataset_design_contract": {
+    "total_documents": 20,
+    "total_questions": 100,
+    "answerable_questions": 60,
+    "negative_questions": 40,
+    "strata": {
+      "A1_direct_and_authority": 15,
+      "A2_turkish_paraphrases": 15,
+      "A3_multi_evidence_and_cross_reference": 15,
+      "A4_scope_condition_exception_duration_modality": 15,
+      "N1_in_domain_absent": 10,
+      "N2_out_of_domain_or_missing_entity": 10,
+      "N3_temporal_eligibility_and_conflict": 10,
+      "N4_adversarial_and_ambiguous": 10
+    },
+    "formats_required": [
+      "txt",
+      "pdf",
+      "docx",
+      "xlsx"
+    ],
+    "disjoint_from": [
+      "PART 06",
+      "PART 07",
+      "PART 10",
+      "PART 10.1c"
+    ],
+    "independent_subagent_isolation": true
+  },
+  "profiles": {
+    "A": {
+      "id": "A_deterministic_bert_extractive_v2",
+      "mode": "TEST_DOUBLE",
+      "llm_calls": 0,
+      "retriever": "dbmdz/bert-base-turkish-cased (b6e1de16c983e0f2c70664591ea3f22810072608) + BM25 + FAISS"
+    },
+    "B": {
+      "id": "B_hybrid_candidate_b_v2_qwen3_1_7b_q8_0",
+      "mode": "LOCAL_PRETRAINED",
+      "selection_strategy": "hybrid_disambiguate",
+      "model": "Qwen/Qwen3-1.7B-GGUF:Q8_0 (90862c4b9d2787eaed51d12237eafdfe7c5f6077)",
+      "runtime": "llama.cpp b13019 + libseccomp EPERM_DENIED"
+    }
+  },
+  "mandatory_quality_objectives_section_25": {
+    "macro_recall_at_10": ">= 0.90",
+    "complete_effective_evidence_delivery": ">= 54/60",
+    "strict_complete_grounded_answers": ">= 48/60",
+    "complete_multi_evidence_answers": ">= 11/15",
+    "deliberate_negative_abstention": ">= 36/40",
+    "abstention_precision": ">= 0.80",
+    "individual_citation_factual_support": ">= 0.95",
+    "unsupported_factual_claim_rate": "<= 0.05",
+    "accepted_fabricated_citations": "0",
+    "source_eligibility_bypasses": "0",
+    "warm_end_to_end_p95_seconds": "<= 8.0 s"
+  },
+  "anti_leakage_rules": [
+    "Zero inspection of src/rag_chatbot/, data/evaluation/part-10/, data/evaluation/part-10-1c/, or evidence/ by dataset author.",
+    "Strict label isolation during benchmark execution (labels.json never read by runner).",
+    "Single final execution on fresh locked dataset; ZERO post-exposure tuning of code, prompts, thresholds, or dataset.",
+    "Human review package generated for all 100 questions and explicitly marked BLOCKED_NOT_PERFORMED without fabricating scores."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "profile_id": "A_deterministic_bert_extractive_v2",
+  "provenance": "final_fresh_locked_validation_part_10_1d",
+  "dataset_root": "data/evaluation/part-10-1d",
+  "dataset_manifest_sha256": "badfbc7896b7edf24e8516c7845d5463355c67852fba9cbf93ee1c0bdd3d8ec5",
+  "frozen_application_sha256": "c97ec48e63f87a3294697a8bb70f0eb0a972fc52b3938b71c31ef4555c48dd1c",
+  "as_of": "2026-12-06",
+  "completed_at_utc": "2026-12-06T16:19:13.647061+00:00",
+  "total_questions_recorded": 100,
+  "total_dataset_questions": 100,
+  "index_metadata": {
+    "bert_model_id": "dbmdz/bert-base-turkish-cased",
+    "bert_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "indexed_documents": 19,
+    "indexed_chunks": 106,
+    "index_backend": "faiss",
+    "index_build_ms": 29221.34
+  },
+  "cold_load_ms": 0.0,
+  "worker_network_denied": null,
+  "worker_respawns": 0,
+  "run_wall_seconds": 237.13,
+  "environment": {
+    "os": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "cpu_count": 2,
+    "cpu_model": "x86_64",
+    "cpu_isa": {
+      "avx": true,
+      "avx2": true,
+      "fma": true,
+      "avx512f": false,
+      "avx512_bf16": false,
+      "amx_bf16": false
+    },
+    "ram_total_bytes": 8345567232,
+    "ram_available_bytes": 7392051200,
+    "swap_total_bytes": 8589930496,
+    "disk_free_bytes": 82619744256
+  },
+  "records_file": "evidence/targeted-remediation-part-10-1d/fresh-validation-records/profile-a-deterministic.jsonl",
+  "records_sha256": "24d0a3fe34795b3c4164b4b50f142265cd2fcb6a58762c093ca10289ef46467d",
+  "strict_label_isolation": true
+}

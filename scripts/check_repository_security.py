@@ -13,10 +13,14 @@ PART_09_MERGE = "063cdf0d05e6f5618320594116e7c0a97d51ad30"
 PART_10_BASE = "27613d47d062adf76009ef42043309d21977e3ff"
 PART_10_1A_MERGE = "8d5f2eef6546a255ff3e1ff5c848b700518261f6"
 PART_10_1B_MERGE = "5ba12f4661b20ea4e7d8d263e85080e6db713817"
+PART_10_1C_MERGE = "0d4c8bc6a1c1907b102cd33426b45ab18501aa52"
+PART_10_1D_PRE_PATCH = "bc4e0887c0c9d095f874250bd4ebd3f07c1d9398"
 BENCHMARK = ("evidence/benchmark/", "data/evaluation/part-10/")
 PART_10_1A = ("evidence/oracle-diagnostics/phase-04/", "evidence/model-selection-part-10-1a/")
 PART_10_1B = ("evidence/architecture-remediation-part-10-1b/",)
 PART_10_1C = ("evidence/fresh-benchmark-part-10-1c/", "data/evaluation/part-10-1c/")
+PART_10_1D = ("evidence/targeted-remediation-part-10-1d/", "data/evaluation/part-10-1d/")
+PART_10_1D_SAFETY_PATCH = ("evidence/final-safety-patch-part-10-1d/",)
 PATTERNS = {
     "hugging_face": rb"\bhf_[a-zA-Z0-9]{30,}\b",
     "github": rb"\b(?:gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{40,})\b",
@@ -92,12 +96,14 @@ def check(include_history):
     protected = [
         name for name in git("diff", "--name-only", HISTORICAL_BASE, "--", "evidence", "data/evaluation",
                              "LICENSE", "LICENSE-SCOPE.md").decode().splitlines()
-        if not name.startswith((EVIDENCE, *BENCHMARK, *PART_10_1A, *PART_10_1B, *PART_10_1C))
+        if not name.startswith((EVIDENCE, *BENCHMARK, *PART_10_1A, *PART_10_1B, *PART_10_1C, *PART_10_1D, *PART_10_1D_SAFETY_PATCH))
     ]
     protected.extend(git("diff", "--name-only", PART_09_MERGE, "--", EVIDENCE).decode().splitlines())
     protected.extend(git("diff", "--name-only", PART_10_BASE, "--", *BENCHMARK).decode().splitlines())
     protected.extend(git("diff", "--name-only", PART_10_1A_MERGE, "--", *PART_10_1A).decode().splitlines())
     protected.extend(git("diff", "--name-only", PART_10_1B_MERGE, "--", *PART_10_1B).decode().splitlines())
+    protected.extend(git("diff", "--name-only", PART_10_1C_MERGE, "--", *PART_10_1C).decode().splitlines())
+    protected.extend(git("diff", "--name-only", PART_10_1D_PRE_PATCH, "--", *PART_10_1D).decode().splitlines())
     historical_findings, history_count = history() if include_history else ([], 0)
     return {"status": "FAIL" if findings or historical_findings or violations or protected else "PASS",
             "tracked_files": len(tracked), "json_count": json_count, "reachable_history_blobs": history_count,

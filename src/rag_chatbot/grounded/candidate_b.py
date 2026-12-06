@@ -40,8 +40,8 @@ from ..retrieval_engine import candidates as eligible_chunk_ids
 from .claims import safe_text
 from .pipeline import MESSAGES, _CURRENT, _MAX_ROWS, _STATUS_CUE, result
 
-_SELECTION_STRATEGIES = {"joint_concise", "per_requirement", "hybrid_disambiguate"}
-_MODES = {"DISABLED", "TEST_DOUBLE", "LOCAL_PRETRAINED"}
+_SELECTION_STRATEGIES = {"joint_concise", "per_requirement", "hybrid_disambiguate", "deterministic_extractive"}
+_MODES = {"DISABLED", "TEST_DOUBLE", "DETERMINISTIC_EXTRACTIVE", "LOCAL_PRETRAINED"}
 _NEUTRAL_ID_RE = re.compile(r"S[1-9][0-9]?")
 
 # Compact balanced prompts eliminating single-example "E1" anchoring and minimizing CPU prompt prefill tokens.
@@ -96,8 +96,10 @@ def parse_joint_proposal(text: str | None, limit: int) -> tuple[str, list[dict[s
         if "polarity" in item and item["polarity"] in {"AFFIRMATIVE", "NEGATIVE", "NOT_APPLICABLE", "UNCERTAIN"}:
             entry["polarity"] = item["polarity"]
         claims.append(entry)
-    if len({c["part"] for c in claims}) != len(claims) or len({c["id"] for c in claims}) != len(claims):
-        raise ValueError("Duplicate part or id")
+    # Distinct requirements may legitimately share one multi-attribute evidence slot when independently verified
+    # in Stage 7; duplicate part numbers remain strictly forbidden.
+    if len({c["part"] for c in claims}) != len(claims):
+        raise ValueError("Duplicate part")
     return "answer", sorted(claims, key=lambda c: c["part"])
 
 
@@ -125,11 +127,18 @@ def parse_polarity_output(text: str | None) -> str:
     return obj["polarity"]
 
 
+def _clean_render_fragment(text: str) -> str:
+    if not text:
+        return ""
+    dehyphen = re.sub(r"-\s*\n\s*(?=[a-zçğıöşü])", "", text)
+    return re.sub(r"\s*\n\s*", " ", dehyphen).strip()
+
+
 def attach_traceable_qualifiers(
     citations: tuple[dict[str, Any], ...] | list[dict[str, Any]],
     slots: dict[str, EvidenceBundle],
 ) -> list[dict[str, Any]]:
-    """Return citation dicts enriched with explicit traceable source_span records for governing qualifiers."""
+    """Return citation dicts enriched with traceable qualifier spans, source_intervals, and table metadata."""
     enriched: list[dict[str, Any]] = []
     for cit in citations:
         item = dict(cit)
@@ -137,9 +146,23 @@ def attach_traceable_qualifiers(
         quals: list[dict[str, Any]] = []
         if bundle and bundle.sibling_qualifiers:
             q = bundle.sibling_qualifiers[0]
-            if q.text not in cit.get("quote", ""):
+            q_clean = _clean_render_fragment(q.text)
+            if q_clean and q_clean not in _clean_render_fragment(cit.get("quote", "")):
                 quals.append({"source_span": [q.start, q.end], "text": q.text})
         item["qualifiers"] = quals
+        if bundle is not None:
+            item["source_intervals"] = [
+                list(iv) for iv in (bundle.source_intervals or ((bundle.unit.span.start, bundle.unit.span.end),))
+            ]
+            item["logical_text"] = bundle.display_text
+            if bundle.table_meta is not None:
+                item["table_metadata"] = {
+                    "worksheet": bundle.table_meta.worksheet,
+                    "row_index": bundle.table_meta.row_index,
+                    "table_title": bundle.table_meta.table_title,
+                    "column_headers": list(bundle.table_meta.column_headers),
+                    "row_label": bundle.table_meta.row_label,
+                }
         enriched.append(item)
     return enriched
 
@@ -150,7 +173,7 @@ def render_candidate_b_answer(
     slots: dict[str, EvidenceBundle],
     enriched_citations: list[dict[str, Any]] | None = None,
 ) -> str:
-    """Render concise, source-grounded Turkish answer preserving traceable qualifiers, polarity, and citations."""
+    """Render concise, format-independent Turkish answer with explicit per-block citations."""
     cits = enriched_citations if enriched_citations is not None else attach_traceable_qualifiers(verification.citations, slots)
     lines: list[str] = []
     if analysis.is_yes_no and verification.polarity in {"AFFIRMATIVE", "NEGATIVE"}:
@@ -160,11 +183,16 @@ def render_candidate_b_answer(
 
     for idx, cit in enumerate(cits):
         sid = cit["id"]
-        scope_text = " ".join(piece["text"] for piece in cit["scope"])
-        proposition = cit["quote"]
-        body = f"{scope_text} — {proposition}" if scope_text else proposition
+        tmeta = cit.get("table_metadata")
+        if tmeta:
+            row_label = _clean_render_fragment(tmeta.get("row_label") or "")
+            scope_text = row_label if (row_label and not re.fullmatch(r"çizelge\s+satırı\s+\d+", row_label.lower())) else ""
+        else:
+            scope_text = " ".join(_clean_render_fragment(piece["text"]) for piece in cit.get("scope", ()) if piece.get("text"))
+        proposition = _clean_render_fragment(cit.get("logical_text") or cit.get("quote", ""))
+        body = f"{scope_text} — {proposition}" if (scope_text and scope_text not in proposition) else proposition
         for qual in cit.get("qualifiers", ()):
-            q_text = qual["text"]
+            q_text = _clean_render_fragment(qual.get("text", ""))
             if q_text and q_text not in body:
                 body = f"{body} ({q_text})"
         if idx == 0 and prefix:
@@ -229,12 +257,17 @@ class CandidateBQA:
         article_filter: str | None,
         used_ids: set[str],
     ) -> tuple[str | None, bool]:
-        """Return (slot_id, is_unambiguous) using independent positive-support verification."""
-        verified_cands: list[tuple[str, float]] = []
+        """Return (slot_id, is_unambiguous) using independent positive-support verification.
+
+        A single source provision may legitimately support multiple requirements when each
+        requirement is independently verified against it. Distinct verified slots are still
+        preferred when a comparable unused candidate exists.
+        """
+        verified_cands: list[tuple[str, float, Any, EvidenceBundle]] = []
         key_to_sid = {b.key: sid for sid, b in slots.items()}
-        for rc in ranked_cands[:5]:
+        for rc in ranked_cands[:6]:
             sid = key_to_sid.get(rc.bundle.key)
-            if sid is None or sid in used_ids:
+            if sid is None:
                 continue
             cv = verify_single_claim(
                 req, sid, rc.bundle,
@@ -242,23 +275,73 @@ class CandidateBQA:
                 article_filter=article_filter, dense_similarity=rc.dense_similarity,
             )
             if cv.supported:
-                verified_cands.append((sid, rc.score))
+                verified_cands.append((sid, rc.score, cv, rc.bundle))
         if not verified_cands:
             return None, False
-        if len(verified_cands) == 1:
-            return verified_cands[0][0], True
-        margin = verified_cands[0][1] - verified_cands[1][1]
-        return verified_cands[0][0], (margin >= 0.14)
+
+        # Prefer an unused verified candidate if its ranking score is competitive with the top candidate;
+        # otherwise allow reusing an already-selected slot that independently verifies this requirement.
+        best_any = verified_cands[0]
+        unused_verified = [item for item in verified_cands if item[0] not in used_ids]
+        if unused_verified and unused_verified[0][1] >= best_any[1] - 0.10:
+            ordered = unused_verified + [item for item in verified_cands if item[0] in used_ids]
+        else:
+            ordered = verified_cands
+
+        top_sid, top_score, top_cv, top_bundle = ordered[0]
+        hs_ratio = (top_cv.high_spec_grounded / top_cv.high_spec_total) if top_cv.high_spec_total > 0 else 1.0
+        strong_positive = (top_cv.grounded_ratio >= 0.52 and hs_ratio >= 0.55)
+
+        # Invoke bounded LLM disambiguation ONLY when genuinely ambiguous:
+        # multiple competing verified candidates within margin < 0.16, or borderline lexical grounding
+        close_runner_up = False
+        if len(ordered) >= 2 and (top_score - ordered[1][1]) < 0.16:
+            close_runner_up = True
+
+        exception_clear = (
+            not req.has_exception_cue
+            or top_bundle.features.has_exception
+            or top_bundle.features.has_condition
+        )
+        polarity_clear = (not req.is_yes_no) or (top_cv.polarity in {"AFFIRMATIVE", "NEGATIVE"})
+
+        unambiguous = bool(strong_positive and not close_runner_up and exception_clear and polarity_clear)
+        return top_sid, unambiguous
+
+    @staticmethod
+    def _slot_source_ref(bundle: EvidenceBundle) -> dict[str, Any]:
+        return {
+            "document_id": bundle.row["document_id"],
+            "document_version_id": bundle.row["document_version_id"],
+            "source_path": bundle.row["source_path"],
+            "source_span": [bundle.unit.span.start, bundle.unit.span.end],
+            "source_intervals": [
+                list(iv) for iv in (bundle.source_intervals or ((bundle.unit.span.start, bundle.unit.span.end),))
+            ],
+            "article": bundle.unit.article,
+            "paragraph": bundle.unit.paragraph,
+        }
 
     def answer(self, question: str, *, filters: dict[str, Any] | None = None, trace_context: bool = False) -> dict[str, Any]:
         started = perf_counter()
         metrics: dict[str, Any] = {
-            "architecture": "candidate-b-v1",
+            "architecture": self.settings.version,
+            "implementation_revision": "candidate-b-v2.1-safety-patch",
             "selection_strategy": self.selection_strategy,
             "output_valid": None,
             "model_calls": 0,
             "deterministic_requirements": 0,
             "raw_model_outputs": [],
+            "actual_per_call_telemetry": [],
+            "deterministic_selected_slot_ids": {},
+            "conflict_decision": {"has_conflict": False, "reason": None},
+            "routing_decision": {
+                "mode": self.mode,
+                "strategy": self.selection_strategy,
+                "deterministic_requirements": [],
+                "llm_routed_requirements": [],
+                "polarity_llm_called": False,
+            },
         }
 
         def finish(status: str, reason: str | None = None, *, answer_text: str | None = None, citations: list[dict[str, Any]] | None = None) -> dict[str, Any]:
@@ -298,6 +381,21 @@ class CandidateBQA:
         metrics["requirements"] = len(analysis.requirements)
         metrics["is_yes_no"] = analysis.is_yes_no
         metrics["answer_types"] = [r.answer_type for r in analysis.requirements]
+        metrics["detected_requirements"] = [
+            {
+                "id": r.requirement_id,
+                "text": r.text,
+                "answer_type": r.answer_type,
+                "requested_attribute": r.requested_attribute,
+                "expected_unit": r.expected_unit,
+                "high_specificity_terms": sorted(r.high_specificity_terms),
+                "named_entities": list(r.named_entities),
+                "is_yes_no": r.is_yes_no,
+                "has_exception_cue": r.has_exception_cue,
+                "has_condition_cue": r.has_condition_cue,
+            }
+            for r in analysis.requirements
+        ]
 
         if analysis.institution:
             return finish("INELIGIBLE_SOURCE", "INSTITUTION_NOT_SUPPORTED")
@@ -331,6 +429,13 @@ class CandidateBQA:
             and not row["effective_to"]
             and _matches(row, resolved)
         }
+        inactive_ids = {
+            row["chunk_id"]
+            for row in rows
+            if row["chunk_id"] not in active_ids
+            and row["chunk_id"] not in undated_ids
+            and _matches(row, resolved)
+        }
         permitted_ids = active_ids | (undated_ids if allow_undated else set())
         eligible_rows = [row for row in rows if row["chunk_id"] in permitted_ids]
         article_filter = resolved.get("article")
@@ -350,6 +455,7 @@ class CandidateBQA:
         has_conflict, conflict_reason = detect_active_conflicts(
             analysis, all_eligible_bundles, as_of=effective, allow_undated=allow_undated, article_filter=article_filter
         )
+        metrics["conflict_decision"] = {"has_conflict": has_conflict, "reason": conflict_reason}
         if has_conflict:
             return finish("CONFLICTING_EVIDENCE", conflict_reason or "UNRESOLVED_SOURCE_CONFLICT")
 
@@ -363,30 +469,70 @@ class CandidateBQA:
             return finish("INELIGIBLE_SOURCE", "CONFLICTING_FILTERS")
         metrics["ranked_sources"] = [row["source_path"] for row in ret_data["full_retrieval"]["pool"]]
         metrics["candidate_bundles_count"] = len(ret_data["bundles"])
+        metrics["actual_retrieval_top10"] = [
+            {
+                "rank": idx + 1,
+                "chunk_id": row["chunk_id"],
+                "document_id": row["document_id"],
+                "document_version_id": row["document_version_id"],
+                "source_path": row["source_path"],
+                "source_span": list(row["source_span"]),
+            }
+            for idx, row in enumerate(ret_data["full_retrieval"]["pool"][:10])
+        ]
+        if trace_context:
+            metrics["actual_candidate_pool_keys"] = [
+                {
+                    "document_id": b.row["document_id"],
+                    "document_version_id": b.row["document_version_id"],
+                    "source_path": b.row["source_path"],
+                    "source_span": [b.unit.span.start, b.unit.span.end],
+                    "source_intervals": [
+                        list(iv) for iv in (b.source_intervals or ((b.unit.span.start, b.unit.span.end),))
+                    ],
+                    "article": b.unit.article,
+                    "paragraph": b.unit.paragraph,
+                }
+                for b in ret_data["bundles"]
+            ]
 
-        # Check if undated fixtures contain the only matching rule when strict effective date was requested
-        if not allow_undated and undated_ids:
-            any_active_verified = all(
-                any(
-                    verify_single_claim(
-                        req, "A", rc.bundle, as_of=effective, allow_undated=False,
-                        article_filter=article_filter, dense_similarity=rc.dense_similarity,
-                    ).supported
-                    for rc in ret_data["per_requirement"].get(req.requirement_id, [])[:6]
-                )
-                for req in analysis.requirements
+        # Ineligible-source dominance guard (undated, future-dated, or expired/superseded rows in index)
+        any_active_verified = all(
+            any(
+                verify_single_claim(
+                    req, "A", rc.bundle, as_of=effective, allow_undated=allow_undated,
+                    article_filter=article_filter, dense_similarity=rc.dense_similarity,
+                ).supported
+                for rc in ret_data["per_requirement"].get(req.requirement_id, [])[:6]
             )
-            if not any_active_verified:
+            for req in analysis.requirements
+        )
+        if not any_active_verified:
+            clean_q = _STATUS_CUE.sub(" ", analysis.normalized)
+            clean_qa = analyze_question(clean_q)
+            if not allow_undated and undated_ids:
                 undated_rows = [row for row in rows if row["chunk_id"] in undated_ids]
                 undated_bundles = build_evidence_bundles(undated_rows)
-                clean_q = _STATUS_CUE.sub(" ", analysis.normalized)
-                clean_qa = analyze_question(clean_q)
                 if any(
                     verify_single_claim(req, "U", ub, as_of=effective, allow_undated=True).supported
                     for req in clean_qa.requirements
                     for ub in undated_bundles
                 ):
                     return finish("UNCERTAIN_EFFECTIVE_STATUS", "UNDATED_SOURCE_REQUIRES_VERIFICATION")
+            if inactive_ids:
+                inactive_rows = [row for row in rows if row["chunk_id"] in inactive_ids]
+                inactive_bundles = build_evidence_bundles(inactive_rows)
+                for req in clean_qa.requirements:
+                    for ib in inactive_bundles:
+                        # Temporarily evaluate against the inactive bundle's own effective_from date to test content match
+                        probe_date = ib.row.get("effective_from") or effective
+                        probe_row = dict(ib.row, document_status="ACTIVE", effective_from=probe_date, effective_to=None)
+                        probe_bundle = EvidenceBundle(
+                            ib.key, probe_row, ib.unit, ib.scope, ib.sibling_qualifiers, ib.cross_references,
+                            ib.features, ib.stems, ib.full_text, ib.source_intervals, ib.logical_text, ib.table_meta,
+                        )
+                        if verify_single_claim(req, "I", probe_bundle, as_of=probe_date, allow_undated=True).supported:
+                            return finish("INELIGIBLE_SOURCE", "INELIGIBLE_TEMPORAL_SOURCE_ONLY")
 
         # Stage 4: Coverage-Aware Context Packing with Neutral Non-Anchored IDs (S1..Sk)
         t_pack = perf_counter()
@@ -411,12 +557,19 @@ class CandidateBQA:
             metrics["generation_context"] = [
                 {
                     "id": sid,
+                    "document_id": b.row["document_id"],
                     "document_version_id": b.row["document_version_id"],
+                    "source_path": b.row["source_path"],
                     "source_span": [b.unit.span.start, b.unit.span.end],
+                    "source_intervals": [
+                        list(iv) for iv in (b.source_intervals or ((b.unit.span.start, b.unit.span.end),))
+                    ],
+                    "logical_text": b.display_text,
                     "qualifiers": [q.text for q in b.sibling_qualifiers],
                 }
                 for sid, b in packed.slots.items()
             ]
+            metrics["actual_packed_slots"] = metrics["generation_context"]
 
         # Build dense similarity lookup for verification
         sim_by_req_slot: dict[tuple[int, str], float] = {}
@@ -427,14 +580,14 @@ class CandidateBQA:
                 if sid is not None:
                     sim_by_req_slot[(req.requirement_id, sid)] = rc.dense_similarity
 
-        # Stage 5: Bounded Evidence Selection (TEST_DOUBLE or LOCAL_PRETRAINED) with total request deadline
+        # Stage 5: Bounded Evidence Selection (DETERMINISTIC_EXTRACTIVE, TEST_DOUBLE, or LOCAL_PRETRAINED)
         request_deadline = started + float(self.settings.timeout_seconds)
         t_sel = perf_counter()
         claims: list[dict[str, Any]] = []
-        if self.mode == "TEST_DOUBLE":
+        if self.mode in {"TEST_DOUBLE", "DETERMINISTIC_EXTRACTIVE"} or self.selection_strategy == "deterministic_extractive":
             used: set[str] = set()
             for req in analysis.requirements:
-                sid, _ = self._deterministic_pick_for_req(
+                sid, unambiguous = self._deterministic_pick_for_req(
                     req,
                     ret_data["per_requirement"].get(req.requirement_id, []),
                     packed.slots,
@@ -448,6 +601,10 @@ class CandidateBQA:
                 used.add(sid)
                 claims.append({"part": req.requirement_id, "id": sid})
                 metrics["deterministic_requirements"] += 1
+                metrics["deterministic_selected_slot_ids"][str(req.requirement_id)] = sid
+                metrics["routing_decision"]["deterministic_requirements"].append(req.requirement_id)
+                if self.mode == "TEST_DOUBLE" and not unambiguous:
+                    metrics["routing_decision"]["llm_routed_requirements"].append(req.requirement_id)
         else:
             sel_err = self._select_with_local_model(
                 analysis, packed, ret_data["per_requirement"], effective, allow_undated, article_filter,
@@ -460,38 +617,17 @@ class CandidateBQA:
         if not claims:
             return finish("INSUFFICIENT_EVIDENCE", "MODEL_ABSTAINED")
 
-        # Stage 6: Dedicated Polarity Pass (ONLY for genuine yes/no questions when local model is active)
+        # Stage 6: Grounded Polarity Pre-Check (fail-closed: never allow unverified LLM polarity to override UNCERTAIN)
         t_pol = perf_counter()
         if analysis.is_yes_no and len(claims) == 1 and claims[0]["id"] in packed.slots:
             bundle = packed.slots[claims[0]["id"]]
-            inferred_pol, _ = resolve_grounded_polarity(analysis.requirements[0], bundle)
-            if self.mode == "LOCAL_PRETRAINED" and inferred_pol == "UNCERTAIN":
-                pol_msgs = _safe_json_messages(
-                    POLARITY_DEDICATED_SYSTEM,
-                    {"question": analysis.original, "evidence": bundle.concise_view(claims[0]["id"])},
-                )
-                try:
-                    pol_raw, pol_m = self._call_provider(pol_msgs, 24, request_deadline)
-                    metrics["model_calls"] += 1
-                    metrics["raw_model_outputs"].append({"stage": "polarity", "raw": pol_raw})
-                    if isinstance(pol_m, dict):
-                        if pol_m.get("peak_rss_mib"):
-                            metrics["peak_rss_mib"] = max(metrics.get("peak_rss_mib", 0.0), float(pol_m["peak_rss_mib"]))
-                        if pol_m.get("prompt_tokens"):
-                            metrics["prompt_tokens_total"] = int(metrics.get("prompt_tokens_total", 0)) + int(pol_m["prompt_tokens"])
-                    if pol_raw is None:
-                        return finish("CONTEXT_BUDGET", "TOKEN_BUDGET")
-                    claims[0]["polarity"] = parse_polarity_output(pol_raw)
-                except TimeoutError:
-                    return finish("TIMEOUT", "TOTAL_REQUEST_DEADLINE")
-                except (OSError, RuntimeError):
-                    return finish("INTERNAL_ERROR", "LOCAL_GENERATION_WORKER_FAILED")
-                except ValueError:
-                    metrics["output_valid"] = False
-                    return finish("INVALID_MODEL_OUTPUT", "POLARITY_SCHEMA")
+            inferred_pol, pol_ok = resolve_grounded_polarity(analysis.requirements[0], bundle)
+            if not pol_ok or inferred_pol == "UNCERTAIN":
+                metrics["polarity_ms"] = round((perf_counter() - t_pol) * 1000, 2)
+                return finish("INSUFFICIENT_EVIDENCE", "POLARITY_UNRESOLVED_OR_CONFLICT")
         metrics["polarity_ms"] = round((perf_counter() - t_pol) * 1000, 2)
 
-        # Stage 7: Independent Positive-Support Factual Verification
+        # Stage 7: Independent Positive-Support Factual Verification (post-selection revalidation before publication)
         t_ver = perf_counter()
         verification = verify_proposal(
             analysis,
@@ -513,6 +649,7 @@ class CandidateBQA:
                 "reason": c.reason,
                 "grounded_ratio": c.grounded_ratio,
                 "specific_grounded": f"{c.specific_terms_grounded}/{c.specific_terms_total}",
+                "high_spec_grounded": f"{c.high_spec_grounded}/{c.high_spec_total}",
                 "polarity": c.polarity,
             }
             for c in verification.claim_results
@@ -538,8 +675,40 @@ class CandidateBQA:
         try:
             return self.provider.score(msgs, max_tokens, timeout=remaining)
         except TypeError:
-            # Test doubles that implement score(msgs, max_tokens) without timeout kwarg
             return self.provider.score(msgs, max_tokens)
+
+    def _record_call_telemetry(
+        self,
+        metrics: dict[str, Any],
+        stage: str,
+        visible_ids: list[str],
+        slots: dict[str, EvidenceBundle],
+        raw: str | None,
+        m: Any,
+    ) -> None:
+        metrics["model_calls"] += 1
+        metrics["raw_model_outputs"].append({"stage": stage, "raw": raw})
+        p_toks = int(m.get("prompt_tokens", 0)) if isinstance(m, dict) and m.get("prompt_tokens") else 0
+        gen_ms = round(float(m.get("generation_ms", 0.0)), 2) if isinstance(m, dict) else 0.0
+        pe_ms = round(float(m.get("prompt_eval_ms", 0.0)), 2) if isinstance(m, dict) else 0.0
+        if isinstance(m, dict):
+            metrics["generation_ms"] = round(metrics.get("generation_ms", 0.0) + gen_ms, 2)
+            metrics["prompt_eval_ms"] = round(metrics.get("prompt_eval_ms", 0.0) + pe_ms, 2)
+            if p_toks:
+                metrics["prompt_tokens_total"] = int(metrics.get("prompt_tokens_total", 0)) + p_toks
+            if m.get("peak_rss_mib"):
+                metrics["peak_rss_mib"] = max(metrics.get("peak_rss_mib", 0.0), float(m["peak_rss_mib"]))
+        metrics["actual_per_call_telemetry"].append({
+            "stage": stage,
+            "visible_slot_ids": list(visible_ids),
+            "presentation_to_source_map": {
+                sid: self._slot_source_ref(slots[sid]) for sid in visible_ids if sid in slots
+            },
+            "prompt_tokens": p_toks,
+            "generation_ms": gen_ms,
+            "prompt_eval_ms": pe_ms,
+            "raw_output": raw,
+        })
 
     def _select_with_local_model(
         self,
@@ -568,16 +737,40 @@ class CandidateBQA:
                     used.add(sid)
                     out_claims.append({"part": req.requirement_id, "id": sid})
                     metrics["deterministic_requirements"] += 1
+                    metrics["deterministic_selected_slot_ids"][str(req.requirement_id)] = sid
+                    metrics["routing_decision"]["deterministic_requirements"].append(req.requirement_id)
                 else:
+                    # Require at least one fully supported packed candidate (including grounded polarity)
+                    # before invoking the local model; never route polarity-ungrounded candidates to LLM.
+                    has_viable = sid is not None
+                    if not has_viable:
+                        for rc in per_req.get(req.requirement_id, [])[:6]:
+                            cand_sid = next((s for s, b in packed.slots.items() if b.key == rc.bundle.key), None)
+                            if cand_sid is None:
+                                continue
+                            cv_chk = verify_single_claim(
+                                req, cand_sid, rc.bundle,
+                                as_of=effective, allow_undated=allow_undated,
+                                article_filter=article_filter, dense_similarity=rc.dense_similarity,
+                            )
+                            if cv_chk.supported:
+                                has_viable = True
+                                break
+                    if not has_viable:
+                        out_claims.clear()
+                        return ("INSUFFICIENT_EVIDENCE", "NO_FACTUALLY_VIABLE_CANDIDATE")
                     unresolved_reqs.append(req)
+                    metrics["routing_decision"]["llm_routed_requirements"].append(req.requirement_id)
             if not unresolved_reqs:
                 metrics["output_valid"] = True
                 out_claims.sort(key=lambda c: c["part"])
                 return None
             for req in unresolved_reqs:
-                cand_ids = [sid for sid in packed.per_requirement_slot_ids.get(req.requirement_id, []) if sid not in used]
+                req_slots = list(packed.per_requirement_slot_ids.get(req.requirement_id, []))
+                # Prioritize unused slots, while retaining shared slots that genuinely ranked for this requirement
+                cand_ids = [sid for sid in req_slots if sid not in used] + [sid for sid in req_slots if sid in used]
                 if not cand_ids:
-                    cand_ids = [sid for sid in packed.slots if sid not in used]
+                    cand_ids = [sid for sid in packed.slots if sid not in used] + [sid for sid in packed.slots if sid in used]
                 visible_ids = cand_ids[:3]
                 metrics["prompt_visible_ids"][f"req_{req.requirement_id}"] = list(visible_ids)
                 cand_payloads = [packed.slots[sid].concise_view(sid) for sid in visible_ids]
@@ -591,15 +784,7 @@ class CandidateBQA:
                     return ("TIMEOUT", "TOTAL_REQUEST_DEADLINE")
                 except (OSError, RuntimeError):
                     return ("INTERNAL_ERROR", "LOCAL_GENERATION_WORKER_FAILED")
-                metrics["model_calls"] += 1
-                metrics["raw_model_outputs"].append({"stage": f"req_{req.requirement_id}", "raw": raw})
-                if isinstance(m, dict):
-                    metrics["generation_ms"] = round(metrics.get("generation_ms", 0.0) + float(m.get("generation_ms", 0.0)), 2)
-                    metrics["prompt_eval_ms"] = round(metrics.get("prompt_eval_ms", 0.0) + float(m.get("prompt_eval_ms", 0.0)), 2)
-                    if m.get("prompt_tokens"):
-                        metrics["prompt_tokens_total"] = int(metrics.get("prompt_tokens_total", 0)) + int(m["prompt_tokens"])
-                    if m.get("peak_rss_mib"):
-                        metrics["peak_rss_mib"] = max(metrics.get("peak_rss_mib", 0.0), float(m["peak_rss_mib"]))
+                self._record_call_telemetry(metrics, f"req_{req.requirement_id}", visible_ids, packed.slots, raw, m)
                 if raw is None:
                     return ("CONTEXT_BUDGET", "TOKEN_BUDGET")
                 try:
@@ -622,9 +807,11 @@ class CandidateBQA:
         if self.selection_strategy == "per_requirement":
             used = set()
             for req in analysis.requirements:
-                cand_ids = [sid for sid in packed.per_requirement_slot_ids.get(req.requirement_id, []) if sid not in used]
+                metrics["routing_decision"]["llm_routed_requirements"].append(req.requirement_id)
+                req_slots = list(packed.per_requirement_slot_ids.get(req.requirement_id, []))
+                cand_ids = [sid for sid in req_slots if sid not in used] + [sid for sid in req_slots if sid in used]
                 if not cand_ids:
-                    cand_ids = [sid for sid in packed.slots if sid not in used]
+                    cand_ids = [sid for sid in packed.slots if sid not in used] + [sid for sid in packed.slots if sid in used]
                 visible_ids = cand_ids[:3]
                 metrics["prompt_visible_ids"][f"req_{req.requirement_id}"] = list(visible_ids)
                 cand_payloads = [packed.slots[sid].concise_view(sid) for sid in visible_ids]
@@ -638,15 +825,7 @@ class CandidateBQA:
                     return ("TIMEOUT", "TOTAL_REQUEST_DEADLINE")
                 except (OSError, RuntimeError):
                     return ("INTERNAL_ERROR", "LOCAL_GENERATION_WORKER_FAILED")
-                metrics["model_calls"] += 1
-                metrics["raw_model_outputs"].append({"stage": f"req_{req.requirement_id}", "raw": raw})
-                if isinstance(m, dict):
-                    metrics["generation_ms"] = round(metrics.get("generation_ms", 0.0) + float(m.get("generation_ms", 0.0)), 2)
-                    metrics["prompt_eval_ms"] = round(metrics.get("prompt_eval_ms", 0.0) + float(m.get("prompt_eval_ms", 0.0)), 2)
-                    if m.get("prompt_tokens"):
-                        metrics["prompt_tokens_total"] = int(metrics.get("prompt_tokens_total", 0)) + int(m["prompt_tokens"])
-                    if m.get("peak_rss_mib"):
-                        metrics["peak_rss_mib"] = max(metrics.get("peak_rss_mib", 0.0), float(m["peak_rss_mib"]))
+                self._record_call_telemetry(metrics, f"req_{req.requirement_id}", visible_ids, packed.slots, raw, m)
                 if raw is None:
                     return ("CONTEXT_BUDGET", "TOKEN_BUDGET")
                 try:
@@ -667,6 +846,7 @@ class CandidateBQA:
             return None
 
         # Strategy A: joint_concise
+        metrics["routing_decision"]["llm_routed_requirements"] = [r.requirement_id for r in analysis.requirements]
         visible_payloads = packed.concise_payloads[:4]
         visible_ids = [item["id"] for item in visible_payloads]
         metrics["prompt_visible_ids"]["joint"] = list(visible_ids)
@@ -685,15 +865,7 @@ class CandidateBQA:
             return ("TIMEOUT", "TOTAL_REQUEST_DEADLINE")
         except (OSError, RuntimeError):
             return ("INTERNAL_ERROR", "LOCAL_GENERATION_WORKER_FAILED")
-        metrics["model_calls"] += 1
-        metrics["raw_model_outputs"].append({"stage": "joint", "raw": raw})
-        if isinstance(m, dict):
-            metrics["generation_ms"] = round(float(m.get("generation_ms", 0.0)), 2)
-            metrics["prompt_eval_ms"] = round(float(m.get("prompt_eval_ms", 0.0)), 2)
-            if m.get("prompt_tokens"):
-                metrics["prompt_tokens_total"] = int(m["prompt_tokens"])
-            if m.get("peak_rss_mib"):
-                metrics["peak_rss_mib"] = float(m["peak_rss_mib"])
+        self._record_call_telemetry(metrics, "joint", visible_ids, packed.slots, raw, m)
         if raw is None:
             return ("CONTEXT_BUDGET", "TOKEN_BUDGET")
         try:

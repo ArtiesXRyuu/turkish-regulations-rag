@@ -49,7 +49,28 @@ class Settings:
                 "sampling": ("greedy",),
                 "context_policy": ("coverage-aware-bundles-v1",),
                 "security_policy": ("local-pinned-gguf-seccomp-v1",),
-                "selection_strategy": ("joint_concise", "per_requirement", "hybrid_disambiguate"),
+                "selection_strategy": ("joint_concise", "per_requirement", "hybrid_disambiguate", "deterministic_extractive"),
+            }
+            for name, permitted in allowed.items():
+                value = getattr(self, name)
+                if not any(type(value) is type(opt) and value == opt for opt in permitted):
+                    raise ValueError("Unsupported generation policy")
+            bounds = (
+                (self.context_tokens, 256, 4096), (self.output_tokens, 16, 256), (self.max_claims, 1, 3),
+                (self.max_units, 1, 16), (self.max_documents, 1, 8), (self.question_chars, 1, 1000),
+                (self.validation_ms, 1, 1000), (self.load_seconds, 1, 120), (self.timeout_seconds, 1, 120),
+            )
+        elif self.version == "candidate-b-deterministic-v1":
+            allowed = {
+                "model": ("none",),
+                "device": ("cpu",),
+                "runtime": ("deterministic-extractive",),
+                "retry": (0,),
+                "structured_output": ("strict-json-v2-neutral-ids",),
+                "sampling": ("deterministic",),
+                "context_policy": ("coverage-aware-bundles-v1",),
+                "security_policy": ("deterministic-no-llm-v1",),
+                "selection_strategy": ("deterministic_extractive",),
             }
             for name, permitted in allowed.items():
                 value = getattr(self, name)

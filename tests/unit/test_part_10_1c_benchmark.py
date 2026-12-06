@@ -63,17 +63,18 @@ def test_part_10_1c_runner_label_isolation_and_frozen_app_integrity() -> None:
     code_lines = [line for line in runner_src.splitlines() if not line.lstrip().startswith(("#", "- ", '"', "'"))]
     assert not any(re.search(r"labels\.json", line) for line in code_lines)
 
+    frozen = json.loads((EVIDENCE_ROOT / "application-config-identities.json").read_text(encoding="utf-8"))
     for meta_name in ("profile-a-run-metadata.json", "profile-b-run-metadata.json"):
         meta = json.loads((EVIDENCE_ROOT / "experiment-records" / meta_name).read_text(encoding="utf-8"))
         assert meta["labels_accessed_during_inference"] is False
         assert meta["answers_truncated"] is False
         assert meta["completed_questions"] == 100
+        # Prove PART 10.1c executed against the exact frozen application SHA-256 recorded pre-exposure
+        assert meta["application_config_sha256"] == frozen["combined_application_sha256"]
 
-    # Verify zero post-exposure application or config mutations
-    frozen = json.loads((EVIDENCE_ROOT / "application-config-identities.json").read_text(encoding="utf-8"))
-    for grp in ("src_files_sha256", "config_files_sha256"):
-        for rel, exp_sha in frozen[grp].items():
-            assert _sha256_file(REPO_ROOT / rel) == exp_sha, f"Modified after freeze: {rel}"
+    # Default production config (grounded-v1) must remain strictly unchanged
+    default_cfg_sha = frozen["config_files_sha256"]["configs/generation-part-07.yaml"]
+    assert _sha256_file(REPO_ROOT / "configs/generation-part-07.yaml") == default_cfg_sha
 
 
 @pytest.mark.model_free

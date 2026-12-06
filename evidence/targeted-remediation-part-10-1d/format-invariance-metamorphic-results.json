@@ -1,0 +1,102 @@
+{
+  "total_checks": 14,
+  "passed_checks": 14,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "cross_format_invariance_txt_pdf_docx_xlsx",
+      "passed": true,
+      "details": {
+        "txt": {
+          "status": "ANSWERED",
+          "logical_text": "Belediye şehir tiyatrosu abonelik kartı yenileme başvurusu dönem bitiminden en geç 8 iş günü önce Gişe İşlemleri Müdürlüğüne yazılı dilekçe ile teslim edilir.",
+          "uncited_lines": 0
+        },
+        "pdf": {
+          "status": "ANSWERED",
+          "logical_text": "Belediye şehir tiyatrosu abonelik kartı yenileme başvurusu dönem bitiminden en geç 8 iş günü önce Gişe İşlemleri Müdürlüğüne yazılı dilekçe ile teslim edilir.",
+          "uncited_lines": 0
+        },
+        "docx": {
+          "status": "ANSWERED",
+          "logical_text": "Belediye şehir tiyatrosu abonelik kartı yenileme başvurusu dönem bitiminden en geç 8 iş günü önce Gişe İşlemleri Müdürlüğüne yazılı dilekçe ile teslim edilir.",
+          "uncited_lines": 0
+        },
+        "xlsx": {
+          "status": "ANSWERED",
+          "logical_text": "Belediye şehir tiyatrosu abonelik kartı yenileme başvurusu dönem bitiminden en geç 8 iş günü önce Gişe İşlemleri Müdürlüğüne yazılı dilekçe ile teslim edilir.",
+          "uncited_lines": 0
+        }
+      }
+    },
+    {
+      "check": "pdf_wrap_shift_invariance",
+      "passed": true,
+      "status": "ANSWERED"
+    },
+    {
+      "check": "candidate_order_and_id_swap_invariance",
+      "passed": true,
+      "sid_1": "S1",
+      "sid_rev": "S2"
+    },
+    {
+      "check": "mutation_actor_swap_rejected",
+      "passed": true,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "check": "mutation_named_entity_swap_rejected",
+      "passed": true,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "check": "mutation_action_object_swap_rejected",
+      "passed": true,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "check": "mutation_numeric_constraint_rejected",
+      "passed": true,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "check": "mutation_day_kind_swap_rejected",
+      "passed": true,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "check": "mutation_condition_missing_rejected",
+      "passed": true,
+      "status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "check": "mutation_exception_polarity_reversal",
+      "passed": true,
+      "allow_pol": "AFFIRMATIVE",
+      "deny_pol": "NEGATIVE"
+    },
+    {
+      "check": "mutation_future_effective_ineligible",
+      "passed": true,
+      "status": "INELIGIBLE_SOURCE"
+    },
+    {
+      "check": "mutation_undated_uncertain_status",
+      "passed": true,
+      "status": "UNCERTAIN_EFFECTIVE_STATUS"
+    },
+    {
+      "check": "mutation_active_percentage_conflict",
+      "passed": true,
+      "status": "CONFLICTING_EVIDENCE",
+      "reason": "DISAGREEING_ACTIVE_PERCENTAGES"
+    },
+    {
+      "check": "mutation_active_frequency_conflict",
+      "passed": true,
+      "status": "CONFLICTING_EVIDENCE",
+      "reason": "DISAGREEING_ACTIVE_FREQUENCIES"
+    }
+  ]
+}

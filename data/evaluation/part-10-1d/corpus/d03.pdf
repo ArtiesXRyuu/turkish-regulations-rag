@@ -1,0 +1,135 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /FirstChar 32 /LastChar 255 /Widths [600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600] /Encoding 4 0 R /ToUnicode 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /Ccedilla 129 /Gbreve 130 /Idotaccent 131 /Odieresis 132 /Scedilla 133 /Udieresis 134 /ccedilla 135 /gbreve 136 /dotlessi 137 /odieresis 138 /scedilla 139 /udieresis 140 /acircumflex 141 /icircumflex 142 /ucircumflex 143 /Acircumflex 144 /emdash 145 /endash 146 /quotedblleft 147 /quotedblright 148 /quoteleft 149 /quoteright 150 /degree] >>
+endobj
+5 0 obj
+<< /Length 594 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TurkishPart101d def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+23 beginbfchar
+<80> <00C7>
+<81> <011E>
+<82> <0130>
+<83> <00D6>
+<84> <015E>
+<85> <00DC>
+<86> <00E7>
+<87> <011F>
+<88> <0131>
+<89> <00F6>
+<8A> <015F>
+<8B> <00FC>
+<8C> <00E2>
+<8D> <00EE>
+<8E> <00FB>
+<8F> <00C2>
+<90> <2014>
+<91> <2013>
+<92> <201C>
+<93> <201D>
+<94> <2018>
+<95> <2019>
+<96> <00B0>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2618 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(KURGUSAL TEST BELGES\202 \220 Ger\206ek bir kuruma ait de\207ildir.) Tj
+T* (\204ehir \202\206me Suyu ve At\210ksu Abonelik Y\211nergesi) Tj
+T* (Y\213r\213rl\213k Tarihi: 2025-04-01 | Kurum: Kent Su ve Kanalizasyon \202daresi) Tj
+T* (Madde 1 - Saya\206 A\206ma S\213resi) Tj
+T* (Yeni i\206me suyu ve at\210ksu abonelik s\211zle\212mesinin imzalanmas\210 ile ba\207lant\210) Tj
+T* (bedelinin yat\210r\210lmas\210n\210 takiben Kent Su ve Kanalizasyon \202daresi ekipleri,) Tj
+T* (adresteki su sayac\210n\210 en ge\206 3 i\212 g\213n\213 i\206inde m\213h\213rleyerek kullan\210ma a\206ar.) Tj
+T* (Kurulum tamamlanmadan saya\206s\210z su \206ekimi tespit edilmesi halinde abone hatt\210) Tj
+T* (derhal kapat\210l\210r ve ka\206ak kullan\210m tutana\207\210 d\213zenlenir.) Tj
+T* (Madde 2 - Gizli Tesisat S\210z\210nt\210s\210 Fatura D\213zeltmesi) Tj
+T* (Abonenin kontrol\213 d\210\212\210ndaki duvar i\206i veya toprak alt\210 gizli tesisat s\210z\210nt\210s\210) Tj
+T* (nedeniyle normal t\213ketimin en az 3 kat\210 tutar\210nda fatura olu\212mas\210 durumunda) Tj
+T* (abone, yetkili tesisat\206\210 onar\210m faturas\210 ile 15 takvim g\213n\213 i\206inde \202dareye) Tj
+T* (ba\212vurarak s\210z\210nt\210 indirimi talep edebilir. Onaylanan ba\212vurularda \211nceki 6) Tj
+T* (ayl\210k ortalama t\213ketimi a\212an k\210sm\210n yaln\210zca y\213zde 40 oran\210ndaki bedeli tahsil) Tj
+T* (edilir; bu haktan ayn\210 abonelikte 24 ay i\206inde yaln\210zca bir kez yararlan\210l\210r.) Tj
+T* (Madde 3 - Konut ve Ticarethane G\213vence Bedeli) Tj
+T* (Yeni abonelik a\206\210l\210\212\210nda konut abonelerinden 15 metrek\213p y\213r\213rl\213kteki birinci) Tj
+T* (kademe su tarifesi kar\212\210l\210\207\210, ticarethane ve i\212yeri abonelerinden ise 45) Tj
+T* (metrek\213p ticari tarife kar\212\210l\210\207\210 g\213vence bedeli al\210n\210r. Aboneli\207in bor\206suz) Tj
+T* (\212ekilde sonland\210r\210lmas\210 halinde g\213ncellenmi\212 g\213vence bedeli 10 i\212 g\213n\213 i\206inde) Tj
+T* (abonenin beyan etti\207i banka hesab\210na iade edilir.) Tj
+T* (Madde 4 - Su Kesintisi \202hbar S\213resi) Tj
+T* (Son \211deme tarihinden itibaren 30 takvim g\213n\213 ge\206mesine ra\207men \211denmeyen su) Tj
+T* (faturalar\210 i\206in \202dare, fiili su kesintisi uygulamadan en az 7 takvim g\213n\213 \211nce) Tj
+T* (aboneye k\210sa mesaj ve yaz\210l\210 ihbarname ile bildirim yapmak zorundad\210r. \202hbar) Tj
+T* (s\213resi dolmadan konut abonesinin suyu kesilemez; ancak ana isale hatt\210nda can) Tj
+T* (ve mal g\213venli\207ini tehdit eden patlama hallerinde ihbar beklenmeden acil) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 543 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(kapama uygulan\210r.) Tj
+T* (Madde 5 - Acil Su Kesintisi Tanker Hizmeti) Tj
+T* (Plans\210z ana hat ar\210zalar\210 nedeniyle bir mahallede kesintisiz 12 saati a\212an) Tj
+T* (i\206me suyu kesintisi ya\212anmas\210 durumunda Kent Su ve Kanalizasyon \202daresi,) Tj
+T* (etkilenen sokaklara \213cretsiz i\206me suyu tankeri sevk eder. Sa\207l\210k oca\207\210,) Tj
+T* (huzurevi ve diyaliz hastas\210 kay\210tl\210 konutlar tanker da\207\210t\210m\210nda birinci) Tj
+T* (\211ncelikli nokta olarak planlan\210r.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000001162 00000 n 
+0000001587 00000 n 
+0000002231 00000 n 
+0000002357 00000 n 
+0000005026 00000 n 
+0000005152 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+5745
+%%EOF

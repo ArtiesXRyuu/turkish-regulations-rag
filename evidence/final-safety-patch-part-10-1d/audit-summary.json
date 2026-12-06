@@ -1,0 +1,29 @@
+{
+  "schema_version": "part-10-1d-audit-summary-v1",
+  "generated_at_utc": "2026-12-06T22:44:00+00:00",
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "visibility": "PRIVATE",
+  "pull_request": 13,
+  "branch": "part-10-1d-targeted-remediation",
+  "audited_head": "bc4e0887c0c9d095f874250bd4ebd3f07c1d9398",
+  "authoritative_base": "0d4c8bc6a1c1907b102cd33426b45ab18501aa52",
+  "verified_pre_patch_ci_run_id": 47675294001,
+  "attribution": {
+    "source": "Externally supplied independent engineering review summary provided via user-authorized Path B assignment",
+    "independent_agent_identity_verified": false,
+    "raw_external_transcript_archived_in_repo": false,
+    "independent_pre_patch_reproduction_file": "evidence/final-safety-patch-part-10-1d/pre-fix-reproduction.json"
+  },
+  "findings": [
+    {"id": "F-01", "severity": "CRITICAL", "title": "Turkish prompt-injection bypass (d-096/d-097/d-098) and unconditional LLM polarity override on UNCERTAIN"},
+    {"id": "F-02", "severity": "HIGH", "title": "Turkish consonant alternation (yasak/yasağın) polarity inversion (d-046/d-049/d-050) and exception applicability verification"},
+    {"id": "F-03", "severity": "HIGH", "title": "Multi-requirement decomposition over-splitting (d-029), under-splitting (d-017/?-separated), and shared-evidence reuse rejection (d-022/d-004)"},
+    {"id": "F-04", "severity": "HIGH", "title": "Authority conflict blind spot (d-083), cross-domain frequency false conflict (d-004), table-row separation, and relational subject-category mismatch (d-079)"},
+    {"id": "F-05", "severity": "HIGH", "title": "Independent evaluator counted copied adversarial prompt-injection instructions as SUPPORTED and omitted combined non-supported risk disclosure"},
+    {"id": "F-06", "severity": "MEDIUM", "title": "Delivery-stage S2 single-block containment vs S1/S3/S4 union coverage monotonicity mismatch and S4/S3 reporting clarity"},
+    {"id": "F-07", "severity": "MEDIUM", "title": "Resumed benchmark metadata recorded only final segment wall time (392.08 s) vs 826.17 s summed per-question wall time"},
+    {"id": "F-08", "severity": "MEDIUM", "title": "No first-class opt-in zero-LLM DETERMINISTIC_EXTRACTIVE research profile across Settings, AnswerService, CLI, and Gradio UI"},
+    {"id": "F-09", "severity": "MEDIUM", "title": "Documentation errata (d-097 polarity, d-096 omission, d-004 cause, Profile A claim count) and omitted PART 06.8 mDeBERTa NLI false-entailment 0.9866 context"},
+    {"id": "F-10", "severity": "LOW", "title": "Out-of-scope research prototype limitations (A2 zero-lexical paraphrases, blinded human review, workstation run, PART 09 blockers, os_isolation tests)"}
+  ]
+}

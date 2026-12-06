@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-12-06T22:55:43.786623+00:00",
+  "evidence_root": "evidence/final-safety-patch-part-10-1d",
+  "file_count": 19,
+  "files_sha256": {
+    "evidence/final-safety-patch-part-10-1d/audit-summary.json": "aad664090d974c07cea4fa1e7bb122ebfa7e10c3f5746b8d24ab2b34c5c41334",
+    "evidence/final-safety-patch-part-10-1d/corrected-offline-eval/corrected-offline-part-10-1d-human-review-all-100-blinded.csv": "b56060bfc57c6f517b5e268d789d1b4826cabfe22ebccd8dc303c83dae2d3188",
+    "evidence/final-safety-patch-part-10-1d/corrected-offline-eval/corrected-offline-part-10-1d-human-review-blinding-key.json": "3fa1dc819f8a6199d26508b596a85e55e84a11eacfc4216cdb88377f3c296c6a",
+    "evidence/final-safety-patch-part-10-1d/corrected-offline-eval/corrected-offline-part-10-1d-human-review-package.json": "fe0127f053ee3d84a0914d41b91019fb33b33468deda9508d35c53d79dd39be5",
+    "evidence/final-safety-patch-part-10-1d/corrected-offline-eval/corrected-offline-part-10-1d-per-question.json": "7f4b5a2a29f512111d945e9138e3a9dd8dee8476a498759a080dc36e200d1528",
+    "evidence/final-safety-patch-part-10-1d/corrected-offline-eval/corrected-offline-part-10-1d-summary.json": "4881387c21203c1b7d92cc9b16ef1e9f3089456b9ba7b9054fa9e51b7d7b9016",
+    "evidence/final-safety-patch-part-10-1d/corrected-reporting-addendum.json": "af3c1ca7a26ea27e22da0d99317b65e90526bbd75fca5087e0edb5800cbe0b46",
+    "evidence/final-safety-patch-part-10-1d/deterministic-profile-service-verification.json": "9ea19337b25920c9e4143cac97e5cfc5688c882c22975f283b56ce5cd714cc86",
+    "evidence/final-safety-patch-part-10-1d/f01-f10-disposition-matrix.json": "dabb7d6e9dee8a1bb02718946fb13c4a949c7e14f2ee2629a6dc23ba1f460236",
+    "evidence/final-safety-patch-part-10-1d/historical-acceptance-crosswalk.json": "e001304d69ddfb29b82155834355e252293ec0c66915913d0ab336c1c53787b9",
+    "evidence/final-safety-patch-part-10-1d/historical-evidence-integrity.json": "2950e44201bcb38249cfdb937da17d4447d46de06ac802db0d372127a4982273",
+    "evidence/final-safety-patch-part-10-1d/patched-application-identities.json": "08366a37c0d5ef012ea96cf8515c356f196f5400f383e94aeb0d2b36b3505029",
+    "evidence/final-safety-patch-part-10-1d/post-fix-reproduction.json": "5fbb29ff6ef3e7b5461624f2807afc52e5c88d112c0c422ccd10d22687bd4c4f",
+    "evidence/final-safety-patch-part-10-1d/pre-fix-reproduction.json": "73bd03b556d09848f90706cd3bb10775d04bf6499abbb34c851454362b5927ab",
+    "evidence/final-safety-patch-part-10-1d/regression-summary.json": "0dd661168cf2adc9bf5dbad1cbb6dfae9b6386288cfd8c73dcb81e1e5e6b2044",
+    "evidence/final-safety-patch-part-10-1d/remaining-limitations.json": "325975e5ea804b4dd1b2652a481317beab46ee9a5978186c307b672a99750a05",
+    "evidence/final-safety-patch-part-10-1d/security-summary.json": "2bbf36d386f7a33bd4fd489b91b0f619a9bc7a1027e9745b560623a5eea0457b",
+    "evidence/final-safety-patch-part-10-1d/targeted-model-execution-budget.json": "f90f5a0cebe6f6a67f5f72aaee698f3fe77c65cc8dbfda15b7756780faca1988",
+    "evidence/final-safety-patch-part-10-1d/targeted-model-smoke-results.json": "3e99d6fbaaa3f67b7f6733e74368c4a53a20af91f335ccbab67c9fd7c69a9ecb"
+  }
+}

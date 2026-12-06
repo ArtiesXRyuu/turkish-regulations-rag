@@ -16,7 +16,9 @@ from .pipeline import GroundedQA, result
 RETRIEVAL_CONFIG = Path("configs/retrieval-part-06-8.yaml")
 GENERATION_CONFIG = Path("configs/generation-part-07.yaml")
 CANDIDATE_B_CONFIG = Path("configs/generation-part-10-1b-candidate-b.yaml")
+DETERMINISTIC_RESEARCH_CONFIG = Path("configs/generation-part-10-1d-deterministic-research.yaml")
 BERT_DESCRIPTOR = "part-06.7-bert.json"
+_CANDIDATE_B_VERSIONS = {"candidate-b-v1", "candidate-b-deterministic-v1"}
 
 
 class AnswerService:
@@ -43,6 +45,11 @@ class AnswerService:
         if self.mode == "DISABLED":
             self._unavailable("DISABLED", None, "DISABLED")
             return self
+        is_candidate_b = self.settings.version in _CANDIDATE_B_VERSIONS
+        if self.mode == "DETERMINISTIC_EXTRACTIVE" and not is_candidate_b:
+            raise ValueError("DETERMINISTIC_EXTRACTIVE mode requires a Candidate B configuration")
+        if self.settings.version == "candidate-b-deterministic-v1" and self.mode == "LOCAL_PRETRAINED":
+            raise ValueError("Deterministic research configuration cannot run in LOCAL_PRETRAINED mode")
         if self.mode == "LOCAL_PRETRAINED" and not embedding_descriptor:
             self._unavailable("MODEL_UNAVAILABLE", "EMBEDDING_DESCRIPTOR_REQUIRED")
             return self
@@ -71,7 +78,6 @@ class AnswerService:
         for item in filters:
             key, value = item.split("=", 1)
             self.filters[key] = value
-        is_candidate_b = self.settings.version == "candidate-b-v1"
         if self.mode == "LOCAL_PRETRAINED":
             started = perf_counter()
             try:
@@ -101,9 +107,10 @@ class AnswerService:
                 return self
             self.startup_ms["generation"] = (perf_counter() - started) * 1000
         if is_candidate_b:
+            strategy = "deterministic_extractive" if self.mode == "DETERMINISTIC_EXTRACTIVE" else self.settings.selection_strategy
             self.qa = CandidateBQA(
                 engine, profile, self.settings, self.mode, self.worker,
-                selection_strategy=self.settings.selection_strategy, allow_undated=allow_undated,
+                selection_strategy=strategy, allow_undated=allow_undated,
             )
         else:
             self.qa = GroundedQA(engine, profile, self.settings, self.mode, self.worker, path=path,
@@ -127,7 +134,7 @@ class AnswerService:
         state = "DEGRADED" if self.state == "READY" and self.worker and not worker_ready else self.state
         generation_model = None
         if worker_ready:
-            if self.settings.version == "candidate-b-v1":
+            if self.settings.version in _CANDIDATE_B_VERSIONS:
                 spec = ALLOWED_GGUF_MODELS.get(self.settings.model)
                 generation_model = f"{spec['model_id']}:{spec['quantization']}" if spec else self.settings.model
             else:

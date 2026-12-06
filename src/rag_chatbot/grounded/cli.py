@@ -18,7 +18,11 @@ def register(commands):
     command.add_argument("--backend", choices=("faiss", "python-test-double"))
     command.add_argument("--embedding-descriptor")
     command.add_argument("--generation-descriptor")
-    command.add_argument("--mode", choices=("DISABLED", "TEST_DOUBLE", "LOCAL_PRETRAINED"), default="DISABLED")
+    command.add_argument(
+        "--mode",
+        choices=("DISABLED", "TEST_DOUBLE", "DETERMINISTIC_EXTRACTIVE", "LOCAL_PRETRAINED"),
+        default="DISABLED",
+    )
     command.add_argument("--path", choices=("conservative", "recovery"), default="recovery")
     command.add_argument("--format", choices=("text", "json"), default="text")
     command.add_argument("--timeout", type=int, help="per-generation hard deadline in seconds")

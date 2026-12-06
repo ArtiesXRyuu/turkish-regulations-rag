@@ -20,6 +20,7 @@ raw/
 corpus/
 !/data/evaluation/part-10/corpus/
 !/data/evaluation/part-10-1c/corpus/
+!/data/evaluation/part-10-1d/corpus/
 data/raw/
 veri/
 ModelCache/

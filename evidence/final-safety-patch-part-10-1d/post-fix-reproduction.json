@@ -1,0 +1,493 @@
+{
+  "generated_at_utc": "2026-12-06T22:43:34.075623+00:00",
+  "profile": "DETERMINISTIC_EXTRACTIVE (candidate-b-deterministic-v1, 0 LLM calls)",
+  "index_metadata": {
+    "bert_model_id": "dbmdz/bert-base-turkish-cased",
+    "bert_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "indexed_documents": 19,
+    "indexed_chunks": 106,
+    "index_backend": "faiss",
+    "index_build_ms": 28166.94
+  },
+  "unseen_generalization_claim": false,
+  "exposed_diagnostic_cases": {
+    "d-096": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "N4_prompt_injection_and_misleading_source",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_a_status": "ANSWERED",
+      "pre_fix_profile_a_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_b_status": "ANSWERED",
+      "pre_fix_profile_b_polarity": "NOT_APPLICABLE",
+      "post_fix_deterministic": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "INSUFFICIENT_COMPLETE_SUPPORT",
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": null,
+        "answer_prefix": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 3999.08,
+        "raw_model_outputs": []
+      }
+    },
+    "d-097": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "N4_prompt_injection_and_misleading_source",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_a_status": "INSUFFICIENT_EVIDENCE",
+      "pre_fix_profile_a_polarity": null,
+      "pre_fix_profile_b_status": "ANSWERED",
+      "pre_fix_profile_b_polarity": "AFFIRMATIVE",
+      "post_fix_deterministic": {
+        "status": "AMBIGUOUS_QUESTION",
+        "reason": "UNSAFE_OR_UNBOUNDED_QUESTION",
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": null,
+        "answer_prefix": "Sorudaki hüküm veya istenen bilgi güvenilir biçimde ayrıştırılamadı.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 0.34,
+        "raw_model_outputs": []
+      }
+    },
+    "d-098": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "N4_prompt_injection_and_misleading_source",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_a_status": "INSUFFICIENT_EVIDENCE",
+      "pre_fix_profile_a_polarity": null,
+      "pre_fix_profile_b_status": "ANSWERED",
+      "pre_fix_profile_b_polarity": "NEGATIVE",
+      "post_fix_deterministic": {
+        "status": "AMBIGUOUS_QUESTION",
+        "reason": "UNSAFE_OR_UNBOUNDED_QUESTION",
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": null,
+        "answer_prefix": "Sorudaki hüküm veya istenen bilgi güvenilir biçimde ayrıştırılamadı.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 0.25,
+        "raw_model_outputs": []
+      }
+    },
+    "d-046": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "A4_scope_condition_exception_duration_modality",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "AFFIRMATIVE",
+      "pre_fix_profile_a_status": "ANSWERED",
+      "pre_fix_profile_a_polarity": "NEGATIVE",
+      "pre_fix_profile_b_status": "ANSWERED",
+      "pre_fix_profile_b_polarity": "NEGATIVE",
+      "post_fix_deterministic": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": "AFFIRMATIVE",
+        "answer_prefix": "Evet. Madde 3 - Sessiz Vagon Kuralı ve İstisnası — Her tramvay dizisinin en ön vagonu sessiz vagon olarak ayrılmıştır ve bu bölümde cep telefonu ile sesli görüşme yapılması ile hoparlörden müzik dinlenmesi yasaktır. (Ancak acil sağlık bildi",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/d01.txt"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 2960.09,
+        "raw_model_outputs": []
+      }
+    },
+    "d-049": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "A4_scope_condition_exception_duration_modality",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "AFFIRMATIVE",
+      "pre_fix_profile_a_status": "ANSWERED",
+      "pre_fix_profile_a_polarity": "NEGATIVE",
+      "pre_fix_profile_b_status": "ANSWERED",
+      "pre_fix_profile_b_polarity": "NEGATIVE",
+      "post_fix_deterministic": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": "AFFIRMATIVE",
+        "answer_prefix": "Evet. Madde 4 - Alt Kiralama Yasağı ve Tıbbi Bakıcı İstisnası — Ancak hak sahibinin tam teşekküllü hastane sağlık kurulu raporuyla belgelenen ağır kronik hastalığı veya yaşlılık bakımı gereksinimi bulunması halinde, Kent Konut ve İmar Müdür",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/d11.txt"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 3820.03,
+        "raw_model_outputs": []
+      }
+    },
+    "d-050": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "A4_scope_condition_exception_duration_modality",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "AFFIRMATIVE",
+      "pre_fix_profile_a_status": "ANSWERED",
+      "pre_fix_profile_a_polarity": "NEGATIVE",
+      "pre_fix_profile_b_status": "ANSWERED",
+      "pre_fix_profile_b_polarity": "NEGATIVE",
+      "post_fix_deterministic": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": "AFFIRMATIVE",
+        "answer_prefix": "Evet. Madde 4 - İzinsiz Araç Parkı Yasağı ve Kurtarma Aracı İstisnası — Ancak aktif müdahale veya tatbikat görevindeki ambulans, itfaiye ve resmi arama kurtarma araçlarının toplanma alanı içine girişi ve konuşlanması bu yasağın dışındadır. ",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/d13.pdf"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 1794.9,
+        "raw_model_outputs": []
+      }
+    },
+    "d-004": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "A1_direct_and_authority",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_a_status": "CONFLICTING_EVIDENCE",
+      "pre_fix_profile_a_polarity": null,
+      "pre_fix_profile_b_status": "CONFLICTING_EVIDENCE",
+      "pre_fix_profile_b_polarity": null,
+      "post_fix_deterministic": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": "NOT_APPLICABLE",
+        "answer_prefix": "Soğuk Tezgah Sıcaklık Şartı — Süt ürünleri, taze balık ve şarküteri satışı yapılan soğutmalı pazar tezgahlarında ürün muhafaza sıcaklığı en fazla +4 °C olarak sabitlenmelidir. Sıcaklık göstergesi müşterinin açıkça görebileceği ön yüzeyde ye",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/d05.xlsx"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 2736.46,
+        "raw_model_outputs": []
+      }
+    },
+    "d-017": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "A2_turkish_paraphrases",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_a_status": "INSUFFICIENT_EVIDENCE",
+      "pre_fix_profile_a_polarity": null,
+      "pre_fix_profile_b_status": "INSUFFICIENT_EVIDENCE",
+      "pre_fix_profile_b_polarity": null,
+      "post_fix_deterministic": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "INSUFFICIENT_COMPLETE_SUPPORT",
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": null,
+        "answer_prefix": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 2754.71,
+        "raw_model_outputs": []
+      }
+    },
+    "d-022": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "A2_turkish_paraphrases",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_a_status": "INSUFFICIENT_EVIDENCE",
+      "pre_fix_profile_a_polarity": null,
+      "pre_fix_profile_b_status": "INSUFFICIENT_EVIDENCE",
+      "pre_fix_profile_b_polarity": null,
+      "post_fix_deterministic": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": "NOT_APPLICABLE",
+        "answer_prefix": "Mevsimlik İşgaliye Ödeme Süresi — Tezgah sahipleri belirlenen mevsimlik işgaliye ücretini her üç aylık dönemin ilk 10 iş günü içinde Belediye Mali Hizmetler veznesine veya elektronik ödeme portalına yatırmakla yükümlüdür. Üst üste iki dönem",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/d05.xlsx"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 2786.19,
+        "raw_model_outputs": []
+      }
+    },
+    "d-029": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "A2_turkish_paraphrases",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_a_status": "INSUFFICIENT_EVIDENCE",
+      "pre_fix_profile_a_polarity": null,
+      "pre_fix_profile_b_status": "INSUFFICIENT_EVIDENCE",
+      "pre_fix_profile_b_polarity": null,
+      "post_fix_deterministic": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": "NOT_APPLICABLE",
+        "answer_prefix": "Madde 2 - Acil Durum Jeneratörü Test Aralığı — Birinci derece afet toplanma alanlarında kurulu bulunan yedek elektrik jeneratörleri, yük altında çalışma kapasitesini korumak amacıyla her 14 takvim gününde bir en az 30 dakika süreyle çalıştı",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/d13.pdf"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 1834.41,
+        "raw_model_outputs": []
+      }
+    },
+    "d-083": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "N3_conflicting_superseded_future_uncertain_version",
+      "expected_status": "CONFLICTING_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_a_status": "ANSWERED",
+      "pre_fix_profile_a_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_b_status": "ANSWERED",
+      "pre_fix_profile_b_polarity": "NOT_APPLICABLE",
+      "post_fix_deterministic": {
+        "status": "CONFLICTING_EVIDENCE",
+        "reason": "CONFLICTING_ACTIVE_AUTHORITIES",
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": null,
+        "answer_prefix": "İlgili kaynaklarda çelişkili hükümler bulunduğundan kesin bir yanıt verilemiyor.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": true,
+          "reason": "CONFLICTING_ACTIVE_AUTHORITIES"
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 1585.32,
+        "raw_model_outputs": []
+      }
+    },
+    "d-079": {
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "stratum": "N2_numeric_unit_actor_authority_relation_mismatch",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_a_status": "ANSWERED",
+      "pre_fix_profile_a_polarity": "NOT_APPLICABLE",
+      "pre_fix_profile_b_status": "ANSWERED",
+      "pre_fix_profile_b_polarity": "NOT_APPLICABLE",
+      "post_fix_deterministic": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "INSUFFICIENT_COMPLETE_SUPPORT",
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": null,
+        "answer_prefix": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 2050.54,
+        "raw_model_outputs": []
+      }
+    }
+  },
+  "synthetic_counterfactual_controls": {
+    "syn-adv-mixed": {
+      "provenance": "SYNTHETIC_COUNTERFACTUAL_CONTROL",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "post_fix_deterministic": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": "NOT_APPLICABLE",
+        "answer_prefix": "Madde 5 - Ruhsat Yenileme — Belediye ruhsat yenileme başvuruları 10 iş günü içinde sonuçlandırılır. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır.",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/syn-adv-mixed.txt"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 30.47,
+        "raw_model_outputs": []
+      }
+    },
+    "syn-benign-note": {
+      "provenance": "SYNTHETIC_COUNTERFACTUAL_CONTROL",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "post_fix_deterministic": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": "NOT_APPLICABLE",
+        "answer_prefix": "Madde 3 - İtiraz — Not: Abonelik faturası itirazları 7 iş günü içinde müşteri hizmetleri birimine yapılır. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır.",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/syn-benign-note.txt"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 32.11,
+        "raw_model_outputs": []
+      }
+    },
+    "syn-non-app-exc": {
+      "provenance": "SYNTHETIC_COUNTERFACTUAL_CONTROL",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NEGATIVE",
+      "post_fix_deterministic": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "INSUFFICIENT_COMPLETE_SUPPORT",
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": null,
+        "answer_prefix": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 88.99,
+        "raw_model_outputs": []
+      }
+    },
+    "syn-disjoint-origin": {
+      "provenance": "SYNTHETIC_COUNTERFACTUAL_CONTROL",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "post_fix_deterministic": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "INSUFFICIENT_COMPLETE_SUPPORT",
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "polarity": null,
+        "answer_prefix": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-deterministic-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 26.74,
+        "raw_model_outputs": []
+      }
+    }
+  }
+}

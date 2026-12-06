@@ -375,12 +375,16 @@ class FactualVerificationAndPolarityTests(unittest.TestCase):
             parse_joint_proposal('{"status":"answer","claims":[{"part":1,"id":"S3"}]}', 3),
             ("answer", [{"part": 1, "id": "S3"}]),
         )
+        self.assertEqual(
+            parse_joint_proposal('{"status":"answer","claims":[{"part":1,"id":"S1"},{"part":2,"id":"S1"}]}', 3),
+            ("answer", [{"part": 1, "id": "S1"}, {"part": 2, "id": "S1"}]),
+        )
         self.assertEqual(parse_per_req_proposal('{"status":"answer","id":"S2"}'), ("answer", "S2"))
         self.assertEqual(parse_polarity_output('{"polarity":"NEGATIVE"}'), "NEGATIVE")
 
         for bad in (
             '{"status":"answer","claims":[{"part":1,"id":"E1"}]}',  # non-neutral ID
-            '{"status":"answer","claims":[{"part":1,"id":"S1"},{"part":2,"id":"S1"}]}',  # duplicate ID
+            '{"status":"answer","claims":[{"part":1,"id":"S1"},{"part":1,"id":"S2"}]}',  # duplicate requirement part
             '{"status":"answer","claims":[{"part":1,"id":"S1","extra":1}]}',  # extra key
             '{"status":"answer","status":"abstain","claims":[]}',  # duplicate JSON key
         ):

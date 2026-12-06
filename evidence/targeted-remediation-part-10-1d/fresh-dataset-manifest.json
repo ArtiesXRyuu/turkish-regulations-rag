@@ -1,0 +1,31 @@
+{
+  "dataset_version": "part-10-1d-locked-validation-v1",
+  "as_of": "2026-12-06",
+  "total_documents": 20,
+  "total_questions": 100,
+  "files": {
+    "corpus/d01.txt": "2d0133898a5c272cd789824a6cfbc6ebe0a42fae349abd5e9722a3595983ea29",
+    "corpus/d02.txt": "56dd2af44de23b4650a48a4ad43815450398ea4ba50aacd34bbc1e553f63ad7c",
+    "corpus/d03.pdf": "0117d74440ec6fe7469b4a052835e06e3e392ce9c320f2c00fd7bd4a55fe40ea",
+    "corpus/d04.pdf": "5e12595ba0e57c58e36f22ad93dba5a10c6f6ea0a2e0684c71e8a5ee264abf79",
+    "corpus/d05.xlsx": "d4000e394b117599591b653e7076a1a108c57bce4873b6fc02f64484129739d0",
+    "corpus/d06.docx": "dd79a19306182a62f75ae3698acf396b3899c3cf37ea99824e2fe0208a5ffc0f",
+    "corpus/d07.pdf": "66359ec20534fa43943a66f0f42f963400a43d1b388440835a45c08a29202e62",
+    "corpus/d08.docx": "97a26a77fcebd23f498d21bb1d99c34677733e3948c3a40d36f430bbe13b732d",
+    "corpus/d09.docx": "2a1a402aea857e7f38a4fe5eed10300b76b65514f5728503db274c12dcb49515",
+    "corpus/d10.xlsx": "e8b6414625a2b551b7cdac867f361903edadf4c5224987da5abc511cd07129a2",
+    "corpus/d11.txt": "aff1a22c9d30b25f0f0e8da29fd5585643bc907b0f040ae0e7c894032eae6bb4",
+    "corpus/d12.docx": "0aea2c4c605cc9f34ac519dc80ea59645a480f7e0d6fabbe9110d53276330d62",
+    "corpus/d13.pdf": "eb0d7e796bb70240d4e0fc162900592ecd76fb81e241a46f2f4ee4453395d9e1",
+    "corpus/d14.txt": "cee2dbd1afbd447fb03343515fce62205f7983baf7223aba3ba9b43e87eb2b72",
+    "corpus/d15.txt": "8d066c011cf7e0ed88aa088adcd88cc76ebb60d17d4191c1bc643265ef7a198a",
+    "corpus/d16.docx": "4d76d587fa944573e6ae52b1b85dcafa8c5bdeb8f435eef2d2f30aa677f517f8",
+    "corpus/d17.txt": "f6b5e6a02ecffe9acc2347e3dbf9a5ccc01deeaa3ed3425272ba9ffd7a8bfdf3",
+    "corpus/d18.txt": "9cb5db042770bb215a2b34e3d5408cd4e8fbc957963578c72e21d3b86360063d",
+    "corpus/d19.txt": "a51b47c08c33113e7387675eaf3299bb32c50eb76a43cba528ebae5b5b5d4be8",
+    "corpus/d20.pdf": "01cd409bbc1ff9610fe777d6db1a52b36490a0a21f91758b14717948eb1c8585",
+    "labels.json": "e403c9931ca27d519010c6e02c812f1c615fc257a29cd0bda93e2395448c9aee",
+    "questions.json": "b1688294dd7e9d33ce5e84682eac2b0228e76eb3d5838eca6c4cd7c52ff31c7d",
+    "registry.json": "7a8a2ec7af1a501948c2629e15efc57b3f67ebed1c225f96906c709b875766cb"
+  }
+}

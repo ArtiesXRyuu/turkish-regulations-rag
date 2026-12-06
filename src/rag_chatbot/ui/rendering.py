@@ -16,8 +16,12 @@ STATUSES = {
     "INTERNAL_ERROR": "İşlem tamamlanamadı", "DISABLED": "Yanıt üretimi devre dışı",
     "CONTEXT_BUDGET": "Soru kapsamı çok geniş", "INVALID_INPUT": "Soru geçersiz",
 }
-MODES = {"LOCAL_PRETRAINED": "Yerel yapay zekâ modeli", "TEST_DOUBLE": "Test modu — gerçek LLM kullanılmıyor",
-         "DISABLED": "Yanıt üretimi devre dışı"}
+MODES = {
+    "LOCAL_PRETRAINED": "Yerel yapay zekâ modeli",
+    "DETERMINISTIC_EXTRACTIVE": "Deterministik çıkarımsal araştırma profili (LLM kullanılmıyor)",
+    "TEST_DOUBLE": "Test modu — gerçek LLM kullanılmıyor",
+    "DISABLED": "Yanıt üretimi devre dışı",
+}
 EFFECTIVE = {"ACTIVE": "Yürürlükte", "UNKNOWN": "Yürürlük durumu doğrulanamadı"}
 STATES = {"READY": "Sistem hazır", "MODEL_UNAVAILABLE": "Model hazır değil", "INDEX_UNAVAILABLE": "İndeks hazır değil",
           "DEGRADED": "Yeniden başlatma gerekiyor", "DISABLED": "Yanıt üretimi devre dışı",
@@ -98,10 +102,17 @@ def health_panel(service, allow_undated):
     rows = service.index.rows if service.index else ()
     documents = {row["document_id"]: row["document_version_id"] for row in rows}
     backend = {"FAISS": "FAISS", "faiss": "FAISS", "PYTHON_DOT_PRODUCT_TEST_DOUBLE": "Python test altyapısı"}
+    if health["generation_model"]:
+        model_status = health["generation_model"]
+    elif health["mode"] == "DETERMINISTIC_EXTRACTIVE" and health["ready"]:
+        model_status = "LLM kullanılmıyor (deterministik çıkarım)"
+    elif health["mode"] == "TEST_DOUBLE" and health["ready"]:
+        model_status = "Test sağlayıcısı"
+    else:
+        model_status = "Hazır değil"
     entries = [
         ("Çalışma modu", MODES[health["mode"]]), ("Cihaz", "CPU"),
-        ("Model durumu", health["generation_model"] or
-         ("Test sağlayıcısı" if health["mode"] == "TEST_DOUBLE" and health["ready"] else "Hazır değil")),
+        ("Model durumu", model_status),
         ("Gömme modeli", health["embedding_model"]),
         ("Model işçisi ağı", "Linux çekirdeğinde engelli" if health["worker_network_denied"]
          else "Uygulama düzeyinde çevrimdışı"),

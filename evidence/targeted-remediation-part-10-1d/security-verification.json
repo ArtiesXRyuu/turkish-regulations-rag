@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-12-06T16:42:23.906223+00:00",
+  "bandit_high_severity": {
+    "command": "/home/antigravity/ArtiesXRyuu/turkish-regulations-rag/.venv/bin/bandit -q -lll -r src scripts",
+    "returncode": 0,
+    "passed": true,
+    "stdout_tail": "",
+    "stderr_tail": ""
+  },
+  "repository_security_history": {
+    "command": "/home/antigravity/ArtiesXRyuu/turkish-regulations-rag/.venv/bin/python scripts/check_repository_security.py --history",
+    "returncode": 0,
+    "passed": true,
+    "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"tracked_files\": 814,\n  \"json_count\": 404,\n  \"reachable_history_blobs\": 1040,\n  \"findings\": [],\n  \"prohibited_files\": [],\n  \"changed_protected_files\": []\n}",
+    "stderr_tail": ""
+  },
+  "frozen_identities_intact": true,
+  "frozen_mismatches": [],
+  "part_09_release_gate_status": "BLOCKED",
+  "part_09_p09_27_hf_revocation": "BLOCKED_EXTERNAL_USER_ACTION",
+  "part_09_p09_21_filesystem_confinement": "OPEN_LINUX_DEPLOYMENT_GAP",
+  "human_review_status": "BLOCKED_NOT_PERFORMED",
+  "all_security_gates_passed": true
+}

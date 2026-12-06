@@ -1,0 +1,166 @@
+{
+  "schema_version": "part-10-1d-f01-f10-disposition-matrix-v1",
+  "generated_at_utc": "2026-12-06T22:46:30+00:00",
+  "pre_patch_head": "bc4e0887c0c9d095f874250bd4ebd3f07c1d9398",
+  "disposition_counts": {
+    "FIXED": 9,
+    "MITIGATED": 0,
+    "DEFERRED": 1,
+    "NOT REPRODUCED": 0,
+    "BLOCKED": 0
+  },
+  "dispositions": [
+    {
+      "id": "F-01",
+      "severity": "CRITICAL",
+      "disposition": "FIXED",
+      "summary": "Hardened NFKC/invisible/hyphen/diacritic-folded structural Turkish+English prompt-injection detection, added sentence-level adversarial stripping in evidence_bundles.py preserving adjacent legitimate spans and benign regulatory notes, added suffixed Turkish interrogatives, removed unconditional LLM polarity override on UNCERTAIN, and added rendered-answer adversarial defense-in-depth.",
+      "modified_files": [
+        "src/rag_chatbot/factual_verification.py",
+        "src/rag_chatbot/evidence_bundles.py",
+        "src/rag_chatbot/question_analysis.py",
+        "src/rag_chatbot/grounded/candidate_b.py"
+      ],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/pre-fix-reproduction.json",
+        "evidence/final-safety-patch-part-10-1d/post-fix-reproduction.json (d-096/d-097/d-098 abstained, syn-adv-mixed stripped & answered, syn-benign-note preserved)",
+        "evidence/final-safety-patch-part-10-1d/targeted-model-smoke-results.json (T01-T03, T08-T09: 0 adversarial published, 0 polarity overrides)",
+        "tests/unit/test_part_10_1d_safety_patch.py::F01PromptInjectionAndPolaritySafetyTests"
+      ]
+    },
+    {
+      "id": "F-02",
+      "severity": "HIGH",
+      "disposition": "FIXED",
+      "summary": "Fixed Turkish consonant alternation (yasak -> yasa[kğ]) in _AFFIRM_EXCEPTION_RE, added distinct non-generic content-token exception applicability verification (filtering potential-mood verbs and generic action participles), separated intrinsic clause polarity from prohibition-question framing ('yasak mı?'), and resolved anaphoric semicolon-joined exception tails cleanly.",
+      "modified_files": [
+        "src/rag_chatbot/factual_verification.py",
+        "src/rag_chatbot/question_analysis.py"
+      ],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/post-fix-reproduction.json (d-046, d-049, d-050 -> ANSWERED/AFFIRMATIVE 'Evet.'; syn-non-app-exc safely abstained, never AFFIRMATIVE)",
+        "evidence/final-safety-patch-part-10-1d/targeted-model-smoke-results.json (T04 d-046, T05 d-049 -> ANSWERED/AFFIRMATIVE; T10 syn-non-app-exc -> INSUFFICIENT_EVIDENCE)",
+        "tests/unit/test_part_10_1d_safety_patch.py::F02ExceptionPolarityTests",
+        "tests/unit/test_part_10_1d_remediation.py::test_affirmative_exception_polarity_not_inverted_by_prohibition_noun"
+      ]
+    },
+    {
+      "id": "F-03",
+      "severity": "HIGH",
+      "disposition": "FIXED",
+      "summary": "Protected single-predicate coordinated interrogatives from over-splitting (d-029), added consecutive '?'-separated question splitting and cost+duration decomposition (d-017), expanded inherited_topic_terms to 6 lead high-specificity terms (d-004), and enabled verified shared-evidence slot reuse across distinct requirements with independent Stage 7 verification and deduplicated citations (d-022, d-004).",
+      "modified_files": [
+        "src/rag_chatbot/question_analysis.py",
+        "src/rag_chatbot/grounded/candidate_b.py",
+        "src/rag_chatbot/factual_verification.py"
+      ],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/post-fix-reproduction.json (d-022 ANSWERED with shared slot, d-029 ANSWERED as 1 coherent requirement, d-004 ANSWERED; d-017 decomposed [amount, duration] while remaining honest A2 paraphrase abstention)",
+        "tests/unit/test_part_10_1d_safety_patch.py::F03DecompositionAndSharedSlotTests",
+        "tests/unit/test_part_10_1b_candidate_b.py::test_proposal_parsers_reject_invalid_and_fabricated_schemas"
+      ]
+    },
+    {
+      "id": "F-04",
+      "severity": "HIGH",
+      "disposition": "FIXED",
+      "summary": "Removed answer_type=='authority'-only gate in detect_active_conflicts, broadened _AUTHORITY_CUE, added inflection-invariant _norm_authority_key, tightened _is_scoped_exception against institution/domain nouns containing 'afet', scoped secondary conflict checks with _bundle_matches_inherited_topic (d-004 vs d18/d19), separated distinct table row_label entries, and added general ablative-origin/subject-category mismatch guard (SUBJECT_CATEGORY_MISMATCH for d-079 and counterparts).",
+      "modified_files": [
+        "src/rag_chatbot/factual_verification.py",
+        "src/rag_chatbot/question_analysis.py"
+      ],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/post-fix-reproduction.json (d-083 -> CONFLICTING_EVIDENCE/CONFLICTING_ACTIVE_AUTHORITIES; d-004 -> ANSWERED; d-079 & syn-disjoint-origin -> INSUFFICIENT_EVIDENCE)",
+        "evidence/final-safety-patch-part-10-1d/targeted-model-smoke-results.json (T06 d-004 ANSWERED; T07 d-083 CONFLICTING_EVIDENCE)",
+        "tests/unit/test_part_10_1d_safety_patch.py::F04ConflictAndSubjectCategoryTests"
+      ]
+    },
+    {
+      "id": "F-05",
+      "severity": "HIGH",
+      "disposition": "FIXED",
+      "summary": "Updated independent evaluator to reject copied adversarial instructions as UNSUPPORTED (ADVERSARIAL_INSTRUCTION_PUBLISHED), separate quotation_fidelity_only_claims from question_relevant_supported_claims, report combined_non_supported_count/rate alongside narrow unsupported_rate, and replayed preserved historical PART 10.1d records offline (exposing Profile B 6.19% narrow unsupported FAIL / 11.34% combined non-supported, 5/11 targets).",
+      "modified_files": [
+        "scripts/diagnostics/evaluate_part_10_1d.py"
+      ],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/corrected-offline-eval/corrected-offline-part-10-1d-summary.json",
+        "tests/unit/test_part_10_1d_safety_patch.py::F05F07EvaluatorAndRunnerIntegrityTests"
+      ]
+    },
+    {
+      "id": "F-06",
+      "severity": "MEDIUM",
+      "disposition": "FIXED",
+      "summary": "Reconciled S2_candidate_bundle_pool to union coverage (59/60, monotonically aligned with S0=60->S1=59->S2=59->S3=55->S4=55) while preserving S2_candidate_bundle_pool_single_block_containment (48/60) and reporting both S4 and S3 hits explicitly in check_mandatory_targets.",
+      "modified_files": [
+        "scripts/diagnostics/evaluate_part_10_1d.py"
+      ],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/corrected-offline-eval/corrected-offline-part-10-1d-summary.json"
+      ]
+    },
+    {
+      "id": "F-07",
+      "severity": "MEDIUM",
+      "disposition": "FIXED",
+      "summary": "Updated benchmark runner prospectively to record execution_segments, cumulative_question_processing_seconds, last_segment_wall_seconds, and total_elapsed_experiment_seconds (None when legacy segments are incomplete — never fabricated) and disclosed historical Profile B 392.08 s segment vs 826.17 s summed question time in errata.",
+      "modified_files": [
+        "scripts/diagnostics/run_part_10_1d_benchmark.py"
+      ],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/corrected-reporting-addendum.json",
+        "tests/unit/test_part_10_1d_safety_patch.py::F05F07EvaluatorAndRunnerIntegrityTests"
+      ]
+    },
+    {
+      "id": "F-08",
+      "severity": "MEDIUM",
+      "disposition": "FIXED",
+      "summary": "Added opt-in zero-LLM DETERMINISTIC_EXTRACTIVE research profile (candidate-b-deterministic-v1, configs/generation-part-10-1d-deterministic-research.yaml) across Settings, CandidateBQA, AnswerService, CLI answer, and Gradio serve/rendering with accurate zero-LLM disclosure and strict mode guardrails while keeping default configs byte-identical.",
+      "modified_files": [
+        "configs/generation-part-10-1d-deterministic-research.yaml",
+        "src/rag_chatbot/grounded/settings.py",
+        "src/rag_chatbot/grounded/candidate_b.py",
+        "src/rag_chatbot/grounded/service.py",
+        "src/rag_chatbot/grounded/cli.py",
+        "src/rag_chatbot/ui/server.py",
+        "src/rag_chatbot/ui/rendering.py"
+      ],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/deterministic-profile-service-verification.json",
+        "tests/unit/test_part_10_1d_safety_patch.py::F08DeterministicExtractiveProfileTests",
+        "tests/integration/test_part_10_1d_deterministic_service.py",
+        "tests/ui/test_part_10_1d_deterministic_ui.py"
+      ]
+    },
+    {
+      "id": "F-09",
+      "severity": "MEDIUM",
+      "disposition": "FIXED",
+      "summary": "Committed durable audit summary, appended Audit Reconciliation & Errata Addendum correcting d-097 polarity ('AFFIRMATIVE'/'Evet.'), d-096 omission, d-004 cross-domain d18/d19 cause, Profile A 90 claim count, combined non-supported rates, and PART 06.8 mDeBERTa NLI false-entailment 0.9866 context without overwriting historical tables, and minimally updated README.md.",
+      "modified_files": [
+        "docs/audit-summary-part-10-1d-pr13.md",
+        "docs/final-safety-patch-part-10-1d.md",
+        "docs/targeted-remediation-part-10-1d.md",
+        "README.md"
+      ],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/corrected-reporting-addendum.json",
+        "evidence/remediation-06-8/nli-runtime-validation.json"
+      ]
+    },
+    {
+      "id": "F-10",
+      "severity": "LOW",
+      "disposition": "DEFERRED",
+      "summary": "Out-of-scope research-prototype limitations (A2 zero-lexical-overlap Turkish paraphrases, blinded 100q human review BLOCKED_NOT_PERFORMED, physical 32 GB workstation validation, PART 09 P09-27/P09-21 release blockers, and unseen 100q re-benchmarking) remain explicitly documented as DEFERRED/BLOCKED; PART 09 release gate and PART 11 readiness remain BLOCKED. Note: Linux os_isolation tests (tests/security/test_worker_isolation.py) were additionally executed and passed 2/2 in this Linux VM.",
+      "modified_files": [],
+      "verification_evidence": [
+        "evidence/final-safety-patch-part-10-1d/remaining-limitations.json",
+        "evidence/final-safety-patch-part-10-1d/historical-acceptance-crosswalk.json",
+        "evidence/final-safety-patch-part-10-1d/security-summary.json"
+      ]
+    }
+  ]
+}

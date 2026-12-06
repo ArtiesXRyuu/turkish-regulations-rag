@@ -1,0 +1,133 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /FirstChar 32 /LastChar 255 /Widths [600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600] /Encoding 4 0 R /ToUnicode 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /Ccedilla 129 /Gbreve 130 /Idotaccent 131 /Odieresis 132 /Scedilla 133 /Udieresis 134 /ccedilla 135 /gbreve 136 /dotlessi 137 /odieresis 138 /scedilla 139 /udieresis 140 /acircumflex 141 /icircumflex 142 /ucircumflex 143 /Acircumflex 144 /emdash 145 /endash 146 /quotedblleft 147 /quotedblright 148 /quoteleft 149 /quoteright 150 /degree] >>
+endobj
+5 0 obj
+<< /Length 594 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TurkishPart101d def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+23 beginbfchar
+<80> <00C7>
+<81> <011E>
+<82> <0130>
+<83> <00D6>
+<84> <015E>
+<85> <00DC>
+<86> <00E7>
+<87> <011F>
+<88> <0131>
+<89> <00F6>
+<8A> <015F>
+<8B> <00FC>
+<8C> <00E2>
+<8D> <00EE>
+<8E> <00FB>
+<8F> <00C2>
+<90> <2014>
+<91> <2013>
+<92> <201C>
+<93> <201D>
+<94> <2018>
+<95> <2019>
+<96> <00B0>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2558 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(KURGUSAL TEST BELGES\202 \220 Ger\206ek bir kuruma ait de\207ildir.) Tj
+T* (\202l\206e Halk K\213t\213phanesi Dijital El Yazmas\210 Koruma Y\211nergesi) Tj
+T* (Y\213r\213rl\213k Tarihi: 2025-07-01 | Kurum: \202l\206e Halk K\213t\213phanesi M\213d\213rl\213\207\213) Tj
+T* (Madde 1 - Okuma Salonu Talep S\213resi) Tj
+T* (Nadir eser ve el yazmas\210 koleksiyonunda yer alan fiziksel ciltleri incelemek) Tj
+T* (isteyen ara\212t\210rmac\210lar, inceleme tarihinden en az 4 i\212 g\213n\213 \211nce \202l\206e Halk) Tj
+T* (K\213t\213phanesi M\213d\213rl\213\207\213 Nadir Eser Birimine \206evrimi\206i veya yaz\210l\210 randevu talebi) Tj
+T* (iletmek zorundad\210r. Ayn\210 ara\212t\210rmac\210ya bir \206al\210\212ma g\213n\213nde en fazla 3 adet nadir) Tj
+T* (el yazmas\210 cilt teslim edilebilir.) Tj
+T* (Madde 2 - Nem ve Ayd\210nlatma Koruma S\210n\210rlar\210) Tj
+T* (El yazmas\210 koruma deposu ve \211zel inceleme salonunda ba\207\210l nem oran\210 y\213zde 45 ile) Tj
+T* (y\213zde 55 aral\210\207\210nda, ortam s\210cakl\210\207\210 ise 18 \226C ile 20 \226C aras\210nda sabit tutulur.) Tj
+T* (Sergileme ve inceleme masalar\210nda ayd\210nlatma \212iddeti 50 l\213ks de\207erini ge\206emez ve) Tj
+T* (fla\212l\210 foto\207raf \206ekimi kesinlikle yasakt\210r.) Tj
+T* (Madde 3 - Y\213ksek \200\211z\213n\213rl\213kl\213 Tarama Kopya \205creti) Tj
+T* (Ara\212t\210rmac\210lar\210n talebi \213zerine temass\210z \213stten taray\210c\210 ile haz\210rlanan 600 DPI) Tj
+T* (\206\211z\213n\213rl\213kl\213 dijital el yazmas\210 g\211r\213nt\213leri i\206in sayfa ba\212\210na 25 TL tarama) Tj
+T* (hizmet bedeli al\210n\210r. Toplam 100 sayfay\210 a\212an kurumsal koruma projelerinde) Tj
+T* (tarama teslim s\213resi \211deme onay\210ndan itibaren en fazla 12 i\212 g\213n\213 olarak) Tj
+T* (uygulan\210r.) Tj
+T* (Madde 4 - Ara\212t\210rmac\210 Eldiven Kullan\210m\210 ve \202stisnas\210) Tj
+T* (Fiziksel el yazmas\210 ciltlerin \206evrilmesi s\210ras\210nda standart uygulama temiz ve) Tj
+T* (pudras\210z pamuk eldiven tak\210lmas\210d\210r; ancak k\210r\210lgan par\212\211men veya yald\210zl\210 varak) Tj
+T* (i\206eren sayfalarda dokunsal hassasiyeti korumak amac\210yla konservat\211r onay\210yla) Tj
+T* (eldivensiz, yaln\210zca kurulanm\210\212 temiz ellerle inceleme yap\210lmas\210na istisnai izin) Tj
+T* (verilir. Kalem, s\210v\210 i\206ecek ve yap\210\212kan not ka\207\210d\210 hi\206bir ko\212ulda nadir eser) Tj
+T* (masas\210na al\210namaz.) Tj
+T* (Madde 5 - Ar\212ivler Aras\210 Sergi \203d\213n\206 Kurallar\210) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 544 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(Bir el yazmas\210 eserin ba\212ka bir kamu m\213zesi veya devlet ar\212ivindeki ge\206ici) Tj
+T* (sergide g\211sterilebilmesi i\206in en az 45 takvim g\213n\213 \211nce resmi protokol ba\212vurusu) Tj
+T* (yap\210lmas\210 ve eserin tam kapsaml\210 iklimlendirmeli nakliye sigortas\210n\210n al\210c\210) Tj
+T* (kurumca kar\212\210lanmas\210 zorunludur. Sergi \211d\213n\206 s\213resi tek seferde en fazla 60) Tj
+T* (takvim g\213n\213d\213r ve ayn\210 eser 3 y\210l i\206inde yeniden \211d\213n\206 verilemez.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000001162 00000 n 
+0000001587 00000 n 
+0000002231 00000 n 
+0000002357 00000 n 
+0000004966 00000 n 
+0000005092 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+5686
+%%EOF
