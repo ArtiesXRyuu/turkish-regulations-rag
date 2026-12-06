@@ -1,0 +1,212 @@
+{
+  "generated_at_utc": "2026-12-06T23:33:16.265824+00:00",
+  "portable_command": ".venv/bin/python -m rag_chatbot answer --question \"Kayıt yenilemede hangi belge verilir?\" --config configs/retrieval-part-06-8.yaml --generation-config configs/generation-part-10-1d-deterministic-research.yaml --mode DETERMINISTIC_EXTRACTIVE --backend faiss --embedding-descriptor part-06.7-bert.json --allow-undated-fixtures --format json",
+  "exit_code": 0,
+  "wall_ms": 15911.44,
+  "output": {
+    "status": "ANSWERED",
+    "mode": "DETERMINISTIC_EXTRACTIVE",
+    "reason": null,
+    "answer": "MADDE 1 — Kayıt Kurgusal kayıt haftası Ekim ayının ikinci pazartesi günü başlar. — Yenileme için mercan belgesi sunulur. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+    "model_revision": null,
+    "citations": [
+      {
+        "id": "S1",
+        "evidence_unit_id": "9e70df6782475a61676642b1ce0acf0427f96142f767cf599a81331330b6a7a1",
+        "chunk_id": "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+        "document_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+        "document_version_id": "9836924d5624306bf2aa4be13c14a6284d7178b1c78d399476badc605be1ea83",
+        "title": "Fictional academic-calendar.txt",
+        "source_path": "academic-calendar.txt",
+        "synthetic": true,
+        "source_url": null,
+        "page": null,
+        "physical_pages": [],
+        "article": "1",
+        "paragraph": "2",
+        "clause": null,
+        "locations": [
+          {
+            "page": null,
+            "page_label": null,
+            "article": "1",
+            "section": "BİRİNCİ BÖLÜM — Öğretim",
+            "paragraph": "2",
+            "clause": null,
+            "table_id": null,
+            "worksheet_name": null,
+            "row": null,
+            "column": null,
+            "bounding_box": null,
+            "span": [
+              159,
+              200
+            ],
+            "header": false
+          }
+        ],
+        "source_span": [
+          163,
+          200
+        ],
+        "quote": "Yenileme için mercan belgesi sunulur.",
+        "scope": [
+          {
+            "source_span": [
+              74,
+              89
+            ],
+            "text": "MADDE 1 — Kayıt"
+          },
+          {
+            "source_span": [
+              94,
+              158
+            ],
+            "text": "Kurgusal kayıt haftası Ekim ayının ikinci pazartesi günü başlar."
+          }
+        ],
+        "effective_status": "UNKNOWN",
+        "effective_from": null,
+        "effective_to": null,
+        "eligibility_status": "TEST_ONLY",
+        "qualifiers": [],
+        "source_intervals": [
+          [
+            163,
+            200
+          ]
+        ],
+        "logical_text": "Yenileme için mercan belgesi sunulur."
+      }
+    ],
+    "synthetic": true,
+    "diagnostics": {
+      "architecture": "candidate-b-deterministic-v1",
+      "implementation_revision": "candidate-b-v2.1-safety-patch",
+      "selection_strategy": "deterministic_extractive",
+      "output_valid": null,
+      "model_calls": 0,
+      "deterministic_requirements": 1,
+      "raw_model_outputs": [],
+      "actual_per_call_telemetry": [],
+      "deterministic_selected_slot_ids": {
+        "1": "S1"
+      },
+      "conflict_decision": {
+        "has_conflict": false,
+        "reason": null
+      },
+      "routing_decision": {
+        "mode": "DETERMINISTIC_EXTRACTIVE",
+        "strategy": "deterministic_extractive",
+        "deterministic_requirements": [
+          1
+        ],
+        "llm_routed_requirements": [],
+        "polarity_llm_called": false
+      },
+      "question_analysis_ms": 2.9,
+      "requirements": 1,
+      "is_yes_no": false,
+      "answer_types": [
+        "general_rule"
+      ],
+      "detected_requirements": [
+        {
+          "id": 1,
+          "text": "kayıt yenilemede hangi belge verilir?",
+          "answer_type": "general_rule",
+          "requested_attribute": "general_rule",
+          "expected_unit": null,
+          "high_specificity_terms": [
+            "kayıt",
+            "yenilemede"
+          ],
+          "named_entities": [],
+          "is_yes_no": false,
+          "has_exception_cue": false,
+          "has_condition_cue": false
+        }
+      ],
+      "retrieval_ms": 403.08,
+      "bundle_construction_ms": 403.02,
+      "ranked_sources": [
+        "academic-calendar.txt",
+        "practice.txt",
+        "graduation.txt",
+        "academic-calendar.txt"
+      ],
+      "candidate_bundles_count": 15,
+      "actual_retrieval_top10": [
+        {
+          "rank": 1,
+          "chunk_id": "01715177b479de2360f5b94b837610c52314aaf141adaff265d7090b810ef910",
+          "document_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+          "document_version_id": "9836924d5624306bf2aa4be13c14a6284d7178b1c78d399476badc605be1ea83",
+          "source_path": "academic-calendar.txt",
+          "source_span": [
+            74,
+            201
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": "e2f170e42ef50e3ec1c39f45dbc3319867a641432797c560be4a1d5c8951ebf6",
+          "document_id": "5d1d7d68319df3af102d6570304cda5eec46c4ec6bf3189966ac818e61011f5f",
+          "document_version_id": "902b81ce6d9624c1096e76552960655a33c1a7b2c5d8353301ed4bf8003ac2de",
+          "source_path": "practice.txt",
+          "source_span": [
+            74,
+            180
+          ]
+        },
+        {
+          "rank": 3,
+          "chunk_id": "48b88b744f03bda0b414983165b426aaf1912980890861928c0ffad917d12e35",
+          "document_id": "08537866ae027f7f4d42a966052b6840ea9a5f2e9038406ffe3628da9c78175b",
+          "document_version_id": "e4386038eb62dac8d4800960a3d3297154c35633cd90d6cde92bb2fd1f1dd055",
+          "source_path": "graduation.txt",
+          "source_span": [
+            50,
+            537
+          ]
+        },
+        {
+          "rank": 4,
+          "chunk_id": "bcaa24dd404b0bc6edf62d62059cd7cb118a7d30038ba4771c378d2b0cd9f087",
+          "document_id": "7dcde54947ae2eb231ca2952e0a2c443ac26f818e1e4f2510d09f4599855767b",
+          "document_version_id": "9836924d5624306bf2aa4be13c14a6284d7178b1c78d399476badc605be1ea83",
+          "source_path": "academic-calendar.txt",
+          "source_span": [
+            201,
+            486
+          ]
+        }
+      ],
+      "context_packing_ms": 0.15,
+      "context_units": 5,
+      "estimated_context_tokens": 460,
+      "selection_ms": 15.96,
+      "candidate_claims": 1,
+      "polarity_ms": 0.0,
+      "verification_ms": 3.5,
+      "claim_verification_ms": 3.5,
+      "polarity": "NOT_APPLICABLE",
+      "verification_details": [
+        {
+          "part": 1,
+          "id": "S1",
+          "supported": true,
+          "reason": null,
+          "grounded_ratio": 1.0,
+          "specific_grounded": "2/2",
+          "high_spec_grounded": "2/2",
+          "polarity": "NOT_APPLICABLE"
+        }
+      ],
+      "rendering_ms": 0.91,
+      "total_ms": 430.48
+    }
+  }
+}

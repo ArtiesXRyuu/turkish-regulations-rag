@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-12-06T23:46:36.175754+00:00",
+  "status": "PASS",
+  "checked_documents": 10,
+  "mermaid_blocks_checked": 6,
+  "broken_links": [],
+  "missing_code_paths": [],
+  "absolute_path_hits": [],
+  "mermaid_issues": [],
+  "unqualified_production_ready_hits": [],
+  "cli_and_readme_checks": {
+    "readme_has_faiss_and_bert_descriptor": true,
+    "installation_has_faiss_and_bert_descriptor": true,
+    "readme_embeds_6_screenshots": true,
+    "readme_has_classification": true
+  }
+}
