@@ -74,13 +74,17 @@ class ModelWorker:
             raise RuntimeError(f"{stage} failed in the model worker")
         return result
 
-    def score(self, *arguments):
+    def score(self, *arguments, timeout=None):
         with self.lock:
             if self.dead:
                 raise RuntimeError("Model worker is unavailable")
+            default_timeout = getattr(self.spec, "timeout_seconds", 5)
+            effective_timeout = default_timeout if timeout is None else min(default_timeout, float(timeout))
+            if effective_timeout <= 0:
+                raise TimeoutError("Model scoring exceeded total request deadline")
             try:
                 self.connection.send(arguments)
-                return self._receive(getattr(self.spec, "timeout_seconds", 5), "Model scoring")
+                return self._receive(effective_timeout, "Model scoring")
             except (OSError, TimeoutError, RuntimeError):
                 self._close(abort=True)
                 raise

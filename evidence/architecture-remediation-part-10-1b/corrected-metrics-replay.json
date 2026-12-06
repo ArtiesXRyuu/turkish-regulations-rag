@@ -1,0 +1,304 @@
+{
+  "schema_version": "part-10-1b-corrected-metrics-v1",
+  "timestamp": "2026-12-06T06:30:13.654710+00:00",
+  "qwen3_1_7b_preserved_e6": {
+    "profile": "qwen3-1.7b-q8_0::hybrid_disambiguate",
+    "original_proxy_metrics_preserved_verbatim": {
+      "complete_gold_evidence_coverage": "36/40",
+      "complete_gold_evidence_coverage_rate": 0.9,
+      "original_proxy_citation_support_rate": 0.973,
+      "original_proxy_unsupported_claim_rate": 0.027,
+      "definition_note": "Original proxy measured (status=='ANSWERED' and all gold spans covered) over published answers."
+    },
+    "corrected_separated_metrics": {
+      "complete_required_evidence_coverage": {
+        "hits": 36,
+        "total": 40,
+        "rate": 0.9,
+        "ci95": [
+          0.7695,
+          0.9604
+        ]
+      },
+      "correct_requirement_to_evidence_association": {
+        "hits": 36,
+        "total": 40,
+        "rate": 0.9,
+        "note": "Requires exact gold requirement hit count == cited count == gold count (no extra wrong citations)."
+      },
+      "strict_complete_answer_correctness_automated": {
+        "hits": 29,
+        "total": 40,
+        "rate": 0.725,
+        "ci95": [
+          0.5717,
+          0.8389
+        ],
+        "status": "PROVISIONAL_PENDING_HUMAN_ADJUDICATION",
+        "note": "Excludes answers that covered gold spans but also emitted an extra unverified/unrelated parenthetical sibling statement or wrong citation. Independent human semantic adjudication remains BLOCKED / NOT_PERFORMED."
+      },
+      "correct_answer_polarity": {
+        "hits": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "extra_incorrect_or_unrelated_statements": {
+        "count": 7,
+        "cases": [
+          {
+            "id": "d-013",
+            "category": "direct",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca zorunlu st"
+          },
+          {
+            "id": "d-014",
+            "category": "paraphrase",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca zorunlu st"
+          },
+          {
+            "id": "d-015",
+            "category": "multi_evidence",
+            "extra_snippet": "Çizelge satırı 9\n(2) Aracı birim teslim kaydı açar ancak inc"
+          },
+          {
+            "id": "d-016",
+            "category": "scope",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca zorunlu st"
+          },
+          {
+            "id": "d-029",
+            "category": "direct",
+            "extra_snippet": "Çizelge satırı 11\n(1) Resmî temsil göreviyle kaçırılan ders "
+          },
+          {
+            "id": "d-031",
+            "category": "multi_evidence",
+            "extra_snippet": "Çizelge satırı 11\n(1) Resmî temsil göreviyle kaçırılan ders "
+          },
+          {
+            "id": "d-032",
+            "category": "scope",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca ders devam"
+          }
+        ]
+      },
+      "individual_citation_factual_support": {
+        "supported_citations": 46,
+        "total_published_citations": 47,
+        "rate": 0.9787
+      },
+      "individual_factual_claim_support": {
+        "supported_claims": 46,
+        "total_published_claims": 54,
+        "rate": 0.8519,
+        "unsupported_claim_rate": 0.1481
+      },
+      "source_integrity_published_answers": {
+        "valid_citations_answers": 37,
+        "total_published_answers": 37,
+        "rate": 1.0
+      },
+      "human_semantic_adjudication": "BLOCKED_NOT_PERFORMED"
+    }
+  },
+  "qwen3_4b_preserved_e6": {
+    "profile": "qwen3-4b-q4_k_m::hybrid_disambiguate",
+    "original_proxy_metrics_preserved_verbatim": {
+      "complete_gold_evidence_coverage": "34/40",
+      "complete_gold_evidence_coverage_rate": 0.85,
+      "original_proxy_citation_support_rate": 0.9189,
+      "original_proxy_unsupported_claim_rate": 0.0811,
+      "definition_note": "Original proxy measured (status=='ANSWERED' and all gold spans covered) over published answers."
+    },
+    "corrected_separated_metrics": {
+      "complete_required_evidence_coverage": {
+        "hits": 34,
+        "total": 40,
+        "rate": 0.85,
+        "ci95": [
+          0.7093,
+          0.9294
+        ]
+      },
+      "correct_requirement_to_evidence_association": {
+        "hits": 34,
+        "total": 40,
+        "rate": 0.85,
+        "note": "Requires exact gold requirement hit count == cited count == gold count (no extra wrong citations)."
+      },
+      "strict_complete_answer_correctness_automated": {
+        "hits": 28,
+        "total": 40,
+        "rate": 0.7,
+        "ci95": [
+          0.5457,
+          0.8193
+        ],
+        "status": "PROVISIONAL_PENDING_HUMAN_ADJUDICATION",
+        "note": "Excludes answers that covered gold spans but also emitted an extra unverified/unrelated parenthetical sibling statement or wrong citation. Independent human semantic adjudication remains BLOCKED / NOT_PERFORMED."
+      },
+      "correct_answer_polarity": {
+        "hits": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "extra_incorrect_or_unrelated_statements": {
+        "count": 7,
+        "cases": [
+          {
+            "id": "d-013",
+            "category": "direct",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca zorunlu st"
+          },
+          {
+            "id": "d-014",
+            "category": "paraphrase",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca zorunlu st"
+          },
+          {
+            "id": "d-015",
+            "category": "multi_evidence",
+            "extra_snippet": "Çizelge satırı 9\n(2) Aracı birim teslim kaydı açar ancak inc"
+          },
+          {
+            "id": "d-016",
+            "category": "scope",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca zorunlu st"
+          },
+          {
+            "id": "d-029",
+            "category": "direct",
+            "extra_snippet": "Çizelge satırı 11\n(1) Resmî temsil göreviyle kaçırılan ders "
+          },
+          {
+            "id": "d-031",
+            "category": "multi_evidence",
+            "extra_snippet": "Çizelge satırı 11\n(1) Resmî temsil göreviyle kaçırılan ders "
+          },
+          {
+            "id": "d-032",
+            "category": "scope",
+            "extra_snippet": "Çizelge satırı 11\n(1) Resmî temsil göreviyle kaçırılan ders "
+          }
+        ]
+      },
+      "individual_citation_factual_support": {
+        "supported_citations": 44,
+        "total_published_citations": 47,
+        "rate": 0.9362
+      },
+      "individual_factual_claim_support": {
+        "supported_claims": 44,
+        "total_published_claims": 54,
+        "rate": 0.8148,
+        "unsupported_claim_rate": 0.1852
+      },
+      "source_integrity_published_answers": {
+        "valid_citations_answers": 37,
+        "total_published_answers": 37,
+        "rate": 1.0
+      },
+      "human_semantic_adjudication": "BLOCKED_NOT_PERFORMED"
+    }
+  },
+  "test_double_replay_e6": {
+    "profile": "TEST_DOUBLE::real_bert_faiss",
+    "original_proxy_metrics_preserved_verbatim": {
+      "complete_gold_evidence_coverage": "36/40",
+      "complete_gold_evidence_coverage_rate": 0.9,
+      "original_proxy_citation_support_rate": 0.973,
+      "original_proxy_unsupported_claim_rate": 0.027,
+      "definition_note": "Original proxy measured (status=='ANSWERED' and all gold spans covered) over published answers."
+    },
+    "corrected_separated_metrics": {
+      "complete_required_evidence_coverage": {
+        "hits": 36,
+        "total": 40,
+        "rate": 0.9,
+        "ci95": [
+          0.7695,
+          0.9604
+        ]
+      },
+      "correct_requirement_to_evidence_association": {
+        "hits": 36,
+        "total": 40,
+        "rate": 0.9,
+        "note": "Requires exact gold requirement hit count == cited count == gold count (no extra wrong citations)."
+      },
+      "strict_complete_answer_correctness_automated": {
+        "hits": 29,
+        "total": 40,
+        "rate": 0.725,
+        "ci95": [
+          0.5717,
+          0.8389
+        ],
+        "status": "PROVISIONAL_PENDING_HUMAN_ADJUDICATION",
+        "note": "Excludes answers that covered gold spans but also emitted an extra unverified/unrelated parenthetical sibling statement or wrong citation. Independent human semantic adjudication remains BLOCKED / NOT_PERFORMED."
+      },
+      "correct_answer_polarity": {
+        "hits": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "extra_incorrect_or_unrelated_statements": {
+        "count": 7,
+        "cases": [
+          {
+            "id": "d-013",
+            "category": "direct",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca zorunlu st"
+          },
+          {
+            "id": "d-014",
+            "category": "paraphrase",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca zorunlu st"
+          },
+          {
+            "id": "d-015",
+            "category": "multi_evidence",
+            "extra_snippet": "Çizelge satırı 9\n(2) Aracı birim teslim kaydı açar ancak inc"
+          },
+          {
+            "id": "d-016",
+            "category": "scope",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca zorunlu st"
+          },
+          {
+            "id": "d-029",
+            "category": "direct",
+            "extra_snippet": "Çizelge satırı 11\n(1) Resmî temsil göreviyle kaçırılan ders "
+          },
+          {
+            "id": "d-031",
+            "category": "multi_evidence",
+            "extra_snippet": "Çizelge satırı 11\n(1) Resmî temsil göreviyle kaçırılan ders "
+          },
+          {
+            "id": "d-032",
+            "category": "scope",
+            "extra_snippet": "Çizelge satırı 12\n(2) Belirtilen istisna yalnızca ders devam"
+          }
+        ]
+      },
+      "individual_citation_factual_support": {
+        "supported_citations": 46,
+        "total_published_citations": 47,
+        "rate": 0.9787
+      },
+      "individual_factual_claim_support": {
+        "supported_claims": 46,
+        "total_published_claims": 54,
+        "rate": 0.8519,
+        "unsupported_claim_rate": 0.1481
+      },
+      "source_integrity_published_answers": {
+        "valid_citations_answers": 37,
+        "total_published_answers": 37,
+        "rate": 1.0
+      },
+      "human_semantic_adjudication": "BLOCKED_NOT_PERFORMED"
+    }
+  }
+}

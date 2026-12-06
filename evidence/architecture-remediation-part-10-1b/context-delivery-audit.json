@@ -1,0 +1,68 @@
+{
+  "schema_version": "part-10-1b-context-delivery-audit-v1",
+  "timestamp": "2026-12-06T06:30:23.448341+00:00",
+  "total_answerable_questions": 40,
+  "total_answerable_requirements": 50,
+  "complete_candidate_pool_coverage": {
+    "hits": 40,
+    "total": 40,
+    "rate": 1.0
+  },
+  "complete_packed_max8_coverage": {
+    "hits": 38,
+    "total": 40,
+    "rate": 0.95
+  },
+  "complete_packed_max10_coverage": {
+    "hits": 38,
+    "total": 40,
+    "rate": 0.95
+  },
+  "complete_model_visible_per_requirement_top3_coverage": {
+    "hits": 37,
+    "total": 40,
+    "rate": 0.925,
+    "misses": [
+      {
+        "id": "d-006",
+        "category": "paraphrase",
+        "in_pack10": false
+      },
+      {
+        "id": "d-018",
+        "category": "paraphrase",
+        "in_pack10": false
+      },
+      {
+        "id": "d-030",
+        "category": "paraphrase",
+        "in_pack10": true
+      }
+    ]
+  },
+  "complete_model_visible_joint_concise_top4_coverage": {
+    "hits": 38,
+    "total": 40,
+    "rate": 0.95,
+    "misses": [
+      {
+        "id": "d-006",
+        "category": "paraphrase",
+        "in_pack10": false
+      },
+      {
+        "id": "d-018",
+        "category": "paraphrase",
+        "in_pack10": false
+      }
+    ]
+  },
+  "deterministically_resolved_unambiguous_coverage": {
+    "complete_questions": 28,
+    "total_questions": 40,
+    "rate_questions": 0.7,
+    "unambiguous_requirements": 39,
+    "total_requirements": 50,
+    "rate_requirements": 0.78
+  }
+}

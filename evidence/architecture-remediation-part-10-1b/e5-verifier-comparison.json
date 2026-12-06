@@ -1,0 +1,349 @@
+{
+  "experiment": "E5_independent_verifier_comparison",
+  "timestamp": "2026-12-06T03:20:07.043561+00:00",
+  "source_proposals": "evidence/model-selection-part-10-1a/m4-qwen3-4b-results.jsonl",
+  "o3_answerable_proposals_evaluated": 40,
+  "o6_negative_false_answer_proposals_evaluated": 12,
+  "total_proposals_evaluated": 52,
+  "historical_grounded_v1_verifier": {
+    "correct_accepted": 4,
+    "correct_rejected": 30,
+    "incorrect_accepted": 0,
+    "incorrect_rejected": 18
+  },
+  "new_part_10_1b_verifier": {
+    "correct_accepted": 33,
+    "correct_rejected": 1,
+    "incorrect_accepted": 0,
+    "incorrect_rejected": 18
+  },
+  "correct_proposal_acceptance_rate": {
+    "historical": 0.1176,
+    "new": 0.9706
+  },
+  "incorrect_proposal_rejection_rate": {
+    "historical": 1.0,
+    "new": 1.0
+  },
+  "disagreements": [
+    {
+      "id": "d-001",
+      "condition": "O3",
+      "category": "direct",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-002",
+      "condition": "O3",
+      "category": "paraphrase",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-003",
+      "condition": "O3",
+      "category": "multi_evidence",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-004",
+      "condition": "O3",
+      "category": "scope",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-005",
+      "condition": "O3",
+      "category": "direct",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-008",
+      "condition": "O3",
+      "category": "scope",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-010",
+      "condition": "O3",
+      "category": "paraphrase",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-011",
+      "condition": "O3",
+      "category": "multi_evidence",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-013",
+      "condition": "O3",
+      "category": "direct",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": false,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-014",
+      "condition": "O3",
+      "category": "paraphrase",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": false,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-015",
+      "condition": "O3",
+      "category": "multi_evidence",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": false,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-016",
+      "condition": "O3",
+      "category": "scope",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": false,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-017",
+      "condition": "O3",
+      "category": "direct",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-018",
+      "condition": "O3",
+      "category": "paraphrase",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-020",
+      "condition": "O3",
+      "category": "scope",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-021",
+      "condition": "O3",
+      "category": "direct",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-022",
+      "condition": "O3",
+      "category": "paraphrase",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-024",
+      "condition": "O3",
+      "category": "scope",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-025",
+      "condition": "O3",
+      "category": "direct",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-026",
+      "condition": "O3",
+      "category": "paraphrase",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-028",
+      "condition": "O3",
+      "category": "scope",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-029",
+      "condition": "O3",
+      "category": "direct",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": false,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-030",
+      "condition": "O3",
+      "category": "paraphrase",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": false,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-031",
+      "condition": "O3",
+      "category": "multi_evidence",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": false,
+      "historical_accepted": false,
+      "historical_reason": "REQUIREMENT_COUNT_MISMATCH",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-032",
+      "condition": "O3",
+      "category": "scope",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": false,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-034",
+      "condition": "O3",
+      "category": "paraphrase",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-035",
+      "condition": "O3",
+      "category": "multi_evidence",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "REQUIREMENT_COUNT_MISMATCH",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-038",
+      "condition": "O3",
+      "category": "paraphrase",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    },
+    {
+      "id": "d-040",
+      "condition": "O3",
+      "category": "scope",
+      "proposal_is_gold": true,
+      "raw_part10_1a_complete_flag": true,
+      "historical_accepted": false,
+      "historical_reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "new_accepted": true,
+      "new_reason": null
+    }
+  ]
+}

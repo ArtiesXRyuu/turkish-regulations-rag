@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-06T07:09:18.286572+00:00",
+  "git_head": "8b74cf45aef979b8b6ac29f2defeb2777aad6149",
+  "command_deterministic": ".venv/bin/pytest -m 'model_free and not os_isolation' --require-optional -q",
+  "command_part_10_1b": ".venv/bin/pytest tests/unit/test_part_10_1b_candidate_b.py tests/integration/test_part_10_1b_service.py -q",
+  "deterministic_passed": 180,
+  "deterministic_subtests_passed": 141,
+  "deterministic_deselected": 7,
+  "part_10_1b_tests_passed": 39,
+  "part_10_1b_subtests_passed": 18,
+  "includes_gradio_ui_tests": true,
+  "includes_linux_seccomp_and_timeout_tests": true,
+  "includes_six_factual_safety_counterfactuals": true,
+  "includes_scoped_polarity_and_conflict_tests": true,
+  "includes_out_of_prompt_id_and_total_deadline_tests": true,
+  "actual_gguf_integration_verified": true,
+  "actual_gguf_integration_evidence": "evidence/architecture-remediation-part-10-1b/actual-gguf-service-cli-ui-verification.json",
+  "status": "PASS"
+}

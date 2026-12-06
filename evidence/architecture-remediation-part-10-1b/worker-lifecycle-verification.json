@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-06T03:15:10.676055+00:00",
+  "seccomp_kernel_socket_denial_probe": "SOCKET_DENIED:1",
+  "seccomp_denied_as_expected": true,
+  "timeout_hard_termination_triggered": true,
+  "worker_marked_dead_after_timeout": true,
+  "persistent_worker_clean_shutdown": {
+    "qwen3-1.7b-q8_0": true,
+    "qwen3-4b-q4_k_m": true
+  },
+  "no_local_http_server": true,
+  "no_rpc_backend_loaded": true,
+  "ipc_transport": "os_pipes_spawn_process"
+}

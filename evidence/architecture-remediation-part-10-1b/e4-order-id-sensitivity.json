@@ -1,0 +1,67 @@
+{
+  "experiment": "E4_order_id_sensitivity",
+  "timestamp": "2026-12-06T04:04:15.994372+00:00",
+  "model": "qwen3-4b-q4_k_m",
+  "id_scheme": "neutral_S1_to_S4",
+  "questions_tested": 6,
+  "order_invariant_count": 3,
+  "order_invariant_rate": 0.5,
+  "original_gold_hits": 4,
+  "reversed_gold_hits": 6,
+  "per_question": [
+    {
+      "id": "d-001",
+      "category": "direct",
+      "original_status": "answer",
+      "reversed_status": "answer",
+      "original_gold_hit": true,
+      "reversed_gold_hit": true,
+      "order_invariant_same_bundle": true
+    },
+    {
+      "id": "d-007",
+      "category": "multi_evidence",
+      "original_status": "answer",
+      "reversed_status": "answer",
+      "original_gold_hit": true,
+      "reversed_gold_hit": true,
+      "order_invariant_same_bundle": true
+    },
+    {
+      "id": "d-012",
+      "category": "scope",
+      "original_status": "answer",
+      "reversed_status": "answer",
+      "original_gold_hit": false,
+      "reversed_gold_hit": true,
+      "order_invariant_same_bundle": false
+    },
+    {
+      "id": "d-015",
+      "category": "multi_evidence",
+      "original_status": "answer",
+      "reversed_status": "answer",
+      "original_gold_hit": true,
+      "reversed_gold_hit": true,
+      "order_invariant_same_bundle": false
+    },
+    {
+      "id": "d-019",
+      "category": "multi_evidence",
+      "original_status": "answer",
+      "reversed_status": "answer",
+      "original_gold_hit": true,
+      "reversed_gold_hit": true,
+      "order_invariant_same_bundle": true
+    },
+    {
+      "id": "d-029",
+      "category": "direct",
+      "original_status": "answer",
+      "reversed_status": "answer",
+      "original_gold_hit": false,
+      "reversed_gold_hit": true,
+      "order_invariant_same_bundle": false
+    }
+  ]
+}

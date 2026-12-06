@@ -22,7 +22,7 @@ EFFECTIVE = {"ACTIVE": "Yürürlükte", "UNKNOWN": "Yürürlük durumu doğrulan
 STATES = {"READY": "Sistem hazır", "MODEL_UNAVAILABLE": "Model hazır değil", "INDEX_UNAVAILABLE": "İndeks hazır değil",
           "DEGRADED": "Yeniden başlatma gerekiyor", "DISABLED": "Yanıt üretimi devre dışı",
           "STOPPING": "Sistem kapanıyor", "STOPPED": "Sistem kapalı", "LOADING": "Sistem yükleniyor"}
-_ID = re.compile(r"E[1-9][0-9]?")
+_ID = re.compile(r"[ES][1-9][0-9]?")
 _UNSAFE_URL = re.compile(r"[\\\x00-\x20\x7f]|%(?![a-f0-9]{2})|%(?:0[0-9a-f]|1[0-9a-f]|7f|25|2f|5c)", re.I)
 
 

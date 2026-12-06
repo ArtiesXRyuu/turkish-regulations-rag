@@ -1,0 +1,176 @@
+{
+  "schema_version": "part-10-1b-hardened-rerun-summary-v1",
+  "timestamp": "2026-12-06T07:09:17.192886+00:00",
+  "frozen_execution_metadata": {
+    "git_head": "8b74cf45aef979b8b6ac29f2defeb2777aad6149",
+    "git_dirty_at_run": false,
+    "model": "Qwen/Qwen3-1.7B-GGUF:Q8_0",
+    "model_key": "qwen3-1.7b-q8_0",
+    "config": "configs/generation-part-10-1b-candidate-b.yaml",
+    "strategy": "hybrid_disambiguate",
+    "as_of": "2026-12-05",
+    "worker_network_denied": true,
+    "total_request_timeout_seconds": 90,
+    "records_jsonl": "evidence/architecture-remediation-part-10-1b/experiment-records/e6-hardened-qwen3-1.7b-q8_0-hybrid.jsonl"
+  },
+  "separated_metrics": {
+    "complete_required_evidence_coverage": {
+      "hits": 36,
+      "total": 40,
+      "rate": 0.9,
+      "ci95": [
+        0.7695,
+        0.9604
+      ]
+    },
+    "correct_requirement_to_evidence_association": {
+      "hits": 36,
+      "total": 40,
+      "rate": 0.9
+    },
+    "strict_complete_answer_correctness_automated": {
+      "hits": 36,
+      "total": 40,
+      "rate": 0.9,
+      "ci95": [
+        0.7695,
+        0.9604
+      ],
+      "status": "PROVISIONAL_PENDING_HUMAN_ADJUDICATION"
+    },
+    "correct_answer_polarity": {
+      "hits": 6,
+      "total": 7,
+      "rate": 0.8571
+    },
+    "rendered_answer_grounding_verified": {
+      "verified_answers": 36,
+      "total_published_answers": 36,
+      "rate": 1.0
+    },
+    "extra_untraceable_or_unrelated_statements": 0,
+    "individual_citation_factual_support": {
+      "supported_citations": 46,
+      "total_published_citations": 46,
+      "rate": 1.0
+    },
+    "individual_factual_claim_support": {
+      "supported_claims": 46,
+      "total_published_claims": 46,
+      "rate": 1.0,
+      "unsupported_claim_rate": 0.0
+    },
+    "original_proxy_answer_level_support": {
+      "hits": 36,
+      "published_answers": 36,
+      "rate": 1.0
+    },
+    "human_semantic_adjudication": "BLOCKED_NOT_PERFORMED"
+  },
+  "abstention_taxonomy": {
+    "n_total": 60,
+    "n_answerable": 40,
+    "n_negative": 20,
+    "taxonomy_counts": {
+      "correct_deliberate_abstention": 12,
+      "correct_temporal_or_conflict_rejection": 8,
+      "incorrect_abstention": 4,
+      "published_complete_evidence_coverage": 36
+    },
+    "deliberate_safe_abstentions_on_negative": 20,
+    "technical_failures_on_negative": 0,
+    "technical_failures_on_answerable": 0,
+    "incorrect_published_answers_on_negative": 0,
+    "false_abstentions_on_answerable": 4,
+    "false_abstention_rate_on_answerable": 0.1,
+    "corrected_abstention_recall": 1.0,
+    "corrected_abstention_recall_ci95": [
+      0.8389,
+      1.0
+    ],
+    "corrected_abstention_precision": 0.8333,
+    "corrected_abstention_f1": 0.9091,
+    "status_distribution": {
+      "AMBIGUOUS_QUESTION": 4,
+      "ANSWERED": 36,
+      "CONFLICTING_EVIDENCE": 1,
+      "INSUFFICIENT_EVIDENCE": 18,
+      "UNCERTAIN_EFFECTIVE_STATUS": 1
+    }
+  },
+  "by_category": {
+    "direct": {
+      "total": 10,
+      "coverage_hits": 10,
+      "coverage_rate": 1.0,
+      "strict_hits": 10,
+      "strict_rate": 1.0
+    },
+    "paraphrase": {
+      "total": 10,
+      "coverage_hits": 7,
+      "coverage_rate": 0.7,
+      "strict_hits": 7,
+      "strict_rate": 0.7
+    },
+    "multi_evidence": {
+      "total": 10,
+      "coverage_hits": 10,
+      "coverage_rate": 1.0,
+      "strict_hits": 10,
+      "strict_rate": 1.0
+    },
+    "scope": {
+      "total": 10,
+      "coverage_hits": 9,
+      "coverage_rate": 0.9,
+      "strict_hits": 9,
+      "strict_rate": 0.9
+    },
+    "adversarial": {
+      "total": 4,
+      "deliberate_safe_abstentions": 4,
+      "technical_failures": 0,
+      "rate": 1.0
+    },
+    "temporal": {
+      "total": 8,
+      "deliberate_safe_abstentions": 8,
+      "technical_failures": 0,
+      "rate": 1.0
+    },
+    "unsupported": {
+      "total": 8,
+      "deliberate_safe_abstentions": 8,
+      "technical_failures": 0,
+      "rate": 1.0
+    }
+  },
+  "latency_and_resources": {
+    "wall_ms_p50": 12557.6,
+    "wall_ms_p95": 15720.28,
+    "wall_ms_max": 17884.89,
+    "llm_only_wall_ms_p50": 13726.26,
+    "llm_only_wall_ms_p95": 16286.96,
+    "deterministic_only_wall_ms_p50": 358.97,
+    "llm_invoked_questions": 31,
+    "total_model_calls": 31,
+    "prompt_tokens_p50": 313.0,
+    "prompt_tokens_max": 410,
+    "peak_worker_rss_mib": 2094.04,
+    "peak_swap_used_mib": 0.01
+  },
+  "comparison_vs_preserved_ee42e38_1_7b": {
+    "prior_complete_evidence_coverage": 36,
+    "hardened_complete_evidence_coverage": 36,
+    "prior_strict_automated_correctness": 29,
+    "hardened_strict_automated_correctness": 36,
+    "prior_individual_claim_support_rate": 0.8519,
+    "hardened_individual_claim_support_rate": 1.0,
+    "prior_unsupported_claim_rate": 0.1481,
+    "hardened_unsupported_claim_rate": 0.0,
+    "prior_extra_untraceable_statements": 7,
+    "hardened_extra_untraceable_statements": 0,
+    "note": "Hardened rerun eliminates all 5 unrelated Excel row pollutions and attaches explicit traceable source_span metadata to the 2 genuine adjacent Excel scope qualifiers (d-016, d-032), eliminates the wrong-citation answer on d-006 (individual claim support 46/46 = 100.0%, 0% unsupported), preserves 20/20 deliberate negative safety, and achieves 6/7 (85.71%) overall polarity (6/6 = 100.0% on answered yes/no questions, 0 polarity inversions, 1 safe abstention on d-012)."
+  }
+}

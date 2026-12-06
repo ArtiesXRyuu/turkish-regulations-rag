@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-06T03:12:53.020599+00:00",
+  "llama_cpp_release": {
+    "repo": "ggml-org/llama.cpp",
+    "tag": "b13019",
+    "asset": "llama-b13019-bin-ubuntu-x64.tar.gz",
+    "size_bytes": 23809332,
+    "sha256": "f9f088c9ec75e5a6efbd601edaabba8007d047ceba416d02200c9d02c5812c16"
+  },
+  "tarball_present": true,
+  "tarball_sha256_verified": true,
+  "extracted_tree_verified": true,
+  "verified_runtime_files_count": 17,
+  "verified_runtime_symlinks_count": 6,
+  "rpc_library_loaded": false,
+  "models": {
+    "qwen3-4b-q4_k_m": {
+      "model_id": "Qwen/Qwen3-4B-GGUF",
+      "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "filename": "Qwen3-4B-Q4_K_M.gguf",
+      "quantization": "Q4_K_M",
+      "license": "apache-2.0",
+      "size_bytes": 2497280256,
+      "sha256_verified": true
+    },
+    "qwen3-1.7b-q8_0": {
+      "model_id": "Qwen/Qwen3-1.7B-GGUF",
+      "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+      "filename": "Qwen3-1.7B-Q8_0.gguf",
+      "quantization": "Q8_0",
+      "license": "apache-2.0",
+      "size_bytes": 1834426016,
+      "sha256_verified": true
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "candidate-b-v1",
+  "model": "qwen3-1.7b-q8_0",
+  "device": "cpu",
+  "runtime": "llama.cpp-gguf",
+  "context_tokens": 2048,
+  "output_tokens": 96,
+  "max_claims": 3,
+  "max_units": 10,
+  "max_documents": 6,
+  "question_chars": 600,
+  "validation_ms": 500,
+  "load_seconds": 60,
+  "timeout_seconds": 90,
+  "retry": 0,
+  "structured_output": "strict-json-v2-neutral-ids",
+  "sampling": "greedy",
+  "context_policy": "coverage-aware-bundles-v1",
+  "security_policy": "local-pinned-gguf-seccomp-v1",
+  "selection_strategy": "hybrid_disambiguate"
+}
