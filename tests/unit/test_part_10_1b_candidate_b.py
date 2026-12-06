@@ -685,6 +685,16 @@ class FactualSafetyCounterfactualTests(unittest.TestCase):
         self.assertFalse(v.supported)
         self.assertEqual(v.reason, "ACTOR_SCOPE_MISMATCH")
 
+    def test_domain_topic_discriminator_not_bypassed_by_fixture_header(self):
+        src = _make_source("cf-topic", "Yenileme için mercan belgesi sunulur.")
+        engine, _ = _build_fixture(src)
+        bundle = next(b for b in build_evidence_bundles(engine.index.rows) if "mercan" in b.unit.span.text)
+        an = analyze_question("Kurgusal burs başvurusu için hangi belge gerekir?")
+        v = verify_single_claim(
+            an.requirements[0], "S1", bundle, as_of="2026-04-20", allow_undated=False, dense_similarity=0.90
+        )
+        self.assertFalse(v.supported)
+
 
 @pytest.mark.unit
 class HardenedPolarityAndConflictTests(unittest.TestCase):

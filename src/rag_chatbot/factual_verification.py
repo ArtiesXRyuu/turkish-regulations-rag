@@ -27,11 +27,11 @@ from .question_analysis import (
     turkish_stems,
 )
 
-# Generic high-frequency domain words that alone cannot prove positive support for a specific claim.
+# Structural/boilerplate words that alone cannot prove positive factual support for a specific claim.
+# Domain topic discriminators (e.g. burs, staj, arşiv, kütüphane, mazeret, geçiş, devam, sınav) MUST stay specific!
 _GENERIC_DOMAIN_TERMS = frozenset(
-    "kesin kayıt başvuru ders sınav mazeret staj arşiv başarı burs akademik takvim "
-    "devam yatay geçiş kütüphane ödünç kitap öğrenci belge form çizelge metin "
-    "yönerge yönetmelik karar madde fıkra bent kurum okul dönem süre gün".split()
+    "kurgusal test belge form çizelge metin yönerge yönetmelik karar "
+    "madde fıkra bent kurum okul dönem süre gün öğrenci başvuru".split()
 )
 
 _CONTRAST_NEG_CUES = re.compile(
