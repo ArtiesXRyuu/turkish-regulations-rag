@@ -1,0 +1,28 @@
+{
+  "phase": "PART-10.1a",
+  "measured_on_host": true,
+  "hardware": {
+    "os": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "cpu_count": 2,
+    "cpu_model": "x86_64",
+    "cpu_isa": {
+      "avx": true,
+      "avx2": true,
+      "fma": true,
+      "avx512f": false,
+      "avx512_bf16": false,
+      "amx_bf16": false
+    },
+    "ram_total_bytes": 8345567232,
+    "ram_available_bytes": 7782658048,
+    "swap_total_bytes": 8589930496,
+    "disk_free_bytes": 87342411776
+  },
+  "notes": [
+    "CPU supports AVX, AVX2, and FMA only; AVX512_BF16 and AMX_BF16 are absent.",
+    "Swap is excluded from safe inference RAM calculations.",
+    "No GPU is attached; all experiments execute on CPU-only."
+  ]
+}

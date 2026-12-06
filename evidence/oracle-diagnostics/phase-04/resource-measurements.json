@@ -1,0 +1,42 @@
+{
+  "o6_stage_wall_seconds": 225.35,
+  "parent_peak_rss_mib": 831.51,
+  "bert_load_ms": 7866.35,
+  "index_build_ms": 6542.9,
+  "qwen_load_ms": 24912.13,
+  "qwen_worker_runtime": {
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "threads": 2,
+    "peak_rss_mib": 4763.88671875
+  },
+  "worker_network_denied": true,
+  "per_condition_latency_rss": {
+    "O1": {
+      "p50_ms": 540.75,
+      "p95_ms": 11191.01,
+      "peak_rss_mib": 4764.14
+    },
+    "O2": {
+      "p50_ms": 5716.11,
+      "p95_ms": 8003.07,
+      "peak_rss_mib": 4764.14
+    },
+    "O3": {
+      "p50_ms": 10826.18,
+      "p95_ms": 12369.87,
+      "peak_rss_mib": 4764.14
+    },
+    "O4": {
+      "p50_ms": 12490.14,
+      "p95_ms": 16753.14,
+      "peak_rss_mib": 4764.14
+    },
+    "O6": {
+      "p50_ms": 8656.28,
+      "p95_ms": 10728.85,
+      "peak_rss_mib": 4763.89
+    }
+  }
+}

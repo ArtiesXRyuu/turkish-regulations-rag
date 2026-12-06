@@ -1,0 +1,26 @@
+{
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "head_commit": "27613d47d062adf76009ef42043309d21977e3ff",
+  "git_status_clean": true,
+  "os": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python_version": "3.12.16",
+  "cpu_count": 2,
+  "cpu_vector_flags": [
+    "avx",
+    "avx2",
+    "fma"
+  ],
+  "has_avx512_bf16_or_amx_bf16": false,
+  "cgroup_memory_max": null,
+  "cgroup_cpu_max": null,
+  "meminfo": {
+    "MemTotal": "8149968 kB",
+    "MemAvailable": "7534588 kB",
+    "SwapTotal": "8388604 kB",
+    "SwapFree": "8388604 kB"
+  },
+  "disk_root_total_gib": 97.87,
+  "disk_root_free_gib": 83.97,
+  "nvidia_gpu": false
+}

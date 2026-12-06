@@ -1,0 +1,21 @@
+{
+  "phase": "PART-10.1a",
+  "production_runtime_unchanged": {
+    "backend": "transformers + torch (CPU)",
+    "format": "safetensors_only",
+    "trust_remote_code": false,
+    "local_files_only": true,
+    "network_isolation": "libseccomp deny_worker_network in ModelWorker",
+    "modified_in_part_10_1a": false
+  },
+  "experimental_diagnostic_runtime": {
+    "backend": "ggml-org/llama.cpp prebuilt Linux x64 CPU binary",
+    "release_tag": "b13019",
+    "asset": "llama-b13019-bin-ubuntu-x64.tar.gz",
+    "asset_sha256": "f9f088c9ec75e5a6efbd601edaabba8007d047ceba416d02200c9d02c5812c16",
+    "format": "official Qwen GGUF (SHA-256 verified against Hugging Face LFS digest)",
+    "network_isolation": "kernel-enforced libseccomp deny_worker_network via subprocess preexec_fn",
+    "storage_location": ".rag-models/ (gitignored, outside repository)",
+    "rationale": "Host CPU has AVX2/FMA without AVX512_BF16 and 7.8 GiB RAM. Full-precision transformers FP32 for Qwen3-1.7B (~6.8 GiB weights) fails RAM headroom. Pinned official llama.cpp + official Qwen GGUF preserves offline execution, SHA-256 verification, and seccomp network denial while keeping peak RAM <= 3.3 GiB."
+  }
+}

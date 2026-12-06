@@ -1,0 +1,33 @@
+{
+  "phase": "PART-10.1a",
+  "split": "development",
+  "dataset_manifest_sha256": "14ce3d56b1ffae15df041f43ea8cd239e5eaa7000c40c50f33d9c5debae7daae",
+  "question_counts": {
+    "total": 60,
+    "answerable": 40,
+    "negative": 20
+  },
+  "randomization_seed": 20261205,
+  "experiments": {
+    "M0": "Reference reproduction & audit on Qwen/Qwen3-0.6B (8 answerable + 4 negative)",
+    "M1": "Controlled position & identifier bias on Qwen/Qwen3-0.6B (12 answerable x 4 arrangements A/B/C/D)",
+    "M2": "Bounded task reformulation on Qwen/Qwen3-0.6B (M2-A per-req, M2-B top-3, M2-C pointwise, M2-D explicit polarity)",
+    "M3": "Qwen/Qwen3-1.7B-GGUF:Q8_0 on frozen O3, O4 (balanced polarity v2), O6 + existing verifier audit",
+    "M4": "Conditional Qwen/Qwen3-4B-GGUF:Q4_K_M if M3 misses Section 24 quality objectives and preflight passes"
+  },
+  "quality_objectives_section_24": {
+    "o3_answerable_min": 32,
+    "o4_answerable_min": 32,
+    "multi_evidence_min": 7,
+    "polarity_accuracy_min": 0.8,
+    "o6_abstention_min": 16,
+    "valid_json_rate_min": 0.95
+  },
+  "budgets": {
+    "context_tokens": 2048,
+    "max_output_tokens": 256,
+    "cpu_threads": 2,
+    "diagnostic_timeout_seconds": 60,
+    "production_p95_reference_ms": 8000
+  }
+}

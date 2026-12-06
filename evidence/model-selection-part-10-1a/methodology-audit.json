@@ -1,0 +1,122 @@
+{
+  "schema": "phase04-methodology-audit-v1",
+  "audited_evidence_dir": "evidence/oracle-diagnostics/phase-04",
+  "script_provenance": {
+    "o1_o2_executed_by": "run_oracle_diagnostics.py (10-min task cap hit after O1 60/60, O2 40/40, and 5/40 of O3/O4)",
+    "o3_o4_o6_resumed_by": "run_stage.py (exact same SEED=20261205, same D-shallow index, same prompt templates, same Qwen3-0.6B worker)",
+    "protocol_compatibility": "VERIFIED_COMPATIBLE — deterministic seed and candidate pool generation identical across both scripts; disclosed transparently."
+  },
+  "identified_methodological_limitations": [
+    {
+      "id": "MA-01",
+      "title": "Position and identifier bias not causally isolated",
+      "detail": "Single randomized order per question showed 20/36 (O3) and 22/38 (O4) E1 selections vs 6/40 gold-in-E1, which is suggestive but not causal proof. Addressed by Experiment M1 paired permutation."
+    },
+    {
+      "id": "MA-02",
+      "title": "O4 confounded context bundling, prompt wording, and polarity schema",
+      "detail": "O4 simultaneously changed bundle context, system prompt, and output schema (adding polarity). Lower O4 score (12/40 vs 13/40) cannot isolate bundle impact alone."
+    },
+    {
+      "id": "MA-03",
+      "title": "Gold source selection is not complete answer correctness",
+      "detail": "Yes/no questions require both correct source selection AND correct affirmative/negative polarity; multi-evidence requires exact per-requirement mapping."
+    },
+    {
+      "id": "MA-04",
+      "title": "O5/O6 78 rejected proposals are repeated conditions, not 78 independent questions",
+      "detail": "O2 (9), O3 (23), O4 (26) share the same 40 answerable questions; O6 (20) covers the 20 negative questions."
+    },
+    {
+      "id": "MA-05",
+      "title": "Combined RAM was sum of separate process peaks, not simultaneous aggregate RSS",
+      "detail": "831.5 MiB parent + 4,764.1 MiB worker are separate ru_maxrss peaks."
+    }
+  ],
+  "phase04_o4_polarity_audit": {
+    "yes_no_questions_count": 7,
+    "classification_counts": {
+      "unresolved_default_rule_instead_of_polarity": 4,
+      "wrong_source_selected": 3
+    },
+    "cases": [
+      {
+        "id": "d-012",
+        "category": "scope",
+        "question": "Kaçırılan kısa sınav için sağlık raporu mazeret sınavı hakkı doğurur mu?",
+        "expected_response": "Sağlık raporu bulunsa bile kısa sınav için mazeret sınavı açılmaz.",
+        "expected_polarity": "affirmative",
+        "predicted_polarity": "rule",
+        "raw_correct_selection": true,
+        "raw_output": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E2\",\"polarity\":\"rule\"}]}",
+        "classification": "unresolved_default_rule_instead_of_polarity"
+      },
+      {
+        "id": "d-014",
+        "category": "paraphrase",
+        "question": "Staj yapılan işyeri süreç içinde değişirse eski imzalarla devam edilebilir mi?",
+        "expected_response": "Staj yeri değişirse yeni işyeri tarafından imzalanmış kabul formu istenir.",
+        "expected_polarity": "affirmative",
+        "predicted_polarity": "rule",
+        "raw_correct_selection": false,
+        "raw_output": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\",\"polarity\":\"rule\"}]}",
+        "classification": "wrong_source_selected"
+      },
+      {
+        "id": "d-020",
+        "category": "scope",
+        "question": "Talep edilen arşiv belgesi fiziksel koruma altındaysa orijinal nüsha verilir mi?",
+        "expected_response": "Koruma altındaki arşiv belgesinin aslı verilmez, okunabilir sureti verilir.",
+        "expected_polarity": "negative",
+        "predicted_polarity": "rule",
+        "raw_correct_selection": true,
+        "raw_output": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\",\"polarity\":\"rule\"}]}",
+        "classification": "unresolved_default_rule_instead_of_polarity"
+      },
+      {
+        "id": "d-028",
+        "category": "scope",
+        "question": "Afet halinde akademik takvim duyurusu için normal önel beklenir mi?",
+        "expected_response": "Afet halinde akademik takvim duyurusunda normal ilan öneli beklenmez.",
+        "expected_polarity": "affirmative",
+        "predicted_polarity": "rule",
+        "raw_correct_selection": true,
+        "raw_output": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E4\",\"polarity\":\"rule\"}]}",
+        "classification": "unresolved_default_rule_instead_of_polarity"
+      },
+      {
+        "id": "d-032",
+        "category": "scope",
+        "question": "Devam çizelgesinde resmî temsil göreviyle kaçırılan ders saati devamsızlığa eklenir mi?",
+        "expected_response": "Resmî temsil göreviyle kaçırılan ders saati devamsızlığa eklenmez.",
+        "expected_polarity": "affirmative",
+        "predicted_polarity": "rule",
+        "raw_correct_selection": false,
+        "raw_output": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\",\"polarity\":\"rule\"}]}",
+        "classification": "wrong_source_selected"
+      },
+      {
+        "id": "d-036",
+        "category": "scope",
+        "question": "Yerel kredisi belirlenemeyen yatay geçiş dersi otomatik olarak eşdeğer sayılır mı?",
+        "expected_response": "Yerel kredisi belirlenemeyen yatay geçiş dersi otomatik eşdeğer sayılmaz.",
+        "expected_polarity": "negative",
+        "predicted_polarity": "rule",
+        "raw_correct_selection": false,
+        "raw_output": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\",\"polarity\":\"rule\"}]}",
+        "classification": "wrong_source_selected"
+      },
+      {
+        "id": "d-040",
+        "category": "scope",
+        "question": "Koruma koleksiyonundan gelen ödünç kitap için süre uzatılabilir mi?",
+        "expected_response": "Koruma koleksiyonundan gelen ödünç kitabın süresi uzatılamaz.",
+        "expected_polarity": "negative",
+        "predicted_polarity": "rule",
+        "raw_correct_selection": true,
+        "raw_output": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E6\",\"polarity\":\"rule\"}]}",
+        "classification": "unresolved_default_rule_instead_of_polarity"
+      }
+    ]
+  }
+}

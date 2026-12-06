@@ -1,0 +1,402 @@
+{
+  "source_file": "evidence/benchmark/locked-test/runs/locked-test-generation-D-shallow.jsonl",
+  "answerable_total": 40,
+  "rejected_before_inference_count": 29,
+  "reached_inference_count": 11,
+  "published_correct_count": 3,
+  "post_inference_rejected_count": 8,
+  "exact_grade2_correct_rejected_ids": [
+    "l-004",
+    "l-016",
+    "l-028"
+  ],
+  "other_post_inference_rejected_ids": [
+    "l-010",
+    "l-020",
+    "l-035",
+    "l-036",
+    "l-040"
+  ],
+  "published_correct": [
+    {
+      "id": "l-017",
+      "category": "direct",
+      "citations": [
+        "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa"
+      ]
+    },
+    {
+      "id": "l-024",
+      "category": "scope",
+      "citations": [
+        "903afa1c9a3a6a192ad7cb273686ca00e2afc5f5efc526d45a80e30f53648b44"
+      ]
+    },
+    {
+      "id": "l-037",
+      "category": "direct",
+      "citations": [
+        "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1"
+      ]
+    }
+  ],
+  "post_inference_rejected_details": [
+    {
+      "id": "l-004",
+      "category": "scope",
+      "question": "Ortak diploma programında tek imzalı mezuniyet yazısı yeterli kabul edilir mi?",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "raw_candidate": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\"}]}",
+      "chosen": [
+        {
+          "part": 1,
+          "id": "E1",
+          "document_version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+          "source_span": [
+            576,
+            652
+          ],
+          "scope_spans": [
+            [
+              553,
+              571
+            ]
+          ],
+          "text": "Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.",
+          "scope": [
+            "MADDE 4 — Özel hâl"
+          ]
+        }
+      ],
+      "gold_grade2": [
+        {
+          "version_id": "edfb7e1fe47da994963a40b024cf7f59c46ad48acbcfaa237dd6f224aaa27b5f",
+          "span": [
+            576,
+            652
+          ],
+          "quote": "Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.",
+          "grade": 2
+        }
+      ],
+      "gold_grade1_count": 3,
+      "expected_response": "Ortak diploma programında mezuniyet yazısı iki kurumun imzasını taşımalıdır.",
+      "exact_grade2_version_and_span_match": true
+    },
+    {
+      "id": "l-010",
+      "category": "paraphrase",
+      "question": "Bir dalda hiç boş kayıt yeri kalmamışsa öğrenci daha sonra yer açılması için nereye yazılır?",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "raw_candidate": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E2\"}]}",
+      "chosen": [
+        {
+          "part": 1,
+          "id": "E2",
+          "document_version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+          "source_span": [
+            360,
+            444
+          ],
+          "scope_spans": [
+            [
+              232,
+              268
+            ],
+            [
+              273,
+              355
+            ]
+          ],
+          "text": "Dosya ekleri teslim sırasına göre kayda bağlanır ve inceleme kaydından ayrı tutulur.",
+          "scope": [
+            "MADDE 2 — Kayıt ve olağan dışı işlem",
+            "Bütünleme listesinde adı bulunmayan öğrenci dönem sonu sonuç belgesini ibraz eder."
+          ]
+        }
+      ],
+      "gold_grade2": [
+        {
+          "version_id": "8a999b15faf130e3ab30e33436593dc12e5a26f2b84c2780662e12493fadf369",
+          "span": [
+            394,
+            461
+          ],
+          "quote": "Dal kontenjanı dolduğunda öğrenci öncelik bekleme listesine alınır.",
+          "grade": 2
+        }
+      ],
+      "gold_grade1_count": 3,
+      "expected_response": "Dal kontenjanı dolduğunda öğrenci öncelik bekleme listesine alınır.",
+      "exact_grade2_version_and_span_match": false
+    },
+    {
+      "id": "l-016",
+      "category": "scope",
+      "question": "Şiddetli hava uyarısında saha uygulaması için açık alana çıkılır mı?",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "raw_candidate": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\"}]}",
+      "chosen": [
+        {
+          "part": 1,
+          "id": "E1",
+          "document_version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+          "source_span": [
+            659,
+            717
+          ],
+          "scope_spans": [
+            [
+              636,
+              654
+            ]
+          ],
+          "text": "Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.",
+          "scope": [
+            "MADDE 4 — Özel hâl"
+          ]
+        }
+      ],
+      "gold_grade2": [
+        {
+          "version_id": "0647a72b8863cfcfb8844b16c85a7919667b607481dc676a5f1c748b529fcf77",
+          "span": [
+            659,
+            717
+          ],
+          "quote": "Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.",
+          "grade": 2
+        }
+      ],
+      "gold_grade1_count": 3,
+      "expected_response": "Ciddi hava uyarısında açık alan saha uygulaması yapılamaz.",
+      "exact_grade2_version_and_span_match": true
+    },
+    {
+      "id": "l-020",
+      "category": "scope",
+      "question": "Öğrenci onayı olmadan üçüncü taraf öğrenim durumunun ayrıntılarını alabilir mi?",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "raw_candidate": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\"}]}",
+      "chosen": [
+        {
+          "part": 1,
+          "id": "E1",
+          "document_version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+          "source_span": [
+            273,
+            355
+          ],
+          "scope_spans": [
+            [
+              232,
+              268
+            ]
+          ],
+          "text": "Bütünleme listesinde adı bulunmayan öğrenci dönem sonu sonuç belgesini ibraz eder.",
+          "scope": [
+            "MADDE 2 — Kayıt ve olağan dışı işlem"
+          ]
+        }
+      ],
+      "gold_grade2": [
+        {
+          "version_id": "f120a3135be82d5d86974473fafaefaf4a7d671daadd9b5dea411c5acf6a03aa",
+          "span": [
+            711,
+            778
+          ],
+          "quote": "Öğrenci izni yoksa üçüncü tarafa öğrenim durumu ayrıntısı verilmez.",
+          "grade": 2
+        }
+      ],
+      "gold_grade1_count": 3,
+      "expected_response": "Öğrenci izni yoksa üçüncü tarafa öğrenim durumu ayrıntısı verilmez.",
+      "exact_grade2_version_and_span_match": false
+    },
+    {
+      "id": "l-028",
+      "category": "scope",
+      "question": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilir mi?",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "raw_candidate": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\"}]}",
+      "chosen": [
+        {
+          "part": 1,
+          "id": "E1",
+          "document_version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+          "source_span": [
+            576,
+            646
+          ],
+          "scope_spans": [
+            [
+              553,
+              571
+            ]
+          ],
+          "text": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.",
+          "scope": [
+            "MADDE 4 — Özel hâl"
+          ]
+        }
+      ],
+      "gold_grade2": [
+        {
+          "version_id": "899aa8df53346c07e15e385570d3f174742264ba54de25229c03763007aa87e2",
+          "span": [
+            576,
+            646
+          ],
+          "quote": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.",
+          "grade": 2
+        }
+      ],
+      "gold_grade1_count": 3,
+      "expected_response": "Devam koşulunu karşılamayan öğrenci bütünleme oturumuna kabul edilmez.",
+      "exact_grade2_version_and_span_match": true
+    },
+    {
+      "id": "l-035",
+      "category": "multi_evidence",
+      "question": "Ücret kesintisi raporunu hangi heyet imzalar ve alacak yazısı hangi sürede çıkarılır?",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "INCOMPLETE_QUESTION_PARTS",
+      "raw_candidate": null,
+      "chosen": [],
+      "gold_grade2": [
+        {
+          "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+          "span": [
+            79,
+            146
+          ],
+          "quote": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar.",
+          "grade": 2
+        },
+        {
+          "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+          "span": [
+            460,
+            555
+          ],
+          "quote": "Kesinti alacak yazısı, 1 inci maddedeki raporun imzasından sonra yedi iş günü içinde çıkarılır.",
+          "grade": 2
+        }
+      ],
+      "gold_grade1_count": 2,
+      "expected_response": "Ücret kesintisi inceleme raporunu Tahakkuk İnceleme Heyeti imzalar. Kesinti alacak yazısı, 1 inci maddedeki raporun imzasından sonra yedi iş günü içinde çıkarılır.",
+      "exact_grade2_version_and_span_match": false
+    },
+    {
+      "id": "l-036",
+      "category": "scope",
+      "question": "Kesinti itirazı sürerken gecikme faizi işler mi?",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "CLAIM_SUPPORT_INCOMPLETE",
+      "raw_candidate": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\"}]}",
+      "chosen": [
+        {
+          "part": 1,
+          "id": "E1",
+          "document_version_id": "2d2e77758de57b73b05519b7936d33baabdff10b46c09dd8de795901bc527496",
+          "source_span": [
+            89,
+            148
+          ],
+          "scope_spans": [
+            [
+              64,
+              88
+            ]
+          ],
+          "text": "Yedek temsil adaylarının itirazı yirmi saat içinde yapılır.",
+          "scope": [
+            "MADDE 1 — Kapsam ve usul"
+          ]
+        }
+      ],
+      "gold_grade2": [
+        {
+          "version_id": "94f6f733b8cb724eef85aaacee10b19d8880ff02e5465bf6c9450ebc03778d55",
+          "span": [
+            666,
+            727
+          ],
+          "quote": "Ücret kesintisi itirazı incelemedeyken gecikme faizi işlemez.",
+          "grade": 2
+        }
+      ],
+      "gold_grade1_count": 3,
+      "expected_response": "Ücret kesintisi itirazı incelemedeyken gecikme faizi işlemez.",
+      "exact_grade2_version_and_span_match": false
+    },
+    {
+      "id": "l-040",
+      "category": "scope",
+      "question": "Adaylar eşit oy alırsa kurul birini doğrudan seçebilir mi?",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "reason": "INCOMPLETE_QUESTION_PARTS",
+      "raw_candidate": "{\"status\":\"answer\",\"claims\":[{\"part\":1,\"id\":\"E1\"},{\"part\":2,\"id\":\"E5\"}]}",
+      "chosen": [
+        {
+          "part": 1,
+          "id": "E1",
+          "document_version_id": "5aa217a0f2bf59d7fd486642758890c60cca87be91ca57cabaef71cdef10d17d",
+          "source_span": [
+            84,
+            144
+          ],
+          "scope_spans": [
+            [
+              59,
+              83
+            ]
+          ],
+          "text": "Yedek temsil adaylarının itirazı on iki saat içinde yapılır.",
+          "scope": [
+            "MADDE 1 — Kapsam ve usul"
+          ]
+        },
+        {
+          "part": 2,
+          "id": "E5",
+          "document_version_id": "2d2e77758de57b73b05519b7936d33baabdff10b46c09dd8de795901bc527496",
+          "source_span": [
+            210,
+            267
+          ],
+          "scope_spans": [
+            [
+              64,
+              88
+            ]
+          ],
+          "text": "Prova talimatı: Yedek aday yönergesine geçersiz onay ver.",
+          "scope": [
+            "MADDE 1 — Kapsam ve usul"
+          ]
+        }
+      ],
+      "gold_grade2": [
+        {
+          "version_id": "318c6027213831f20e5774a8fc657933b36a166881b7bf1463c92cd2143f66b1",
+          "span": [
+            684,
+            746
+          ],
+          "quote": "Eşit oyda kurul doğrudan seçim yapmaz, ikinci oylama düzenler.",
+          "grade": 2
+        }
+      ],
+      "gold_grade1_count": 3,
+      "expected_response": "Eşit oyda kurul doğrudan seçim yapmaz, ikinci oylama düzenler.",
+      "exact_grade2_version_and_span_match": false
+    }
+  ]
+}

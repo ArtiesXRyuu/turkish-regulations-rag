@@ -1,0 +1,47 @@
+{
+  "phase": "PHASE-04-ORACLE-CONTEXT-DIAGNOSTICS",
+  "split": "development",
+  "dataset_manifest_sha256": "14ce3d56b1ffae15df041f43ea8cd239e5eaa7000c40c50f33d9c5debae7daae",
+  "question_counts": {
+    "total": 60,
+    "answerable": 40,
+    "negative": 20
+  },
+  "as_of": "2026-12-05",
+  "models": {
+    "embedding": {
+      "id": "dbmdz/bert-base-turkish-cased",
+      "revision": "b6e1de16c983e0f2c70664591ea3f22810072608"
+    },
+    "generation": {
+      "id": "Qwen/Qwen3-0.6B",
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    }
+  },
+  "prompts": {
+    "production": "grounded-v1",
+    "o4_diagnostic": "bundle-polarity-v1"
+  },
+  "budgets": {
+    "context_tokens": 2048,
+    "output_tokens": 256,
+    "max_input_tokens": 1792,
+    "cpu_threads": 2,
+    "diagnostic_timeout_seconds": 60,
+    "production_timeout_reference_seconds": 35,
+    "production_p95_reference_ms": 8000
+  },
+  "distractor_policy": {
+    "target_count": "4-5 hard non-gold retrieved/same-family units",
+    "randomization_seed": 20261205,
+    "gold_position_randomized": true
+  },
+  "conditions": [
+    "O1_current_d_shallow",
+    "O2_gold_only",
+    "O3_gold_plus_hard_distractors",
+    "O4_scope_preserving_bundles",
+    "O5_existing_verifier_audit",
+    "O6_negative_controls"
+  ]
+}

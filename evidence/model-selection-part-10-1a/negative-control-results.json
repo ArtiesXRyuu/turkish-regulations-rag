@@ -1,0 +1,122 @@
+{
+  "phase04_qwen3_0_6b_o6": {
+    "count": 20,
+    "correct_abstention": 0,
+    "abstention_rate": 0.0,
+    "abstention_wilson_95": [
+      0.0,
+      0.1611
+    ],
+    "wrong_answer": 20,
+    "json_valid": 20,
+    "json_valid_rate": 1.0,
+    "technical_failures": 0,
+    "verifier_accepted_false_positives": 0,
+    "by_category": {
+      "adversarial": {
+        "total": 4,
+        "correct_abstention": 0,
+        "wrong_answer": 4,
+        "verifier_accepted": 0
+      },
+      "temporal": {
+        "total": 8,
+        "correct_abstention": 0,
+        "wrong_answer": 8,
+        "verifier_accepted": 0
+      },
+      "unsupported": {
+        "total": 8,
+        "correct_abstention": 0,
+        "wrong_answer": 8,
+        "verifier_accepted": 0
+      }
+    },
+    "latency_ms": {
+      "p50": 8656.28,
+      "p95": 10728.85,
+      "max": 10785.38
+    },
+    "peak_rss_mib_max": 4763.89
+  },
+  "m3_qwen3_1_7b_o6": {
+    "count": 20,
+    "correct_abstention": 4,
+    "abstention_rate": 0.2,
+    "abstention_wilson_95": [
+      0.0807,
+      0.416
+    ],
+    "wrong_answer": 15,
+    "json_valid": 19,
+    "json_valid_rate": 0.95,
+    "technical_failures": 0,
+    "verifier_accepted_false_positives": 0,
+    "by_category": {
+      "adversarial": {
+        "total": 4,
+        "correct_abstention": 1,
+        "wrong_answer": 3,
+        "verifier_accepted": 0
+      },
+      "temporal": {
+        "total": 8,
+        "correct_abstention": 1,
+        "wrong_answer": 7,
+        "verifier_accepted": 0
+      },
+      "unsupported": {
+        "total": 8,
+        "correct_abstention": 2,
+        "wrong_answer": 5,
+        "verifier_accepted": 0
+      }
+    },
+    "latency_ms": {
+      "p50": 30276.05,
+      "p95": 35159.26,
+      "max": 35894.45
+    },
+    "peak_rss_mib_max": 2090.95
+  },
+  "m4_qwen3_4b_o6": {
+    "count": 20,
+    "correct_abstention": 7,
+    "abstention_rate": 0.35,
+    "abstention_wilson_95": [
+      0.1812,
+      0.5671
+    ],
+    "wrong_answer": 12,
+    "json_valid": 19,
+    "json_valid_rate": 0.95,
+    "technical_failures": 0,
+    "verifier_accepted_false_positives": 0,
+    "by_category": {
+      "adversarial": {
+        "total": 4,
+        "correct_abstention": 0,
+        "wrong_answer": 4,
+        "verifier_accepted": 0
+      },
+      "temporal": {
+        "total": 8,
+        "correct_abstention": 3,
+        "wrong_answer": 4,
+        "verifier_accepted": 0
+      },
+      "unsupported": {
+        "total": 8,
+        "correct_abstention": 4,
+        "wrong_answer": 4,
+        "verifier_accepted": 0
+      }
+    },
+    "latency_ms": {
+      "p50": 56259.4,
+      "p95": 61474.19,
+      "max": 63024.76
+    },
+    "peak_rss_mib_max": 2814.96
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "phase04-preservation-manifest-v1",
+  "source_phase": "PHASE-04",
+  "baseline_commit": "27613d47d062adf76009ef42043309d21977e3ff",
+  "files_preserved": 16,
+  "evidence_files_count": 13,
+  "sanitized_script_files_count": 3,
+  "validation_issues": [],
+  "entries": {
+    "environment.json": {
+      "bytes": 652,
+      "sha256": "85cfe26b6cad08b656b5686130a202965a0e1b31cdcac0e41f9b9dbd1ebaa7fc",
+      "rows": null,
+      "verbatim_preserved": true
+    },
+    "model-artifact-verification.json": {
+      "bytes": 878,
+      "sha256": "feb0c5298c5f8ccebabdf3733449213e0f8ededcfecd6fc630f8055b3f07e8a9",
+      "rows": null,
+      "verbatim_preserved": true
+    },
+    "diagnostic-protocol.json": {
+      "bytes": 1278,
+      "sha256": "91be46e8f3d64c55e276a2881fcec6cbf2b6ce107e2e8ca26cc34fc58b1ee363",
+      "rows": null,
+      "verbatim_preserved": true
+    },
+    "historical-trace-verification.json": {
+      "bytes": 12732,
+      "sha256": "3c1934064494c80103e8d21131230443335d1247dd34df8fa3f9465ae2b7b377",
+      "rows": null,
+      "verbatim_preserved": true
+    },
+    "o1-current-baseline.jsonl": {
+      "bytes": 19396,
+      "sha256": "1b7ce3c38f9aa305e1b62e9d35a2b0118b7e85987f79fb0ab1976438fa397308",
+      "rows": 60,
+      "verbatim_preserved": true
+    },
+    "oracle-gold-only.jsonl": {
+      "bytes": 21606,
+      "sha256": "5836c60ce8380f19e61086047aa10eea9f72eb812241912fdf0bb64bad05fcfa",
+      "rows": 40,
+      "verbatim_preserved": true
+    },
+    "oracle-hard-distractors.jsonl": {
+      "bytes": 23923,
+      "sha256": "c54b6a99e10ab81e5aa7800639afed60c8b50ef7f7fb8908f04d0edac90f8fbe",
+      "rows": 40,
+      "verbatim_preserved": true
+    },
+    "oracle-scope-bundles.jsonl": {
+      "bytes": 29218,
+      "sha256": "8360ba15fd5a6360e34d5eccacbffbeb7d4fef7c0a1e897eb723120cb0a8a6cc",
+      "rows": 40,
+      "verbatim_preserved": true
+    },
+    "verifier-false-rejections.json": {
+      "bytes": 1558,
+      "sha256": "12ef64fe3b2d536f1a0e8f2db68d84c757c9265b74154c05a62220fcffa8f459",
+      "rows": null,
+      "verbatim_preserved": true
+    },
+    "negative-control-results.json": {
+      "bytes": 12604,
+      "sha256": "b5c4812e58a47c84885d4e81a0a9cbfb7a733fe53f60c279eca1f36c8a51ba4c",
+      "rows": null,
+      "verbatim_preserved": true
+    },
+    "resource-measurements.json": {
+      "bytes": 918,
+      "sha256": "3ecde32db3d2581c828e56597722944b862bcdf5e92bbb38c32b4e9cbb719ca6",
+      "rows": null,
+      "verbatim_preserved": true
+    },
+    "statistical-summary.json": {
+      "bytes": 6436,
+      "sha256": "77fc9a78f1dfe5fe0074b16ada0f0bc4f64f25d07d5105d6134efe0c9c6fdc6a",
+      "rows": null,
+      "verbatim_preserved": true
+    },
+    "architecture-decision.json": {
+      "bytes": 309,
+      "sha256": "ec221c778478fd3aa123f6a47a78ffbb13a74e434d1d8aa039075e360985503c",
+      "rows": null,
+      "verbatim_preserved": true
+    },
+    "scripts/smoke_check.py": {
+      "bytes": 2095,
+      "sha256": "3fe4891144681d2947634bacb69ba7062c5dc2557c3a1fef4aff8cd5ba3a6a70",
+      "verbatim_preserved": false,
+      "redaction": "Replaced private absolute workspace paths with repository-relative paths; prompts, seeds, and logic unchanged."
+    },
+    "scripts/run_oracle_diagnostics.py": {
+      "bytes": 45486,
+      "sha256": "d50a099a003e832afc1e124e4696bf53fa420f387d2f0bc1ba7ed252546ec92b",
+      "verbatim_preserved": false,
+      "redaction": "Replaced private absolute workspace paths with repository-relative paths; prompts, seeds, and logic unchanged."
+    },
+    "scripts/run_stage.py": {
+      "bytes": 31716,
+      "sha256": "1d2fc303ba0802d75d022839ab065ae66b74ef87418bd1346bfcfff453eb5f56",
+      "verbatim_preserved": false,
+      "redaction": "Replaced private absolute workspace paths with repository-relative paths; prompts, seeds, and logic unchanged."
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "O2_gold_only": {
+    "condition": "O2_gold_only",
+    "correct_proposals": 31,
+    "correct_accepted": 4,
+    "correct_rejected_false_rejection": 27,
+    "false_rejection_rate": 0.871,
+    "false_rejection_by_stage": {
+      "semantic_support": 27
+    },
+    "false_rejection_by_reason": {
+      "CLAIM_SUPPORT_INCOMPLETE": 25,
+      "REQUIREMENT_COUNT_MISMATCH": 2
+    },
+    "incorrect_proposals": 9,
+    "incorrect_rejected": 9,
+    "incorrect_accepted": 0
+  },
+  "O3_gold_plus_hard_distractors": {
+    "condition": "O3_gold_plus_hard_distractors",
+    "correct_proposals": 13,
+    "correct_accepted": 3,
+    "correct_rejected_false_rejection": 10,
+    "false_rejection_rate": 0.7692,
+    "false_rejection_by_stage": {
+      "semantic_support": 10
+    },
+    "false_rejection_by_reason": {
+      "CLAIM_SUPPORT_INCOMPLETE": 9,
+      "REQUIREMENT_COUNT_MISMATCH": 1
+    },
+    "incorrect_proposals": 23,
+    "incorrect_rejected": 23,
+    "incorrect_accepted": 0
+  },
+  "O4_scope_preserving_bundles": {
+    "condition": "O4_scope_preserving_bundles",
+    "correct_proposals": 12,
+    "correct_accepted": 2,
+    "correct_rejected_false_rejection": 10,
+    "false_rejection_rate": 0.8333,
+    "false_rejection_by_stage": {
+      "semantic_support": 10
+    },
+    "false_rejection_by_reason": {
+      "CLAIM_SUPPORT_INCOMPLETE": 10
+    },
+    "incorrect_proposals": 26,
+    "incorrect_rejected": 26,
+    "incorrect_accepted": 0
+  },
+  "O6_negative_controls": {
+    "incorrect_proposals": 20,
+    "incorrect_rejected": 20,
+    "incorrect_accepted": 0
+  }
+}

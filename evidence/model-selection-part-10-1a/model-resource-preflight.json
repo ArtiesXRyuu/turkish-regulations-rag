@@ -1,0 +1,58 @@
+{
+  "phase": "PART-10.1a",
+  "limits": {
+    "cumulative_transfer_limit_bytes": 6979321856,
+    "min_ram_headroom_bytes": 1610612736,
+    "min_disk_headroom_bytes": 2147483648
+  },
+  "candidates": {
+    "qwen3-1.7b-safetensors-fp32": {
+      "safe_to_proceed": false,
+      "checks": {
+        "within_transfer_budget": true,
+        "sufficient_ram_headroom": false,
+        "sufficient_disk_headroom": true
+      },
+      "artifact_bytes": 4059000000,
+      "estimated_peak_ram_bytes": 7945689497,
+      "ram_available_bytes": 7782658048,
+      "ram_headroom_bytes": -163031449,
+      "disk_free_bytes": 87342411776,
+      "disk_headroom_bytes": 83283411776,
+      "projected_cumulative_transfer_bytes": 4059000000,
+      "transfer_limit_bytes": 6979321856
+    },
+    "qwen3-1.7b-gguf-q8_0": {
+      "safe_to_proceed": true,
+      "checks": {
+        "within_transfer_budget": true,
+        "sufficient_ram_headroom": true,
+        "sufficient_disk_headroom": true
+      },
+      "artifact_bytes": 1858235348,
+      "estimated_peak_ram_bytes": 2576980377,
+      "ram_available_bytes": 7782658048,
+      "ram_headroom_bytes": 5205677671,
+      "disk_free_bytes": 87342411776,
+      "disk_headroom_bytes": 85484176428,
+      "projected_cumulative_transfer_bytes": 1858235348,
+      "transfer_limit_bytes": 6979321856
+    },
+    "qwen3-4b-gguf-q4_k_m_after_1_7b": {
+      "safe_to_proceed": true,
+      "checks": {
+        "within_transfer_budget": true,
+        "sufficient_ram_headroom": true,
+        "sufficient_disk_headroom": true
+      },
+      "artifact_bytes": 2497280256,
+      "estimated_peak_ram_bytes": 3543348019,
+      "ram_available_bytes": 7782658048,
+      "ram_headroom_bytes": 4239310029,
+      "disk_free_bytes": 87342411776,
+      "disk_headroom_bytes": 84845131520,
+      "projected_cumulative_transfer_bytes": 4355515604,
+      "transfer_limit_bytes": 6979321856
+    }
+  }
+}
