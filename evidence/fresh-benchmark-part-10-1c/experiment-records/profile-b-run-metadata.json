@@ -1,0 +1,46 @@
+{
+  "timestamp_utc": "2026-12-06T09:46:15.069029+00:00",
+  "profile": "B_hybrid_candidate_b_qwen3_1_7b_q8_0",
+  "as_of": "2026-12-06",
+  "dataset_manifest_sha256": "8e000291448d5ad19d4f3ea4b64abae04ceef6a2816f79ba844956ed930f8336",
+  "application_config_sha256": "0c322a1fb904cf85693c33b33af3b9f513d42e31b5e31282b5a376fa7dad7552",
+  "labels_accessed_during_inference": false,
+  "answers_truncated": false,
+  "index_metadata": {
+    "bert_model_id": "dbmdz/bert-base-turkish-cased",
+    "bert_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "indexed_documents": 19,
+    "indexed_chunks": 114,
+    "index_backend": "faiss",
+    "index_build_ms": 25710.62
+  },
+  "cold_load_ms": 8502.85,
+  "worker_network_denied": true,
+  "worker_respawns": 0,
+  "completed_questions": 100,
+  "total_model_calls": 62,
+  "questions_using_llm": 59,
+  "technical_failures": 1,
+  "run_wall_seconds": 203.81,
+  "records_path": "evidence/fresh-benchmark-part-10-1c/experiment-records/profile-b-hybrid-qwen3-1.7b.jsonl",
+  "records_sha256": "00f6f496bbc7b2924470d63bf2266e522013aa4fdefd68cac1b2c780fa8dcdaa",
+  "post_run_resources": {
+    "os": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "cpu_count": 2,
+    "cpu_model": "x86_64",
+    "cpu_isa": {
+      "avx": true,
+      "avx2": true,
+      "fma": true,
+      "avx512f": false,
+      "avx512_bf16": false,
+      "amx_bf16": false
+    },
+    "ram_total_bytes": 8345567232,
+    "ram_available_bytes": 7372570624,
+    "swap_total_bytes": 8589930496,
+    "disk_free_bytes": 82629558272
+  }
+}
