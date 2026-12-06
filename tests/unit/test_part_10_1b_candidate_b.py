@@ -432,23 +432,32 @@ class CandidateBSettingsServiceAndSecurityTests(unittest.TestCase):
             with self.subTest(bad=bad_kwargs), self.assertRaises(ValueError):
                 Settings(**bad_kwargs)
 
-    def test_shared_answer_service_and_ui_cards_with_neutral_ids(self):
-        opt_in = Settings(**read_json(ROOT, CANDIDATE_B_CONFIG)[0])
-        with AnswerService(ROOT, opt_in, "TEST_DOUBLE") as service:
-            service.start(RETRIEVAL_CONFIG, "python-test-double", None, None, allow_undated=True)
-            health = service.health()
-            self.assertTrue(health["ready"])
-            self.assertEqual(health["architecture"], "candidate-b-v1")
-            out = service.answer("Kayıt yenilemede hangi belge verilir?")
-            self.assertEqual(out["status"], "ANSWERED")
-            self.assertTrue(all(c["id"].startswith("S") for c in out["citations"]))
-            html = cards(out, service.index)
-            self.assertIn("[S1]", html)
+    def test_ui_cards_render_neutral_s_citation_ids(self):
+        row = {
+            "title": "Sentetik Yönerge",
+            "document_id": "doc-1",
+            "document_version_id": "ver-1",
+            "document_type": "txt",
+            "institution": "Synthetic",
+            "source_url": None,
+        }
+        cit = {
+            "id": "S1",
+            "chunk_id": "chunk-1",
+            "document_id": "doc-1",
+            "document_version_id": "ver-1",
+            "synthetic": True,
+            "quote": "Yenileme için mercan belgesi sunulur.",
+            "effective_status": "ACTIVE",
+        }
+        html = cards({"status": "ANSWERED", "citations": [cit]}, SimpleNamespace(by_id={"chunk-1": row}))
+        self.assertIn("[S1]", html)
+        self.assertIn("mercan belgesi", html)
 
-        # LOCAL_PRETRAINED with missing artifacts fails closed to MODEL_UNAVAILABLE
+    def test_missing_local_artifacts_fail_closed_to_model_unavailable(self):
+        opt_in = Settings(**read_json(ROOT, CANDIDATE_B_CONFIG)[0])
         with tempfile.TemporaryDirectory() as tmp:
-            tmp_root = Path(tmp)
-            with AnswerService(tmp_root, opt_in, "LOCAL_PRETRAINED") as svc_fail:
+            with AnswerService(Path(tmp), opt_in, "LOCAL_PRETRAINED") as svc_fail:
                 svc_fail.start(RETRIEVAL_CONFIG, "faiss", None, None)
                 self.assertEqual(svc_fail.state, "MODEL_UNAVAILABLE")
                 res = svc_fail.answer("Kayıt yenilemede hangi belge verilir?")
@@ -558,3 +567,19 @@ class LinuxWorkerSeccompAndTimeoutTests(unittest.TestCase):
             with self.assertRaises(TimeoutError):
                 worker2.score("sleep")
             self.assertTrue(worker2.dead)
+
+
+@pytest.mark.integration
+class CandidateBServiceIntegrationTests(unittest.TestCase):
+    def test_shared_answer_service_and_ui_cards_with_neutral_ids(self):
+        opt_in = Settings(**read_json(ROOT, CANDIDATE_B_CONFIG)[0])
+        with AnswerService(ROOT, opt_in, "TEST_DOUBLE") as service:
+            service.start(RETRIEVAL_CONFIG, "python-test-double", None, None, allow_undated=True)
+            health = service.health()
+            self.assertTrue(health["ready"])
+            self.assertEqual(health["architecture"], "candidate-b-v1")
+            out = service.answer("Kayıt yenilemede hangi belge verilir?")
+            self.assertEqual(out["status"], "ANSWERED")
+            self.assertTrue(all(c["id"].startswith("S") for c in out["citations"]))
+            html = cards(out, service.index)
+            self.assertIn("[S1]", html)
