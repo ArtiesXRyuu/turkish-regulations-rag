@@ -125,11 +125,18 @@ def parse_polarity_output(text: str | None) -> str:
     return obj["polarity"]
 
 
+def _clean_render_fragment(text: str) -> str:
+    if not text:
+        return ""
+    dehyphen = re.sub(r"-\s*\n\s*(?=[a-zçğıöşü])", "", text)
+    return re.sub(r"\s*\n\s*", " ", dehyphen).strip()
+
+
 def attach_traceable_qualifiers(
     citations: tuple[dict[str, Any], ...] | list[dict[str, Any]],
     slots: dict[str, EvidenceBundle],
 ) -> list[dict[str, Any]]:
-    """Return citation dicts enriched with explicit traceable source_span records for governing qualifiers."""
+    """Return citation dicts enriched with traceable qualifier spans, source_intervals, and table metadata."""
     enriched: list[dict[str, Any]] = []
     for cit in citations:
         item = dict(cit)
@@ -137,9 +144,23 @@ def attach_traceable_qualifiers(
         quals: list[dict[str, Any]] = []
         if bundle and bundle.sibling_qualifiers:
             q = bundle.sibling_qualifiers[0]
-            if q.text not in cit.get("quote", ""):
+            q_clean = _clean_render_fragment(q.text)
+            if q_clean and q_clean not in _clean_render_fragment(cit.get("quote", "")):
                 quals.append({"source_span": [q.start, q.end], "text": q.text})
         item["qualifiers"] = quals
+        if bundle is not None:
+            item["source_intervals"] = [
+                list(iv) for iv in (bundle.source_intervals or ((bundle.unit.span.start, bundle.unit.span.end),))
+            ]
+            item["logical_text"] = bundle.display_text
+            if bundle.table_meta is not None:
+                item["table_metadata"] = {
+                    "worksheet": bundle.table_meta.worksheet,
+                    "row_index": bundle.table_meta.row_index,
+                    "table_title": bundle.table_meta.table_title,
+                    "column_headers": list(bundle.table_meta.column_headers),
+                    "row_label": bundle.table_meta.row_label,
+                }
         enriched.append(item)
     return enriched
 
@@ -150,7 +171,7 @@ def render_candidate_b_answer(
     slots: dict[str, EvidenceBundle],
     enriched_citations: list[dict[str, Any]] | None = None,
 ) -> str:
-    """Render concise, source-grounded Turkish answer preserving traceable qualifiers, polarity, and citations."""
+    """Render concise, format-independent Turkish answer with explicit per-block citations."""
     cits = enriched_citations if enriched_citations is not None else attach_traceable_qualifiers(verification.citations, slots)
     lines: list[str] = []
     if analysis.is_yes_no and verification.polarity in {"AFFIRMATIVE", "NEGATIVE"}:
@@ -160,11 +181,16 @@ def render_candidate_b_answer(
 
     for idx, cit in enumerate(cits):
         sid = cit["id"]
-        scope_text = " ".join(piece["text"] for piece in cit["scope"])
-        proposition = cit["quote"]
-        body = f"{scope_text} — {proposition}" if scope_text else proposition
+        tmeta = cit.get("table_metadata")
+        if tmeta:
+            row_label = _clean_render_fragment(tmeta.get("row_label") or "")
+            scope_text = row_label if (row_label and not re.fullmatch(r"çizelge\s+satırı\s+\d+", row_label.lower())) else ""
+        else:
+            scope_text = " ".join(_clean_render_fragment(piece["text"]) for piece in cit.get("scope", ()) if piece.get("text"))
+        proposition = _clean_render_fragment(cit.get("logical_text") or cit.get("quote", ""))
+        body = f"{scope_text} — {proposition}" if (scope_text and scope_text not in proposition) else proposition
         for qual in cit.get("qualifiers", ()):
-            q_text = qual["text"]
+            q_text = _clean_render_fragment(qual.get("text", ""))
             if q_text and q_text not in body:
                 body = f"{body} ({q_text})"
         if idx == 0 and prefix:

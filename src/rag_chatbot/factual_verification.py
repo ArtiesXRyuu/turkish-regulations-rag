@@ -696,13 +696,22 @@ def verify_rendered_answer_grounding(answer_text: str, citations: tuple[dict[str
         for prefix in ("Evet.", "Hayır."):
             if body.startswith(prefix):
                 body = body[len(prefix) :].strip()
-        allowed_fragments = [cit.get("quote", "")]
+        allowed_fragments = [cit.get("quote", ""), cit.get("logical_text", "")]
         allowed_fragments.extend(piece.get("text", "") for piece in cit.get("scope", ()))
         allowed_fragments.extend(q.get("text", "") for q in cit.get("qualifiers", ()))
-        # Remove allowed fragments from body; no extra unverified factual prose may remain
-        residual = body
-        for frag in sorted((f for f in allowed_fragments if f), key=len, reverse=True):
-            residual = residual.replace(frag, "")
+        tmeta = cit.get("table_metadata")
+        if isinstance(tmeta, dict) and tmeta.get("row_label"):
+            allowed_fragments.append(str(tmeta["row_label"]))
+        # Normalize soft-wrap whitespace on both body and allowed fragments; no extra unverified prose may remain
+        def _norm_ws_ground(val: str) -> str:
+            dehyph = re.sub(r"-\s*\n\s*(?=[a-zçğıöşü])", "", val)
+            return re.sub(r"\s+", " ", dehyph).strip()
+
+        residual = _norm_ws_ground(body)
+        norm_frags = sorted({_norm_ws_ground(f) for f in allowed_fragments if f}, key=len, reverse=True)
+        for frag in norm_frags:
+            if frag:
+                residual = residual.replace(frag, "")
         residual_words = re.findall(r"[a-zçğıöşü]{3,}", normalize_turkish(residual))
         if residual_words:
             return False, "UNSUPPORTED_ADDITIONAL_PROSE"
