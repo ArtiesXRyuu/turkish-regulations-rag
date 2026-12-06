@@ -1,0 +1,138 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /FirstChar 32 /LastChar 255 /Widths [600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600] /Encoding 4 0 R /ToUnicode 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /Ccedilla 129 /Gbreve 130 /Idotaccent 131 /Odieresis 132 /Scedilla 133 /Udieresis 134 /ccedilla 135 /gbreve 136 /dotlessi 137 /odieresis 138 /scedilla 139 /udieresis 140 /acircumflex 141 /icircumflex 142 /ucircumflex 143 /Acircumflex 144 /emdash 145 /endash 146 /quotedblleft 147 /quotedblright 148 /quoteleft 149 /quoteright 150 /degree] >>
+endobj
+5 0 obj
+<< /Length 594 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TurkishPart101c def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+23 beginbfchar
+<80> <00C7>
+<81> <011E>
+<82> <0130>
+<83> <00D6>
+<84> <015E>
+<85> <00DC>
+<86> <00E7>
+<87> <011F>
+<88> <0131>
+<89> <00F6>
+<8A> <015F>
+<8B> <00FC>
+<8C> <00E2>
+<8D> <00EE>
+<8E> <00FB>
+<8F> <00C2>
+<90> <2014>
+<91> <2013>
+<92> <201C>
+<93> <201D>
+<94> <2018>
+<95> <2019>
+<96> <00B0>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2146 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(KURGUSAL TEST BELGES\202) Tj
+T* (\200INAR \205N\202VERS\202TES\202 MEZUN\202YET T\203REN\202, C\205BBE VE D\202PLOMA EK\202 Y\203NERGES\202) Tj
+T* () Tj
+T* (Madde 1 - Ama\206 ve kapsam) Tj
+T* (\(1\) Bu y\211nerge, Kurgusal \200\210nar \205niversitesi mezuniyet t\211renine kat\210l\210m, akademik c\213bbe kiralama ve iade) Tj
+T* (s\213re\206leri ile Diploma Eki teslim esaslar\210n\210 d\213zenler.) Tj
+T* () Tj
+T* (Madde 2 - C\213bbe temini ve iade s\213resi) Tj
+T* (\(1\) Mezuniyet t\211renine kat\210lacak \211\207renciler, akademik c\213bbe ve kep tak\210m\210n\210 t\211ren tarihinden \211nceki 5 i\212) Tj
+T* (g\213n\213 i\206inde Kurumsal \202leti\212im ve T\211ren Biriminden imza kar\212\210l\210\207\210 teslim al\210r.) Tj
+T* (\(2\) Kiralanan c\213bbe ve kep tak\210m\210n\210n t\211ren tarihini izleyen en ge\206 7 i\212 g\213n\213 i\206inde ayn\210 birime eksiksiz) Tj
+T* (olarak iade edilmesi zorunludur.) Tj
+T* () Tj
+T* (Madde 3 - Hasarl\210 veya iade edilmeyen c\213bbe tazminat\210) Tj
+T* (\(1\) S\213resi i\206inde iade edilmeyen veya y\210rt\210k, yan\210k gibi onar\210lamaz hasar bulunan c\213bbe tak\210m\210 i\206in) Tj
+T* (\211\207renciden 1.250 TL tazminat bedeli tahsil edilir.) Tj
+T* (\(2\) C\213bbe iadesini tamamlamayan veya hasar tazminat\210n\210 \211demeyen \211\207rencinin bas\210l\210 diploma teslim i\212lemi) Tj
+T* (bekletilir.) Tj
+T* () Tj
+T* (Madde 4 - Diploma Eki dili ve \213creti) Tj
+T* (\(1\) Mezun olan t\213m \211nlisans, lisans ve lisans\213st\213 \211\207rencilere diplomalar\210yla birlikte \202ngilizce dilinde) Tj
+T* (haz\210rlanan Diploma Eki belgesi \213cretsiz olarak verilir.) Tj
+T* (\(2\) Diploma Eki belgesi, Avrupa Y\213ksek\211\207retim Alan\210 standartlar\210na uygun bi\206imde Uluslararas\210 Akademik) Tj
+T* (Kay\210t Ofisi taraf\210ndan onaylan\210r.) Tj
+T* () Tj
+T* (Madde 5 - Vek\214letname ile diploma ve Diploma Eki teslimi) Tj
+T* (\(1\) Diplomas\210n\210 ve Diploma Ekini \212ahsen teslim alamayan mezunlar, noter onayl\210 \211zel vek\214letname ile) Tj
+T* (yetkilendirdikleri ki\212i arac\210l\210\207\210yla belgelerini teslim alabilir.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 705 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(\(2\) Vek\214letnamede diploma ve Diploma Eki teslim almaya yetkili olundu\207unun a\206\210k\206a belirtilmesi \212artt\210r;) Tj
+T* (noter onay\210 bulunmayan adi dilek\206e ile \213\206\213nc\213 ki\212ilere teslim yap\210lmaz.) Tj
+T* () Tj
+T* (Madde 6 - T\211ren protokol\213 ve davetli kontenjan\210) Tj
+T* (\(1\) Kapal\210 spor salonunda ger\206ekle\212tirilen mezuniyet t\211reninde her mezun \211\207renciye en fazla 3 misafir) Tj
+T* (davetiyesi tahsis edilir.) Tj
+T* () Tj
+T* (Madde 7 - Y\213r\213tme) Tj
+T* (\(1\) Bu y\211nerge h\213k\213mlerini Kurumsal \202leti\212im ve T\211ren Birimi ile Uluslararas\210 Akademik Kay\210t Ofisi) Tj
+T* (y\213r\213t\213r.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000001162 00000 n 
+0000001587 00000 n 
+0000002231 00000 n 
+0000002357 00000 n 
+0000004554 00000 n 
+0000004680 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+5435
+%%EOF

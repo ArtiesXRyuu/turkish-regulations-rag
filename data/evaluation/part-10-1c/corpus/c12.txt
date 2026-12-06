@@ -1,0 +1,21 @@
+KURGUSAL TEST BELGESİ
+ÇINAR ÜNİVERSİTESİ UZAKTAN ÖĞRETİM VE ÇEVRİMİÇİ SINAV UYGULAMA YÖNERGESİ
+
+Madde 1 - Amaç ve kapsam
+(1) Bu yönerge, Kurgusal Çınar Üniversitesi Uzaktan Eğitim Uygulama ve Araştırma Merkezi üzerinden yürütülen çevrimiçi sınavların denetim, kimlik doğrulama ve teknik sorun prosedürlerini düzenler.
+
+Madde 2 - Kamera ve mikrofon zorunluluğu
+(1) Gözetimli çevrimiçi sınavlarda öğrencinin yüzünü ve çalışma masasını kesintisiz gösteren web kamerası ile ses iletimini sağlayan mikrofonunun sınav boyunca açık tutulması zorunludur.
+(2) Yalnızca açık kaynak proje teslimi şeklinde değerlendirilen ödev tabanlı çevrimiçi uygulamalarda kamera ve mikrofon zorunluluğu aranmaz.
+
+Madde 3 - Kimlik doğrulama usulü
+(1) Çevrimiçi sınav başlamadan önce her öğrenci, fotoğraflı öğrenci kimlik kartını veya T.C. kimlik kartını kameraya net biçimde göstererek sınav gözetmenine kimlik doğrulaması yaptırmak zorundadır.
+(2) Kimlik doğrulamasını tamamlamayan veya sanal arka plan filtresi kullanarak ortam görüntüsünü gizleyen öğrencinin sınav oturumu geçersiz sayılır.
+
+Madde 4 - Teknik kesinti belgeleme süresi
+(1) Çevrimiçi sınav esnasında bölgesel elektrik veya internet kesintisi yaşayan öğrenci, sınavın bitimini izleyen en geç 2 saat içinde zaman damgalı ekran görüntüsü veya servis sağlayıcı arıza kaydı ile Uzaktan Eğitim Merkezine bildirimde bulunmak zorundadır.
+(2) Süresi geçtikten sonra yapılan veya teknik kanıt içermeyen kesinti bildirimleri işleme alınmaz.
+
+Madde 5 - Teknik mazeret telafi sınavı istisnası
+(1) Teknik kesinti bildirimi Uzaktan Eğitim Merkezi Teknik İnceleme Komisyonu tarafından doğrulanan öğrenciye, bir defaya mahsus olmak üzere yeniden çevrimiçi veya yüz yüze telafi oturumu hakkı tanınır.
+(2) Bireysel cihaz şarjının bitmesi veya tarayıcı güncellemesinin yapılmamış olması teknik mazeret telafi sınavı kapsamı dışındadır.

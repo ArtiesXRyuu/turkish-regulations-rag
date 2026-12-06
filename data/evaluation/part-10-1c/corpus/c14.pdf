@@ -1,0 +1,101 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /FirstChar 32 /LastChar 255 /Widths [600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600] /Encoding 4 0 R /ToUnicode 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /Ccedilla 129 /Gbreve 130 /Idotaccent 131 /Odieresis 132 /Scedilla 133 /Udieresis 134 /ccedilla 135 /gbreve 136 /dotlessi 137 /odieresis 138 /scedilla 139 /udieresis 140 /acircumflex 141 /icircumflex 142 /ucircumflex 143 /Acircumflex 144 /emdash 145 /endash 146 /quotedblleft 147 /quotedblright 148 /quoteleft 149 /quoteright 150 /degree] >>
+endobj
+5 0 obj
+<< /Length 594 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TurkishPart101c def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+23 beginbfchar
+<80> <00C7>
+<81> <011E>
+<82> <0130>
+<83> <00D6>
+<84> <015E>
+<85> <00DC>
+<86> <00E7>
+<87> <011F>
+<88> <0131>
+<89> <00F6>
+<8A> <015F>
+<8B> <00FC>
+<8C> <00E2>
+<8D> <00EE>
+<8E> <00FB>
+<8F> <00C2>
+<90> <2014>
+<91> <2013>
+<92> <201C>
+<93> <201D>
+<94> <2018>
+<95> <2019>
+<96> <00B0>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1183 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(KURGUSAL TEST BELGES\202) Tj
+T* (\200INAR \205N\202VERS\202TES\202 \202LER\202 TAR\202HL\202 KAMP\205S OTOPARK VE ELEKTR\202KL\202 ARA\200 \205CRET TAR\202FES\202) Tj
+T* () Tj
+T* (Madde 1 - Y\213r\213rl\213k ve kapsam) Tj
+T* (\(1\) Bu tarife, 1 Eyl\213l 2028 tarihinden itibaren ge\206erli olmak \213zere kamp\213s i\206i motorlu ara\206 otopark) Tj
+T* (aboneli\207i ve elektrikli ara\206 \212arj istasyonu \213cretlerini d\213zenler.) Tj
+T* () Tj
+T* (Madde 2 - Kamp\213s otopark y\210ll\210k abonelik \213creti) Tj
+T* (\(1\) Lisans\213st\213 \211\207renciler ve akademik personel i\206in kamp\213s kapal\210 otopark y\210ll\210k abonelik bedeli 4.800) Tj
+T* (TL olarak belirlenmi\212tir.) Tj
+T* (\(2\) G\213n\213birlik giri\212 yapan ziyaret\206i ara\206lar\210ndan ilk 2 saat sonras\210 her saat i\206in 120 TL otopark \213creti) Tj
+T* (al\210n\210r.) Tj
+T* () Tj
+T* (Madde 3 - Elektrikli ara\206 \212arj tarifesi) Tj
+T* (\(1\) Kamp\213s i\206i h\210zl\210 elektrikli ara\206 \212arj \213nitelerinde kilovatsaat ba\212\210na 14 TL \213cret uygulan\210r ve azami) Tj
+T* (tek oturum \212arj s\213resi 90 dakika ile s\210n\210rland\210r\210l\210r.) Tj
+ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000001156 00000 n 
+0000001581 00000 n 
+0000002225 00000 n 
+0000002351 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3585
+%%EOF

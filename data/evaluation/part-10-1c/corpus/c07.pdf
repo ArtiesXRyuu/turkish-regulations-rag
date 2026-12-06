@@ -1,0 +1,136 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /FirstChar 32 /LastChar 255 /Widths [600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600] /Encoding 4 0 R /ToUnicode 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /Ccedilla 129 /Gbreve 130 /Idotaccent 131 /Odieresis 132 /Scedilla 133 /Udieresis 134 /ccedilla 135 /gbreve 136 /dotlessi 137 /odieresis 138 /scedilla 139 /udieresis 140 /acircumflex 141 /icircumflex 142 /ucircumflex 143 /Acircumflex 144 /emdash 145 /endash 146 /quotedblleft 147 /quotedblright 148 /quoteleft 149 /quoteright 150 /degree] >>
+endobj
+5 0 obj
+<< /Length 594 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TurkishPart101c def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+23 beginbfchar
+<80> <00C7>
+<81> <011E>
+<82> <0130>
+<83> <00D6>
+<84> <015E>
+<85> <00DC>
+<86> <00E7>
+<87> <011F>
+<88> <0131>
+<89> <00F6>
+<8A> <015F>
+<8B> <00FC>
+<8C> <00E2>
+<8D> <00EE>
+<8E> <00FB>
+<8F> <00C2>
+<90> <2014>
+<91> <2013>
+<92> <201C>
+<93> <201D>
+<94> <2018>
+<95> <2019>
+<96> <00B0>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2455 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(KURGUSAL TEST BELGES\202) Tj
+T* (\200INAR \205N\202VERS\202TES\202 ENGELL\202 \203\201RENC\202 ER\202\204\202M VE SINAV UYARLAMA Y\203NERGES\202) Tj
+T* () Tj
+T* (Madde 1 - Ama\206 ve kapsam) Tj
+T* (\(1\) Bu y\211nerge, Kurgusal \200\210nar \205niversitesinde \211\207renim g\211ren engelli \211\207rencilerin ders materyallerine) Tj
+T* (eri\212imi ve \211l\206me-de\207erlendirme s\213re\206lerindeki makul uyarlama haklar\210n\210 d\213zenler.) Tj
+T* () Tj
+T* (Madde 2 - Ek s\210nav s\213resi oran\210) Tj
+T* (\(1\) Engelli \203\207renci Eri\212im Kurulu karar\210yla s\210nav uyarlamas\210 tan\210mlanan \211\207rencilere, yaz\210l\210 ve) Tj
+T* (uygulamal\210 s\210navlarda standart s\210nav s\213resinin y\213zde 25'i oran\210nda ek s\213re tan\210n\210r.) Tj
+T* (\(2\) \202leri d\213zey g\211rme veya motor k\210s\210tl\210l\210\207\210 sa\207l\210k kurulu raporuyla belgelenen \211\207renciler i\206in Eri\212im) Tj
+T* (Kurulu karar\210yla ek s\210nav s\213resi y\213zde 50'ye kadar art\210r\210labilir.) Tj
+T* () Tj
+T* (Madde 3 - Okuyucu, i\212aretleyici ve ayr\210 salon talebi) Tj
+T* (\(1\) S\210navlarda okuyucu, i\212aretleyici veya sessiz ayr\210 salon deste\207i talep eden \211\207renci, ilgili s\210nav) Tj
+T* (tarihinden en az 10 i\212 g\213n\213 \211nce Engelli \203\207renci Birimine ba\212vurmak zorundad\210r.) Tj
+T* (\(2\) Okuyucu ve i\212aretleyici g\211revlendirmesi, \211\207rencinin ders ald\210\207\210 b\211l\213m d\210\212\210ndaki ara\212t\210rma) Tj
+T* (g\211revlileri aras\210ndan Fak\213lte Dekanl\210\207\210 taraf\210ndan yap\210l\210r.) Tj
+T* () Tj
+T* (Madde 4 - Eri\212im kurulu onay\210 ve s\210nav kurallar\210) Tj
+T* (\(1\) T\213m s\210nav ve ders materyali uyarlama kararlar\210, Engelli \203\207renci Eri\212im Kurulunun salt \206o\207unluk) Tj
+T* (oyuyla onaylan\210r ve ilgili akademik birimlere yaz\210l\210 olarak bildirilir.) Tj
+T* (\(2\) S\210nav uyarlamas\210, dersin \211l\206me kapsam\210n\210 daraltmaz ve de\207erlendirme \211l\206\213tlerinde ayr\210cal\210kl\210 not) Tj
+T* (indirimi uygulanmas\210na izin verilmez.) Tj
+T* () Tj
+T* (Madde 5 - Ek belgeler ve eri\212ilebilir bask\210 atf\210) Tj
+T* (\(1\) Sa\207l\210k kurulu raporunun ge\206erlilik s\213resi ile braille veya b\213y\213k punto s\210nav kitap\206\210\207\210 bask\210) Tj
+T* (taleplerine ili\212kin s\213re ve belgeler, Engelli \203\207renci S\210nav Uyarlama Uygulama Eki h\213k\213mlerine g\211re) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 567 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(y\213r\213t\213l\213r.) Tj
+T* () Tj
+T* (Madde 6 - Gizlilik ve kay\210t muhafazas\210) Tj
+T* (\(1\) \203\207rencilerin engellilik durumuna ili\212kin sa\207l\210k belgeleri yaln\210zca Engelli \203\207renci Birimi taraf\210ndan) Tj
+T* (gizli dosya kapsam\210nda saklan\210r ve \211\207rencinin yaz\210l\210 r\210zas\210 olmaks\210z\210n \213\206\213nc\213 ki\212ilerle payla\212\210lmaz.) Tj
+T* () Tj
+T* (Madde 7 - Y\213r\213tme) Tj
+T* (\(1\) Bu y\211nerge h\213k\213mlerini Engelli \203\207renci Eri\212im Kurulu y\213r\213t\213r.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000001162 00000 n 
+0000001587 00000 n 
+0000002231 00000 n 
+0000002357 00000 n 
+0000004863 00000 n 
+0000004989 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+5606
+%%EOF
