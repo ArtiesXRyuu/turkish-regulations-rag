@@ -24,7 +24,6 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from build_part_10_1c_dataset import build_deterministic_docx, build_deterministic_pdf, build_deterministic_xlsx
 from rag_chatbot.advanced_chunks import Strategy, build_chunks
 from rag_chatbot.document_input import Limits
 from rag_chatbot.document_parsers import parse_bytes
@@ -34,12 +33,25 @@ from rag_chatbot.factual_verification import verify_proposal
 from rag_chatbot.grounded.candidate_b import CandidateBQA
 from rag_chatbot.grounded.settings import Settings
 from rag_chatbot.index_lifecycle import Index
+from rag_chatbot.indexing_corpus import digest_json
 from rag_chatbot.question_analysis import analyze_question
-from diagnostics.common import D_SHALLOW_PROFILE
-from rag_chatbot.retrieval_engine import RetrievalEngine
+from rag_chatbot.retrieval_engine import RetrievalEngine, RetrievalProfile
 
 _AS_OF = "2026-04-20"
-_PROFILE = D_SHALLOW_PROFILE
+_PROFILE = RetrievalProfile(
+    mode="hybrid",
+    query_profile="normalized",
+    expansion=True,
+    dense_k=8,
+    sparse_k=8,
+    weights=(0.3, 0.7),
+    rrf_constant=60,
+    rerank_mode="DISABLED",
+    rerank_k=12,
+    final_k=6,
+    context_chars=3000,
+    evidence_policy="span-v3",
+)
 _SETTINGS = Settings(
     version="candidate-b-v1",
     model="qwen3-1.7b-q8_0",
@@ -61,9 +73,6 @@ _SETTINGS = Settings(
     security_policy="local-pinned-gguf-seccomp-v1",
     selection_strategy="hybrid_disambiguate",
 )
-
-
-from rag_chatbot.indexing_corpus import digest_json
 
 
 def _record(
@@ -125,6 +134,8 @@ def _build_qa(*sources: tuple[dict[str, Any], list[Any]], allow_undated: bool = 
 
 def run_format_invariance_and_metamorphic_suite() -> dict[str, Any]:
     """Execute all format-invariance & metamorphic checks and return structured summary."""
+    from build_part_10_1c_dataset import build_deterministic_docx, build_deterministic_pdf, build_deterministic_xlsx
+
     results: list[dict[str, Any]] = []
 
     # 1. Cross-format invariance: TXT vs wrapped PDF vs DOCX vs multiline XLSX
