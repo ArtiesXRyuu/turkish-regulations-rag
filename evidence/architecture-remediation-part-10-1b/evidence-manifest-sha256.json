@@ -1,0 +1,119 @@
+{
+  "schema_version": "part-10-1b-evidence-manifest-v1",
+  "timestamp": "2026-12-06T06:27:15.924405+00:00",
+  "file_count": 28,
+  "files": {
+    "evidence/architecture-remediation-part-10-1b/acceptance-matrix.json": {
+      "size_bytes": 13080,
+      "sha256": "882e6b9ede9c4b4aeba3b86646e234de5a9bd239892099ae826b1c88fd7e518c"
+    },
+    "evidence/architecture-remediation-part-10-1b/e1-question-analysis.json": {
+      "size_bytes": 16772,
+      "sha256": "7696146176392bee2cb7c9ccd5d13ddbaeaa5454a9ab67e9363561164472024f"
+    },
+    "evidence/architecture-remediation-part-10-1b/e2-evidence-delivery.json": {
+      "size_bytes": 2544,
+      "sha256": "adab689b4fea621a8cd649b3c63ef119492a7bcd4c0978692cea2bc8a1b9664f"
+    },
+    "evidence/architecture-remediation-part-10-1b/e3-runtime-benchmark.json": {
+      "size_bytes": 4045,
+      "sha256": "4fe3dd3d3a127e8383469545081f0d77da87eddf39b03c8fe1130ab91a44abcd"
+    },
+    "evidence/architecture-remediation-part-10-1b/e4-model-role-screening.json": {
+      "size_bytes": 16679,
+      "sha256": "c7b3e78fcaf083663c6226c62778a3bb60f5529168d47f1a5d453d54f359f2b3"
+    },
+    "evidence/architecture-remediation-part-10-1b/e4-order-id-sensitivity.json": {
+      "size_bytes": 1794,
+      "sha256": "650241cee20afa2be4674d2768aa02204a938a0e1def52b646950e8b248d306e"
+    },
+    "evidence/architecture-remediation-part-10-1b/e5-verifier-comparison.json": {
+      "size_bytes": 9785,
+      "sha256": "cf492ca13ad1fc304204d381fdf09fd564a163f66fe1e45116091bcc62aec2a6"
+    },
+    "evidence/architecture-remediation-part-10-1b/e6-full-dev-eval.json": {
+      "size_bytes": 8950,
+      "sha256": "45a77d430db176849567103e480073e20ee4f20bf678757f4c89b6deceb0a1ef"
+    },
+    "evidence/architecture-remediation-part-10-1b/environment.json": {
+      "size_bytes": 1480,
+      "sha256": "7f289135fe24187a6a041a432e2e7399f2d5c8851b46fef69bf30dce56f1b932"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e4-order-sensitivity.jsonl": {
+      "size_bytes": 1150,
+      "sha256": "86a0ebce8275f691515f15d103843f8cf907663e1e7093c36152ce14097d41bf"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e4-qwen3-1-7b-hybrid_disambiguate.jsonl": {
+      "size_bytes": 14630,
+      "sha256": "101381f7ccb05dd4f72c15a6bfb3a6e77b1ecd003f027aa1f0877a864f6428a7"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e4-qwen3-1-7b-joint_concise.jsonl": {
+      "size_bytes": 14367,
+      "sha256": "65881bf072d2f925626a80175cc2f6e863b1ea699ddbe15027e97c0cbebd8d16"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e4-qwen3-1-7b-per_requirement.jsonl": {
+      "size_bytes": 14384,
+      "sha256": "433562428d317d75a7596a350029f1753fb310368b52289f736f24519a770108"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e4-qwen3-4b-hybrid_disambiguate.jsonl": {
+      "size_bytes": 14716,
+      "sha256": "dd7b9d212eb69fe6697bb725ea9f3c213328110a10377bc8fff71ebf34b1fc22"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e4-qwen3-4b-joint_concise.jsonl": {
+      "size_bytes": 14588,
+      "sha256": "ebe41db83117817f2696937343a1e908b2ab2fadb8662c05e7a7ffc15024c9a3"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e4-qwen3-4b-per_requirement.jsonl": {
+      "size_bytes": 14156,
+      "sha256": "06fa1e8815ff1f67200d95f1a7bd3c3a0f33f6cd4562469f2ca74c634d61da38"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e6-qwen3-1.7b-q8_0-hybrid_disambiguate.jsonl": {
+      "size_bytes": 58011,
+      "sha256": "a2dacbdcad9568653b0a87e202f18b24dd181354bfd8413bbae15b58ec2c3361"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e6-qwen3-4b-q4_k_m-hybrid_disambiguate.jsonl": {
+      "size_bytes": 58236,
+      "sha256": "60c07323ee1bc4416dbb998b6ecf030b16ddcd0028d244006f78f2bd7f1a6156"
+    },
+    "evidence/architecture-remediation-part-10-1b/historical-baseline.json": {
+      "size_bytes": 1268,
+      "sha256": "2781698fbd3032c2e6600027346cc04fca754ebbbce0a244ea3120a679d08307"
+    },
+    "evidence/architecture-remediation-part-10-1b/historical-evidence-integrity.json": {
+      "size_bytes": 1970,
+      "sha256": "9c7d5f6cb0259f172ca5871cafc2d2e27392fb3472a3ceb455a3e9ecbe92add2"
+    },
+    "evidence/architecture-remediation-part-10-1b/part-10-1a-acceptance-crosswalk.json": {
+      "size_bytes": 6841,
+      "sha256": "6deffa3ba635eb10c1d0dae7591e5c4deffa4bcfcc50780e9b5c5bc928a19eb9"
+    },
+    "evidence/architecture-remediation-part-10-1b/part-10-1c-readiness-decision.json": {
+      "size_bytes": 1701,
+      "sha256": "4f5017aa2b0fff0465d705b7c1d41ce142b4f2f1a5145a1f8986bfb308422030"
+    },
+    "evidence/architecture-remediation-part-10-1b/protocol-provenance.json": {
+      "size_bytes": 9643,
+      "sha256": "b190e0990dc6d6226fc10ab0091ee3c973cf9d12fb782b0f43715f527729d9f9"
+    },
+    "evidence/architecture-remediation-part-10-1b/regression-test-summary.json": {
+      "size_bytes": 905,
+      "sha256": "da160424c34bed182a56b2b1b149dc1047f5d9eae34ba0349cd0e5c6e7a9b390"
+    },
+    "evidence/architecture-remediation-part-10-1b/repository-verification.json": {
+      "size_bytes": 412,
+      "sha256": "10cc2ada713c3cd6855ffd6337ee848e009caab88b4b33288572972026c8aa9c"
+    },
+    "evidence/architecture-remediation-part-10-1b/runtime-artifact-verification.json": {
+      "size_bytes": 1125,
+      "sha256": "1e865517db576092470674e3b185979f4fdfc55447790dcb2919e98908493bb6"
+    },
+    "evidence/architecture-remediation-part-10-1b/security-verification.json": {
+      "size_bytes": 2836,
+      "sha256": "679298b76263e38a2d075d92781ed9f35518fff31488bb4fb72046f557486b11"
+    },
+    "evidence/architecture-remediation-part-10-1b/worker-lifecycle-verification.json": {
+      "size_bytes": 453,
+      "sha256": "5b58844e871ed30fccf63cd987ae0205ebf4711c3309962b56b7355397909e64"
+    }
+  }
+}
