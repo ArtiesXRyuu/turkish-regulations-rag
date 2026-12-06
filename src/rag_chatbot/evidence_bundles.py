@@ -669,6 +669,10 @@ class RankedCandidate:
     provenance: tuple[str, ...]
 
 
+_BUNDLE_VEC_CACHE: dict[tuple[int, tuple[str, int, int], str], list[float]] = {}
+_MAX_BUNDLE_VEC_CACHE = 4096
+
+
 def score_bundle_for_requirement(
     req: InformationRequirement,
     bundle: EvidenceBundle,
@@ -685,30 +689,50 @@ def score_bundle_for_requirement(
     if req.file_type and req.file_type != bundle.row["document_type"]:
         return -10.0, 0.0, -10.0
 
-    # 1. Stem overlap on requirement content terms (+ smaller weight on inherited topic terms)
+    # 1. Stem overlap on requirement content terms (+ higher weight on high-specificity terms)
     hits = 0.0
     total_w = 0.0
-    unit_stems = text_stems(bundle.unit.span.text, include_equivalents=True)
+    unit_stems = text_stems(bundle.display_text, include_equivalents=True)
     for term in req.content_terms:
         t_stems = turkish_stems(term, include_equivalents=True)
-        total_w += 1.0
+        w = 1.25 if term in req.high_specificity_terms else 1.0
+        total_w += w
         if t_stems & unit_stems:
-            hits += 1.0
+            hits += w
         elif t_stems & bundle.stems:
-            hits += 0.65
+            hits += 0.65 * w
     for term in req.inherited_topic_terms:
         if term in req.content_terms:
             continue
         t_stems = turkish_stems(term, include_equivalents=True)
-        total_w += 0.4
+        total_w += 0.45
         if t_stems & bundle.stems:
-            hits += 0.4
+            hits += 0.45
     lex = hits / total_w if total_w > 0 else 0.0
 
-    # 2. Answer-type & legal feature compatibility bonus
+    # 2. Answer-type, typed attribute, exception/condition, & legal feature compatibility bonus
     bonus = 0.0
     f = bundle.features
-    if req.answer_type == "authority":
+    attr = req.requested_attribute or req.answer_type
+    if attr == "temperature":
+        if f.temperatures:
+            bonus += 0.28
+        else:
+            bonus -= 0.14
+    elif attr == "percentage":
+        if f.percentages:
+            bonus += 0.25
+        else:
+            bonus -= 0.12
+    elif attr == "frequency":
+        if f.frequencies:
+            bonus += 0.25
+        else:
+            bonus -= 0.10
+    elif attr == "count":
+        if f.counts:
+            bonus += 0.22
+    elif req.answer_type == "authority":
         if f.authority_mentions:
             bonus += 0.22
     elif req.answer_type == "duration":
@@ -735,6 +759,17 @@ def score_bundle_for_requirement(
     elif req.answer_type == "procedure_action":
         if f.has_condition or f.has_exception or f.modalities:
             bonus += 0.10
+
+    # Prefer explicit exception/condition provisions when the question asks about an exception or condition
+    if req.has_exception_cue:
+        if f.has_exception:
+            bonus += 0.22
+        elif f.has_condition:
+            bonus += 0.10
+        elif "prohibited" in f.modalities and not f.has_exception and not f.has_condition:
+            bonus -= 0.10
+    elif req.has_condition_cue and (f.has_condition or f.has_exception):
+        bonus += 0.10
 
     if req.numbers and req.numbers <= f.numbers:
         bonus += 0.10
@@ -787,7 +822,7 @@ def retrieve_requirement_candidates(
     merged_rows = [eligible_by_id[cid] for cid in sorted(chunk_rank, key=lambda c: chunk_rank[c]) if cid in eligible_by_id]
     bundles = build_evidence_bundles(merged_rows)
 
-    # Compute dense similarities using the index's existing embedding provider (single batched call)
+    # Compute dense similarities using the index's existing embedding provider (caching static corpus bundle vectors only)
     dense_scores: dict[tuple[int, tuple[str, int, int]], float] = {}
     provider = getattr(engine.index, "provider", None)
     if provider is not None and bundles:
@@ -795,10 +830,19 @@ def retrieve_requirement_candidates(
             (" ".join(sorted(r.inherited_topic_terms)) + " " + r.text).strip()
             for r in analysis.requirements
         ]
-        bundle_texts = [f"{b.row['title']}: {b.unit.span.text}" for b in bundles]
+        prov_id = id(provider)
+        bundle_texts = [f"{b.row['title']}: {b.display_text}" for b in bundles]
+        cache_keys = [(prov_id, b.key, bt) for b, bt in zip(bundles, bundle_texts)]
+        missing_idx = [i for i, ck in enumerate(cache_keys) if ck not in _BUNDLE_VEC_CACHE]
         try:
             q_vecs = provider.embed(req_texts)
-            b_vecs = provider.embed(bundle_texts)
+            if missing_idx:
+                new_vecs = provider.embed([bundle_texts[i] for i in missing_idx])
+                if len(_BUNDLE_VEC_CACHE) + len(missing_idx) > _MAX_BUNDLE_VEC_CACHE:
+                    _BUNDLE_VEC_CACHE.clear()
+                for i, vec in zip(missing_idx, new_vecs):
+                    _BUNDLE_VEC_CACHE[cache_keys[i]] = vec
+            b_vecs = [_BUNDLE_VEC_CACHE[ck] for ck in cache_keys]
             for req, qv in zip(analysis.requirements, q_vecs):
                 for b, bv in zip(bundles, b_vecs):
                     dense_scores[(req.requirement_id, b.key)] = _cosine(qv, bv)

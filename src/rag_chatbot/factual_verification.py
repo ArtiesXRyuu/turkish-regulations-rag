@@ -527,8 +527,17 @@ _CONFLICT_STOP_STEMS = frozenset(
 
 
 def _core_rule_stems(bundle: EvidenceBundle) -> frozenset[str]:
-    raw = text_stems(bundle.unit.span.text, include_equivalents=False)
+    raw = text_stems(bundle.display_text, include_equivalents=False)
     return frozenset(s for s in raw if len(s) >= 3 and s not in _CONFLICT_STOP_STEMS)
+
+
+def _is_supplement_pair(path_a: str, path_b: str) -> bool:
+    """Return True if one file is an explicit supplement (-ek / _ek) of the other."""
+    from pathlib import Path
+
+    sa = Path(path_a).stem.lower()
+    sb = Path(path_b).stem.lower()
+    return sa in {f"{sb}-ek", f"{sb}_ek"} or sb in {f"{sa}-ek", f"{sa}_ek"}
 
 
 def _pair_regulates_same_rule(a: EvidenceBundle, b: EvidenceBundle) -> bool:
@@ -543,18 +552,47 @@ def _pair_regulates_same_rule(a: EvidenceBundle, b: EvidenceBundle) -> bool:
     union = sa | sb
     jacc = len(shared) / len(union)
     same_doc = a.row["document_id"] == b.row["document_id"]
-    if same_doc:
-        # Same-document conflict requires distinct articles (or non-identical units) with strong subject/action overlap
-        # so multi-step procedures ("sekreterliğe verir" vs "komisyon inceler") never false-positive as conflicts.
-        if a.unit.article and b.unit.article and a.unit.article == b.unit.article:
+    same_family = _is_supplement_pair(a.row["source_path"], b.row["source_path"])
+    if same_doc or same_family:
+        # Same-document or base+supplement conflict requires distinct articles (when same_doc)
+        # AND strong non-generic subject/action overlap so distinct procedural steps never collide.
+        if same_doc and a.unit.article and b.unit.article and a.unit.article == b.unit.article:
             return False
-        return jacc >= 0.40 or (len(shared) >= 4 and jacc >= 0.30)
-    return len(shared) >= 2 and jacc >= 0.18
+        return len(shared) >= 4 and jacc >= 0.45
+    return (len(shared) >= 2 and jacc >= 0.22) or (len(shared) >= 3 and jacc >= 0.18)
 
 
 def _is_scoped_exception(bundle: EvidenceBundle) -> bool:
-    norm = normalize_turkish(bundle.unit.span.text)
+    norm = normalize_turkish(bundle.display_text)
     return bool(re.search(r"\b(?:afet|olağanüstü|istisna\w*|hariç|halinde|hâlinde|koşullu|kesinti\w*|hasarlı|ancak|yalnızca|sadece)\b", norm))
+
+
+def _typed_value_conflict(req: InformationRequirement, a: EvidenceBundle, b: EvidenceBundle) -> str | None:
+    """Detect typed numeric/value/unit/frequency/temperature disagreements between two active rules."""
+    fa, fb = a.features, b.features
+    attr = req.requested_attribute or req.answer_type
+    if fa.temperatures and fb.temperatures and set(fa.temperatures) != set(fb.temperatures):
+        return "DISAGREEING_ACTIVE_TEMPERATURES"
+    if fa.frequencies and fb.frequencies and set(fa.frequencies) != set(fb.frequencies):
+        return "DISAGREEING_ACTIVE_FREQUENCIES"
+    if fa.percentages and fb.percentages and set(fa.percentages) != set(fb.percentages):
+        return "DISAGREEING_ACTIVE_PERCENTAGES"
+    if fa.counts and fb.counts and set(fa.counts) != set(fb.counts):
+        if attr == "count" or not (fa.durations or fb.durations):
+            return "DISAGREEING_ACTIVE_COUNTS"
+    if attr == "duration" or req.answer_type == "duration":
+        if fa.durations and fb.durations and set(fa.durations) != set(fb.durations):
+            return "DISAGREEING_ACTIVE_DURATIONS"
+    if attr == "amount" or req.answer_type == "amount":
+        if (fa.amounts and fb.amounts and set(fa.amounts) != set(fb.amounts)) or (
+            fa.numbers and fb.numbers and fa.numbers != fb.numbers
+        ):
+            return "DISAGREEING_ACTIVE_AMOUNTS"
+    if fa.durations and fb.durations and set(fa.durations) != set(fb.durations):
+        return "DISAGREEING_ACTIVE_DURATIONS"
+    if fa.amounts and fb.amounts and set(fa.amounts) != set(fb.amounts):
+        return "DISAGREEING_ACTIVE_AMOUNTS"
+    return None
 
 
 def detect_active_conflicts(
@@ -565,25 +603,28 @@ def detect_active_conflicts(
     allow_undated: bool,
     article_filter: str | None = None,
 ) -> tuple[bool, str | None]:
-    """Cross-document AND same-document conflict screening across authorities, modalities, quantities, and polarity."""
+    """Cross-document AND same-document conflict screening across typed values, authorities, modalities, and polarity."""
     for req in analysis.requirements:
         matching: list[EvidenceBundle] = []
         for b in all_eligible_bundles:
-            if is_adversarial_prompt_injection(b.unit.span.text):
+            if is_adversarial_prompt_injection(b.display_text):
                 continue
             v = verify_single_claim(
                 req, "CHK", b, as_of=as_of, allow_undated=allow_undated,
                 article_filter=article_filter, dense_similarity=0.0,
             )
-            if v.supported and v.grounded_ratio >= 0.50:
+            if v.supported and v.grounded_ratio >= 0.45:
                 matching.append(b)
         distinct_docs = {b.row["document_id"] for b in matching}
         if len(distinct_docs) < 2 and len(matching) < 2:
-            spec = [t for t in _specific_terms(req) if t not in {"aktif", "iki", "kesin", "bağlayıcı", "belgelerde", "tutar", "veriyor"}]
+            spec = [
+                t for t in (sorted(req.high_specificity_terms) or _specific_terms(req))
+                if t not in {"aktif", "iki", "kesin", "bağlayıcı", "belgelerde", "tutar", "veriyor"}
+            ]
             if len(spec) >= 2:
                 topic_matches = [
                     b for b in all_eligible_bundles
-                    if not is_adversarial_prompt_injection(b.unit.span.text)
+                    if not is_adversarial_prompt_injection(b.display_text)
                     and not b.cross_references
                     and sum(1 for t in spec if turkish_stems(t, include_equivalents=True) & b.stems) >= max(2, len(spec) - 1)
                 ]
@@ -615,7 +656,6 @@ def detect_active_conflicts(
                     auth_a = _norm_authority_key(a.features.authority_mentions)
                     auth_b = _norm_authority_key(b.features.authority_mentions)
                     if auth_a and auth_b and not (auth_a & auth_b):
-                        # Require stronger overlap for authority conflict so distinct steps don't collide
                         sa, sb = _core_rule_stems(a), _core_rule_stems(b)
                         if (len(sa & sb) / max(1, len(sa | sb))) >= 0.30:
                             return True, "CONFLICTING_ACTIVE_AUTHORITIES"
@@ -631,32 +671,20 @@ def detect_active_conflicts(
                     ):
                         return True, "CONFLICTING_ACTIVE_MODALITIES"
 
-                # 3. Conflicting durations / amounts / numbers / polarities
-                if req.answer_type == "duration":
-                    if a.features.durations and b.features.durations and a.features.durations != b.features.durations:
-                        return True, "DISAGREEING_ACTIVE_DURATIONS"
-                elif req.answer_type == "amount":
-                    if (
-                        (a.features.amounts and b.features.amounts and a.features.amounts != b.features.amounts)
-                        or (a.features.numbers and b.features.numbers and a.features.numbers != b.features.numbers)
-                    ):
-                        return True, "DISAGREEING_ACTIVE_AMOUNTS"
-                elif req.is_yes_no:
+                # 3. Generalized typed value conflicts (temperatures, frequencies, percentages, counts, durations, amounts)
+                typed_err = _typed_value_conflict(req, a, b)
+                if typed_err:
+                    return True, typed_err
+
+                # 4. Polarity or numeric disagreement for yes/no questions
+                if req.is_yes_no:
                     pa = resolve_grounded_polarity(req, a)[0]
                     pb = resolve_grounded_polarity(req, b)[0]
                     if (
                         (pa in {"AFFIRMATIVE", "NEGATIVE"} and pb in {"AFFIRMATIVE", "NEGATIVE"} and pa != pb)
                         or (a.features.numbers and b.features.numbers and a.features.numbers != b.features.numbers)
-                        or (a.features.durations and b.features.durations and a.features.durations != b.features.durations)
-                        or (a.features.amounts and b.features.amounts and a.features.amounts != b.features.amounts)
                     ):
                         return True, "CONFLICTING_ACTIVE_PROVISIONS"
-                else:
-                    if (
-                        (a.features.durations and b.features.durations and a.features.durations != b.features.durations)
-                        or (a.features.amounts and b.features.amounts and a.features.amounts != b.features.amounts)
-                    ):
-                        return True, "DISAGREEING_ACTIVE_PROVISIONS"
     return False, None
 
 
