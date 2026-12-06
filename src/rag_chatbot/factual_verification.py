@@ -116,6 +116,16 @@ def resolve_grounded_polarity(
 
     if proposed_polarity in {"AFFIRMATIVE", "NEGATIVE"}:
         if inferred == "UNCERTAIN":
+            pred_match = re.search(r"\b([a-zçğıöşü]{3,})\s+(?:mı|mi|mu|mü)\b", q_text)
+            if pred_match:
+                pred_token = pred_match.group(1)
+                if pred_token not in {"var", "yok", "olur", "olmaz", "gerekir", "edilir", "edilebilir"}:
+                    src_stems = {
+                        s for tok in re.findall(r"[a-zçğıöşü]{2,}", src_text)
+                        for s in turkish_stems(tok, include_equivalents=True)
+                    }
+                    if not (turkish_stems(pred_token, include_equivalents=True) & src_stems):
+                        return "UNCERTAIN", False
             return proposed_polarity, True
         return inferred, (proposed_polarity == inferred)
     return inferred, (inferred != "UNCERTAIN")
@@ -302,6 +312,20 @@ def verify_single_claim(
         if grounded_ratio < 0.30 and not has_strong_semantic_paraphrase:
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "INSUFFICIENT_CONCEPT_GROUNDING", "positive_support",
+                round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+            )
+
+    # Non-active version reference guard: if the question explicitly references a repealed,
+    # superseded, or future/not-yet-effective regulation, require strict positive concept support
+    # so an adjacent active clause cannot falsely answer an ineligible/removed provision.
+    if re.search(
+        r"\b(?:mülga|yürürlükten\s+kalk\w*|eski\s+(?:sürüm\w*|yönerge\w*|yönetmelik\w*|usul\w*|arşiv\s+yönerge\w*)|"
+        r"önceki\s+sürüm\w*|ileri\s+tarihli|yürürlüğe\s+girmeden)\b",
+        req.text,
+    ):
+        if grounded_ratio < 0.55 or (spec_terms and spec_hits < 2):
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "NON_ACTIVE_PROVISION_UNSUPPORTED", "temporal",
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
             )
 

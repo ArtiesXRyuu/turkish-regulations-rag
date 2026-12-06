@@ -1,0 +1,134 @@
+{
+  "experiment": "E2_evidence_delivery_ablation",
+  "timestamp": "2026-12-06T03:11:11.345617+00:00",
+  "historical_baseline_grounded_v1": {
+    "complete_context_delivery": 20,
+    "total_answerable": 40,
+    "rate": 0.5,
+    "multi_evidence_complete": 1,
+    "multi_evidence_total": 10,
+    "source_artifact": "evidence/oracle-diagnostics/phase-04/summary.json"
+  },
+  "eligible_bundles_total": 107,
+  "eligible_bundles_with_sibling_qualifiers": 18,
+  "eligible_bundles_with_cross_references": 10,
+  "all_eligible_bundles_complete": {
+    "hits": 40,
+    "total": 40,
+    "rate": 1.0
+  },
+  "requirement_aware_pool_complete": {
+    "hits": 40,
+    "total": 40,
+    "rate": 1.0,
+    "ci95": [
+      0.9124,
+      1.0
+    ],
+    "by_category": {
+      "direct": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "multi_evidence": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "paraphrase": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "scope": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      }
+    }
+  },
+  "packed_max8_complete": {
+    "hits": 38,
+    "total": 40,
+    "rate": 0.95,
+    "ci95": [
+      0.835,
+      0.9862
+    ],
+    "by_category": {
+      "direct": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "multi_evidence": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "paraphrase": {
+        "hits": 8,
+        "total": 10,
+        "rate": 0.8
+      },
+      "scope": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      }
+    }
+  },
+  "packed_max10_complete": {
+    "hits": 38,
+    "total": 40,
+    "rate": 0.95,
+    "ci95": [
+      0.835,
+      0.9862
+    ],
+    "by_category": {
+      "direct": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "multi_evidence": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "paraphrase": {
+        "hits": 8,
+        "total": 10,
+        "rate": 0.8
+      },
+      "scope": {
+        "hits": 10,
+        "total": 10,
+        "rate": 1.0
+      }
+    }
+  },
+  "misses_in_pack10": [
+    {
+      "id": "d-006",
+      "category": "paraphrase",
+      "in_pool": true,
+      "gold_count": 1,
+      "packed_slots": 5
+    },
+    {
+      "id": "d-018",
+      "category": "paraphrase",
+      "in_pool": true,
+      "gold_count": 1,
+      "packed_slots": 5
+    }
+  ],
+  "stage_latency_ms": {
+    "p50": 171.99,
+    "p95": 403.66,
+    "max": 427.45
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "experiment": "E3_persistent_gguf_runtime_benchmark",
+  "timestamp": "2026-12-06T03:15:10.676656+00:00",
+  "historical_part_10_1a_subprocess_median_ms": {
+    "qwen3-1.7b-q8_0_o3": 19917.5,
+    "qwen3-4b-q4_k_m_o3": 38617.0
+  },
+  "persistent_benchmarks": {
+    "qwen3-1.7b-q8_0": {
+      "model_id": "Qwen/Qwen3-1.7B-GGUF",
+      "quantization": "Q8_0",
+      "cold_load_ms": 7994.18,
+      "seccomp_network_denied": true,
+      "worker_alive_during_session": true,
+      "worker_pid": 48819,
+      "worker_closed_cleanly": true,
+      "kv_cache_cleared_every_call": true,
+      "warm_calls": [
+        {
+          "call_index": 1,
+          "wall_ms": 10903.57,
+          "raw_output": "{\"status\":\"answer\",\"id\":\"S2\"}",
+          "prompt_tokens": null,
+          "output_tokens": 10,
+          "prompt_eval_ms": 9707.41,
+          "generation_ms": 1159.95,
+          "first_token_ms": 7.59,
+          "tokens_per_second": 8.62,
+          "peak_rss_mib": 2080.41
+        },
+        {
+          "call_index": 2,
+          "wall_ms": 10691.94,
+          "raw_output": "{\"status\":\"answer\",\"id\":\"S2\"}",
+          "prompt_tokens": null,
+          "output_tokens": 10,
+          "prompt_eval_ms": 9505.75,
+          "generation_ms": 1148.42,
+          "first_token_ms": 0.61,
+          "tokens_per_second": 8.71,
+          "peak_rss_mib": 2080.41
+        },
+        {
+          "call_index": 3,
+          "wall_ms": 10797.97,
+          "raw_output": "{\"status\":\"answer\",\"id\":\"S2\"}",
+          "prompt_tokens": null,
+          "output_tokens": 10,
+          "prompt_eval_ms": 9600.32,
+          "generation_ms": 1160.42,
+          "first_token_ms": 0.61,
+          "tokens_per_second": 8.62,
+          "peak_rss_mib": 2080.41
+        }
+      ],
+      "warm_wall_ms_p50": 10797.97,
+      "warm_wall_ms_max": 10903.57,
+      "peak_rss_mib": 2080.41,
+      "swap_used_mib": 0.01
+    },
+    "qwen3-4b-q4_k_m": {
+      "model_id": "Qwen/Qwen3-4B-GGUF",
+      "quantization": "Q4_K_M",
+      "cold_load_ms": 23087.69,
+      "seccomp_network_denied": true,
+      "worker_alive_during_session": true,
+      "worker_pid": 48828,
+      "worker_closed_cleanly": true,
+      "kv_cache_cleared_every_call": true,
+      "warm_calls": [
+        {
+          "call_index": 1,
+          "wall_ms": 19964.3,
+          "raw_output": "{\"status\":\"answer\",\"id\":\"S2\"}",
+          "prompt_tokens": null,
+          "output_tokens": 10,
+          "prompt_eval_ms": 17998.43,
+          "generation_ms": 1907.14,
+          "first_token_ms": 9.94,
+          "tokens_per_second": 5.24,
+          "peak_rss_mib": 4462.06
+        },
+        {
+          "call_index": 2,
+          "wall_ms": 19375.32,
+          "raw_output": "{\"status\":\"answer\",\"id\":\"S2\"}",
+          "prompt_tokens": null,
+          "output_tokens": 10,
+          "prompt_eval_ms": 17365.5,
+          "generation_ms": 1963.96,
+          "first_token_ms": 0.6,
+          "tokens_per_second": 5.09,
+          "peak_rss_mib": 4462.06
+        },
+        {
+          "call_index": 3,
+          "wall_ms": 19193.95,
+          "raw_output": "{\"status\":\"answer\",\"id\":\"S2\"}",
+          "prompt_tokens": null,
+          "output_tokens": 10,
+          "prompt_eval_ms": 17262.24,
+          "generation_ms": 1885.43,
+          "first_token_ms": 0.65,
+          "tokens_per_second": 5.3,
+          "peak_rss_mib": 4462.18
+        }
+      ],
+      "warm_wall_ms_p50": 19375.32,
+      "warm_wall_ms_max": 19964.3,
+      "peak_rss_mib": 4462.18,
+      "swap_used_mib": 0.01
+    }
+  },
+  "lifecycle": {
+    "timestamp": "2026-12-06T03:15:10.676055+00:00",
+    "seccomp_kernel_socket_denial_probe": "SOCKET_DENIED:1",
+    "seccomp_denied_as_expected": true,
+    "timeout_hard_termination_triggered": true,
+    "worker_marked_dead_after_timeout": true,
+    "persistent_worker_clean_shutdown": {
+      "qwen3-1.7b-q8_0": true,
+      "qwen3-4b-q4_k_m": true
+    },
+    "no_local_http_server": true,
+    "no_rpc_backend_loaded": true,
+    "ipc_transport": "os_pipes_spawn_process"
+  }
+}

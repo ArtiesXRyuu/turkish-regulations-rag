@@ -1,6 +1,6 @@
 {
   "version": "candidate-b-v1",
-  "model": "qwen3-4b-q4_k_m",
+  "model": "qwen3-1.7b-q8_0",
   "device": "cpu",
   "runtime": "llama.cpp-gguf",
   "context_tokens": 2048,
@@ -11,7 +11,7 @@
   "question_chars": 600,
   "validation_ms": 500,
   "load_seconds": 60,
-  "timeout_seconds": 60,
+  "timeout_seconds": 90,
   "retry": 0,
   "structured_output": "strict-json-v2-neutral-ids",
   "sampling": "greedy",

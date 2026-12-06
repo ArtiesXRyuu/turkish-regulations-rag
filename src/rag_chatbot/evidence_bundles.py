@@ -113,25 +113,23 @@ class EvidenceBundle:
         return Source(presentation_id, self.row, self.unit, self.scope, verified)
 
     def concise_view(self, presentation_id: str) -> dict[str, Any]:
-        """Compact selection view preserving legal conditions, exceptions, and scope."""
+        """Compact selection view preserving legal conditions, exceptions, and cross-references."""
         payload: dict[str, Any] = {
             "id": presentation_id,
-            "title": self.row["title"],
-            "article": self.unit.article,
-            "status": self.row["document_status"],
+            "doc": self.row["title"],
             "text": self.unit.span.text,
         }
-        if self.scope:
-            payload["scope"] = [s.text for s in self.scope[:2]]
+        if self.unit.article:
+            payload["art"] = self.unit.article
         if self.sibling_qualifiers:
-            payload["qualifiers"] = [s.text for s in self.sibling_qualifiers[:1]]
+            payload["cond"] = self.sibling_qualifiers[0].text
         resolved_xrefs = [
-            f"[Madde {x.referenced_article}] {x.target_text}"
+            f"[M.{x.referenced_article}] {x.target_text}"
             for x in self.cross_references
             if x.resolved and x.target_text
         ]
         if resolved_xrefs:
-            payload["xref"] = resolved_xrefs[:1]
+            payload["xref"] = resolved_xrefs[0]
         return payload
 
     def full_bundle_dict(self, presentation_id: str) -> dict[str, Any]:
