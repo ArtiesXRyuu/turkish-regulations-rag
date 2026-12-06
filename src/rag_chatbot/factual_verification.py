@@ -521,7 +521,7 @@ def verify_single_claim(
     non_title_hs = [t for t in high_spec if not (turkish_stems(t, include_equivalents=True) & title_stems)]
     if non_title_hs:
         nt_hits = sum(1 for t in non_title_hs if turkish_stems(t, include_equivalents=True) & body_plus_qual_stems)
-        if nt_hits == 0 or (len(non_title_hs) >= 3 and (nt_hits / len(non_title_hs)) < 0.40):
+        if nt_hits == 0 or (len(non_title_hs) >= 3 and (nt_hits / len(non_title_hs)) < 0.50):
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "PROPOSITION_OBJECT_UNGROUNDED", "positive_support",
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
@@ -541,7 +541,8 @@ def verify_single_claim(
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
                 len(high_spec), hs_hits_full,
             )
-        if len(high_spec) >= 2 and hs_ratio < 0.50:
+        min_hs_ratio = 0.55 if len(high_spec) >= 5 else 0.50
+        if len(high_spec) >= 2 and hs_ratio < min_hs_ratio:
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "HIGH_SPEC_RELATION_UNGROUNDED", "positive_support",
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,

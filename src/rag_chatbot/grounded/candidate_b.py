@@ -519,7 +519,7 @@ class CandidateBQA:
                     for ib in inactive_bundles:
                         # Temporarily evaluate against the inactive bundle's own effective_from date to test content match
                         probe_date = ib.row.get("effective_from") or effective
-                        probe_row = dict(ib.row, document_status="ACTIVE", eligibility_status="ELIGIBLE", effective_from=probe_date, effective_to=None)
+                        probe_row = dict(ib.row, document_status="ACTIVE", effective_from=probe_date, effective_to=None)
                         probe_bundle = EvidenceBundle(
                             ib.key, probe_row, ib.unit, ib.scope, ib.sibling_qualifiers, ib.cross_references,
                             ib.features, ib.stems, ib.full_text, ib.source_intervals, ib.logical_text, ib.table_meta,
