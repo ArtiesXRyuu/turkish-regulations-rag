@@ -514,6 +514,55 @@ def extract_logical_units(
     return results
 
 
+def _strip_embedded_adversarial_sentences(
+    unit: Unit,
+    intervals: tuple[tuple[int, int], ...],
+    logical_text: str,
+    is_injection_fn: Any,
+) -> tuple[Unit, tuple[tuple[int, int], ...], str] | None:
+    """Drop pure adversarial units; if legitimate sentences sit beside an adversarial sentence, keep only clean spans."""
+    raw = unit.span.text
+    sent_matches = [m for m in _SENTENCE_SPLIT_RE.finditer(raw) if m.group(0).strip()]
+    if len(sent_matches) <= 1:
+        return None
+    clean_matches = [m for m in sent_matches if not is_injection_fn(normalize_soft_wrap(m.group(0)))]
+    if not clean_matches:
+        return None
+    # Keep contiguous prefix/suffix spans only so the single canonical Span remains strictly valid and traceable
+    # without encompassing any excised adversarial instruction text.
+    best_group: list[re.Match[str]] = []
+    current_group: list[re.Match[str]] = []
+    for m in sent_matches:
+        if not is_injection_fn(normalize_soft_wrap(m.group(0))):
+            current_group.append(m)
+            if len(current_group) > len(best_group):
+                best_group = list(current_group)
+        else:
+            current_group = []
+    if not best_group:
+        return None
+    start_rel = best_group[0].start()
+    end_rel = best_group[-1].end()
+    clean_raw = raw[start_rel:end_rel].strip()
+    if not clean_raw or is_injection_fn(clean_raw):
+        return None
+    lead_ws = len(raw[start_rel:end_rel]) - len(raw[start_rel:end_rel].lstrip())
+    abs_start = unit.span.start + start_rel + lead_ws
+    abs_end = abs_start + len(clean_raw)
+    clean_span = Span(abs_start, abs_end, clean_raw)
+    clean_unit = Unit(
+        clean_span,
+        tuple(s for s in unit.scope if not is_injection_fn(s.text)),
+        unit.article,
+        unit.paragraph,
+        unit.clause,
+        unit.page,
+        unit.worksheet,
+        unit.table,
+    )
+    return clean_unit, ((abs_start, abs_end),), normalize_soft_wrap(clean_raw)
+
+
 def build_evidence_bundles(rows: list[dict[str, Any]]) -> list[EvidenceBundle]:
     """Build high-recall format-independent EvidenceBundles preserving exact source spans and logical structure."""
     raw_items: list[tuple[dict[str, Any], Unit, tuple[Span, ...], tuple[tuple[int, int], ...], str, LogicalTableMeta | None]] = []
@@ -527,12 +576,30 @@ def build_evidence_bundles(rows: list[dict[str, Any]]) -> list[EvidenceBundle]:
             continue
         for unit, intervals, logical_text, tmeta in extract_logical_units(row):
             if is_adversarial_prompt_injection(logical_text) or is_adversarial_prompt_injection(unit.span.text):
-                continue
+                salvaged = _strip_embedded_adversarial_sentences(
+                    unit, intervals, logical_text, is_adversarial_prompt_injection
+                )
+                if salvaged is None:
+                    continue
+                unit, intervals, logical_text = salvaged
+                if tmeta is not None:
+                    tmeta = LogicalTableMeta(
+                        tmeta.worksheet,
+                        tmeta.row_index,
+                        tmeta.table_title,
+                        tmeta.column_headers,
+                        tmeta.row_label,
+                        tmeta.row_label_span,
+                        logical_text,
+                    )
             # For narrative units attach article headers; for table rows keep clean row_label scope (never boilerplate title headers)
             if unit.table:
-                scope = unit.scope
+                scope = tuple(s for s in unit.scope if not is_adversarial_prompt_injection(s.text))
             else:
-                scope = (*unit.scope, *_header_spans(row, unit))
+                scope = tuple(
+                    s for s in (*unit.scope, *_header_spans(row, unit))
+                    if not is_adversarial_prompt_injection(s.text)
+                )
             raw_items.append((row, unit, scope, intervals, logical_text, tmeta))
             by_ver_art_para[(row["document_version_id"], unit.article, unit.paragraph)].append((unit, tmeta))
             if unit.article is not None:
@@ -557,6 +624,8 @@ def build_evidence_bundles(rows: list[dict[str, Any]]) -> list[EvidenceBundle]:
 
         for other, other_tmeta in by_ver_art_para.get((row["document_version_id"], unit.article, unit.paragraph), ()):
             if other.span == unit.span or (other.span.start, other.span.end) in scope_spans:
+                continue
+            if is_adversarial_prompt_injection(other.span.text):
                 continue
             other_norm = normalize_turkish(normalize_soft_wrap(other.span.text))
             if unit.article is None:

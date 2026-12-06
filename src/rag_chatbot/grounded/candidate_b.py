@@ -40,8 +40,8 @@ from ..retrieval_engine import candidates as eligible_chunk_ids
 from .claims import safe_text
 from .pipeline import MESSAGES, _CURRENT, _MAX_ROWS, _STATUS_CUE, result
 
-_SELECTION_STRATEGIES = {"joint_concise", "per_requirement", "hybrid_disambiguate"}
-_MODES = {"DISABLED", "TEST_DOUBLE", "LOCAL_PRETRAINED"}
+_SELECTION_STRATEGIES = {"joint_concise", "per_requirement", "hybrid_disambiguate", "deterministic_extractive"}
+_MODES = {"DISABLED", "TEST_DOUBLE", "DETERMINISTIC_EXTRACTIVE", "LOCAL_PRETRAINED"}
 _NEUTRAL_ID_RE = re.compile(r"S[1-9][0-9]?")
 
 # Compact balanced prompts eliminating single-example "E1" anchoring and minimizing CPU prompt prefill tokens.
@@ -96,8 +96,10 @@ def parse_joint_proposal(text: str | None, limit: int) -> tuple[str, list[dict[s
         if "polarity" in item and item["polarity"] in {"AFFIRMATIVE", "NEGATIVE", "NOT_APPLICABLE", "UNCERTAIN"}:
             entry["polarity"] = item["polarity"]
         claims.append(entry)
-    if len({c["part"] for c in claims}) != len(claims) or len({c["id"] for c in claims}) != len(claims):
-        raise ValueError("Duplicate part or id")
+    # Distinct requirements may legitimately share one multi-attribute evidence slot when independently verified
+    # in Stage 7; duplicate part numbers remain strictly forbidden.
+    if len({c["part"] for c in claims}) != len(claims):
+        raise ValueError("Duplicate part")
     return "answer", sorted(claims, key=lambda c: c["part"])
 
 
@@ -257,17 +259,15 @@ class CandidateBQA:
     ) -> tuple[str | None, bool]:
         """Return (slot_id, is_unambiguous) using independent positive-support verification.
 
-        Deterministic shortcut (is_unambiguous=True) is authorized ONLY when the top verified
-        candidate has strong positive high-specificity grounding, clean margin over competing
-        candidates, and no unresolved exception/polarity ambiguity; otherwise hybrid mode
-        routes the requirement to the local model for bounded disambiguation (still gated by
-        hard independent verification).
+        A single source provision may legitimately support multiple requirements when each
+        requirement is independently verified against it. Distinct verified slots are still
+        preferred when a comparable unused candidate exists.
         """
         verified_cands: list[tuple[str, float, Any, EvidenceBundle]] = []
         key_to_sid = {b.key: sid for sid, b in slots.items()}
         for rc in ranked_cands[:6]:
             sid = key_to_sid.get(rc.bundle.key)
-            if sid is None or sid in used_ids:
+            if sid is None:
                 continue
             cv = verify_single_claim(
                 req, sid, rc.bundle,
@@ -279,14 +279,23 @@ class CandidateBQA:
         if not verified_cands:
             return None, False
 
-        top_sid, top_score, top_cv, top_bundle = verified_cands[0]
+        # Prefer an unused verified candidate if its ranking score is competitive with the top candidate;
+        # otherwise allow reusing an already-selected slot that independently verifies this requirement.
+        best_any = verified_cands[0]
+        unused_verified = [item for item in verified_cands if item[0] not in used_ids]
+        if unused_verified and unused_verified[0][1] >= best_any[1] - 0.10:
+            ordered = unused_verified + [item for item in verified_cands if item[0] in used_ids]
+        else:
+            ordered = verified_cands
+
+        top_sid, top_score, top_cv, top_bundle = ordered[0]
         hs_ratio = (top_cv.high_spec_grounded / top_cv.high_spec_total) if top_cv.high_spec_total > 0 else 1.0
         strong_positive = (top_cv.grounded_ratio >= 0.52 and hs_ratio >= 0.55)
 
         # Invoke bounded LLM disambiguation ONLY when genuinely ambiguous:
         # multiple competing verified candidates within margin < 0.16, or borderline lexical grounding
         close_runner_up = False
-        if len(verified_cands) >= 2 and (top_score - verified_cands[1][1]) < 0.16:
+        if len(ordered) >= 2 and (top_score - ordered[1][1]) < 0.16:
             close_runner_up = True
 
         exception_clear = (
@@ -316,7 +325,8 @@ class CandidateBQA:
     def answer(self, question: str, *, filters: dict[str, Any] | None = None, trace_context: bool = False) -> dict[str, Any]:
         started = perf_counter()
         metrics: dict[str, Any] = {
-            "architecture": "candidate-b-v2",
+            "architecture": self.settings.version,
+            "implementation_revision": "candidate-b-v2.1-safety-patch",
             "selection_strategy": self.selection_strategy,
             "output_valid": None,
             "model_calls": 0,
@@ -570,11 +580,11 @@ class CandidateBQA:
                 if sid is not None:
                     sim_by_req_slot[(req.requirement_id, sid)] = rc.dense_similarity
 
-        # Stage 5: Bounded Evidence Selection (TEST_DOUBLE or LOCAL_PRETRAINED) with total request deadline
+        # Stage 5: Bounded Evidence Selection (DETERMINISTIC_EXTRACTIVE, TEST_DOUBLE, or LOCAL_PRETRAINED)
         request_deadline = started + float(self.settings.timeout_seconds)
         t_sel = perf_counter()
         claims: list[dict[str, Any]] = []
-        if self.mode == "TEST_DOUBLE":
+        if self.mode in {"TEST_DOUBLE", "DETERMINISTIC_EXTRACTIVE"} or self.selection_strategy == "deterministic_extractive":
             used: set[str] = set()
             for req in analysis.requirements:
                 sid, unambiguous = self._deterministic_pick_for_req(
@@ -593,7 +603,7 @@ class CandidateBQA:
                 metrics["deterministic_requirements"] += 1
                 metrics["deterministic_selected_slot_ids"][str(req.requirement_id)] = sid
                 metrics["routing_decision"]["deterministic_requirements"].append(req.requirement_id)
-                if not unambiguous:
+                if self.mode == "TEST_DOUBLE" and not unambiguous:
                     metrics["routing_decision"]["llm_routed_requirements"].append(req.requirement_id)
         else:
             sel_err = self._select_with_local_model(
@@ -607,49 +617,17 @@ class CandidateBQA:
         if not claims:
             return finish("INSUFFICIENT_EVIDENCE", "MODEL_ABSTAINED")
 
-        # Stage 6: Dedicated Polarity Pass (ONLY for genuine yes/no questions when local model is active)
+        # Stage 6: Grounded Polarity Pre-Check (fail-closed: never allow unverified LLM polarity to override UNCERTAIN)
         t_pol = perf_counter()
         if analysis.is_yes_no and len(claims) == 1 and claims[0]["id"] in packed.slots:
             bundle = packed.slots[claims[0]["id"]]
-            inferred_pol, _ = resolve_grounded_polarity(analysis.requirements[0], bundle)
-            if self.mode == "LOCAL_PRETRAINED" and inferred_pol == "UNCERTAIN":
-                pol_sid = claims[0]["id"]
-                pol_msgs = _safe_json_messages(
-                    POLARITY_DEDICATED_SYSTEM,
-                    {"question": analysis.original, "evidence": bundle.concise_view(pol_sid)},
-                )
-                try:
-                    pol_raw, pol_m = self._call_provider(pol_msgs, 24, request_deadline)
-                    metrics["model_calls"] += 1
-                    metrics["routing_decision"]["polarity_llm_called"] = True
-                    metrics["raw_model_outputs"].append({"stage": "polarity", "raw": pol_raw})
-                    metrics["actual_per_call_telemetry"].append({
-                        "stage": "polarity",
-                        "visible_slot_ids": [pol_sid],
-                        "presentation_to_source_map": {pol_sid: self._slot_source_ref(bundle)},
-                        "prompt_tokens": int(pol_m.get("prompt_tokens", 0)) if isinstance(pol_m, dict) and pol_m.get("prompt_tokens") else 0,
-                        "generation_ms": round(float(pol_m.get("generation_ms", 0.0)), 2) if isinstance(pol_m, dict) else 0.0,
-                        "prompt_eval_ms": round(float(pol_m.get("prompt_eval_ms", 0.0)), 2) if isinstance(pol_m, dict) else 0.0,
-                        "raw_output": pol_raw,
-                    })
-                    if isinstance(pol_m, dict):
-                        if pol_m.get("peak_rss_mib"):
-                            metrics["peak_rss_mib"] = max(metrics.get("peak_rss_mib", 0.0), float(pol_m["peak_rss_mib"]))
-                        if pol_m.get("prompt_tokens"):
-                            metrics["prompt_tokens_total"] = int(metrics.get("prompt_tokens_total", 0)) + int(pol_m["prompt_tokens"])
-                    if pol_raw is None:
-                        return finish("CONTEXT_BUDGET", "TOKEN_BUDGET")
-                    claims[0]["polarity"] = parse_polarity_output(pol_raw)
-                except TimeoutError:
-                    return finish("TIMEOUT", "TOTAL_REQUEST_DEADLINE")
-                except (OSError, RuntimeError):
-                    return finish("INTERNAL_ERROR", "LOCAL_GENERATION_WORKER_FAILED")
-                except ValueError:
-                    metrics["output_valid"] = False
-                    return finish("INVALID_MODEL_OUTPUT", "POLARITY_SCHEMA")
+            inferred_pol, pol_ok = resolve_grounded_polarity(analysis.requirements[0], bundle)
+            if not pol_ok or inferred_pol == "UNCERTAIN":
+                metrics["polarity_ms"] = round((perf_counter() - t_pol) * 1000, 2)
+                return finish("INSUFFICIENT_EVIDENCE", "POLARITY_UNRESOLVED_OR_CONFLICT")
         metrics["polarity_ms"] = round((perf_counter() - t_pol) * 1000, 2)
 
-        # Stage 7: Independent Positive-Support Factual Verification
+        # Stage 7: Independent Positive-Support Factual Verification (post-selection revalidation before publication)
         t_ver = perf_counter()
         verification = verify_proposal(
             analysis,
@@ -762,13 +740,12 @@ class CandidateBQA:
                     metrics["deterministic_selected_slot_ids"][str(req.requirement_id)] = sid
                     metrics["routing_decision"]["deterministic_requirements"].append(req.requirement_id)
                 else:
-                    # Check whether at least one packed candidate is factually viable (passed Stages 1-3,
-                    # possibly failing only Stage 4 polarity); if zero candidates can pass hard factual
-                    # verification in Stage 7, avoid wasting a dead LLM call.
+                    # Require at least one fully supported packed candidate (including grounded polarity)
+                    # before invoking the local model; never route polarity-ungrounded candidates to LLM.
                     has_viable = sid is not None
                     if not has_viable:
                         for rc in per_req.get(req.requirement_id, [])[:6]:
-                            cand_sid = next((s for s, b in packed.slots.items() if b.key == rc.bundle.key and s not in used), None)
+                            cand_sid = next((s for s, b in packed.slots.items() if b.key == rc.bundle.key), None)
                             if cand_sid is None:
                                 continue
                             cv_chk = verify_single_claim(
@@ -776,7 +753,7 @@ class CandidateBQA:
                                 as_of=effective, allow_undated=allow_undated,
                                 article_filter=article_filter, dense_similarity=rc.dense_similarity,
                             )
-                            if cv_chk.supported or cv_chk.stage == "polarity":
+                            if cv_chk.supported:
                                 has_viable = True
                                 break
                     if not has_viable:
@@ -789,9 +766,11 @@ class CandidateBQA:
                 out_claims.sort(key=lambda c: c["part"])
                 return None
             for req in unresolved_reqs:
-                cand_ids = [sid for sid in packed.per_requirement_slot_ids.get(req.requirement_id, []) if sid not in used]
+                req_slots = list(packed.per_requirement_slot_ids.get(req.requirement_id, []))
+                # Prioritize unused slots, while retaining shared slots that genuinely ranked for this requirement
+                cand_ids = [sid for sid in req_slots if sid not in used] + [sid for sid in req_slots if sid in used]
                 if not cand_ids:
-                    cand_ids = [sid for sid in packed.slots if sid not in used]
+                    cand_ids = [sid for sid in packed.slots if sid not in used] + [sid for sid in packed.slots if sid in used]
                 visible_ids = cand_ids[:3]
                 metrics["prompt_visible_ids"][f"req_{req.requirement_id}"] = list(visible_ids)
                 cand_payloads = [packed.slots[sid].concise_view(sid) for sid in visible_ids]
@@ -829,9 +808,10 @@ class CandidateBQA:
             used = set()
             for req in analysis.requirements:
                 metrics["routing_decision"]["llm_routed_requirements"].append(req.requirement_id)
-                cand_ids = [sid for sid in packed.per_requirement_slot_ids.get(req.requirement_id, []) if sid not in used]
+                req_slots = list(packed.per_requirement_slot_ids.get(req.requirement_id, []))
+                cand_ids = [sid for sid in req_slots if sid not in used] + [sid for sid in req_slots if sid in used]
                 if not cand_ids:
-                    cand_ids = [sid for sid in packed.slots if sid not in used]
+                    cand_ids = [sid for sid in packed.slots if sid not in used] + [sid for sid in packed.slots if sid in used]
                 visible_ids = cand_ids[:3]
                 metrics["prompt_visible_ids"][f"req_{req.requirement_id}"] = list(visible_ids)
                 cand_payloads = [packed.slots[sid].concise_view(sid) for sid in visible_ids]

@@ -1,0 +1,21 @@
+{
+  "version": "candidate-b-deterministic-v1",
+  "model": "none",
+  "device": "cpu",
+  "runtime": "deterministic-extractive",
+  "context_tokens": 2048,
+  "output_tokens": 96,
+  "max_claims": 3,
+  "max_units": 10,
+  "max_documents": 6,
+  "question_chars": 600,
+  "validation_ms": 500,
+  "load_seconds": 60,
+  "timeout_seconds": 30,
+  "retry": 0,
+  "structured_output": "strict-json-v2-neutral-ids",
+  "sampling": "deterministic",
+  "context_policy": "coverage-aware-bundles-v1",
+  "security_policy": "deterministic-no-llm-v1",
+  "selection_strategy": "deterministic_extractive"
+}

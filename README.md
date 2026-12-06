@@ -55,7 +55,13 @@ See the [roadmap](ROADMAP.md) and [Cloud handoff](docs/cloud-handoff.md) for the
 
 ## Local grounded answer prototype
 
-The PART 07 answer command uses a pinned optional CPU model and approved synthetic fixtures. See the [CLI and architecture](docs/generation-architecture.md), [model acquisition](docs/model-acquisition.md), and [evaluation evidence](evidence/generation/acceptance-matrix.json).
+The PART 07 answer command defaults to `configs/generation-part-07.yaml` (`grounded-v1`) on approved synthetic fixtures. See the [CLI and architecture](docs/generation-architecture.md), [model acquisition](docs/model-acquisition.md), and [evaluation evidence](evidence/generation/acceptance-matrix.json).
+
+### Explicitly limited private research prototype (PART 10.1d Path B)
+
+An opt-in zero-LLM deterministic extractive research profile (`candidate-b-deterministic-v1`, `configs/generation-part-10-1d-deterministic-research.yaml`) is available for explicit selection in CLI (`--mode DETERMINISTIC_EXTRACTIVE --generation-config configs/generation-part-10-1d-deterministic-research.yaml`) and local Gradio UI (`serve --mode DETERMINISTIC_EXTRACTIVE --generation-config configs/generation-part-10-1d-deterministic-research.yaml`). It uses local retrieval (pinned Turkish BERT + FAISS when configured) with deterministic evidence verification and zero generative LLM calls. Default configurations (`configs/generation-part-07.yaml` and `configs/generation-part-10-1b-candidate-b.yaml`) remain unchanged.
+
+This repository is an **explicitly limited private research prototype**, not a production release: the PART 09 security release gate and PART 11 readiness remain **`BLOCKED`**. Known limitations include low recall/strict accuracy on zero-lexical-overlap Turkish paraphrases (`A2`), pending blinded 100-question human review (`BLOCKED_NOT_PERFORMED`), unrun physical 32 GB workstation validation, and unresolved PART 09 blockers (`P09-27` credential revocation, `P09-21` filesystem confinement). See [docs/final-safety-patch-part-10-1d.md](docs/final-safety-patch-part-10-1d.md) and [docs/audit-summary-part-10-1d-pr13.md](docs/audit-summary-part-10-1d-pr13.md).
 
 ## Local Turkish research interface
 

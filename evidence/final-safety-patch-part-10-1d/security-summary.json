@@ -1,0 +1,50 @@
+{
+  "schema_version": "part-10-1d-safety-patch-security-summary-v1",
+  "generated_at_utc": "2026-12-06T22:47:40+00:00",
+  "checks": {
+    "bandit_high_severity": {
+      "command": ".venv/bin/bandit -q -lll -r src scripts",
+      "exit_code": 0,
+      "high_severity_findings": 0,
+      "status": "PASS"
+    },
+    "repository_security_history": {
+      "command": ".venv/bin/python scripts/check_repository_security.py --history",
+      "exit_code": 0,
+      "tracked_files": 834,
+      "reachable_history_blobs": 1063,
+      "findings": 0,
+      "prohibited_files": 0,
+      "changed_protected_files": 0,
+      "status": "PASS"
+    },
+    "worker_seccomp_isolation_unit": {
+      "command": ".venv/bin/pytest tests/unit/test_part_10_1b_candidate_b.py -k \"seccomp or network\" -q",
+      "passed": 2,
+      "status": "PASS"
+    },
+    "worker_os_isolation_linux": {
+      "command": ".venv/bin/pytest tests/security/test_worker_isolation.py -v",
+      "passed": 2,
+      "status": "PASS"
+    },
+    "live_gguf_worker_network_denied": {
+      "verified_in": "evidence/final-safety-patch-part-10-1d/targeted-model-smoke-results.json",
+      "worker_network_denied": true,
+      "model_key": "qwen3-1.7b-q8_0",
+      "status": "PASS"
+    },
+    "historical_evidence_immutability": {
+      "verified_in": "evidence/final-safety-patch-part-10-1d/historical-evidence-integrity.json",
+      "all_historical_manifests_intact": true,
+      "status": "PASS"
+    }
+  },
+  "unresolved_release_blockers_preserved": {
+    "part_09_release_gate": "BLOCKED",
+    "p09_27_hf_credential_revocation": "BLOCKED",
+    "p09_21_os_filesystem_confinement": "BLOCKED",
+    "d10d_28_blinded_human_review": "BLOCKED_NOT_PERFORMED",
+    "part_11_readiness": "BLOCKED"
+  }
+}

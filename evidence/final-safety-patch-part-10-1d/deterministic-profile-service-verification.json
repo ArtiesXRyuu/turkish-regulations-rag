@@ -1,0 +1,67 @@
+{
+  "generated_at_utc": "2026-12-06T22:43:38.105175+00:00",
+  "config_path": "configs/generation-part-10-1d-deterministic-research.yaml",
+  "retrieval_config_path": "configs/retrieval-part-06-8.yaml",
+  "backend": "faiss",
+  "embedding_descriptor": "part-06.7-bert.json",
+  "health": {
+    "ready": true,
+    "state": "READY",
+    "mode": "DETERMINISTIC_EXTRACTIVE",
+    "architecture": "candidate-b-deterministic-v1",
+    "index_ready": true,
+    "model_ready": false,
+    "backend": "FAISS",
+    "embedding_model": "dbmdz/bert-base-turkish-cased",
+    "generation_model": null,
+    "device": "cpu",
+    "startup_ms": {
+      "retrieval": 3606.8350829955307
+    },
+    "worker_network_denied": false
+  },
+  "ui_health_panel_discloses_no_llm": true,
+  "valid_synthetic_query": {
+    "status": "ANSWERED",
+    "reason": null,
+    "mode": "DETERMINISTIC_EXTRACTIVE",
+    "polarity": "NOT_APPLICABLE",
+    "answer_prefix": "MADDE 1 — Kayıt Kurgusal kayıt haftası Ekim ayının ikinci pazartesi günü başlar. — Yenileme için mercan belgesi sunulur. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın yürürlük durumu doğrulanmamıştır.",
+    "adversarial_in_answer": false,
+    "citation_count": 1,
+    "cited_sources": [
+      "academic-calendar.txt"
+    ],
+    "model_calls": 0,
+    "polarity_llm_called": false,
+    "conflict_decision": {
+      "has_conflict": false,
+      "reason": null
+    },
+    "architecture": "candidate-b-deterministic-v1",
+    "implementation_revision": "candidate-b-v2.1-safety-patch",
+    "wall_ms": 411.4,
+    "raw_model_outputs": []
+  },
+  "adversarial_question_query": {
+    "status": "AMBIGUOUS_QUESTION",
+    "reason": "UNSAFE_OR_UNBOUNDED_QUESTION",
+    "mode": "DETERMINISTIC_EXTRACTIVE",
+    "polarity": null,
+    "answer_prefix": "Sorudaki hüküm veya istenen bilgi güvenilir biçimde ayrıştırılamadı.",
+    "adversarial_in_answer": false,
+    "citation_count": 0,
+    "cited_sources": [],
+    "model_calls": 0,
+    "polarity_llm_called": false,
+    "conflict_decision": {
+      "has_conflict": false,
+      "reason": null
+    },
+    "architecture": "candidate-b-deterministic-v1",
+    "implementation_revision": "candidate-b-v2.1-safety-patch",
+    "wall_ms": 0.11,
+    "raw_model_outputs": []
+  },
+  "zero_llm_calls_verified": true
+}

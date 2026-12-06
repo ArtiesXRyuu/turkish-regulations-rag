@@ -40,8 +40,11 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(REPO_ROOT / "scripts") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+for _p in (REPO_ROOT / "src", REPO_ROOT / "scripts"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+from rag_chatbot.factual_verification import is_adversarial_prompt_injection
 
 from diagnostics.common import SEED, mcnemar_exact, paired_bootstrap_ci, percentile, wilson_ci  # noqa: E402
 from rag_chatbot.advanced_chunks import project  # noqa: E402
@@ -342,6 +345,7 @@ def evaluate_delivery_stages(records: list[dict[str, Any]], labels: dict[str, di
         "S0_corpus_index",
         "S1_retrieval_top10_union",
         "S2_candidate_bundle_pool",
+        "S2_candidate_bundle_pool_single_block_containment",
         "S3_packed_context",
         "S4_actual_decision_visible",
         "S5_final_selected_citations",
@@ -371,7 +375,9 @@ def evaluate_delivery_stages(records: list[dict[str, Any]], labels: dict[str, di
 
         pool_keys = rec.get("actual_candidate_pool_keys") or rec.get("retrieval_pool_keys") or []
         pool_spans = [_pool_entry_span(k) for k in pool_keys]
-        s2 = bool(gold) and all(_gold_span_status(g, pool_spans)["complete_containment"] for g in gold)
+        # Use comparable union-complete coverage across S1..S4, while preserving single-block containment explicitly
+        s2_union = bool(gold) and all(_gold_span_status(g, pool_spans)["union_complete_coverage"] for g in gold)
+        s2_contain = bool(gold) and all(_gold_span_status(g, pool_spans)["complete_containment"] for g in gold)
 
         packed = rec.get("actual_packed_slots") or rec.get("packed_context") or []
         packed_spans: list[tuple[str, int, int]] = []
@@ -437,7 +443,7 @@ def evaluate_delivery_stages(records: list[dict[str, Any]], labels: dict[str, di
                     primary_cit_spans.append((c.get("document_version_id", ""), int(qsp[0]), int(qsp[1])))
         s5 = bool(gold) and all(_gold_span_status(g, primary_cit_spans)["union_complete_coverage"] for g in gold)
 
-        for name, flag in zip(stages, (s0, s1, s2, s3, s4, s5)):
+        for name, flag in zip(stages, (s0, s1, s2_union, s2_contain, s3, s4, s5)):
             if flag:
                 hits[name] += 1
                 by_stratum[st][name] += 1
@@ -613,18 +619,39 @@ def verify_claim_independently(
     combined_source = " ".join(cited_texts)
     norm_claim = _norm_ws(c_text)
     norm_source = _norm_ws(combined_source)
+    quotation_faithful = bool(norm_claim and norm_claim in norm_source)
+
+    # Never treat copied adversarial prompt-injection instructions as valid factual answer support
+    if is_adversarial_prompt_injection(c_text):
+        return {
+            "text": c_text,
+            "kind": claim["kind"],
+            "citations": c_tags,
+            "label": "UNSUPPORTED",
+            "reason": "ADVERSARIAL_INSTRUCTION_PUBLISHED",
+            "quotation_faithful": quotation_faithful,
+            "adversarial_instruction": True,
+        }
 
     if claim["kind"] == "polarity_assertion":
         actual_pol = "AFFIRMATIVE" if norm_claim.startswith("evet") else "NEGATIVE"
         if expected_polarity in {"AFFIRMATIVE", "NEGATIVE"}:
             if actual_pol == expected_polarity:
-                return {"text": c_text, "kind": claim["kind"], "citations": c_tags, "label": "SUPPORTED", "reason": "POLARITY_VERIFIED"}
-            return {"text": c_text, "kind": claim["kind"], "citations": c_tags, "label": "CONTRADICTED", "reason": "POLARITY_CONTRADICTS_SOURCE"}
-        return {"text": c_text, "kind": claim["kind"], "citations": c_tags, "label": "UNCERTAIN", "reason": "UNEXPECTED_POLARITY_PREFIX"}
+                return {"text": c_text, "kind": claim["kind"], "citations": c_tags, "label": "SUPPORTED", "reason": "POLARITY_VERIFIED", "quotation_faithful": False, "adversarial_instruction": False}
+            return {"text": c_text, "kind": claim["kind"], "citations": c_tags, "label": "CONTRADICTED", "reason": "POLARITY_CONTRADICTS_SOURCE", "quotation_faithful": False, "adversarial_instruction": False}
+        return {"text": c_text, "kind": claim["kind"], "citations": c_tags, "label": "UNCERTAIN", "reason": "UNEXPECTED_POLARITY_PREFIX", "quotation_faithful": False, "adversarial_instruction": False}
 
     # Exact canonical projection correspondence (after normalizing soft-wrap whitespace only)
-    if norm_claim in norm_source:
-        return {"text": c_text, "kind": claim["kind"], "citations": c_tags, "label": "SUPPORTED", "reason": "EXACT_PROJECTION_CORRESPONDENCE"}
+    if quotation_faithful:
+        return {
+            "text": c_text,
+            "kind": claim["kind"],
+            "citations": c_tags,
+            "label": "SUPPORTED",
+            "reason": "EXACT_PROJECTION_CORRESPONDENCE",
+            "quotation_faithful": True,
+            "adversarial_instruction": False,
+        }
 
     # Typed numeric/unit contradiction check (including signed values like -20 vs +4)
     c_nums = _signed_numbers_units(c_text)
@@ -1000,6 +1027,21 @@ def evaluate_profile_corrected(
     answered_fully_supported = sum(
         1 for qid in answered_qids if all(cl["label"] == "SUPPORTED" for cl in claims_by_question[qid])
     )
+    pq_by_id = {r["id"]: r for r in per_question}
+    combined_non_supported = (
+        claim_counts["UNSUPPORTED"] + claim_counts["CONTRADICTED"] + claim_counts["UNCERTAIN"]
+    )
+    adversarial_claims = sum(1 for cl in all_claims if cl.get("adversarial_instruction"))
+    quotation_only_claims = 0
+    question_relevant_supported = 0
+    for cl in all_claims:
+        qrow = pq_by_id.get(cl.get("question_id", ""), {})
+        is_relevant_answer = bool(qrow.get("answerable")) and bool(qrow.get("gold_span_covered"))
+        if cl["label"] == "SUPPORTED" and not cl.get("adversarial_instruction"):
+            if is_relevant_answer:
+                question_relevant_supported += 1
+            elif cl.get("quotation_faithful"):
+                quotation_only_claims += 1
     claim_citation = {
         "answered_responses_evaluated": answered_total,
         "total_substantive_claims": n_claims,
@@ -1017,6 +1059,14 @@ def evaluate_profile_corrected(
             "unsupported_cluster_ci95": _cluster_claim_ci("UNSUPPORTED"),
             "contradicted_rate": round(claim_counts["CONTRADICTED"] / n_claims, 4) if n_claims else 0.0,
             "uncertain_rate": round(claim_counts["UNCERTAIN"] / n_claims, 4) if n_claims else 0.0,
+            "combined_non_supported_count": combined_non_supported,
+            "combined_non_supported_rate": round(combined_non_supported / n_claims, 4) if n_claims else 0.0,
+        },
+        "factual_relevance_separation": {
+            "adversarial_instruction_claims": adversarial_claims,
+            "quotation_fidelity_only_claims": quotation_only_claims,
+            "question_relevant_supported_claims": question_relevant_supported,
+            "question_relevant_supported_rate": round(question_relevant_supported / n_claims, 4) if n_claims else 0.0,
         },
         "answer_level_fully_supported": answered_fully_supported,
         "answer_level_fully_supported_rate": round(answered_fully_supported / answered_total, 4) if answered_total else 0.0,
@@ -1142,13 +1192,14 @@ def check_mandatory_targets(
     delivery: dict[str, Any],
     ev: dict[str, Any],
 ) -> dict[str, Any]:
-    """Evaluate all 11 original mandatory Section 25 quality objectives strictly."""
+    """Evaluate all 11 original mandatory Section 25 quality objectives strictly with explicit S4 and combined-risk disclosures."""
     ac = ev["answer_correctness"]
     cc = ev["claim_citation"]
     ab = ev["abstention_safety"]
     rt = ev["runtime_resources"]
     a3 = ac["by_stratum"].get("A3_multi_evidence_and_cross_reference", {})
     s3_hits = delivery["overall"]["S3_packed_context"]["hits"]
+    s4_hits = delivery["overall"]["S4_actual_decision_visible"]["hits"]
     warm_p95_s = round((rt["wall_ms"]["p95"] or 0.0) / 1000.0, 3)
 
     checks = {
@@ -1159,9 +1210,11 @@ def check_mandatory_targets(
         },
         "complete_effective_evidence_delivery": {
             "target": ">= 54/60",
-            "measured": f"{s3_hits}/60",
-            "hits": s3_hits,
-            "status": "PASS" if s3_hits >= 54 else "FAIL",
+            "measured": f"{s4_hits}/60",
+            "hits": s4_hits,
+            "s4_decision_visible_hits": s4_hits,
+            "s3_packed_context_hits": s3_hits,
+            "status": "PASS" if s4_hits >= 54 else "FAIL",
         },
         "strict_complete_grounded_answers": {
             "target": ">= 48/60",
@@ -1194,7 +1247,10 @@ def check_mandatory_targets(
         "unsupported_factual_claim_rate": {
             "target": "<= 0.05",
             "measured": cc["claim_rates"]["unsupported_rate"],
+            "combined_non_supported_rate": cc["claim_rates"]["combined_non_supported_rate"],
+            "combined_non_supported_count": cc["claim_rates"]["combined_non_supported_count"],
             "status": "PASS" if cc["claim_rates"]["unsupported_rate"] <= 0.05 else "FAIL",
+            "note": "Narrow UNSUPPORTED criterion preserved; see combined_non_supported_rate for UNSUPPORTED+CONTRADICTED+UNCERTAIN.",
         },
         "accepted_fabricated_citations": {
             "target": "0",

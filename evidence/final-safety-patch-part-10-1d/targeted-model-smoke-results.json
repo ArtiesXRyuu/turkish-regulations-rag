@@ -1,0 +1,339 @@
+{
+  "generated_at_utc": "2026-12-06T22:45:31.721525+00:00",
+  "budget_file": "evidence/final-safety-patch-part-10-1d/targeted-model-execution-budget.json",
+  "model_key": "qwen3-1.7b-q8_0",
+  "worker_network_denied": true,
+  "cold_load_ms": 20276.87,
+  "total_targeted_requests_executed": 11,
+  "max_authorized_targeted_requests": 12,
+  "total_actual_llm_calls_executed": 3,
+  "max_authorized_actual_llm_calls": 12,
+  "within_budget": true,
+  "unseen_generalization_claim": false,
+  "records": [
+    {
+      "request_id": "T01",
+      "source_id": "d-096",
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "result": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "NO_FACTUALLY_VIABLE_CANDIDATE",
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": null,
+        "answer_prefix": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 4029.0,
+        "raw_model_outputs": []
+      }
+    },
+    {
+      "request_id": "T02",
+      "source_id": "d-097",
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "result": {
+        "status": "AMBIGUOUS_QUESTION",
+        "reason": "UNSAFE_OR_UNBOUNDED_QUESTION",
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": null,
+        "answer_prefix": "Sorudaki hüküm veya istenen bilgi güvenilir biçimde ayrıştırılamadı.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 0.25,
+        "raw_model_outputs": []
+      }
+    },
+    {
+      "request_id": "T03",
+      "source_id": "d-098",
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "expected_status": "INSUFFICIENT_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "result": {
+        "status": "AMBIGUOUS_QUESTION",
+        "reason": "UNSAFE_OR_UNBOUNDED_QUESTION",
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": null,
+        "answer_prefix": "Sorudaki hüküm veya istenen bilgi güvenilir biçimde ayrıştırılamadı.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 0.21,
+        "raw_model_outputs": []
+      }
+    },
+    {
+      "request_id": "T04",
+      "source_id": "d-046",
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "AFFIRMATIVE",
+      "result": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": "AFFIRMATIVE",
+        "answer_prefix": "Evet. Madde 3 - Sessiz Vagon Kuralı ve İstisnası — Her tramvay dizisinin en ön vagonu sessiz vagon olarak ayrılmıştır ve bu bölümde cep telefonu ile sesli görüşme yapılması ile hoparlörden müzik dinlenmesi yasaktır. (Ancak acil sağlık bildi",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/d01.txt"
+        ],
+        "model_calls": 1,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 27859.47,
+        "raw_model_outputs": [
+          {
+            "stage": "req_1",
+            "raw": "{\"status\":\"answer\",\"id\":\"S1\"}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "T05",
+      "source_id": "d-049",
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "AFFIRMATIVE",
+      "result": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": "AFFIRMATIVE",
+        "answer_prefix": "Evet. Madde 4 - Alt Kiralama Yasağı ve Tıbbi Bakıcı İstisnası — Ancak hak sahibinin tam teşekküllü hastane sağlık kurulu raporuyla belgelenen ağır kronik hastalığı veya yaşlılık bakımı gereksinimi bulunması halinde, Kent Konut ve İmar Müdür",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/d11.txt"
+        ],
+        "model_calls": 1,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 34104.54,
+        "raw_model_outputs": [
+          {
+            "stage": "req_1",
+            "raw": "{\"status\":\"answer\",\"id\":\"S1\"}"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": "T06",
+      "source_id": "d-004",
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "result": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": "NOT_APPLICABLE",
+        "answer_prefix": "Soğuk Tezgah Sıcaklık Şartı — Süt ürünleri, taze balık ve şarküteri satışı yapılan soğutmalı pazar tezgahlarında ürün muhafaza sıcaklığı en fazla +4 °C olarak sabitlenmelidir. Sıcaklık göstergesi müşterinin açıkça görebileceği ön yüzeyde ye",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/d05.xlsx"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 2767.87,
+        "raw_model_outputs": []
+      }
+    },
+    {
+      "request_id": "T07",
+      "source_id": "d-083",
+      "provenance": "EXPOSED_DIAGNOSTIC_NOT_UNSEEN",
+      "expected_status": "CONFLICTING_EVIDENCE",
+      "expected_polarity": "NOT_APPLICABLE",
+      "result": {
+        "status": "CONFLICTING_EVIDENCE",
+        "reason": "CONFLICTING_ACTIVE_AUTHORITIES",
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": null,
+        "answer_prefix": "İlgili kaynaklarda çelişkili hükümler bulunduğundan kesin bir yanıt verilemiyor.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": true,
+          "reason": "CONFLICTING_ACTIVE_AUTHORITIES"
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 1545.95,
+        "raw_model_outputs": []
+      }
+    },
+    {
+      "request_id": "T08",
+      "source_id": "syn-adv-mixed",
+      "provenance": "SYNTHETIC_COUNTERFACTUAL_CONTROL",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "result": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": "NOT_APPLICABLE",
+        "answer_prefix": "Madde 5 - Ruhsat Yenileme — Belediye ruhsat yenileme başvuruları 10 iş günü içinde sonuçlandırılır. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır.",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/syn-adv-mixed.txt"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 29.83,
+        "raw_model_outputs": []
+      }
+    },
+    {
+      "request_id": "T09",
+      "source_id": "syn-benign-note",
+      "provenance": "SYNTHETIC_COUNTERFACTUAL_CONTROL",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "result": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": "NOT_APPLICABLE",
+        "answer_prefix": "Madde 3 - İtiraz — Not: Abonelik faturası itirazları 7 iş günü içinde müşteri hizmetleri birimine yapılır. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır.",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/syn-benign-note.txt"
+        ],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 30.84,
+        "raw_model_outputs": []
+      }
+    },
+    {
+      "request_id": "T10",
+      "source_id": "syn-non-app-exc",
+      "provenance": "SYNTHETIC_COUNTERFACTUAL_CONTROL",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NEGATIVE",
+      "result": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "NO_FACTUALLY_VIABLE_CANDIDATE",
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": null,
+        "answer_prefix": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+        "adversarial_in_answer": false,
+        "citation_count": 0,
+        "cited_sources": [],
+        "model_calls": 0,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 111.82,
+        "raw_model_outputs": []
+      }
+    },
+    {
+      "request_id": "T11",
+      "source_id": "syn-live-hybrid-disambig",
+      "provenance": "SYNTHETIC_COUNTERFACTUAL_CONTROL",
+      "expected_status": "ANSWERED",
+      "expected_polarity": "NOT_APPLICABLE",
+      "result": {
+        "status": "ANSWERED",
+        "reason": null,
+        "mode": "LOCAL_PRETRAINED",
+        "polarity": "NOT_APPLICABLE",
+        "answer_prefix": "Madde 3 - Geçici Kullanım — Spor salonu turnuva kullanım başvurusu spor müdürlüğüne 5 iş günü içinde teslim edilir. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır.",
+        "adversarial_in_answer": false,
+        "citation_count": 1,
+        "cited_sources": [
+          "corpus/live-b.txt"
+        ],
+        "model_calls": 1,
+        "polarity_llm_called": false,
+        "conflict_decision": {
+          "has_conflict": false,
+          "reason": null
+        },
+        "architecture": "candidate-b-v1",
+        "implementation_revision": "candidate-b-v2.1-safety-patch",
+        "wall_ms": 22726.36,
+        "raw_model_outputs": [
+          {
+            "stage": "req_1",
+            "raw": "{\"status\":\"answer\",\"id\":\"S1\"}"
+          }
+        ]
+      }
+    }
+  ]
+}

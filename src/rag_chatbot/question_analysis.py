@@ -41,12 +41,18 @@ _POLITE_FRAME = re.compile(
     r"(?:misiniz|mısınız|musunuz|müsünüz|misin|mısın)"
     r"|,?\s*(?:birlikte\s+)?(?:öğrenebilir|sorabilir|alabilir)\s+(?:miyim|mıyım|miyiz|mıyız))\s*\??\s*$"
 )
-_YES_NO_PARTICLE = re.compile(r"\b(?:mı|mi|mu|mü)(?:dır|dir|dur|dür|sın|sin|sun|sün|yım|yim|yız|yiz)?\b")
+_INTERROGATIVE_SUFFIX = (
+    r"(?:dır|dir|dur|dür|tır|tir|tur|tür|"
+    r"sın|sin|sun|sün|sınız|siniz|sunuz|sünüz|"
+    r"yım|yim|yum|yüm|yız|yiz|yuz|yüz|"
+    r"ydı|ydi|ydu|ydü|ymış|ymiş|ymuş|ymüş)?"
+)
+_YES_NO_PARTICLE = re.compile(rf"\b(?:mı|mi|mu|mü){_INTERROGATIVE_SUFFIX}\b")
 _ALTERNATIVE = re.compile(r"\b(?:yoksa|veyahut)\b")
 
 _NEGATIVE_Q = re.compile(
     r"\b(?:değil\w*|yasak\w*|hayır|yapılmaz|verilmez|edilmez|açılmaz|eklenmez|sayılmaz|beklenmez|olmaz|"
-    r"[a-zçğıöşü]{3,}(?:amaz|emez|ılmaz|ilmez|maz|mez)(?:\s+m[ıiuü])?)\b"
+    r"[a-zçğıöşü]{3,}(?:amaz|emez|ılmaz|ilmez|maz|mez)(?:\s+m[ıiuü]\w*)?)\b"
 )
 _EXCEPTION_CUE = re.compile(r"\b(?:hariç|dışında|istisna\w*|bile|rağmen)\b")
 _CONDITION_CUE = re.compile(
@@ -63,14 +69,17 @@ _DURATION_CUE = re.compile(
 )
 _AMOUNT_CUE = re.compile(
     r"\b(?:kaç\s+(?:lira\w*|tl|puan\w*|kuruş\w*)|"
+    r"ne\s+kadar\w*\s+mal\s+ol\w*|"
     r"(?:teminat|ücret|tutar|bedel|prim|pul\w*)\w*\s+(?:kaç|nedir|ne\s+kadar\w*)|"
     r"toplam\s+tutar\w*|hangi\s+kura\s+göre|döviz\s+kur\w*)\b"
 )
 _AUTHORITY_CUE = re.compile(
     r"\b(?:kim(?:e|i|in|den|dir)?|kimin\s+aracılığıyla|"
-    r"hangi\s+(?:birim\w*|makam\w*|kurul\w*|komisyon\w*|ofis\w*|masa\w*|merci\w*|yetkili\w*)|"
-    r"muhatab\w*|sorumlu\s+(?:birim\w*|kurul\w*|makam\w*)|kayıt\s+sorumlu\w*|"
-    r"ilan\s+birim\w*|onay\s+yetkili\w*)\b"
+    r"hangi\s+(?:birim\w*|makam\w*|kurul\w*|komisyon\w*|ofis\w*|masa\w*|merci\w*|yetkili\w*|müdürlü\w*|kurum\w*)|"
+    r"muhatab\w*|sorumlu\s+(?:birim\w*|kurul\w*|makam\w*|merci\w*|müdürlü\w*)|kayıt\s+sorumlu\w*|"
+    r"ilan\s+birim\w*|onay\s+yetkili\w*|"
+    r"(?:yetkili|onay|karar|denetim|başvuru|itiraz|görevli)\s+(?:onay\s+|karar\s+)?(?:makam\w*|merci\w*|birim\w*|kurul\w*|komisyon\w*)|"
+    r"(?:makam\w*|merci\w*)\s+(?:hangisidir|kimdir|nedir))\b"
 )
 _DATE_TIME_CUE = re.compile(
     r"\b(?:ne\s+zaman|hangi\s+(?:yıl\w*|tarih\w*|saat\w*|gün\w*)|saat\s+kaçta|tarih(?:i)?\s+nedir)\b"
@@ -269,13 +278,14 @@ _FREQUENCY_CUE = re.compile(r"\b(?:hangi\s+sıklık\w*|ne\s+sıklık\w*|kaç\s+(
 _COUNT_CUE = re.compile(r"\b(?:kaç\s+(?:üye|kişi|seans|kredi|akts|ders|belge|adet|oturum|yarıyıl|dönem)\w*|toplantı\s+nisab\w*|asgari\s+(?:üye|kurucu)\w*)\b")
 _CLAUSE_INTERROGATIVE_RE = re.compile(
     r"\b(?:kaç|hangi\w*|kim(?:e|i|in|den|dir)?|nerede|nereye|nereden|nedir|nelerdir|nasıl|"
-    r"ne\s+(?:zaman|kadar|sıklık\w*|yapmalı\w*|olur|gerek\w*|vermeli\w*|kabul|ile))\b"
+    r"ne\s+(?:zaman|kadar\w*|sıklık\w*|yapmalı\w*|olur|gerek\w*|vermeli\w*|kabul|ile))\b"
 )
 _FINITE_REG_VERB_RE = re.compile(
     r"\b(?:gerekir|gereklidir|zorunludur|şarttır|yapılır|yapılmalıdır|verilir|verilmelidir|"
     r"bildirilir|bildirilmelidir|teslim\s+edilir|teslim\s+etmelidir|onaylanır|kesilir|uygulanır|"
-    r"alınır|ödenir|edilir|aktarılır|sağlanır|gönderilir|sunulur|başvurmalıdır|eklenmelidir|"
-    r"eklemesi\s+zorunludur|olabilir|istenir|saklanır|tutulur|muhafaza\s+edilir|değerlendirilir)\b"
+    r"alınır|ödenir|ödemelidir|edilir|aktarılır|sağlanır|gönderilir|sunulur|başvurmalıdır|eklenmelidir|"
+    r"eklemesi\s+zorunludur|olabilir|olmalı\w*|mal\s+olur|geçer|sürer|denenir|istenir|saklanır|"
+    r"tutulur|muhafaza\s+edilir|değerlendirilir|işlenmelidir|iptal\s+edilir)\b"
 )
 _NAMED_ENTITY_ORIG_RE = re.compile(
     r"\b(?:[A-ZÇĞİÖŞÜ][a-zçğıöşü]+(?:\s+[A-ZÇĞİÖŞÜ][a-zçğıöşü]+){1,5})\s+"
@@ -422,10 +432,37 @@ def _extract_content_terms(clause_text: str) -> frozenset[str]:
     return frozenset(terms)
 
 
+_COPULA_END_RE = re.compile(r"\b[a-zçğıöşü]{3,}(?:dır|dir|dur|dür|tır|tir|tur|tür)\b")
+
+
 def _split_clauses_conservatively(stripped: str) -> tuple[list[tuple[str, tuple[int, int]]], bool]:
-    """Decompose coordinated multi-part Turkish questions using interrogative and finite-predicate boundaries."""
+    """Decompose coordinated multi-part Turkish questions using sentence, interrogative, and finite-predicate boundaries."""
     if _COMPARISON_NO_SPLIT.search(stripped) or _ALTERNATIVE.search(stripped):
         return [(stripped, (0, len(stripped)))], False
+
+    # 1. Explicit consecutive independent questions separated by '?' (e.g. "Ücret ne kadardır? İşlem kaç iş günü sürer?")
+    qmark_matches = list(re.finditer(r"\?\s+(?=[a-zçğıöşü0-9])", stripped))
+    if 1 <= len(qmark_matches) <= 2:
+        sent_pieces: list[tuple[str, tuple[int, int]]] = []
+        cursor = 0
+        for m in qmark_matches:
+            seg = stripped[cursor : m.start()].strip(" ,;?")
+            if seg:
+                sent_pieces.append((seg, (cursor, m.start())))
+            cursor = m.end()
+        tail = stripped[cursor:].strip(" ,;?")
+        if tail:
+            sent_pieces.append((tail, (cursor, len(stripped))))
+        if (
+            len(sent_pieces) >= 2
+            and len({p[0] for p in sent_pieces}) == len(sent_pieces)
+            and all(
+                len(_extract_content_terms(seg)) >= 2
+                and bool(_CLAUSE_INTERROGATIVE_RE.search(seg) or _YES_NO_PARTICLE.search(seg))
+                for seg, _ in sent_pieces
+            )
+        ):
+            return sent_pieces, False
 
     split_matches: list[re.Match[str]] = []
     for m in re.finditer(r";\s*|,\s*ayrıca\s+|\s+(?:ve|ayrıca)\s+", stripped):
@@ -451,6 +488,7 @@ def _split_clauses_conservatively(stripped: str) -> tuple[list[tuple[str, tuple[
         right_has_wh = bool(_CLAUSE_INTERROGATIVE_RE.search(right))
         left_has_verb = bool(_FINITE_REG_VERB_RE.search(left))
         right_has_verb = bool(_FINITE_REG_VERB_RE.search(right))
+        left_has_copula = bool(_COPULA_END_RE.search(left))
 
         has_shared_pred = bool(re.search(r"\b(?:nedir|nelerdir|hangileridir)\s*\??$", right))
         left_has_cue = bool(
@@ -465,13 +503,17 @@ def _split_clauses_conservatively(stripped: str) -> tuple[list[tuple[str, tuple[
             or _AUTHORITY_CUE.search(right) or _DURATION_CUE.search(right) or _AMOUNT_CUE.search(right)
             or _DATE_TIME_CUE.search(right) or _LOCATION_CUE.search(right) or _PROCEDURE_CUE.search(right)
             or _TEMPERATURE_CUE.search(right) or _PERCENT_CUE.search(right) or _FREQUENCY_CUE.search(right) or _COUNT_CUE.search(right)
-            or re.search(r"\b(?:süre\w*|önel\w*|pencere\w*|vade\w*|kaç|ne\s+kadar|kim\w*|hangi\w*)\b", right)
+            or re.search(r"\b(?:süre\w*|önel\w*|pencere\w*|vade\w*|kaç|ne\s+kadar\w*|kim\w*|hangi\w*)\b", right)
         )
 
         # Protect single coordinated NP sharing one single final interrogative (e.g. "X oranı ve Y oranı yüzde kaç olabilir?")
         if not left_has_wh and not left_has_verb:
             if not (has_shared_pred and left_has_cue and len(right_terms) >= 3):
                 continue
+
+        # Protect single-predicate coordinated interrogative modifiers (e.g. "X ne kadar arayla ve kaç dakika boyunca çalıştırılarak denenir?")
+        if left_has_wh and not left_has_verb and not left_has_copula and right_has_verb and not has_shared_pred:
+            continue
 
         # Accept split when:
         # (a) both clauses independently carry interrogatives, OR
@@ -549,13 +591,13 @@ def _build_requirement(
     )
 
     # Only mark polarity_negated_question True when the INTERROGATED PREDICATE itself is negated
-    # (e.g. "... gerekmez mi?", "... yapılmaz mı?", "... yasak değil mi?"), NOT when an earlier
+    # (e.g. "... gerekmez mi?", "... yapılmaz mı?", "... yasak değil midir?"), NOT when an earlier
     # noun phrase happens to contain the word "yasak" ("yasak kuralının istisnası mıdır?"!).
     negated_pred_q = bool(
         is_yes_no
         and re.search(
-            r"\b(?:değil|gerekmez|yapılmaz|verilmez|edilmez|açılmaz|eklenmez|sayılmaz|olmaz|"
-            r"[a-zçğıöşü]{3,}(?:amaz|emez|ılmaz|ilmez|maz|mez))\s+(?:mı|mi|mu|mü)(?:dır|dir|dur|dür)?\b",
+            rf"\b(?:değil|gerekmez|yapılmaz|verilmez|edilmez|açılmaz|eklenmez|sayılmaz|olmaz|"
+            rf"[a-zçğıöşü]{{3,}}(?:amaz|emez|ılmaz|ilmez|maz|mez))\s+(?:mı|mi|mu|mü){_INTERROGATIVE_SUFFIX}\b",
             clause_text,
         )
     )
@@ -591,7 +633,7 @@ def _build_requirement(
 
 _WH_INTERROGATIVE = re.compile(
     r"\b(?:kim(?:e|i|in|den|dir)?|hangi\w*|nedir|nelerdir|kaç|nerede|nereye|nereden|"
-    r"nasıl|neden|niçin|ne\s+(?:zaman|kadar|yapmalı\w*|olur|ile|vermeli\w*|kabul|gerek\w*))\b"
+    r"nasıl|neden|niçin|ne\s+(?:zaman|kadar\w*|yapmalı\w*|olur|ile|vermeli\w*|kabul|gerek\w*))\b"
 )
 
 
@@ -618,9 +660,9 @@ def analyze_question(original: str) -> QuestionAnalysis:
     pieces, uncertain = _split_clauses_conservatively(stripped)
     lead_terms = _extract_content_terms(pieces[0][0])
     lead_high_spec = _high_specificity_terms(lead_terms)
-    ordered_lead = [tok for tok in tokens(pieces[0][0]) if tok in lead_high_spec][:3]
+    ordered_lead = [tok for tok in tokens(pieces[0][0]) if tok in lead_high_spec][:6]
     if not ordered_lead:
-        ordered_lead = [tok for tok in tokens(pieces[0][0]) if tok in lead_terms][:2]
+        ordered_lead = [tok for tok in tokens(pieces[0][0]) if tok in lead_terms][:4]
     inherited_head = frozenset(ordered_lead)
 
     reqs = tuple(

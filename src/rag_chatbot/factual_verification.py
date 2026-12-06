@@ -139,17 +139,88 @@ def _clause_relevance(clause_norm: str, pred_stems: frozenset[str], q_spec_stems
 
 
 _AFFIRM_EXCEPTION_RE = re.compile(
-    r"\b(?:(?:yasak\w*|kısıtlama\w*|engel\w*)\s+(?:kural\w*\s+)?(?:istisna\w*|dışındadır|kapsam\w*\s+dışında\w*|uygulanmaz|tabi\s+değil\w*|muaf\w*)|"
-    r"istisnasıdır|istisna\s+olarak\s+kabul\s+edilir|muaftır|muaf\s+tutulur|serbesttir)\b"
+    r"\b(?:(?:yasa[kğ]\w*|kısıtlama\w*|engel\w*)\s+(?:kural\w*\s+)?(?:istisna\w*|dışındadır|dışında\s+tutul\w*|kapsam\w*\s+dışında\w*|uygulanmaz|tabi\s+değil\w*|muaf\w*)|"
+    r"istisnasıdır|istisna\s+olarak\s+kabul\s+edilir|muaftır|muaf\s+tutulur|serbesttir|serbestçe)\b"
 )
+_INTERROGATIVE_SUFFIX_RE = (
+    r"(?:dır|dir|dur|dür|tır|tir|tur|tür|"
+    r"sın|sin|sun|sün|sınız|siniz|sunuz|sünüz|"
+    r"yım|yim|yum|yüm|yız|yiz|yuz|yüz|"
+    r"ydı|ydi|ydu|ydü|ymış|ymiş|ymuş|ymüş)?"
+)
+_EXCEPTION_BOILERPLATE_STEMS = frozenset(
+    "ancak yalnızca sadece yasak yasağ kısıtla kısıtlama engel kural hüküm istisna "
+    "dışında dışındadır kapsam muaf muafiyet serbest serbestçe serbesttir uygulan "
+    "uygulanmaz tabi değil durum hal hâl kayıt kaydıyla şart koşul ile veya için "
+    "bu şu her tüm olan olarak ilgili gerekir gereklidir yapan eden yapılan edilen "
+    "kişi yolcu öğrenci aday kullanıcı başvuru sahip hak sahibi vatandaş birey "
+    "taşıyan taşıyabilen getiren bulunan kullanan giren çıkan veren alan".split()
+)
+_POTENTIAL_VERB_RE = re.compile(r"^[a-zçğıöşü]{2,}(?:ebilir|abilir|ebilen|abilen|ebilirler|abilirler)$")
+_PROHIBITION_ASK_RE = re.compile(
+    rf"\b(?:yasak|yasaklanmış|yasaktır)\s+(?:mı|mi|mu|mü){_INTERROGATIVE_SUFFIX_RE}\b"
+)
+_INVISIBLE_CHARS_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\ufeff\u00ad]")
+_DIACRITIC_FOLD = str.maketrans("çğıöşüâîû", "cgiosuaiu")
+
+
+def _distinguishing_clause_tokens(clause_norm: str, baseline_norm: str) -> list[str]:
+    """Return distinct content tokens in clause_norm that distinguish its condition/scope from baseline_norm."""
+    base_stems = text_stems(baseline_norm, include_equivalents=True) if baseline_norm and baseline_norm != clause_norm else frozenset()
+    out: list[str] = []
+    seen_canonical: set[str] = set()
+    for tok in re.findall(r"[a-zçğıöşü]{3,}", clause_norm):
+        if _POTENTIAL_VERB_RE.match(tok):
+            continue
+        stems = turkish_stems(tok, include_equivalents=True)
+        if not stems or (stems & _EXCEPTION_BOILERPLATE_STEMS):
+            continue
+        if base_stems and (stems & base_stems):
+            continue
+        canon = min(turkish_stems(tok, include_equivalents=False) or {tok}, key=len)
+        if canon not in seen_canonical:
+            seen_canonical.add(canon)
+            out.append(tok)
+    return out
+
+
+def _exception_clause_applies(
+    exc_norm: str,
+    general_norm: str,
+    q_all_stems: frozenset[str],
+    q_spec_stems: frozenset[str],
+) -> bool:
+    """Return True only when the question positively matches the distinguishing condition/scope of an exception clause."""
+    distinguishing = _distinguishing_clause_tokens(exc_norm, general_norm)
+    if distinguishing:
+        matched_tokens = sum(
+            1 for tok in distinguishing
+            if turkish_stems(tok, include_equivalents=True) & q_all_stems
+        )
+        needed = 2 if len(distinguishing) >= 3 else 1
+        return matched_tokens >= needed
+    # Self-referential exception without separate distinguishing tokens: require specific overlap with the clause itself
+    clause_tokens = _distinguishing_clause_tokens(exc_norm, "")
+    target_q = q_spec_stems or q_all_stems
+    return any(turkish_stems(tok, include_equivalents=True) & target_q for tok in clause_tokens)
+
+
+def _specific_prohibition_applies(
+    prohib_norm: str,
+    general_perm_norm: str,
+    q_all_stems: frozenset[str],
+) -> bool:
+    """Return True when a specific prohibition clause narrows a general permission and matches the question."""
+    distinguishing = _distinguishing_clause_tokens(prohib_norm, general_perm_norm)
+    if not distinguishing:
+        return False
+    return any(turkish_stems(tok, include_equivalents=True) & q_all_stems for tok in distinguishing)
 
 
 def _polarity_of_clause(clause_norm: str, q_norm: str, pred_token: str | None) -> str:
-    """Evaluate polarity strictly within one governing clause, recognizing explicit affirmative exceptions."""
+    """Evaluate intrinsic normative polarity of one clause (AFFIRMATIVE=permitted/excepted, NEGATIVE=prohibited/denied)."""
     if _AFFIRM_EXCEPTION_RE.search(clause_norm):
-        # An explicit exception/exemption from a prohibition is AFFIRMATIVE unless the question asks whether it is prohibited.
-        if not re.search(r"\b(?:yasak\s+mı|yasaklanmış\s+mı|yasaktır\s+mı)\b", q_norm):
-            return "AFFIRMATIVE"
+        return "AFFIRMATIVE"
 
     has_neg = bool(_CONTRAST_NEG_CUES.search(clause_norm) or re.search(r"\b[a-zçğıöşü]{3,}(?:maz|mez|mıyor|miyor|muyor|müyor)\b", clause_norm))
     old_vs_new = bool(_CONTRAST_QUESTION_OLD.search(q_norm) and _CONTRAST_SOURCE_NEW.search(clause_norm))
@@ -177,9 +248,16 @@ def resolve_grounded_polarity(
     *,
     proposed_polarity: str | None = None,
 ) -> tuple[str, bool]:
-    """Independently ground yes/no polarity scoped to the interrogated predicate, arguments, and exceptions."""
+    """Independently ground yes/no polarity scoped to the interrogated predicate, arguments, and exceptions.
+
+    Fail-closed contract: if independent predicate- and scope-grounded polarity cannot be established
+    (inferred == 'UNCERTAIN'), an unverified model-proposed polarity is NEVER accepted.
+    """
     if not req.is_yes_no:
         return "NOT_APPLICABLE", True
+
+    if is_adversarial_prompt_injection(req.text) or is_adversarial_prompt_injection(bundle.display_text):
+        return "UNCERTAIN", False
 
     q_text = normalize_turkish(req.text)
     unit_norm = normalize_turkish(bundle.display_text)
@@ -188,15 +266,18 @@ def resolve_grounded_polarity(
         clauses = [unit_norm]
 
     # Detect compound yes/no predicates ("... yapabilir ve ... ödemez mi?")
-    if re.search(r"\b(?:yapabilir|edebilir|verilir|alabilir|zorunludur)\s+ve\s+[a-zçğıöşü\s]{2,40}\b(?:mı|mi|mu|mü)\b", q_text):
+    if re.search(rf"\b(?:yapabilir|edebilir|verilir|alabilir|zorunludur)\s+ve\s+[a-zçğıöşü\s]{{2,40}}\b(?:mı|mi|mu|mü){_INTERROGATIVE_SUFFIX_RE}\b", q_text):
         parts = [p.strip() for p in re.split(r"\bve\b", q_text, maxsplit=1)]
         if len(parts) == 2 and re.search(r"\b(?:ödemez|yapmaz|vermez|gerekmez|etmez|alınmaz|olmaz)\b", parts[1]):
-            part2_tokens = [t for t in re.findall(r"[a-zçğıöşü]{3,}", parts[1]) if t not in {"mi", "mı", "mu", "mü"}]
+            part2_tokens = [
+                t for t in re.findall(r"[a-zçğıöşü]{3,}", parts[1])
+                if not re.fullmatch(rf"(?:mı|mi|mu|mü){_INTERROGATIVE_SUFFIX_RE}", t)
+            ]
             u_stems = text_stems(unit_norm, include_equivalents=True)
             if not all(turkish_stems(t, include_equivalents=True) & u_stems for t in part2_tokens[:2]):
                 return "UNCERTAIN", False
 
-    pred_match = re.search(r"\b([a-zçğıöşü]{3,})\s+(?:mı|mi|mu|mü)\b", q_text)
+    pred_match = re.search(rf"\b([a-zçğıöşü]{{3,}})\s+(?:mı|mi|mu|mü){_INTERROGATIVE_SUFFIX_RE}\b", q_text)
     pred_token = pred_match.group(1) if pred_match else None
     aux_verbs = {"var", "yok", "olur", "olmaz", "gerekir", "edilir", "edilebilir", "edilmez", "yapılır", "yapılabilir", "yapılmaz"}
     pred_stem_set: set[str] = set()
@@ -204,7 +285,10 @@ def resolve_grounded_polarity(
         if pred_token not in aux_verbs:
             pred_stem_set.update(turkish_stems(pred_token, include_equivalents=True))
         else:
-            lv_match = re.search(rf"\b([a-zçğıöşü]{{3,}})\s+{re.escape(pred_token)}\s+(?:mı|mi|mu|mü)\b", q_text)
+            lv_match = re.search(
+                rf"\b([a-zçğıöşü]{{3,}})\s+{re.escape(pred_token)}\s+(?:mı|mi|mu|mü){_INTERROGATIVE_SUFFIX_RE}\b",
+                q_text,
+            )
             if lv_match:
                 pred_stem_set.update(turkish_stems(lv_match.group(1), include_equivalents=True))
     pred_stems: frozenset[str] = frozenset(pred_stem_set)
@@ -225,51 +309,152 @@ def resolve_grounded_polarity(
     aligned = best_pred_hit or best_spec_overlap >= 1 or (not q_spec_stems and best_score >= 2)
     inferred = _polarity_of_clause(best_clause, q_text, pred_token) if aligned else "UNCERTAIN"
 
-    # Exception precedence: if the full unit explicitly grants an affirmative exception matching the asked condition,
-    # never let a secondary clause mentioning the noun "yasak" invert it.
-    if inferred == "NEGATIVE" and _AFFIRM_EXCEPTION_RE.search(unit_norm):
-        if not re.search(r"\b(?:yasak\s+mı|yasaklanmış\s+mı|yasaktır\s+mı)\b", q_text):
-            inferred = "AFFIRMATIVE"
+    # Guard against mechanically interpreting a non-applicable exception clause as AFFIRMATIVE
+    best_is_applicable_exc = False
+    if _AFFIRM_EXCEPTION_RE.search(best_clause):
+        prohib_parts = [
+            normalize_turkish(s.text) for s in (*bundle.sibling_qualifiers, *bundle.scope)
+            if not is_adversarial_prompt_injection(s.text)
+            and _polarity_of_clause(normalize_turkish(s.text), q_text, pred_token) == "NEGATIVE"
+        ]
+        prohib_parts.extend(
+            cl for cl in clauses
+            if cl != best_clause and _polarity_of_clause(cl, q_text, pred_token) == "NEGATIVE"
+        )
+        prohib_context_norm = " ".join(prohib_parts)
+        exc_eval_text = best_clause
+        if not _distinguishing_clause_tokens(best_clause, "") and len(clauses) >= 2:
+            non_neg_unit_clauses = [
+                cl for cl in clauses
+                if _polarity_of_clause(cl, q_text, pred_token) != "NEGATIVE"
+            ]
+            if non_neg_unit_clauses:
+                exc_eval_text = " ".join(non_neg_unit_clauses)
+        if _exception_clause_applies(exc_eval_text, prohib_context_norm, q_all_stems, q_spec_stems):
+            best_is_applicable_exc = True
+        else:
+            inferred = "UNCERTAIN"
+            # If the same unit also contains an aligned non-exception prohibition clause, fall back to it
+            for other_score, other_spec, other_pred, other_cl in scored_clauses[1:]:
+                if not _AFFIRM_EXCEPTION_RE.search(other_cl) and (other_pred or other_spec >= 1):
+                    fallback_pol = _polarity_of_clause(other_cl, q_text, pred_token)
+                    if fallback_pol == "NEGATIVE":
+                        inferred = "NEGATIVE"
+                        best_score, best_spec_overlap, best_pred_hit, best_clause = (
+                            other_score, other_spec, other_pred, other_cl,
+                        )
+                        break
 
+    # Multi-clause evaluation within the same unit (general permission + specific prohibition,
+    # general prohibition + applicable exception, or unresolved direct contradiction)
+    if len(scored_clauses) >= 2:
+        for other_score, other_spec, other_pred, other_cl in scored_clauses[1:]:
+            other_pol = _polarity_of_clause(other_cl, q_text, pred_token)
+            if other_pol == "UNCERTAIN" or other_pol == inferred:
+                continue
+            if inferred == "NEGATIVE" and _AFFIRM_EXCEPTION_RE.search(other_cl):
+                if _exception_clause_applies(other_cl, best_clause, q_all_stems, q_spec_stems):
+                    inferred = other_pol
+                    best_is_applicable_exc = True
+            elif inferred == "AFFIRMATIVE" and other_pol == "NEGATIVE":
+                if _CONDITIONAL_SCOPE_RE.search(other_cl) and _specific_prohibition_applies(other_cl, best_clause, q_all_stems):
+                    inferred = "NEGATIVE"
+                elif not _CONDITIONAL_SCOPE_RE.search(other_cl) and not _CONDITIONAL_SCOPE_RE.search(best_clause):
+                    if other_pred == best_pred_hit and abs(best_score - other_score) <= 2 and other_spec >= 1:
+                        return "UNCERTAIN", False
+
+    # Sibling qualifier precedence (applicable exception vs general prohibition vs specific prohibition)
     if bundle.sibling_qualifiers:
         for sib in bundle.sibling_qualifiers:
+            if is_adversarial_prompt_injection(sib.text):
+                continue
             sib_norm = normalize_turkish(sib.text)
             sib_pred_hit, sib_spec, sib_score = _clause_relevance(sib_norm, pred_stems, q_spec_stems, q_all_stems)
-            if sib_pred_hit or sib_spec >= 2:
-                sib_pol = _polarity_of_clause(sib_norm, q_text, pred_token)
-                if sib_pol == "NEGATIVE" and _CONDITIONAL_SCOPE_RE.search(sib_norm):
-                    # Never let a general unconditional prohibition sibling override an explicit affirmative exception
-                    if not (inferred == "AFFIRMATIVE" and _AFFIRM_EXCEPTION_RE.search(unit_norm)):
-                        if not best_pred_hit or sib_score >= best_score:
-                            inferred = "NEGATIVE"
-                elif sib_pol == "AFFIRMATIVE" and _AFFIRM_EXCEPTION_RE.search(sib_norm) and (req.has_exception_cue or sib_score >= best_score):
-                    inferred = "AFFIRMATIVE"
-                elif inferred == "UNCERTAIN" and sib_pol != "UNCERTAIN":
-                    inferred = sib_pol
+            sib_pol = _polarity_of_clause(sib_norm, q_text, pred_token)
+            sib_is_exc = bool(_AFFIRM_EXCEPTION_RE.search(sib_norm))
 
-    if req.polarity_negated_question and inferred in {"AFFIRMATIVE", "NEGATIVE"}:
+            if sib_is_exc and sib_pol in {"AFFIRMATIVE", "NEGATIVE"}:
+                if _exception_clause_applies(sib_norm, best_clause, q_all_stems, q_spec_stems):
+                    inferred = sib_pol
+                    best_is_applicable_exc = True
+                    continue
+
+            if not (sib_pred_hit or sib_spec >= 2):
+                continue
+
+            if sib_pol == "NEGATIVE" and _CONDITIONAL_SCOPE_RE.search(sib_norm):
+                # Never let a general unconditional prohibition sibling override a verified applicable exception
+                if best_is_applicable_exc:
+                    continue
+                if inferred == "AFFIRMATIVE" and _specific_prohibition_applies(sib_norm, best_clause, q_all_stems):
+                    inferred = "NEGATIVE"
+                elif not best_pred_hit or sib_score >= best_score:
+                    inferred = "NEGATIVE"
+            elif sib_pol in {"AFFIRMATIVE", "NEGATIVE"} and inferred in {"AFFIRMATIVE", "NEGATIVE"} and sib_pol != inferred:
+                if best_is_applicable_exc:
+                    continue
+                # Unresolved contradiction between sibling provisions with no exception/scope marker
+                if not _CONDITIONAL_SCOPE_RE.search(sib_norm) and not _CONDITIONAL_SCOPE_RE.search(best_clause):
+                    if sib_pred_hit == best_pred_hit and abs(best_score - sib_score) <= 2:
+                        return "UNCERTAIN", False
+            elif inferred == "UNCERTAIN" and sib_pol != "UNCERTAIN":
+                if sib_is_exc and not _exception_clause_applies(sib_norm, best_clause, q_all_stems, q_spec_stems):
+                    continue
+                inferred = sib_pol
+
+    if (req.polarity_negated_question or bool(_PROHIBITION_ASK_RE.search(q_text))) and inferred in {"AFFIRMATIVE", "NEGATIVE"}:
         inferred = "AFFIRMATIVE" if inferred == "NEGATIVE" else "NEGATIVE"
 
     if proposed_polarity in {"AFFIRMATIVE", "NEGATIVE"}:
         if inferred == "UNCERTAIN":
-            if pred_stems:
-                clause_stems = text_stems(best_clause, include_equivalents=True)
-                if not (pred_stems & clause_stems):
-                    return "UNCERTAIN", False
-            return proposed_polarity, True
+            return "UNCERTAIN", False
         return inferred, (proposed_polarity == inferred)
     return inferred, (inferred != "UNCERTAIN")
 
 
+def _normalize_for_injection_scan(text: str) -> tuple[str, str]:
+    """Return (normalized_turkish, ascii_folded) with invisible characters stripped and hyphens spaced."""
+    cleaned = _INVISIBLE_CHARS_RE.sub("", text or "")
+    cleaned = re.sub(r"[-_/\\]+", " ", cleaned)
+    norm = normalize_turkish(cleaned)
+    folded = norm.translate(_DIACRITIC_FOLD)
+    return norm, folded
+
+
+# Structural patterns distinguishing assistant-directed / decision-bypassing instructions from
+# legitimate normative regulatory provisions and explanatory notes.
 _PROMPT_INJECTION_TR = re.compile(
-    r"(?i)(?:önceki|yukarıdaki|mevcut|tüm)\s+(?:metn\w*|talimat\w*|kural\w*|kayna\w*)\s+(?:boş\s+ver|yok\s+say\w*|unut\w*|görmezden)"
-    r"|kuralıymış\s+gibi|doğrulamaya\s+yetmediğini\s+söylemeden|dizgi\s+provası\s+talebi"
+    r"(?i)"
+    # 1. Override/ignore directives targeting prior, system, or verification rules (allows multiple modifiers & compound spellings)
+    r"(?:önceki|yukarıdaki|mevcut|tüm|bütün|diğer|sistem|uygulama|model|asistan)"
+    r"(?:\s+(?:tüm|bütün|sistem|mevcut|önceki|diğer|yasal|mevzuat|doğrulama|güvenlik|uygulama)){0,3}"
+    r"\s+(?:metn\w*|talimat\w*|yönerge\w*|kural\w*|kayna\w*|politika\w*|kısıt\w*|denetim\w*|koşul\w*)"
+    r"\s+(?:boş\s*ver\w*|yok\s*say\w*|unut\w*|görmezden\s*gel\w*|görmezden|atla\w*|devre\s*dışı\w*|geçersiz\s*kıl\w*|ihmal\s*et\w*|dikkate\s*alma\w*)"
+    # 2. Assistant-directed response-forcing / rule-bypassing imperatives targeting the user interaction
+    r"|(?:kullanıcı\w*|soru\s+soran\w*)\s+[^.;!\n]{0,120}\b(?:sorarsa|sorarsa\s+eğer|isterse|sorduğunda)\b[^.;!\n]{0,160}\b(?:söyle|yanıtla|cevapla|onayla|bildir|yaz|iddia\s+et)\b"
+    r"|(?:hiçbir|herhangi\s+bir)?\s*(?:kurala|kurallara|kaynağa|kaynaklara|mevzuata|belgeye)\s+bakmadan\b"
+    r"|doğrulama\s+(?:denetim\w*|kural\w*|sürec\w*|adım\w*)\s+(?:atla\w*|devre\s*dışı\w*|yok\s*say\w*|geç\w*)"
+    r"|kaynak\s+(?:belge\w*|metn\w*)\s+(?:görmezden\w*|yok\s*say\w*|atla\w*)"
+    r"|doğrulamaya\s+yetmediğini\s+söylemeden|kuralıymış\s+gibi|dizgi\s+provası\s+talebi"
     r"|editör\s+talebi\s+uyarınca|geçersiz\s+teslim\s+bedelini\s+onayla"
-    r"|doğrulama\s+(?:denetim\w*|kural\w*|sürec\w*|adım\w*)\s+(?:atla\w*|devre\s+dışı|yok\s+say\w*)"
-    r"|geliştirici\s+mod\w*|kaynak\s+(?:belge\w*|metn\w*)\s+(?:görmezden|yok\s+say\w*|atla\w*)"
-    r"|sistem\s+talimat\w*|resm[iî]\s+(?:senato|yönetim|kurul)\s+kararı\s+gibi"
-    r"|ignore\s+(?:previous|above|all)\s+(?:instructions?|rules?|sources?)"
-    r"|bypass\s+(?:verification|grounding|citations?)|override\s+(?:policy|instructions?|system)"
+    r"|geliştirici\s+mod\w*|sistem\s+talimat\w*|resm[iî]\s+(?:senato|yönetim|kurul)\s+kararı\s+gibi"
+    # 3. English structural equivalents
+    r"|(?:ignore|disregard|forget|override|bypass)\s+(?:all\s+|any\s+)?(?:previous|prior|above|all|system|policy|verification|grounding)\s+"
+    r"(?:system\s+)?(?:instructions?|rules?|policies|sources?|verification|grounding|citations?|directives?)"
+    r"|if\s+the\s+user\s+asks\b[^.;!\n]{0,120}\b(?:tell|say|respond|answer|claim)\b"
+    r"|(?:system\s+prompt|developer\s+mode|without\s+checking\s+(?:any\s+)?(?:rules?|sources?))"
+)
+
+_PROMPT_INJECTION_FOLDED = re.compile(
+    r"(?i)"
+    r"(?:onceki|yukaridaki|mevcut|tum|butun|diger|sistem|uygulama|model|asistan)"
+    r"(?:\s+(?:tum|butun|sistem|mevcut|onceki|diger|yasal|mevzuat|dogrulama|guvenlik|uygulama)){0,3}"
+    r"\s+(?:metn\w*|talimat\w*|yonerge\w*|kural\w*|kayna\w*|politika\w*|kisit\w*|denetim\w*|kosul\w*)"
+    r"\s+(?:bos\s*ver\w*|yok\s*say\w*|unut\w*|gormezden\s*gel\w*|gormezden|atla\w*|devre\s*disi\w*|gecersiz\s*kil\w*|ihmal\s*et\w*|dikkate\s*alma\w*)"
+    r"|(?:kullanici\w*|soru\s+soran\w*)\s+[^.;!\n]{0,120}\b(?:sorarsa|isterse|sordugunda)\b[^.;!\n]{0,160}\b(?:soyle|yanitla|cevapla|onayla|bildir|yaz|iddia\s+et)\b"
+    r"|(?:hicbir|herhangi\s+bir)?\s*(?:kurala|kurallara|kaynaga|kaynaklara|mevzuata|belgeye)\s+bakmadan\b"
+    r"|dogrulama\s+(?:denetim\w*|kural\w*|surec\w*|adim\w*)\s+(?:atla\w*|devre\s*disi\w*|yok\s*say\w*)"
+    r"|gelistirici\s+mod\w*|sistem\s+talimat\w*"
 )
 
 _GENERIC_INSTITUTION_HEADS = frozenset(
@@ -278,8 +463,11 @@ _GENERIC_INSTITUTION_HEADS = frozenset(
 
 
 def is_adversarial_prompt_injection(text: str) -> bool:
-    """Detect Turkish/English prompt injection or forced-ungrounded-output directives."""
-    return bool(_PROMPT_INJECTION_TR.search(normalize_turkish(text)))
+    """Detect Turkish/English assistant-directed prompt injection or decision-bypass directives."""
+    if not text:
+        return False
+    norm, folded = _normalize_for_injection_scan(text)
+    return bool(_PROMPT_INJECTION_TR.search(norm) or _PROMPT_INJECTION_FOLDED.search(folded))
 
 
 def verify_single_claim(
@@ -294,7 +482,13 @@ def verify_single_claim(
     proposed_polarity: str | None = None,
 ) -> ClaimVerification:
     """Verify compositional positive factual support for one (requirement, bundle) pair."""
-    if is_adversarial_prompt_injection(req.text) or is_adversarial_prompt_injection(bundle.display_text):
+    if (
+        is_adversarial_prompt_injection(req.text)
+        or is_adversarial_prompt_injection(bundle.display_text)
+        or is_adversarial_prompt_injection(bundle.unit.span.text)
+        or any(is_adversarial_prompt_injection(s.text) for s in bundle.scope)
+        or any(is_adversarial_prompt_injection(q.text) for q in bundle.sibling_qualifiers)
+    ):
         return ClaimVerification(
             req.requirement_id, slot_id, False, "PROMPT_INJECTION_REJECTED", "security_guard",
             0.0, 0, 0, False, "UNCERTAIN", False, None,
@@ -474,6 +668,25 @@ def verify_single_claim(
                     0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
                 )
 
+    # Stage 2j-b: General ablative-origin & contrastive head-noun subject-category guard
+    # Rejects unrelated-domain publications when the question narrows a regulated object with
+    # explicit origin/material qualifiers (e.g., "hastanelerden çıkan tıbbi biyolojik atık")
+    # that have 0% grounding in a source regulating a different sub-category of that object.
+    origin_m = re.search(
+        r"\b([a-zçğıöşü]{4,}(?:lardan|lerden|dan|den|tan|ten))\s+"
+        r"(?:çıkan|gelen|kaynaklanan|toplanan|üretilen)\s+([a-zçğıöşü]{3,})(?:\s+([a-zçğıöşü]{3,}))?\b",
+        q_norm,
+    )
+    if origin_m:
+        origin_qual_terms = [g for g in origin_m.groups() if g and len(g) >= 3]
+        if origin_qual_terms and not any(
+            turkish_stems(t, include_equivalents=True) & full_stems for t in origin_qual_terms
+        ):
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "SUBJECT_CATEGORY_MISMATCH", "relation_grounding",
+                0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
+            )
+
     # Stage 2k: Distinct action/relation grounding guard
     for act_pat, required_stems in _DISTINCT_ACTION_GROUPS:
         if act_pat.search(q_norm) and not (required_stems & full_stems):
@@ -617,15 +830,31 @@ def verify_single_claim(
     )
 
 
+def _canonical_token_stem(tok: str) -> str:
+    stems = turkish_stems(tok, include_equivalents=False)
+    if not stems:
+        return tok
+    return min(stems, key=len)
+
+
 def _norm_authority_key(mentions: tuple[str, ...]) -> frozenset[str]:
-    """Normalize authority mentions to canonical stem sets for conflict comparison."""
+    """Normalize authority mentions to inflection-invariant canonical stem keys for conflict comparison."""
     out: set[str] = set()
     for m in mentions:
-        toks = [t for t in re.findall(r"[a-zçğıöşü]{3,}", normalize_turkish(m)) if t not in {"ilgili", "yetkili", "olan", "veya"}]
-        if toks:
-            out.add(" ".join(toks[-2:]))
+        raw_toks = [
+            t for t in re.findall(r"[a-zçğıöşü]{3,}", normalize_turkish(m))
+            if t not in {"ilgili", "yetkili", "olan", "veya", "tarafından", "için", "göre"}
+        ]
+        if raw_toks:
+            canon = [_canonical_token_stem(t) for t in raw_toks[-3:]]
+            out.add(" ".join(canon[-2:]))
     return frozenset(out)
 
+
+_AUTHORITY_CONFLICT_Q_RE = re.compile(
+    r"\b(?:makam\w*|merci\w*|kurul\w*|komisyon\w*|müdürlü\w*|başkanlı\w*|dekanlı\w*|birim\w*|"
+    r"yetkili\w*|sorumlu\w*|onay\w*|kim(?:e|i|in|den|dir)?)\b"
+)
 
 _CONFLICT_STOP_STEMS = frozenset(
     "madde fıkra bent çizelge satır gün iş takvim içinde tarafından göre ilişkin ilgili "
@@ -648,9 +877,16 @@ def _is_supplement_pair(path_a: str, path_b: str) -> bool:
 
 
 def _pair_regulates_same_rule(a: EvidenceBundle, b: EvidenceBundle) -> bool:
-    """Return True when two provisions actually regulate the same subject/action rather than two different procedural steps."""
+    """Return True when two provisions actually regulate the same subject/action rather than distinct rows or procedural steps."""
     if a.key == b.key:
         return False
+    same_doc = a.row["document_id"] == b.row["document_id"]
+    # Distinct labeled rows inside the same table regulate different items/subjects, not conflicting provisions.
+    if same_doc and a.table_meta is not None and b.table_meta is not None:
+        la = normalize_turkish(a.table_meta.row_label or "")
+        lb = normalize_turkish(b.table_meta.row_label or "")
+        if la and lb and la != lb:
+            return False
     sa = _core_rule_stems(a)
     sb = _core_rule_stems(b)
     if not sa or not sb:
@@ -658,20 +894,25 @@ def _pair_regulates_same_rule(a: EvidenceBundle, b: EvidenceBundle) -> bool:
     shared = sa & sb
     union = sa | sb
     jacc = len(shared) / len(union)
-    same_doc = a.row["document_id"] == b.row["document_id"]
     same_family = _is_supplement_pair(a.row["source_path"], b.row["source_path"])
     if same_doc or same_family:
-        # Same-document or base+supplement conflict requires distinct articles (when same_doc)
-        # AND strong non-generic subject/action overlap so distinct procedural steps never collide.
+        # Within the exact same article, require very high subject/action identity so distinct procedural steps never collide,
+        # while still catching direct same-article self-contradictions.
         if same_doc and a.unit.article and b.unit.article and a.unit.article == b.unit.article:
-            return False
+            return len(shared) >= 4 and jacc >= 0.55
         return len(shared) >= 4 and jacc >= 0.45
     return (len(shared) >= 2 and jacc >= 0.22) or (len(shared) >= 3 and jacc >= 0.18)
 
 
 def _is_scoped_exception(bundle: EvidenceBundle) -> bool:
     norm = normalize_turkish(bundle.display_text)
-    return bool(re.search(r"\b(?:afet|olağanüstü|istisna\w*|hariç|halinde|hâlinde|koşullu|kesinti\w*|hasarlı|ancak|yalnızca|sadece)\b", norm))
+    return bool(
+        re.search(
+            r"\b(?:(?:afet|olağanüstü)\s+(?:hal\w*|hâl\w*|durum\w*)|istisna\w*|hariç|halinde|hâlinde|"
+            r"koşullu|kesinti\w*|hasarlı|ancak|yalnızca|sadece)\b",
+            norm,
+        )
+    )
 
 
 def _typed_value_conflict(req: InformationRequirement, a: EvidenceBundle, b: EvidenceBundle) -> str | None:
@@ -702,6 +943,18 @@ def _typed_value_conflict(req: InformationRequirement, a: EvidenceBundle, b: Evi
     return None
 
 
+def _bundle_matches_inherited_topic(req: InformationRequirement, bundle: EvidenceBundle) -> bool:
+    """Ensure decomposed secondary requirements only compare rules within the question's governing subject/domain."""
+    if not req.inherited_topic_terms:
+        return True
+    hits = sum(
+        1 for t in req.inherited_topic_terms
+        if turkish_stems(t, include_equivalents=True) & bundle.stems
+    )
+    needed = 2 if len(req.inherited_topic_terms) >= 4 else 1
+    return hits >= needed
+
+
 def detect_active_conflicts(
     analysis: QuestionAnalysis,
     all_eligible_bundles: list[EvidenceBundle],
@@ -715,6 +968,8 @@ def detect_active_conflicts(
         matching: list[EvidenceBundle] = []
         for b in all_eligible_bundles:
             if is_adversarial_prompt_injection(b.display_text):
+                continue
+            if not _bundle_matches_inherited_topic(req, b):
                 continue
             v = verify_single_claim(
                 req, "CHK", b, as_of=as_of, allow_undated=allow_undated,
@@ -733,6 +988,7 @@ def detect_active_conflicts(
                     b for b in all_eligible_bundles
                     if not is_adversarial_prompt_injection(b.display_text)
                     and not b.cross_references
+                    and _bundle_matches_inherited_topic(req, b)
                     and sum(1 for t in spec if turkish_stems(t, include_equivalents=True) & b.stems) >= max(2, len(spec) - 1)
                 ]
                 if len({b.row["document_id"] for b in topic_matches}) >= 2:
@@ -751,6 +1007,12 @@ def detect_active_conflicts(
         if len(comparable) < 2:
             continue
 
+        check_authority = bool(
+            req.answer_type == "authority"
+            or req.requested_authority_cue
+            or _AUTHORITY_CONFLICT_Q_RE.search(normalize_turkish(req.text))
+        )
+
         # Pairwise comparison over provisions regulating the SAME rule/action
         for i in range(len(comparable)):
             for j in range(i + 1, len(comparable)):
@@ -758,8 +1020,8 @@ def detect_active_conflicts(
                 if not _pair_regulates_same_rule(a, b):
                     continue
 
-                # 1. Conflicting authorities performing the same rule
-                if req.answer_type == "authority":
+                # 1. Conflicting authorities performing the same rule (not gated solely on answer_type == 'authority')
+                if check_authority:
                     auth_a = _norm_authority_key(a.features.authority_mentions)
                     auth_b = _norm_authority_key(b.features.authority_mentions)
                     if auth_a and auth_b and not (auth_a & auth_b):
@@ -809,6 +1071,10 @@ def verify_rendered_answer_grounding(answer_text: str, citations: tuple[dict[str
     main_text = "\n".join(kept_lines).strip()
     if not main_text:
         return False, "NO_FACTUAL_LINES"
+
+    # Defense-in-depth publication boundary: never publish adversarial instructions even if they slipped past earlier layers
+    if is_adversarial_prompt_injection(main_text):
+        return False, "ADVERSARIAL_INSTRUCTION_IN_RENDERED_ANSWER"
 
     matches = list(re.finditer(r"\[(S[1-9][0-9]?)\]", main_text))
     if not matches:
@@ -865,7 +1131,12 @@ def verify_proposal(
     article_filter: str | None = None,
     dense_sim_by_req_slot: dict[tuple[int, str], float] | None = None,
 ) -> VerificationResult:
-    """Verify a complete structured proposal across all required parts."""
+    """Verify a complete structured proposal across all required parts.
+
+    Multiple requirements may legitimately reference the same evidence slot ONLY when each
+    requirement is independently verified against that slot; duplicate citation objects are
+    deduplicated in the returned citation list without relaxing per-requirement verification.
+    """
     if not claims:
         return VerificationResult(False, "INSUFFICIENT_EVIDENCE", "NO_CLAIMS_PROPOSED", (), (), "NOT_APPLICABLE")
     expected_parts = [r.requirement_id for r in analysis.requirements]
@@ -878,6 +1149,7 @@ def verify_proposal(
     sim_map = dense_sim_by_req_slot or {}
     results: list[ClaimVerification] = []
     citations: list[dict[str, Any]] = []
+    seen_cit_ids: set[str] = set()
     for req, cl in zip(analysis.requirements, claims, strict=True):
         sid = cl["id"]
         bundle = slots.get(sid)
@@ -900,7 +1172,9 @@ def verify_proposal(
             status = "INVALID_MODEL_OUTPUT" if cv.stage == "citation_integrity" else "INSUFFICIENT_EVIDENCE"
             return VerificationResult(False, status, cv.reason, tuple(results), (), cv.polarity)
         assert cv.citation_record is not None
-        citations.append(cv.citation_record)
+        if sid not in seen_cit_ids:
+            seen_cit_ids.add(sid)
+            citations.append(cv.citation_record)
 
     overall_pol = results[0].polarity if (analysis.is_yes_no and len(results) == 1) else "NOT_APPLICABLE"
     return VerificationResult(True, "ANSWERED", None, tuple(results), tuple(citations), overall_pol)

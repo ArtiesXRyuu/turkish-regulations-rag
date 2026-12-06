@@ -165,10 +165,46 @@ class Part101dRemediationUnitTests(unittest.TestCase):
         id_path = REPO_ROOT / "evidence/targeted-remediation-part-10-1d/revised-application-identities.json"
         self.assertTrue(id_path.is_file(), "Missing frozen revised-application-identities.json")
         frozen = json.loads(id_path.read_text(encoding="utf-8"))
+
+        # All 38 files in the historical PART 10.1d evidence manifest must remain strictly unmodified.
+        hist_manifest_path = REPO_ROOT / "evidence/targeted-remediation-part-10-1d/evidence-manifest-sha256.json"
+        hist_manifest = json.loads(hist_manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(hist_manifest["file_count"], 38)
+        for rel, exp_sha in hist_manifest["files_sha256"].items():
+            fpath = REPO_ROOT / rel
+            self.assertTrue(fpath.is_file(), f"Missing historical PART 10.1d evidence file: {rel}")
+            self.assertEqual(
+                hashlib.sha256(fpath.read_bytes()).hexdigest(),
+                exp_sha,
+                f"Historical PART 10.1d evidence file mutated: {rel}",
+            )
+
+        # Default and historical generation configs must remain strictly unchanged.
+        for protected_cfg in (
+            "configs/generation-part-07.yaml",
+            "configs/generation-part-10-1b-candidate-b.yaml",
+        ):
+            self.assertEqual(
+                hashlib.sha256((REPO_ROOT / protected_cfg).read_bytes()).hexdigest(),
+                frozen["config_files_sha256"][protected_cfg],
+                f"Protected historical config modified: {protected_cfg}",
+            )
+
+        # Verify patched application identities cover all current src, config, and evaluator files
+        # and account explicitly for every diff relative to the historical pre-patch freeze.
+        patched_path = REPO_ROOT / "evidence/final-safety-patch-part-10-1d/patched-application-identities.json"
+        self.assertTrue(patched_path.is_file(), "Missing patched-application-identities.json")
+        patched = json.loads(patched_path.read_text(encoding="utf-8"))
+        self.assertEqual(patched["historical_frozen_application_sha256"], frozen["combined_application_sha256"])
+        changed_set = set(patched["modified_relative_to_historical_freeze"])
         for group in ("src_files_sha256", "config_files_sha256", "evaluator_files_sha256"):
-            for rel, exp_sha in frozen[group].items():
+            for rel, exp_sha in patched[group].items():
                 actual = hashlib.sha256((REPO_ROOT / rel).read_bytes()).hexdigest()
-                self.assertEqual(actual, exp_sha, f"Frozen file modified after freeze: {rel}")
+                self.assertEqual(actual, exp_sha, f"Patched file hash mismatch: {rel}")
+            for rel, hist_sha in frozen[group].items():
+                actual = hashlib.sha256((REPO_ROOT / rel).read_bytes()).hexdigest()
+                if rel not in changed_set:
+                    self.assertEqual(actual, hist_sha, f"Unlisted historical file changed: {rel}")
 
 
 if __name__ == "__main__":

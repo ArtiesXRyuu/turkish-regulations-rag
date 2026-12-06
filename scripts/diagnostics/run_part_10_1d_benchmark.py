@@ -238,10 +238,23 @@ def run_profile(
         meta_path = out_dir / "profile-b-run-metadata.json"
         profile_id = "B_hybrid_candidate_b_v2_qwen3_1_7b_q8_0"
 
-    if not resume and jsonl_path.exists():
-        jsonl_path.unlink()
+    if not resume:
+        if jsonl_path.exists():
+            jsonl_path.unlink()
+        if meta_path.exists():
+            meta_path.unlink()
+
+    prior_meta: dict[str, Any] = {}
+    if resume and meta_path.exists():
+        try:
+            prior_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            prior_meta = {}
 
     existing = {row["id"]: row for row in _load_jsonl(jsonl_path)}
+    existing_count_before = len(existing)
+    segment_started_utc = _now_iso()
+    segment_started = time.perf_counter()
     engine, index_meta = build_index(dataset_root, registry, manifest_sha)
     cfg = _settings(timeout_seconds)
 
@@ -379,6 +392,37 @@ def run_profile(
                 pass
 
     all_rows = _load_jsonl(jsonl_path)
+    segment_completed_utc = _now_iso()
+    segment_wall_seconds = round(time.perf_counter() - segment_started, 2)
+    questions_added = max(0, len(all_rows) - existing_count_before)
+    cumulative_question_ms = sum(
+        float(((r.get("diagnostics") or {}).get("timings_ms") or {}).get("total_wall_ms") or 0.0)
+        for r in all_rows
+    )
+    cumulative_question_seconds = round(cumulative_question_ms / 1000.0, 2)
+
+    prior_segments = list(prior_meta.get("execution_segments") or []) if resume else []
+    current_segment = {
+        "started_at_utc": segment_started_utc,
+        "completed_at_utc": segment_completed_utc,
+        "questions_before": existing_count_before,
+        "questions_added": questions_added,
+        "segment_wall_seconds": segment_wall_seconds,
+        "index_build_ms": index_meta.get("index_build_ms", 0.0),
+        "cold_load_ms": cold_load_ms,
+        "worker_respawns": worker_respawns,
+    }
+    execution_segments = [*prior_segments, current_segment]
+    all_questions_covered_by_segments = (
+        sum(int(seg.get("questions_added", 0)) for seg in execution_segments) == len(all_rows)
+        and all("segment_wall_seconds" in seg for seg in execution_segments)
+    )
+    total_elapsed_experiment_seconds = (
+        round(sum(float(seg["segment_wall_seconds"]) for seg in execution_segments), 2)
+        if all_questions_covered_by_segments
+        else None
+    )
+
     meta = {
         "profile_id": profile_id,
         "provenance": provenance_label,
@@ -386,14 +430,25 @@ def run_profile(
         "dataset_manifest_sha256": manifest_sha,
         "frozen_application_sha256": app_sha,
         "as_of": as_of,
-        "completed_at_utc": _now_iso(),
+        "completed_at_utc": segment_completed_utc,
         "total_questions_recorded": len(all_rows),
         "total_dataset_questions": len(questions),
         "index_metadata": index_meta,
         "cold_load_ms": cold_load_ms,
         "worker_network_denied": worker_network_denied,
         "worker_respawns": worker_respawns,
-        "run_wall_seconds": round(time.perf_counter() - run_started, 2),
+        "last_segment_wall_seconds": segment_wall_seconds,
+        "cumulative_question_processing_seconds": cumulative_question_seconds,
+        "total_elapsed_experiment_seconds": total_elapsed_experiment_seconds,
+        "run_wall_seconds": (
+            total_elapsed_experiment_seconds if total_elapsed_experiment_seconds is not None else segment_wall_seconds
+        ),
+        "execution_segments": execution_segments,
+        "timing_semantics_note": (
+            "cumulative_question_processing_seconds sums per-question wall_ms across all JSONL rows; "
+            "last_segment_wall_seconds measures only this invocation including initialization; "
+            "total_elapsed_experiment_seconds sums recorded execution_segments only when complete (never reconstructed)."
+        ),
         "environment": get_system_resources(),
         "records_file": str(jsonl_path.relative_to(REPO_ROOT)),
         "records_sha256": _sha256_file(jsonl_path) if jsonl_path.exists() else None,
