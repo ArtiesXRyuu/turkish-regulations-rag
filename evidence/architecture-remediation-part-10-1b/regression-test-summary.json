@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-06T04:30:51.462791+00:00",
+  "command_deterministic": ".venv/bin/pytest -m 'model_free and not os_isolation' --require-optional -q",
+  "command_part_10_1b": ".venv/bin/pytest tests/unit/test_part_10_1b_candidate_b.py -v",
+  "deterministic_passed": 163,
+  "deterministic_subtests_passed": 141,
+  "deterministic_deselected": 7,
+  "part_10_1b_new_tests_passed": 22,
+  "part_10_1b_new_subtests_passed": 18,
+  "includes_gradio_ui_tests": true,
+  "includes_linux_seccomp_and_timeout_tests": true,
+  "cli_smoke_verified": {
+    "command": ".venv/bin/rag-chatbot answer --generation-config configs/generation-part-10-1b-candidate-b.yaml --mode TEST_DOUBLE --allow-undated-fixtures --format json --question 'Kayıt yenilemede hangi belge verilir?'",
+    "status": "ANSWERED",
+    "citation_id": "S1",
+    "architecture": "candidate-b-v1",
+    "total_ms": 202.99
+  },
+  "status": "PASS"
+}

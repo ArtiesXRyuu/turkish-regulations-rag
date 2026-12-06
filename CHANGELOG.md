@@ -8,6 +8,8 @@
 - Preserve PHASE 04 Oracle-Context diagnostic evidence and SHA-256 manifest under `evidence/oracle-diagnostics/phase-04/`.
 - Execute PART 10.1a controlled model-selection and task-reformulation diagnostics (`M0`–`M4`) comparing `Qwen/Qwen3-0.6B`, `Qwen/Qwen3-1.7B-GGUF:Q8_0`, and `Qwen/Qwen3-4B-GGUF:Q4_K_M` on the frozen PART 10 development split without modifying production `src/rag_chatbot/`.
 - Publish revised decoupled Candidate B implementation design (`docs/candidate-b-implementation-design.md`) and model-selection decision (`docs/model-selection-part-10-1a.md`, verdict `CONDITIONAL`, release gate `BLOCKED`).
+- Implement opt-in PART 10.1b decoupled Candidate B architecture (`candidate-b-v1`): unified Turkish question analysis (`question_analysis.py`), high-recall scope-aware evidence bundles with 1-hop cross-references and neutral `S1..Sk` context packing (`evidence_bundles.py`), independent positive-support factual verifier and grounded polarity resolver (`factual_verification.py`), and persistent seccomp-isolated local GGUF worker over pinned `llama.cpp b13019` (`grounded/gguf_runtime.py`, `grounded/candidate_b.py`) integrated across `AnswerService`, CLI, and Gradio UI while preserving `grounded-v1` (`Qwen/Qwen3-0.6B`) as default.
+- Record controlled PART 10.1b development experiments (`E1`–`E6`), acceptance matrix (`B10B-01`..`B10B-28`), and technical documentation (`docs/candidate-b-part-10-1b.md`): `36/40` (`90.0%`) answerable complete-set accuracy, `20/20` (`100.0%`) negative safety, `97.30%` citation support, `2.70%` unsupported claim rate, `7/7` (`100.0%`) grounded polarity, `p50=0.62 s`, `p95=14.61 s` (`> 8.0 s` target, PART 10.1c verdict `CONDITIONAL`, release gate `BLOCKED`).
 
 ## 0.8.0.dev0
 

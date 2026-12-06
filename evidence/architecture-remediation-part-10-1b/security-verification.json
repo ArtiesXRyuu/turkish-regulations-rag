@@ -1,0 +1,74 @@
+{
+  "timestamp": "2026-12-06T04:30:51.462791+00:00",
+  "bandit_command": ".venv/bin/bandit -q -lll -r src scripts",
+  "bandit_high_severity_findings": 0,
+  "repository_security_command": ".venv/bin/python scripts/check_repository_security.py --history",
+  "repository_security_status": "PASS",
+  "historical_evidence_frozen": [
+    "data/evaluation/part-10/",
+    "evidence/benchmark-part-10/",
+    "evidence/oracle-diagnostics/phase-04/",
+    "evidence/model-selection-part-10-1a/"
+  ],
+  "runtime_artifact_verification": {
+    "timestamp": "2026-12-06T03:12:53.020599+00:00",
+    "llama_cpp_release": {
+      "repo": "ggml-org/llama.cpp",
+      "tag": "b13019",
+      "asset": "llama-b13019-bin-ubuntu-x64.tar.gz",
+      "size_bytes": 23809332,
+      "sha256": "f9f088c9ec75e5a6efbd601edaabba8007d047ceba416d02200c9d02c5812c16"
+    },
+    "tarball_present": true,
+    "tarball_sha256_verified": true,
+    "extracted_tree_verified": true,
+    "verified_runtime_files_count": 17,
+    "verified_runtime_symlinks_count": 6,
+    "rpc_library_loaded": false,
+    "models": {
+      "qwen3-4b-q4_k_m": {
+        "model_id": "Qwen/Qwen3-4B-GGUF",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+        "filename": "Qwen3-4B-Q4_K_M.gguf",
+        "quantization": "Q4_K_M",
+        "license": "apache-2.0",
+        "size_bytes": 2497280256,
+        "sha256_verified": true
+      },
+      "qwen3-1.7b-q8_0": {
+        "model_id": "Qwen/Qwen3-1.7B-GGUF",
+        "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+        "filename": "Qwen3-1.7B-Q8_0.gguf",
+        "quantization": "Q8_0",
+        "license": "apache-2.0",
+        "size_bytes": 1834426016,
+        "sha256_verified": true
+      }
+    }
+  },
+  "worker_lifecycle_verification": {
+    "timestamp": "2026-12-06T03:15:10.676055+00:00",
+    "seccomp_kernel_socket_denial_probe": "SOCKET_DENIED:1",
+    "seccomp_denied_as_expected": true,
+    "timeout_hard_termination_triggered": true,
+    "worker_marked_dead_after_timeout": true,
+    "persistent_worker_clean_shutdown": {
+      "qwen3-1.7b-q8_0": true,
+      "qwen3-4b-q4_k_m": true
+    },
+    "no_local_http_server": true,
+    "no_rpc_backend_loaded": true,
+    "ipc_transport": "os_pipes_spawn_process"
+  },
+  "default_production_model_unchanged": true,
+  "default_config": "configs/generation-part-07.yaml",
+  "opt_in_candidate_b_config": "configs/generation-part-10-1b-candidate-b.yaml",
+  "release_gate_status": "BLOCKED",
+  "release_blockers": [
+    "P09-21 (Linux filesystem confinement beyond network seccomp)",
+    "P09-27 (Independent external/human review pending)",
+    "Document rights & real corpus governance pending",
+    "Gradio CSP / deployment hardening outside loopback research mode",
+    "Interactive 2-vCPU p95 latency (14.61s on Qwen3-1.7B, 29.53s on Qwen3-4B) exceeds 8.0s target"
+  ]
+}

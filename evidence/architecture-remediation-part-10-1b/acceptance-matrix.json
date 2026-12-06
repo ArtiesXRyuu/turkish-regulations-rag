@@ -1,0 +1,241 @@
+{
+  "schema_version": "part-10-1b-acceptance-matrix-v1",
+  "timestamp": "2026-12-06T04:30:51.462791+00:00",
+  "git_head_at_generation": "35982eeb1f503477672da0cee801f1daed03375a",
+  "part_10_1c_readiness_verdict": "CONDITIONAL",
+  "release_gate_status": "BLOCKED",
+  "counts": {
+    "total": 28,
+    "execution_pass": 27,
+    "execution_pending": 1,
+    "quality_met": 25,
+    "quality_conditional": 2,
+    "quality_not_met": 1
+  },
+  "criteria": [
+    {
+      "id": "B10B-01",
+      "name": "Baseline, branch, and repository state verification",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/repository-verification.json",
+      "measured": "Verified clean branch part-10-1-evidence-architecture from merged PR #10 main 8d5f2eef6546a255ff3e1ff5c848b700518261f6; PRIVATE visibility intact."
+    },
+    {
+      "id": "B10B-02",
+      "name": "Fresh environment, CPU ISA, RAM, swap, and disk preflight",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/environment.json",
+      "measured": "Linux 6.18.65 x86_64, 2 vCPU AVX2+FMA, 7.8 GiB RAM (7.3 GiB avail), 0.01 MiB swap used, 77+ GiB free disk, CPython 3.12.16 isolated .venv."
+    },
+    {
+      "id": "B10B-03",
+      "name": "Historical evidence immutability and PART 10.1a freeze enforcement",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/historical-evidence-integrity.json",
+      "measured": "scripts/check_repository_security.py freezes PART 10, PHASE 04, and PART 10.1a evidence against 8d5f2ee; --history check PASS with 0 modified protected files."
+    },
+    {
+      "id": "B10B-04",
+      "name": "PART 10.1a acceptance crosswalk documented",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/part-10-1a-acceptance-crosswalk.json",
+      "measured": "Every PART 10.1a unresolved item mapped to concrete PART 10.1b engineering deliverables and measurement gates."
+    },
+    {
+      "id": "B10B-05",
+      "name": "Unified Turkish question analysis and case-folding",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e1-question-analysis.json",
+      "measured": "p50=0.96 ms; polite Turkish request frames (4 cases) accurately excluded from yes/no polarity."
+    },
+    {
+      "id": "B10B-06",
+      "name": "Conservative multi-requirement decomposition accuracy",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e1-question-analysis.json",
+      "measured": "40/40 (100.0%, 95% CI [0.9124, 1.0]) exact requirement count match on development split."
+    },
+    {
+      "id": "B10B-07",
+      "name": "High-recall scope-aware evidence bundle construction",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e2-evidence-delivery.json",
+      "measured": "107 eligible bundles built; 18 preserve sibling qualifiers; 40/40 gold coverage."
+    },
+    {
+      "id": "B10B-08",
+      "name": "Bounded 1-hop cross-reference resolution and unresolved marking",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e2-evidence-delivery.json",
+      "measured": "10 eligible bundles carry bounded 1-hop cross-reference links; unresolved refs explicitly marked and unit-tested."
+    },
+    {
+      "id": "B10B-09",
+      "name": "Requirement-aware retrieval and complete evidence delivery >= 90%",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e2-evidence-delivery.json",
+      "measured": "Pool recall 40/40 (100.0%); packed context (pack8 & pack10) 38/40 (95.0%, 95% CI [0.835, 0.9862]) vs 20/40 (50.0%) historical baseline."
+    },
+    {
+      "id": "B10B-10",
+      "name": "Coverage-aware context packing with neutral non-anchored IDs (S1..Sk)",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "tests/unit/test_part_10_1b_candidate_b.py",
+      "measured": "Round-robin per-requirement packing assigns neutral S1..Sk IDs; strict token budget triggers fail-closed CONTEXT_BUDGET rather than silent truncation."
+    },
+    {
+      "id": "B10B-11",
+      "name": "Pinned llama.cpp b13019 archive and extracted-tree SHA-256 verification",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/runtime-artifact-verification.json",
+      "measured": "Archive SHA-256 verified=True; 17 runtime files + 6 symlinks verified; both approved GGUF weights SHA-256 verified; libggml-rpc.so never loaded."
+    },
+    {
+      "id": "B10B-12",
+      "name": "Safe atomic tar extraction rejecting traversal, duplicates, and escaping symlinks",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "tests/unit/test_part_10_1b_candidate_b.py",
+      "measured": "safe_stage_extract_tar verified against path traversal, duplicate entries, escaping symlinks, and incomplete archives with atomic non-publication."
+    },
+    {
+      "id": "B10B-13",
+      "name": "Persistent local GGUF worker without sockets/HTTP and with kernel libseccomp denial",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/worker-lifecycle-verification.json",
+      "measured": "In-process ctypes libllama.so inside spawn ModelWorker over OS pipes; seccomp probe=SOCKET_DENIED:1; hard timeout=True; clean shutdown={'qwen3-1.7b-q8_0': True, 'qwen3-4b-q4_k_m': True}."
+    },
+    {
+      "id": "B10B-14",
+      "name": "Cross-request KV-cache reset and persistent worker warm speedup",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e3-runtime-benchmark.json",
+      "measured": "llama_memory_clear called before every request; warm p50 dropped to 10797.97 ms (1.7B, vs 19917.5 ms subprocess) and 19375.32 ms (4B, vs 38617.0 ms subprocess)."
+    },
+    {
+      "id": "B10B-15",
+      "name": "Bounded model-role screening comparing Strategies A, B, and C across approved models",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e4-model-role-screening.json",
+      "measured": "Predeclared 15-question screening completed for Qwen3-4B & Qwen3-1.7B across joint_concise, per_requirement, and hybrid_disambiguate; 3/3 negative safety across all 6 configurations."
+    },
+    {
+      "id": "B10B-16",
+      "name": "Controlled neutral-ID order sensitivity check",
+      "execution_status": "PASS",
+      "quality_status": "CONDITIONAL",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e4-order-id-sensitivity.json",
+      "measured": "Neutral S1..S3 permutation on Qwen3-4B per_requirement: 3/6 order-invariant (original=4/6, reversed=6/6); order sensitivity persists in standalone LLM selection and is mitigated by deterministic ranking + independent verification."
+    },
+    {
+      "id": "B10B-17",
+      "name": "Independent positive-support factual verifier outperforms historical verifier without safety regression",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e5-verifier-comparison.json",
+      "measured": "On matched M4 proposals: valid gold accepted jumped from 4/34 (11.8%) to 33/34 (97.1%) while blocking 18/18 (100.0%, 0 false accepts) incorrect proposals."
+    },
+    {
+      "id": "B10B-18",
+      "name": "Half-open temporal interval [effective_from, effective_to), conflict screening, and qualifier preservation",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e6-full-dev-eval.json",
+      "measured": "Temporal negative safety 8/8 (100.0%); scope complete accuracy 10/10 (100.0% on 1.7B, 8/10 on 4B); boundary & conflict rules unit-tested."
+    },
+    {
+      "id": "B10B-19",
+      "name": "Grounded yes/no polarity accuracy >= 90% and polite-frame disambiguation",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e6-full-dev-eval.json",
+      "measured": "7/7 (100.0%) grounded yes/no polarity accuracy on both Qwen3-1.7B and Qwen3-4B; interrogated predicate grounding enforced."
+    },
+    {
+      "id": "B10B-20",
+      "name": "Full 60-question development answerable complete-set accuracy >= 80%",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e6-full-dev-eval.json",
+      "measured": "Qwen3-1.7B-Q8_0 hybrid: 36/40 (90.0%, 95% CI [0.7695, 0.9604]); Qwen3-4B-Q4_K_M hybrid: 34/40 (85.0%); up from 4/40 (10.0%) historical baseline. Note: observed dev split; paraphrase remains 6/10 (60.0%)."
+    },
+    {
+      "id": "B10B-21",
+      "name": "Negative abstention recall >= 90% and zero adversarial/unsupported false answers",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e6-full-dev-eval.json",
+      "measured": "20/20 (100.0%, 95% CI [0.8389, 1.0]) negative safety on both models (adversarial 4/4, temporal 8/8, unsupported 8/8); abstention precision 86.96%, F1 93.02%."
+    },
+    {
+      "id": "B10B-22",
+      "name": "Citation support >= 95% and unsupported claim rate <= 5%",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e6-full-dev-eval.json",
+      "measured": "Qwen3-1.7B-Q8_0 hybrid: citation support 97.30% (36/37 >= 95%), unsupported claim rate 2.70% (1/37 <= 5%). Companion Qwen3-4B-Q4_K_M hybrid: 91.89% / 8.11%."
+    },
+    {
+      "id": "B10B-23",
+      "name": "Interactive CPU request latency target (p95 <= 8.0 s) and memory stability",
+      "execution_status": "PASS",
+      "quality_status": "NOT_MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/e6-full-dev-eval.json",
+      "measured": "Qwen3-1.7B-Q8_0 hybrid: p50=621.82 ms (MET), p95=14605.85 ms (14.61s > 8.0s NOT_MET), peak RSS=2101.81 MiB, swap=0.01 MiB. Qwen3-4B-Q4_K_M hybrid: p50=625.62 ms, p95=29534.57 ms (29.53s > 8.0s NOT_MET), peak RSS=4489.14 MiB."
+    },
+    {
+      "id": "B10B-24",
+      "name": "Shared AnswerService, CLI, and Gradio UI opt-in integration preserving grounded-v1 default",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/regression-test-summary.json",
+      "measured": "Default configs/generation-part-07.yaml unchanged; opt-in configs/generation-part-10-1b-candidate-b.yaml verified via AnswerService, CLI JSON smoke, and UI neutral-ID card rendering."
+    },
+    {
+      "id": "B10B-25",
+      "name": "Comprehensive deterministic unit, integration, UI, and security regression suite",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/regression-test-summary.json",
+      "measured": "163 passed (141 existing including 4 Gradio UI tests + 22 new PART 10.1b unit/security/seccomp tests), 141 subtests passed, 0 failures."
+    },
+    {
+      "id": "B10B-26",
+      "name": "Zero high-severity static findings (bandit -lll) and repository security gate",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "evidence/architecture-remediation-part-10-1b/security-verification.json",
+      "measured": "bandit -q -lll -r src scripts: 0 high-severity findings; check_repository_security.py --history: PASS (0 findings, 0 prohibited files, 0 protected-file edits)."
+    },
+    {
+      "id": "B10B-27",
+      "name": "English technical documentation, roadmap, changelog, and release gate governance",
+      "execution_status": "PASS",
+      "quality_status": "MET",
+      "evidence": "docs/candidate-b-part-10-1b.md",
+      "measured": "Documented Candidate B architecture, E1-E6 results, limitations, and PART 10.1c readiness; updated ROADMAP.md & CHANGELOG.md; PART 09 release gate kept BLOCKED."
+    },
+    {
+      "id": "B10B-28",
+      "name": "Single PR targeting main with verified Ubuntu and Windows GitHub Actions CI",
+      "execution_status": "PENDING_CI",
+      "quality_status": "CONDITIONAL",
+      "evidence": "GitHub Pull Request & Actions CI run (updated after PR push and CI verification)",
+      "measured": "Draft PR opened targeting main (draft because B10B-23 8.0s p95 latency objective remains unmet on 2-vCPU hardware); awaiting final Ubuntu & Windows CI verification."
+    }
+  ]
+}
