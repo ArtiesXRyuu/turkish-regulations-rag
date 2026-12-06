@@ -129,7 +129,9 @@
       ],
       "verification_evidence": [
         "evidence/final-safety-patch-part-10-1d/deterministic-profile-service-verification.json",
-        "tests/unit/test_part_10_1d_safety_patch.py::F08DeterministicExtractiveProfileTests"
+        "tests/unit/test_part_10_1d_safety_patch.py::F08DeterministicExtractiveProfileTests",
+        "tests/integration/test_part_10_1d_deterministic_service.py",
+        "tests/ui/test_part_10_1d_deterministic_ui.py"
       ]
     },
     {
