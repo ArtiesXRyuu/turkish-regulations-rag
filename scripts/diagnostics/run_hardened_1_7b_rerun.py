@@ -34,13 +34,34 @@ from diagnostics.run_part_10_1b_eval import (  # noqa: E402
     _complete_hit,
     _genuine_expected_polarity,
     _gold_set,
-    _rss_mib,
-    _swap_used_mib,
 )
 from rag_chatbot.factual_verification import verify_rendered_answer_grounding  # noqa: E402
 from rag_chatbot.grounded.candidate_b import CandidateBQA  # noqa: E402
 from rag_chatbot.grounded.gguf_runtime import LocalGGUFGeneration, resolve_local_gguf_artifacts  # noqa: E402
 from rag_chatbot.model_worker import ModelWorker  # noqa: E402
+
+
+def _rss_mib(pid: int) -> float:
+    try:
+        for line in Path(f"/proc/{pid}/status").read_text(encoding="utf-8").splitlines():
+            if line.startswith("VmRSS:"):
+                return round(int(line.split()[1]) / 1024.0, 2)
+    except OSError:
+        pass
+    return 0.0
+
+
+def _swap_used_mib() -> float:
+    try:
+        total = free = 0
+        for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
+            if line.startswith("SwapTotal:"):
+                total = int(line.split()[1])
+            elif line.startswith("SwapFree:"):
+                free = int(line.split()[1])
+        return round(max(0, total - free) / 1024.0, 2)
+    except OSError:
+        return 0.0
 
 OUT_DIR = REPO_ROOT / "evidence/architecture-remediation-part-10-1b"
 REC_DIR = OUT_DIR / "experiment-records"
