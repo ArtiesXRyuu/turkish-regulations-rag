@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "2026-12-06T09:51:29.967905+00:00",
+  "command": ".venv/bin/pytest -m \"model_free and not os_isolation\" --require-optional -q",
+  "exit_code": 0,
+  "status": "PASS",
+  "summary_tail": [
+    "",
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+    "184 passed, 7 deselected, 12 warnings, 141 subtests passed in 33.20s"
+  ]
+}

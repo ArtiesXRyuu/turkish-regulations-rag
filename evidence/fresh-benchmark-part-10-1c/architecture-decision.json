@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-06T09:46:36.197783+00:00",
+  "timestamp_utc": "2026-12-06T09:51:33.005295+00:00",
   "recommended_option": "Option_D",
   "part_11_readiness_verdict": "BLOCKED",
   "rationale": "Neither Profile A (strict=38.3%, safe=42.5%) nor Profile B (strict=41.7%, safe=67.5%) achieved acceptable unseen accuracy/safety thresholds; hold at PART 10.1 for targeted remediation before PART 11.",
