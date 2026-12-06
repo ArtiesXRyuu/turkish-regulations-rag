@@ -288,28 +288,9 @@ def _capture_readonly_delivery_trace(
 
 
 def _settings_for_profile(profile: str, timeout_seconds: int) -> Settings:
-    if profile == "deterministic":
-        return Settings(
-            version="candidate-b-v1",
-            model="none-deterministic-bert-extractive",
-            device="cpu",
-            runtime="deterministic-candidate-b",
-            context_tokens=2048,
-            output_tokens=96,
-            max_claims=3,
-            max_units=10,
-            max_documents=6,
-            question_chars=600,
-            validation_ms=500,
-            load_seconds=60,
-            timeout_seconds=timeout_seconds,
-            retry=0,
-            structured_output="none",
-            sampling="deterministic",
-            context_policy="coverage-aware-bundles-v1",
-            security_policy="local-bert-only-no-llm",
-            selection_strategy="hybrid_disambiguate",
-        )
+    # Both matched profiles share the exact validated Candidate B Settings contract
+    # (context_tokens=2048, output_tokens=96, max_claims=3, max_units=10).
+    # Profile A executes with provider=None and 0 LLM calls.
     return Settings(
         version="candidate-b-v1",
         model="qwen3-1.7b-q8_0",
