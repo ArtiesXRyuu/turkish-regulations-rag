@@ -1,0 +1,50 @@
+{
+  "timestamp_utc": "2026-12-06T14:56:49.809327+00:00",
+  "status": "PASS",
+  "checks": {
+    "part_10_1c_evidence_manifest": {
+      "file_count": 28,
+      "mismatches": [],
+      "manifest_sha256": "b8ef2cab4f62d6ccecdfcd267fd6a7858fa83cb26ed34983d1722bd525d4c613",
+      "status": "PASS"
+    },
+    "part_10_1c_dataset_manifest": {
+      "file_count": 25,
+      "mismatches": [],
+      "manifest_sha256": "8e000291448d5ad19d4f3ea4b64abae04ceef6a2816f79ba844956ed930f8336",
+      "status": "PASS"
+    },
+    "part_10_1b_evidence_manifest": {
+      "file_count": 36,
+      "mismatches": [],
+      "manifest_sha256": "1553010d53f321a99a6c32484ac7902a07a0940027510b21132351cc28f21e76",
+      "status": "PASS"
+    },
+    "part_10_dataset_manifest": {
+      "file_count": 47,
+      "mismatches": [],
+      "manifest_sha256": "14ce3d56b1ffae15df041f43ea8cd239e5eaa7000c40c50f33d9c5debae7daae",
+      "status": "PASS"
+    },
+    "part_09_testing_security": {
+      "directory": "evidence/testing-security",
+      "file_count": 28,
+      "status": "PASS"
+    },
+    "part_10_benchmark": {
+      "directory": "evidence/benchmark",
+      "file_count": 130,
+      "status": "PASS"
+    },
+    "phase_04_oracle_diagnostics": {
+      "directory": "evidence/oracle-diagnostics/phase-04",
+      "file_count": 17,
+      "status": "PASS"
+    },
+    "part_10_1a_model_selection": {
+      "directory": "evidence/model-selection-part-10-1a",
+      "file_count": 29,
+      "status": "PASS"
+    }
+  }
+}

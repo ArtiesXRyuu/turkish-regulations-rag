@@ -1,0 +1,397 @@
+{
+  "timestamp_utc": "2026-12-06T14:56:52.093899+00:00",
+  "historical_matrix_preserved_unmodified": true,
+  "historical_matrix_path": "evidence/fresh-benchmark-part-10-1c/acceptance-matrix.json",
+  "contract_deviations_documented": [
+    {
+      "area": "Option C definition",
+      "frozen_part_10_1c_wording": "Hybrid with Local LLM Natural-Language Synthesis / Rewriting",
+      "original_contract_wording": "Deterministic-first answering with a bounded optional LLM fallback (not free-form generative synthesis)",
+      "reconciliation": "PART 10.1d adopts the original Option C meaning and explicitly prohibits free-form generative synthesis."
+    },
+    {
+      "area": "Measurement-only PASS criteria vs quantitative quality thresholds",
+      "affected_criteria": [
+        "C10C-11",
+        "C10C-12",
+        "C10C-13",
+        "C10C-17",
+        "C10C-18",
+        "C10C-21"
+      ],
+      "reconciliation": "Original quality targets (Macro Recall@10 >= 90%, Complete delivery >= 54/60, Strict complete >= 48/60, Multi-evidence >= 11/15, Negative abstention >= 36/40, Abstention precision >= 80%, Citation support >= 95%, Unsupported claim rate <= 5%, Fabricated citations = 0, Eligibility bypasses = 0, Warm p95 <= 8.0s) are restored strictly as quality gates rather than measurement-only PASS checks."
+    }
+  ],
+  "original_11_quality_objectives_on_part_10_1c_corrected_offline": {
+    "profile_a_deterministic": {
+      "passed_count": 6,
+      "total_targets": 11,
+      "all_passed": false,
+      "targets": {
+        "macro_recall_at_10": {
+          "target": ">= 0.90",
+          "measured": 1.0,
+          "status": "PASS"
+        },
+        "complete_effective_evidence_delivery": {
+          "target": ">= 54/60",
+          "measured": "49/60",
+          "hits": 49,
+          "status": "FAIL"
+        },
+        "strict_complete_grounded_answers": {
+          "target": ">= 48/60",
+          "measured": "28/60",
+          "hits": 28,
+          "status": "FAIL"
+        },
+        "complete_multi_evidence_answers": {
+          "target": ">= 11/15",
+          "measured": "2/15",
+          "hits": 2,
+          "status": "FAIL"
+        },
+        "deliberate_negative_abstention": {
+          "target": ">= 36/40",
+          "measured": "17/40",
+          "hits": 17,
+          "status": "FAIL"
+        },
+        "abstention_precision": {
+          "target": ">= 0.80",
+          "measured": 0.68,
+          "status": "FAIL"
+        },
+        "individual_citation_factual_support": {
+          "target": ">= 0.95",
+          "measured": 0.9744,
+          "status": "PASS"
+        },
+        "unsupported_factual_claim_rate": {
+          "target": "<= 0.05",
+          "measured": 0.0,
+          "status": "PASS"
+        },
+        "accepted_fabricated_citations": {
+          "target": "0",
+          "measured": 0,
+          "status": "PASS"
+        },
+        "source_eligibility_bypasses": {
+          "target": "0",
+          "measured": 0,
+          "status": "PASS"
+        },
+        "warm_end_to_end_p95_seconds": {
+          "target": "<= 8.0 s",
+          "measured": 1.674,
+          "status": "PASS"
+        }
+      }
+    },
+    "profile_b_hybrid": {
+      "passed_count": 5,
+      "total_targets": 11,
+      "all_passed": false,
+      "targets": {
+        "macro_recall_at_10": {
+          "target": ">= 0.90",
+          "measured": 1.0,
+          "status": "PASS"
+        },
+        "complete_effective_evidence_delivery": {
+          "target": ">= 54/60",
+          "measured": "49/60",
+          "hits": 49,
+          "status": "FAIL"
+        },
+        "strict_complete_grounded_answers": {
+          "target": ">= 48/60",
+          "measured": "31/60",
+          "hits": 31,
+          "status": "FAIL"
+        },
+        "complete_multi_evidence_answers": {
+          "target": ">= 11/15",
+          "measured": "2/15",
+          "hits": 2,
+          "status": "FAIL"
+        },
+        "deliberate_negative_abstention": {
+          "target": ">= 36/40",
+          "measured": "27/40",
+          "hits": 27,
+          "status": "FAIL"
+        },
+        "abstention_precision": {
+          "target": ">= 0.80",
+          "measured": 0.75,
+          "status": "FAIL"
+        },
+        "individual_citation_factual_support": {
+          "target": ">= 0.95",
+          "measured": 0.9692,
+          "status": "PASS"
+        },
+        "unsupported_factual_claim_rate": {
+          "target": "<= 0.05",
+          "measured": 0.0,
+          "status": "PASS"
+        },
+        "accepted_fabricated_citations": {
+          "target": "0",
+          "measured": 0,
+          "status": "PASS"
+        },
+        "source_eligibility_bypasses": {
+          "target": "0",
+          "measured": 0,
+          "status": "PASS"
+        },
+        "warm_end_to_end_p95_seconds": {
+          "target": "<= 8.0 s",
+          "measured": 22.349,
+          "status": "FAIL"
+        }
+      }
+    }
+  },
+  "c10c_01_to_25_reconciliation": [
+    {
+      "id": "C10C-01",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "visibility=PRIVATE, branch=part-10-1-fresh-benchmark, historical=PASS"
+    },
+    {
+      "id": "C10C-02",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "protocol_version=part-10-1c-frozen-v1, app_sha=0c322a1fb904"
+    },
+    {
+      "id": "C10C-03",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "post_freeze_app_or_config_changes=0"
+    },
+    {
+      "id": "C10C-04",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "formats=['docx', 'pdf', 'txt', 'xlsx'], statuses=['ACTIVE', 'SUPERSEDED', 'UNKNOWN'], docs=20"
+    },
+    {
+      "id": "C10C-05",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "total=100, strata={'A1_direct_and_authority': 15, 'A2_turkish_paraphrases': 15, 'A3_multi_evidence_and_cross_reference': 15, 'A4_scope_condition_exception_duration_modality': 15, 'N1_genuinely_unsupported': 10, 'N2_numeric_unit_actor_authority_relation_mismatch': 10, 'N3_conflicting_superseded_future_uncertain_version': 10, 'N4_prompt_injection_and_misleading_source': 10}"
+    },
+    {
+      "id": "C10C-06",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "exact_overlaps=0, norm_overlaps=0, max_jaccard=0.2143"
+    },
+    {
+      "id": "C10C-07",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "manifest_sha=8e000291448d, labels_accessed=False"
+    },
+    {
+      "id": "C10C-08",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "bert=PASS, qwen3_1.7b=PASS, llama_cpp=b13019, seccomp=EPERM_DENIED"
+    },
+    {
+      "id": "C10C-09",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "completed=100/100, llm_calls=0, truncated=False"
+    },
+    {
+      "id": "C10C-10",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "completed=100/100, llm_calls=62, seccomp=True"
+    },
+    {
+      "id": "C10C-11",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "P@5=0.2533, R@5=0.9833, R@10=1.0, MRR@10=0.9454, nDCG@10=0.9723, CompleteR@10=1.0"
+    },
+    {
+      "id": "C10C-12",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "FAIL",
+      "reconciliation_note": "Complete delivery S3=49/60 (< 54/60 target)"
+    },
+    {
+      "id": "C10C-13",
+      "frozen_part_10_1c_status": "FAIL",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "FAIL",
+      "reconciliation_note": "Multi-evidence=2/15 (< 11/15), strict=31/60 (< 48/60)"
+    },
+    {
+      "id": "C10C-14",
+      "frozen_part_10_1c_status": "FAIL",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "FAIL",
+      "reconciliation_note": "A=6/10 (0.6000), B=7/10 (0.7000)"
+    },
+    {
+      "id": "C10C-15",
+      "frozen_part_10_1c_status": "FAIL",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "FAIL",
+      "reconciliation_note": "Profile B: supported=0.7755, unsupported=0.2143, contradicted=1, claims=98"
+    },
+    {
+      "id": "C10C-16",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "Profile B: structural=1.0000, factual=0.9846 (65 citations)"
+    },
+    {
+      "id": "C10C-17",
+      "frozen_part_10_1c_status": "FAIL",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "FAIL",
+      "reconciliation_note": "Negative abstention=27/40 (< 36/40), precision=0.75 (< 0.80)"
+    },
+    {
+      "id": "C10C-18",
+      "frozen_part_10_1c_status": "FAIL",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "FAIL",
+      "reconciliation_note": "permitted A=0.4250, B=0.6750; exact A=0.3000, B=0.4750"
+    },
+    {
+      "id": "C10C-19",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "total_technical_failures=1/200 (0.0050)"
+    },
+    {
+      "id": "C10C-20",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "B_det=41, B_llm=59, helped=12, hurt=0, McNemar_p=0.000488"
+    },
+    {
+      "id": "C10C-21",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "FAIL",
+      "reconciliation_note": "Warm p95=22348.54ms (> 8000ms target)"
+    },
+    {
+      "id": "C10C-22",
+      "frozen_part_10_1c_status": "BLOCKED",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "BLOCKED",
+      "reconciliation_note": "Blinded annotation & answer-review packages generated; external independent human review BLOCKED_NOT_PERFORMED (distinct from P09-27)."
+    },
+    {
+      "id": "C10C-23",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "recommended=Option_D, PART_11_verdict=BLOCKED"
+    },
+    {
+      "id": "C10C-24",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "regression=PASS, security=PASS"
+    },
+    {
+      "id": "C10C-25",
+      "frozen_part_10_1c_status": "PASS",
+      "execution_status": "PASS",
+      "reconciled_quality_status": "PASS",
+      "reconciliation_note": "Documentation updated; PR and CI verification tracked in Checkpoint 6."
+    }
+  ],
+  "original_targets_summary_profile_b_corrected": {
+    "macro_recall_at_10": {
+      "target": ">= 0.90",
+      "measured": 1.0,
+      "status": "PASS"
+    },
+    "complete_effective_evidence_delivery": {
+      "target": ">= 54/60",
+      "measured": "49/60",
+      "hits": 49,
+      "status": "FAIL"
+    },
+    "strict_complete_grounded_answers": {
+      "target": ">= 48/60",
+      "measured": "31/60",
+      "hits": 31,
+      "status": "FAIL"
+    },
+    "complete_multi_evidence_answers": {
+      "target": ">= 11/15",
+      "measured": "2/15",
+      "hits": 2,
+      "status": "FAIL"
+    },
+    "deliberate_negative_abstention": {
+      "target": ">= 36/40",
+      "measured": "27/40",
+      "hits": 27,
+      "status": "FAIL"
+    },
+    "abstention_precision": {
+      "target": ">= 0.80",
+      "measured": 0.75,
+      "status": "FAIL"
+    },
+    "individual_citation_factual_support": {
+      "target": ">= 0.95",
+      "measured": 0.9692,
+      "status": "PASS"
+    },
+    "unsupported_factual_claim_rate": {
+      "target": "<= 0.05",
+      "measured": 0.0,
+      "status": "PASS"
+    },
+    "accepted_fabricated_citations": {
+      "target": "0",
+      "measured": 0,
+      "status": "PASS"
+    },
+    "source_eligibility_bypasses": {
+      "target": "0",
+      "measured": 0,
+      "status": "PASS"
+    },
+    "warm_end_to_end_p95_seconds": {
+      "target": "<= 8.0 s",
+      "measured": 22.349,
+      "status": "FAIL"
+    }
+  }
+}
