@@ -1,11 +1,31 @@
 {
-  "schema_version": "part-10-1b-evidence-manifest-v1",
-  "timestamp": "2026-12-06T06:27:15.924405+00:00",
-  "file_count": 28,
+  "schema_version": "part-10-1b-evidence-manifest-v2",
+  "timestamp": "2026-12-06T07:09:18.286572+00:00",
+  "file_count": 36,
   "files": {
     "evidence/architecture-remediation-part-10-1b/acceptance-matrix.json": {
-      "size_bytes": 13080,
-      "sha256": "882e6b9ede9c4b4aeba3b86646e234de5a9bd239892099ae826b1c88fd7e518c"
+      "size_bytes": 17123,
+      "sha256": "c89724b697f6b69a64dee83e82eaaa50d3c9dc5df77e669bf41f7add09ace45d"
+    },
+    "evidence/architecture-remediation-part-10-1b/actual-gguf-service-cli-ui-verification.json": {
+      "size_bytes": 3805,
+      "sha256": "740b73e8e84cc6062a0299c48716ea66655844283b0aa6f44f512f9b9464bde9"
+    },
+    "evidence/architecture-remediation-part-10-1b/context-delivery-audit.json": {
+      "size_bytes": 1485,
+      "sha256": "589efdfc323537e4fee09179eb16bb93838daf70a239cb43506802bb269963ae"
+    },
+    "evidence/architecture-remediation-part-10-1b/corrected-abstention-taxonomy.json": {
+      "size_bytes": 8860,
+      "sha256": "ba65a1dc7eeab109e6eadcc49e415dca65e28cfb2d765ea02bcf5f003c61da00"
+    },
+    "evidence/architecture-remediation-part-10-1b/corrected-metrics-replay.json": {
+      "size_bytes": 10625,
+      "sha256": "de2dea604cc89e0d231719fc0ff08ca447f3a24a35cf5c1418d1ada332ec8cae"
+    },
+    "evidence/architecture-remediation-part-10-1b/deterministic-vs-llm-contribution.json": {
+      "size_bytes": 22659,
+      "sha256": "5db41ae4be67ee18e4be9b93b880ba8bb5661757158e10c39646c7ec920d1ac6"
     },
     "evidence/architecture-remediation-part-10-1b/e1-question-analysis.json": {
       "size_bytes": 16772,
@@ -34,6 +54,10 @@
     "evidence/architecture-remediation-part-10-1b/e6-full-dev-eval.json": {
       "size_bytes": 8950,
       "sha256": "45a77d430db176849567103e480073e20ee4f20bf678757f4c89b6deceb0a1ef"
+    },
+    "evidence/architecture-remediation-part-10-1b/e6-hardened-rerun-summary.json": {
+      "size_bytes": 5393,
+      "sha256": "965fc15a006035e504718848db892300352636903d8dfecfa48f7774ccf09d9c"
     },
     "evidence/architecture-remediation-part-10-1b/environment.json": {
       "size_bytes": 1480,
@@ -67,6 +91,10 @@
       "size_bytes": 14156,
       "sha256": "06fa1e8815ff1f67200d95f1a7bd3c3a0f33f6cd4562469f2ca74c634d61da38"
     },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e6-hardened-qwen3-1.7b-q8_0-hybrid.jsonl": {
+      "size_bytes": 80557,
+      "sha256": "3818613dcc49e9d38b3eb4dcf893d30e09ac46ac3a90d66a19bc17afb8f1a061"
+    },
     "evidence/architecture-remediation-part-10-1b/experiment-records/e6-qwen3-1.7b-q8_0-hybrid_disambiguate.jsonl": {
       "size_bytes": 58011,
       "sha256": "a2dacbdcad9568653b0a87e202f18b24dd181354bfd8413bbae15b58ec2c3361"
@@ -74,6 +102,10 @@
     "evidence/architecture-remediation-part-10-1b/experiment-records/e6-qwen3-4b-q4_k_m-hybrid_disambiguate.jsonl": {
       "size_bytes": 58236,
       "sha256": "60c07323ee1bc4416dbb998b6ecf030b16ddcd0028d244006f78f2bd7f1a6156"
+    },
+    "evidence/architecture-remediation-part-10-1b/experiment-records/e6-test-double-reference-replay.jsonl": {
+      "size_bytes": 53655,
+      "sha256": "de3423e7283aa18225b9ef2248a6fb32c1966e577ee0c74c63c6bcd29b364d8c"
     },
     "evidence/architecture-remediation-part-10-1b/historical-baseline.json": {
       "size_bytes": 1268,
@@ -88,16 +120,16 @@
       "sha256": "6deffa3ba635eb10c1d0dae7591e5c4deffa4bcfcc50780e9b5c5bc928a19eb9"
     },
     "evidence/architecture-remediation-part-10-1b/part-10-1c-readiness-decision.json": {
-      "size_bytes": 1701,
-      "sha256": "4f5017aa2b0fff0465d705b7c1d41ce142b4f2f1a5145a1f8986bfb308422030"
+      "size_bytes": 1693,
+      "sha256": "0c27f4e4954fab9a4253f2da4568fbed4ad8826b619fa7bd1a2bd808eb4ed35e"
     },
     "evidence/architecture-remediation-part-10-1b/protocol-provenance.json": {
       "size_bytes": 9643,
       "sha256": "b190e0990dc6d6226fc10ab0091ee3c973cf9d12fb782b0f43715f527729d9f9"
     },
     "evidence/architecture-remediation-part-10-1b/regression-test-summary.json": {
-      "size_bytes": 905,
-      "sha256": "da160424c34bed182a56b2b1b149dc1047f5d9eae34ba0349cd0e5c6e7a9b390"
+      "size_bytes": 980,
+      "sha256": "82fc20b989060fda06b74fabaeb77226b39fa4fd75fe8ad00550534a8cb3c2a5"
     },
     "evidence/architecture-remediation-part-10-1b/repository-verification.json": {
       "size_bytes": 412,
@@ -108,8 +140,8 @@
       "sha256": "1e865517db576092470674e3b185979f4fdfc55447790dcb2919e98908493bb6"
     },
     "evidence/architecture-remediation-part-10-1b/security-verification.json": {
-      "size_bytes": 2836,
-      "sha256": "679298b76263e38a2d075d92781ed9f35518fff31488bb4fb72046f557486b11"
+      "size_bytes": 3292,
+      "sha256": "bb0df33b38131f23b71ef90ec8f554e85b42467f650c516d49a5a1b5a09ddb41"
     },
     "evidence/architecture-remediation-part-10-1b/worker-lifecycle-verification.json": {
       "size_bytes": 453,

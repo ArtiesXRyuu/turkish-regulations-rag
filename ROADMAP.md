@@ -17,7 +17,7 @@
 | 09 | 05.1 | Automated Testing & Security | Verified scoped Linux and model regression. See the PART 09 release gate |
 | 10 | 05.2 | RAG Benchmark & Performance | Provisional synthetic benchmark measured. Independent human review pending |
 | 10.1a | 05.2 remediation | Controlled Model Selection, Task Reformulation & Oracle Diagnostics | Diagnostics complete (CONDITIONAL); Qwen3-4B-GGUF:Q4_K_M selected as PART 10.1b development target under revised decoupled Candidate B |
-| 10.1b | 05.2 remediation | Decoupled Candidate B Evidence Architecture & Hybrid Verification | Implemented opt-in (`candidate-b-v1`, persistent seccomp GGUF worker, positive-support verifier); 36/40 answerable & 20/20 negative safe on dev (`Qwen3-1.7B-Q8_0`), p95 14.61s > 8s target (`CONDITIONAL` for PART 10.1c; Draft PR; release gate BLOCKED) |
+| 10.1b | 05.2 remediation | Decoupled Candidate B Evidence Architecture & Hybrid Verification | Implemented opt-in & hardened (`candidate-b-v1`, mandatory seccomp GGUF worker, verified real `Qwen3-1.7B-Q8_0` across AnswerService/CLI/UI); hardened dev rerun 36/40 strict automated (human review pending), 46/46 individual claim support, 20/20 deliberate negative safe, `p50=12.56s`/`p95=15.72s` (`B10B-24` > 8s `NOT_MET`; `CONDITIONAL` for PART 10.1c; Draft PR #11; release gate BLOCKED) |
 | 10.1c | 05.2 validation | Fresh 100-Question Locked Generalization Benchmark | Planned (requires explicit authorization) |
 | 11 | 06 | Documentation & Demo | Planned |
 | 12 | 07 | GitHub & Release | Planned |

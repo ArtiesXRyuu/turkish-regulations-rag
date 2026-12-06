@@ -1,5 +1,6 @@
 {
-  "timestamp": "2026-12-06T04:30:51.462791+00:00",
+  "timestamp": "2026-12-06T07:09:18.286572+00:00",
+  "git_head": "8b74cf45aef979b8b6ac29f2defeb2777aad6149",
   "part_10_1c_readiness_verdict": "CONDITIONAL",
   "pr_status": "DRAFT",
   "release_gate_status": "BLOCKED",
@@ -10,13 +11,14 @@
     "model_id": "Qwen/Qwen3-1.7B-GGUF",
     "quantization": "Q8_0",
     "selection_strategy": "hybrid_disambiguate",
-    "rationale": "Measured on all 60 PART 10 development questions, Qwen3-1.7B-GGUF:Q8_0 under hybrid_disambiguate strictly outperformed Qwen3-4B-GGUF:Q4_K_M on answerable complete-set accuracy (36/40 = 90.0% vs 34/40 = 85.0%), citation support (97.30% vs 91.89%), unsupported claim rate (2.70% vs 8.11%), p95 latency (14.61s vs 29.53s), and peak RSS (2101.8 MiB vs 4489.1 MiB) while matching 20/20 (100.0%) negative safety and 7/7 (100.0%) grounded polarity."
+    "provisional_status_note": "Provisional development generation candidate accepted for operational advantages (lower p95 latency and RSS than Qwen3-4B-Q4_K_M); NOT a fully qualified production model. On the observed 60-question development split, Qwen3-1.7B-Q8_0 added 0 net accuracy improvement over the real-BERT deterministic extractive reference (0 improved, 0 harmed) while adding +12.29s median latency on invoked questions. Generation LLM is retained pending unseen generalization testing."
   },
   "companion_model_retained_in_allowlist": "qwen3-4b-q4_k_m",
   "conditions_for_part_10_1c": [
-    "Evaluate Candidate B (both Qwen3-1.7B-Q8_0 and optionally Qwen3-4B-Q4_K_M) on a fresh, never-observed 100-question locked benchmark without further tuning on the observed PART 10 development split.",
-    "Measure paraphrase generalization explicitly (development paraphrase accuracy is 6/10 = 60.0% with 3 false abstentions and 1 wrong-span acceptance on d-006).",
-    "Acknowledge and govern the 2-vCPU interactive p95 latency gap (14.61s measured vs 8.0s target) either via faster multi-core CPU hardware or an explicit interactive latency policy update.",
+    "Evaluate Candidate B on a fresh, never-observed 100-question locked benchmark without further dev tuning.",
+    "Measure real LLM value-add vs the real-BERT deterministic reference on unseen Turkish paraphrases (dev paraphrase remains 6/10 = 60.0%).",
+    "Perform independent human semantic adjudication of published answers (currently BLOCKED_NOT_PERFORMED).",
+    "Address or formally govern B10B-24 2-vCPU interactive p95 latency (> 8.0s target).",
     "Keep PART 09 release gate BLOCKED until human review, document rights, and security gates are resolved."
   ]
 }

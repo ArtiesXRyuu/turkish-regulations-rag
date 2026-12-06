@@ -1,9 +1,12 @@
 {
-  "timestamp": "2026-12-06T04:30:51.462791+00:00",
+  "timestamp": "2026-12-06T07:09:18.286572+00:00",
+  "git_head": "8b74cf45aef979b8b6ac29f2defeb2777aad6149",
   "bandit_command": ".venv/bin/bandit -q -lll -r src scripts",
   "bandit_high_severity_findings": 0,
   "repository_security_command": ".venv/bin/python scripts/check_repository_security.py --history",
   "repository_security_status": "PASS",
+  "candidate_b_mandatory_seccomp_network_denied": true,
+  "candidate_b_total_request_deadline_enforced": true,
   "historical_evidence_frozen": [
     "data/evaluation/part-10/",
     "evidence/benchmark-part-10/",
@@ -60,15 +63,17 @@
     "no_rpc_backend_loaded": true,
     "ipc_transport": "os_pipes_spawn_process"
   },
+  "actual_gguf_service_cli_ui_seccomp_verified": true,
   "default_production_model_unchanged": true,
   "default_config": "configs/generation-part-07.yaml",
   "opt_in_candidate_b_config": "configs/generation-part-10-1b-candidate-b.yaml",
   "release_gate_status": "BLOCKED",
   "release_blockers": [
     "P09-21 (Linux filesystem confinement beyond network seccomp)",
-    "P09-27 (Independent external/human review pending)",
+    "P09-27 (Independent external/human review pending — human semantic adjudication BLOCKED_NOT_PERFORMED)",
     "Document rights & real corpus governance pending",
     "Gradio CSP / deployment hardening outside loopback research mode",
-    "Interactive 2-vCPU p95 latency (14.61s on Qwen3-1.7B, 29.53s on Qwen3-4B) exceeds 8.0s target"
+    "B10B-24 interactive 2-vCPU p95 latency (15.72s hardened / 14.61s original on Qwen3-1.7B; 29.53s on Qwen3-4B) exceeds 8.0s target",
+    "Unseen generalization unverified (PART 10 dev split observed across phases; fresh 100-question locked benchmark deferred to PART 10.1c)"
   ]
 }
