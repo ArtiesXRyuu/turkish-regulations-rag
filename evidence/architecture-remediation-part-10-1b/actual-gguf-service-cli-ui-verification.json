@@ -1,0 +1,107 @@
+{
+  "schema_version": "part-10-1b-actual-gguf-integration-v1",
+  "timestamp": "2026-12-06T06:55:07.345195+00:00",
+  "git_head": "cf91881c203dbef3d65997058ffe53331bccd25c",
+  "model": "Qwen/Qwen3-1.7B-GGUF:Q8_0",
+  "config": "configs/generation-part-10-1b-candidate-b.yaml",
+  "embedding_descriptor": "part-06.7-bert.json",
+  "shared_answer_service": {
+    "verified": true,
+    "startup_ms": 18883.2,
+    "health": {
+      "ready": true,
+      "state": "READY",
+      "mode": "LOCAL_PRETRAINED",
+      "architecture": "candidate-b-v1",
+      "index_ready": true,
+      "model_ready": true,
+      "backend": "FAISS",
+      "embedding_model": "dbmdz/bert-base-turkish-cased",
+      "generation_model": "Qwen/Qwen3-1.7B-GGUF:Q8_0",
+      "device": "cpu",
+      "startup_ms": {
+        "retrieval": 10417.953452997608,
+        "generation": 8465.011238004081
+      },
+      "worker_network_denied": true
+    },
+    "worker_cleanly_closed": true,
+    "cases": {
+      "direct_answerable": {
+        "status": "ANSWERED",
+        "mode": "LOCAL_PRETRAINED",
+        "citation_ids": [
+          "S1"
+        ],
+        "answer_preview": "MADDE 1 — Kayıt Kurgusal kayıt haftası Ekim ayının ikinci pazartesi günü başlar. — Yenileme için mercan belgesi sunulur. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın",
+        "elapsed_ms": 312.08,
+        "model_calls": 0
+      },
+      "negative_unsupported": {
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "SPECIFIC_CONCEPTS_UNGROUNDED",
+        "citation_count": 0,
+        "elapsed_ms": 11647.67,
+        "model_calls": 1
+      },
+      "multi_requirement": {
+        "status": "ANSWERED",
+        "citation_ids": [
+          "S1",
+          "S2"
+        ],
+        "elapsed_ms": 466.58,
+        "model_calls": 0,
+        "prompt_tokens_total": null
+      }
+    }
+  },
+  "cli_answer_command": {
+    "verified": true,
+    "command": "answer --generation-config configs/generation-part-10-1b-candidate-b.yaml --mode LOCAL_PRETRAINED --backend faiss --embedding-descriptor part-06.7-bert.json --allow-undated-fixtures --format json --question Kayıt yenilemede hangi belge verilir?",
+    "returncode": 0,
+    "elapsed_ms": 22073.66,
+    "status": "ANSWERED",
+    "mode": "LOCAL_PRETRAINED",
+    "citation_ids": [
+      "S1"
+    ],
+    "answer_preview": "MADDE 1 — Kayıt Kurgusal kayıt haftası Ekim ayının ikinci pazartesi günü başlar. — Yenileme için mercan belgesi sunulur. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır. Kaynağın",
+    "stderr_tail": "_relationship.bias                  | UNEXPECTED |  | \ncls.seq_relationship.weight                | UNEXPECTED |  | \ncls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"
+  },
+  "local_gradio_ui": {
+    "verified": true,
+    "bind": "127.0.0.1:33261",
+    "startup_ready_ms": 24069.91,
+    "healthz": {
+      "ready": true,
+      "index_ready": true,
+      "model_ready": true,
+      "mode": "LOCAL_PRETRAINED",
+      "state": "READY",
+      "worker_network_denied": true,
+      "live": true
+    },
+    "root_http": 200,
+    "csp_has_connect_self": true,
+    "host_header_rejection_http": 403,
+    "shutdown_exit_code": 0,
+    "socket_closed_after_shutdown": true,
+    "cases": {
+      "direct_answerable": {
+        "http_status": 200,
+        "status_banner": "Doğrulanmış yanıt",
+        "source_count": 1,
+        "has_neutral_s1_card": true,
+        "elapsed_ms": 406.19
+      },
+      "negative_unsupported": {
+        "http_status": 200,
+        "status_banner": "Yeterli kaynak bulunamadı",
+        "source_count": 0,
+        "elapsed_ms": 12893.21
+      }
+    }
+  },
+  "all_verified": true
+}
