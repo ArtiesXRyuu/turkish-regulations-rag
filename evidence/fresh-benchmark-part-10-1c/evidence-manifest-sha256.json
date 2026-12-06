@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-12-06T09:46:36.219448+00:00",
+  "root": "evidence/fresh-benchmark-part-10-1c",
+  "file_count": 26,
+  "files": {
+    "abstention-safety-metrics.json": "e288197b3c81be499722562cb95c1763ebf570ad996e081e69d2f2ebdc3a410b",
+    "acceptance-matrix.json": "efec5345b9773a4afa1f2cd6f1ce3f728c8fa8ea3ce39d5c0c8e091997973922",
+    "annotation-validation-report.json": "3946b2efd2184318809a9f3d2ea9381ddb97f1ba9dc05dce89a044892807548d",
+    "answer-correctness-metrics.json": "64cef2a0b98fa78b722a42fdb96d051ad4ed92c9e9d813990b6c71d9c2148dfc",
+    "application-config-identities.json": "9202a10d4d5e3cdecd22301fa0cf895d7ce2c520be6c0201e415b934dcaf1e1a",
+    "architecture-decision.json": "fc84d91f25cb539ddc9bc528629e71f847cb237074b7afd680daf53ab5680d7a",
+    "claim-citation-metrics.json": "0e5064258ac03631d39d50dbba7d8d18abf21724494bc64fbd2b5859c0f1b35a",
+    "corpus-inventory.json": "b5dc5d41b197add4ef260c83672bf9ec78681477bb81e65130cf0964afa1bb52",
+    "dataset-independence-audit.json": "b3bb170409340abf7a48635bc39c31eb5979a21375b29fdc5a59825e71b27997",
+    "dataset-manifest.json": "9591f85fd2d573f068da1e4f802c094f2b767d2904eae86ca08a97c3b4c1409f",
+    "environment.json": "696530da7c8f6b715f63cf039e1809e02818bbdf4ec0a60e74a85dbb6dd8444c",
+    "evidence-delivery-metrics.json": "f23e08172b711cd2e69fa9a908e83578c907cbe2444d7fdd033d16fe77b16c1a",
+    "experiment-records/profile-a-deterministic.jsonl": "5ccc7b9e6b3f28a2780c169628fdda68bb518c26e4c934639004d7f3b3e665ff",
+    "experiment-records/profile-a-run-metadata.json": "ee8bbbaabd13c0c4791c0331394d19c7310ae14c45eab31914c0e564744d19a8",
+    "experiment-records/profile-b-hybrid-qwen3-1.7b.jsonl": "00f6f496bbc7b2924470d63bf2266e522013aa4fdefd68cac1b2c780fa8dcdaa",
+    "experiment-records/profile-b-run-metadata.json": "cc463d737e14fd499d980bc4611daeb06baccdf57cac84513b0d573830af25e8",
+    "frozen-evaluation-protocol.json": "d49af520aa217c16faa5618731b26d85ada66660bffd5edeb621a170db0b8b24",
+    "historical-evidence-integrity.json": "e1aabdf8708bf7f9c2d525e425690022e84dfa73f7a8894383362870e9b291bf",
+    "human-review-answers-blinded.csv": "76adf0e4a4806764c1a314a96e90b50eef706854aafdb3bd6734bd0231ba69a6",
+    "human-review-answers-key.json": "e8b8c98d606fce00559ae35ab59cbbc02f997db74e60c98fac927471402a720b",
+    "human-review-package.json": "31c0f31fc75f9b5e3a5e9a908f4f2f37229249063030f332d4b494cb0e01874b",
+    "model-artifact-verification.json": "b303571becd4b90539e3f8da009363e0f6bc5cee048539cff596fb6b3c829e2f",
+    "paired-comparison-statistics.json": "1e39a46acd119cd7d3e923305ac4368e258e1bb1899614525e40906281e93a2c",
+    "per-question-evaluation.json": "fda9dc62d42670a1a7e914139923a157d49748617011255a51d4a715038ba159",
+    "repository-verification.json": "15f8eda055c8f569bc1c458fa426d4246b8d778da20094266392029287e54a74",
+    "retrieval-metrics.json": "4a4edbee780cf74f77017d8c73826e725db6050cd5960624e6c163f45356065e"
+  }
+}

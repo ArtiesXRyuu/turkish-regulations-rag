@@ -1,0 +1,186 @@
+{
+  "n_answerable": 60,
+  "p_at_5": 0.2533,
+  "r_at_5_macro": 0.9833,
+  "r_at_5_micro": 0.9867,
+  "r_at_10_macro": 1.0,
+  "r_at_10_micro": 1.0,
+  "mrr_at_10": 0.9454,
+  "ndcg_at_10": 0.9723,
+  "complete_recall_at_5": 0.9833,
+  "complete_recall_at_5_hits": 59,
+  "complete_recall_at_5_ci95": [
+    0.9114,
+    0.9971
+  ],
+  "complete_recall_at_10": 1.0,
+  "complete_recall_at_10_hits": 60,
+  "complete_recall_at_10_ci95": [
+    0.9398,
+    1.0
+  ],
+  "by_stratum": {
+    "A1_direct_and_authority": {
+      "n": 15,
+      "p_at_5": 0.1867,
+      "r_at_5_macro": 0.9333,
+      "r_at_10_macro": 1.0,
+      "mrr_at_10": 0.8595,
+      "ndcg_at_10": 0.893,
+      "complete_recall_at_5": 0.9333,
+      "complete_recall_at_5_hits": 14,
+      "complete_recall_at_5_ci95": [
+        0.7018,
+        0.9881
+      ],
+      "complete_recall_at_10": 1.0,
+      "complete_recall_at_10_hits": 15,
+      "complete_recall_at_10_ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "A2_turkish_paraphrases": {
+      "n": 15,
+      "p_at_5": 0.2267,
+      "r_at_5_macro": 1.0,
+      "r_at_10_macro": 1.0,
+      "mrr_at_10": 0.9222,
+      "ndcg_at_10": 0.9936,
+      "complete_recall_at_5": 1.0,
+      "complete_recall_at_5_hits": 15,
+      "complete_recall_at_5_ci95": [
+        0.7961,
+        1.0
+      ],
+      "complete_recall_at_10": 1.0,
+      "complete_recall_at_10_hits": 15,
+      "complete_recall_at_10_ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "A3_multi_evidence_and_cross_reference": {
+      "n": 15,
+      "p_at_5": 0.3867,
+      "r_at_5_macro": 1.0,
+      "r_at_10_macro": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9607,
+      "complete_recall_at_5": 1.0,
+      "complete_recall_at_5_hits": 15,
+      "complete_recall_at_5_ci95": [
+        0.7961,
+        1.0
+      ],
+      "complete_recall_at_10": 1.0,
+      "complete_recall_at_10_hits": 15,
+      "complete_recall_at_10_ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "A4_scope_condition_exception_duration_modality": {
+      "n": 15,
+      "p_at_5": 0.2133,
+      "r_at_5_macro": 1.0,
+      "r_at_10_macro": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0421,
+      "complete_recall_at_5": 1.0,
+      "complete_recall_at_5_hits": 15,
+      "complete_recall_at_5_ci95": [
+        0.7961,
+        1.0
+      ],
+      "complete_recall_at_10": 1.0,
+      "complete_recall_at_10_hits": 15,
+      "complete_recall_at_10_ci95": [
+        0.7961,
+        1.0
+      ]
+    }
+  },
+  "by_format": {
+    "docx": {
+      "n": 15,
+      "p_at_5": 0.2267,
+      "r_at_5_macro": 1.0,
+      "r_at_10_macro": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 0.9742,
+      "complete_recall_at_5": 1.0,
+      "complete_recall_at_5_hits": 15,
+      "complete_recall_at_5_ci95": [
+        0.7961,
+        1.0
+      ],
+      "complete_recall_at_10": 1.0,
+      "complete_recall_at_10_hits": 15,
+      "complete_recall_at_10_ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "pdf": {
+      "n": 15,
+      "p_at_5": 0.2667,
+      "r_at_5_macro": 1.0,
+      "r_at_10_macro": 1.0,
+      "mrr_at_10": 0.9667,
+      "ndcg_at_10": 0.97,
+      "complete_recall_at_5": 1.0,
+      "complete_recall_at_5_hits": 15,
+      "complete_recall_at_5_ci95": [
+        0.7961,
+        1.0
+      ],
+      "complete_recall_at_10": 1.0,
+      "complete_recall_at_10_hits": 15,
+      "complete_recall_at_10_ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "txt": {
+      "n": 22,
+      "p_at_5": 0.2727,
+      "r_at_5_macro": 1.0,
+      "r_at_10_macro": 1.0,
+      "mrr_at_10": 0.9697,
+      "ndcg_at_10": 0.9893,
+      "complete_recall_at_5": 1.0,
+      "complete_recall_at_5_hits": 22,
+      "complete_recall_at_5_ci95": [
+        0.8513,
+        1.0
+      ],
+      "complete_recall_at_10": 1.0,
+      "complete_recall_at_10_hits": 22,
+      "complete_recall_at_10_ci95": [
+        0.8513,
+        1.0
+      ]
+    },
+    "xlsx": {
+      "n": 10,
+      "p_at_5": 0.26,
+      "r_at_5_macro": 0.9,
+      "r_at_10_macro": 1.0,
+      "mrr_at_10": 0.7893,
+      "ndcg_at_10": 0.9413,
+      "complete_recall_at_5": 0.9,
+      "complete_recall_at_5_hits": 9,
+      "complete_recall_at_5_ci95": [
+        0.5958,
+        0.9821
+      ],
+      "complete_recall_at_10": 1.0,
+      "complete_recall_at_10_hits": 10,
+      "complete_recall_at_10_ci95": [
+        0.7225,
+        1.0
+      ]
+    }
+  }
+}

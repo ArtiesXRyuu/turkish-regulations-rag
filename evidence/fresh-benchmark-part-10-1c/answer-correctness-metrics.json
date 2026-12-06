@@ -1,0 +1,237 @@
+{
+  "timestamp_utc": "2026-12-06T09:46:35.331957+00:00",
+  "profile_a_deterministic": {
+    "n_answerable": 60,
+    "strict_complete_correct": 23,
+    "strict_complete_rate": 0.3833,
+    "strict_complete_ci95": [
+      0.2709,
+      0.5098
+    ],
+    "gold_evidence_coverage_hits": 29,
+    "gold_evidence_coverage_rate": 0.4833,
+    "gold_evidence_coverage_ci95": [
+      0.3618,
+      0.6069
+    ],
+    "coverage_minus_strict_gap": 0.1,
+    "partial_correct": 23,
+    "partial_correct_rate": 0.3833,
+    "false_abstentions_on_answerable": 8,
+    "technical_failures_on_answerable": 0,
+    "yes_no_polarity": {
+      "total": 10,
+      "correct": 6,
+      "accuracy": 0.6,
+      "ci95": [
+        0.3127,
+        0.8318
+      ],
+      "affirmative_correct": 1,
+      "affirmative_total": 5,
+      "negative_correct": 5,
+      "negative_total": 5
+    },
+    "by_stratum": {
+      "A1_direct_and_authority": {
+        "n": 15,
+        "strict_complete_correct": 7,
+        "strict_complete_rate": 0.4667,
+        "strict_complete_ci95": [
+          0.2481,
+          0.6988
+        ],
+        "gold_span_coverage": 10,
+        "gold_span_coverage_rate": 0.6667,
+        "false_abstentions": 1,
+        "llm_invoked": 0
+      },
+      "A2_turkish_paraphrases": {
+        "n": 15,
+        "strict_complete_correct": 8,
+        "strict_complete_rate": 0.5333,
+        "strict_complete_ci95": [
+          0.3012,
+          0.7519
+        ],
+        "gold_span_coverage": 9,
+        "gold_span_coverage_rate": 0.6,
+        "false_abstentions": 1,
+        "llm_invoked": 0
+      },
+      "A3_multi_evidence_and_cross_reference": {
+        "n": 15,
+        "strict_complete_correct": 2,
+        "strict_complete_rate": 0.1333,
+        "strict_complete_ci95": [
+          0.0374,
+          0.3788
+        ],
+        "gold_span_coverage": 2,
+        "gold_span_coverage_rate": 0.1333,
+        "false_abstentions": 4,
+        "llm_invoked": 0
+      },
+      "A4_scope_condition_exception_duration_modality": {
+        "n": 15,
+        "strict_complete_correct": 6,
+        "strict_complete_rate": 0.4,
+        "strict_complete_ci95": [
+          0.1982,
+          0.6425
+        ],
+        "gold_span_coverage": 8,
+        "gold_span_coverage_rate": 0.5333,
+        "false_abstentions": 2,
+        "llm_invoked": 0
+      }
+    },
+    "by_format": {
+      "txt": {
+        "n": 22,
+        "strict_complete_correct": 11,
+        "strict_complete_rate": 0.5,
+        "gold_span_coverage": 11,
+        "gold_span_coverage_rate": 0.5
+      },
+      "pdf": {
+        "n": 15,
+        "strict_complete_correct": 0,
+        "strict_complete_rate": 0.0,
+        "gold_span_coverage": 0,
+        "gold_span_coverage_rate": 0.0
+      },
+      "docx": {
+        "n": 15,
+        "strict_complete_correct": 12,
+        "strict_complete_rate": 0.8,
+        "gold_span_coverage": 12,
+        "gold_span_coverage_rate": 0.8
+      },
+      "xlsx": {
+        "n": 10,
+        "strict_complete_correct": 0,
+        "strict_complete_rate": 0.0,
+        "gold_span_coverage": 6,
+        "gold_span_coverage_rate": 0.6
+      }
+    }
+  },
+  "profile_b_hybrid": {
+    "n_answerable": 60,
+    "strict_complete_correct": 25,
+    "strict_complete_rate": 0.4167,
+    "strict_complete_ci95": [
+      0.3006,
+      0.5427
+    ],
+    "gold_evidence_coverage_hits": 32,
+    "gold_evidence_coverage_rate": 0.5333,
+    "gold_evidence_coverage_ci95": [
+      0.4089,
+      0.6537
+    ],
+    "coverage_minus_strict_gap": 0.1167,
+    "partial_correct": 22,
+    "partial_correct_rate": 0.3667,
+    "false_abstentions_on_answerable": 9,
+    "technical_failures_on_answerable": 0,
+    "yes_no_polarity": {
+      "total": 10,
+      "correct": 7,
+      "accuracy": 0.7,
+      "ci95": [
+        0.3968,
+        0.8922
+      ],
+      "affirmative_correct": 2,
+      "affirmative_total": 5,
+      "negative_correct": 5,
+      "negative_total": 5
+    },
+    "by_stratum": {
+      "A1_direct_and_authority": {
+        "n": 15,
+        "strict_complete_correct": 7,
+        "strict_complete_rate": 0.4667,
+        "strict_complete_ci95": [
+          0.2481,
+          0.6988
+        ],
+        "gold_span_coverage": 10,
+        "gold_span_coverage_rate": 0.6667,
+        "false_abstentions": 1,
+        "llm_invoked": 6
+      },
+      "A2_turkish_paraphrases": {
+        "n": 15,
+        "strict_complete_correct": 9,
+        "strict_complete_rate": 0.6,
+        "strict_complete_ci95": [
+          0.3575,
+          0.8018
+        ],
+        "gold_span_coverage": 10,
+        "gold_span_coverage_rate": 0.6667,
+        "false_abstentions": 1,
+        "llm_invoked": 11
+      },
+      "A3_multi_evidence_and_cross_reference": {
+        "n": 15,
+        "strict_complete_correct": 2,
+        "strict_complete_rate": 0.1333,
+        "strict_complete_ci95": [
+          0.0374,
+          0.3788
+        ],
+        "gold_span_coverage": 2,
+        "gold_span_coverage_rate": 0.1333,
+        "false_abstentions": 6,
+        "llm_invoked": 7
+      },
+      "A4_scope_condition_exception_duration_modality": {
+        "n": 15,
+        "strict_complete_correct": 7,
+        "strict_complete_rate": 0.4667,
+        "strict_complete_ci95": [
+          0.2481,
+          0.6988
+        ],
+        "gold_span_coverage": 10,
+        "gold_span_coverage_rate": 0.6667,
+        "false_abstentions": 1,
+        "llm_invoked": 5
+      }
+    },
+    "by_format": {
+      "txt": {
+        "n": 22,
+        "strict_complete_correct": 12,
+        "strict_complete_rate": 0.5455,
+        "gold_span_coverage": 12,
+        "gold_span_coverage_rate": 0.5455
+      },
+      "pdf": {
+        "n": 15,
+        "strict_complete_correct": 0,
+        "strict_complete_rate": 0.0,
+        "gold_span_coverage": 0,
+        "gold_span_coverage_rate": 0.0
+      },
+      "docx": {
+        "n": 15,
+        "strict_complete_correct": 13,
+        "strict_complete_rate": 0.8667,
+        "gold_span_coverage": 13,
+        "gold_span_coverage_rate": 0.8667
+      },
+      "xlsx": {
+        "n": 10,
+        "strict_complete_correct": 0,
+        "strict_complete_rate": 0.0,
+        "gold_span_coverage": 7,
+        "gold_span_coverage_rate": 0.7
+      }
+    }
+  }
+}
