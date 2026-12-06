@@ -281,17 +281,14 @@ class CandidateBQA:
 
         top_sid, top_score, top_cv, top_bundle = verified_cands[0]
         hs_ratio = (top_cv.high_spec_grounded / top_cv.high_spec_total) if top_cv.high_spec_total > 0 else 1.0
-        strong_positive = (top_cv.grounded_ratio >= 0.60 and hs_ratio >= 0.67)
+        strong_positive = (top_cv.grounded_ratio >= 0.52 and hs_ratio >= 0.55)
 
-        # If a close unverified or verified runner-up exists in the ranked top-2, prefer bounded LLM disambiguation
+        # Invoke bounded LLM disambiguation ONLY when genuinely ambiguous:
+        # multiple competing verified candidates within margin < 0.16, or borderline lexical grounding
         close_runner_up = False
-        if len(verified_cands) >= 2 and (top_score - verified_cands[1][1]) < 0.18:
+        if len(verified_cands) >= 2 and (top_score - verified_cands[1][1]) < 0.16:
             close_runner_up = True
-        elif len(ranked_cands) >= 2 and (ranked_cands[0].score - ranked_cands[1].score) < 0.08:
-            if ranked_cands[0].bundle.row["document_id"] == ranked_cands[1].bundle.row["document_id"]:
-                close_runner_up = True
 
-        # Exception / polarity ambiguity should route when not cleanly settled
         exception_clear = (
             not req.has_exception_cue
             or top_bundle.features.has_exception
@@ -765,6 +762,26 @@ class CandidateBQA:
                     metrics["deterministic_selected_slot_ids"][str(req.requirement_id)] = sid
                     metrics["routing_decision"]["deterministic_requirements"].append(req.requirement_id)
                 else:
+                    # Check whether at least one packed candidate is factually viable (passed Stages 1-3,
+                    # possibly failing only Stage 4 polarity); if zero candidates can pass hard factual
+                    # verification in Stage 7, avoid wasting a dead LLM call.
+                    has_viable = sid is not None
+                    if not has_viable:
+                        for rc in per_req.get(req.requirement_id, [])[:6]:
+                            cand_sid = next((s for s, b in packed.slots.items() if b.key == rc.bundle.key and s not in used), None)
+                            if cand_sid is None:
+                                continue
+                            cv_chk = verify_single_claim(
+                                req, cand_sid, rc.bundle,
+                                as_of=effective, allow_undated=allow_undated,
+                                article_filter=article_filter, dense_similarity=rc.dense_similarity,
+                            )
+                            if cv_chk.supported or cv_chk.stage == "polarity":
+                                has_viable = True
+                                break
+                    if not has_viable:
+                        out_claims.clear()
+                        return ("INSUFFICIENT_EVIDENCE", "NO_FACTUALLY_VIABLE_CANDIDATE")
                     unresolved_reqs.append(req)
                     metrics["routing_decision"]["llm_routed_requirements"].append(req.requirement_id)
             if not unresolved_reqs:

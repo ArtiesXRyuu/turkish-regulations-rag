@@ -200,6 +200,19 @@ def _gold_span_status(gold: dict[str, Any], cand_spans: list[tuple[str, int, int
     }
 
 
+def _item_span(it: dict[str, Any]) -> tuple[int, int]:
+    if "source_span" in it and isinstance(it["source_span"], (list, tuple)) and len(it["source_span"]) == 2:
+        return int(it["source_span"][0]), int(it["source_span"][1])
+    return int(it.get("span_start", 0)), int(it.get("span_end", 0))
+
+
+def _pool_entry_span(k: Any) -> tuple[str, int, int]:
+    if isinstance(k, dict):
+        sp = k.get("source_span") or [0, 0]
+        return str(k.get("document_version_id", "")), int(sp[0]), int(sp[1])
+    return str(k[0]), int(k[1]), int(k[2])
+
+
 def evaluate_retrieval_four_level(
     records: list[dict[str, Any]],
     labels: dict[str, dict[str, Any]],
@@ -229,11 +242,11 @@ def evaluate_retrieval_four_level(
         top10 = top10_raw[:10]
         top5 = top10[:5]
 
-        spans10 = [(it["document_version_id"], int(it["span_start"]), int(it["span_end"])) for it in top10]
-        spans5 = [(it["document_version_id"], int(it["span_start"]), int(it["span_end"])) for it in top5]
+        spans10 = [(it["document_version_id"], *_item_span(it)) for it in top10]
+        spans5 = [(it["document_version_id"], *_item_span(it)) for it in top5]
 
         rel_flags_10 = [
-            1 if any(it["document_version_id"] == g["version_id"] and _overlap_len(int(it["span_start"]), int(it["span_end"]), int(g["span"][0]), int(g["span"][1])) > 0 for g in gold) else 0
+            1 if any(it["document_version_id"] == g["version_id"] and _overlap_len(*_item_span(it), int(g["span"][0]), int(g["span"][1])) > 0 for g in gold) else 0
             for it in top10
         ]
         p5 = sum(rel_flags_10[:5]) / 5.0
@@ -353,11 +366,11 @@ def evaluate_delivery_stages(records: list[dict[str, Any]], labels: dict[str, di
         s0 = bool(gold)
 
         top10 = rec.get("actual_retrieval_top10") or rec.get("retrieval_top10") or []
-        spans10 = [(it["document_version_id"], int(it["span_start"]), int(it["span_end"])) for it in top10]
+        spans10 = [(it["document_version_id"], *_item_span(it)) for it in top10]
         s1 = bool(gold) and all(_gold_span_status(g, spans10)["union_complete_coverage"] for g in gold)
 
         pool_keys = rec.get("actual_candidate_pool_keys") or rec.get("retrieval_pool_keys") or []
-        pool_spans = [(k[0], int(k[1]), int(k[2])) for k in pool_keys]
+        pool_spans = [_pool_entry_span(k) for k in pool_keys]
         s2 = bool(gold) and all(_gold_span_status(g, pool_spans)["complete_containment"] for g in gold)
 
         packed = rec.get("actual_packed_slots") or rec.get("packed_context") or []
@@ -368,7 +381,8 @@ def evaluate_delivery_stages(records: list[dict[str, Any]], labels: dict[str, di
             for iv in sl.get("source_intervals") or []:
                 sl_spans.append((sl["document_version_id"], int(iv[0]), int(iv[1])))
             for q in sl.get("qualifiers", []):
-                sl_spans.append((sl["document_version_id"], int(q["source_span"][0]), int(q["source_span"][1])))
+                if isinstance(q, dict) and q.get("source_span"):
+                    sl_spans.append((sl["document_version_id"], int(q["source_span"][0]), int(q["source_span"][1])))
             for x in sl.get("cross_references", []):
                 if x.get("resolved") and x.get("target_version_id") and x.get("target_span"):
                     sl_spans.append((x["target_version_id"], int(x["target_span"][0]), int(x["target_span"][1])))
@@ -378,22 +392,25 @@ def evaluate_delivery_stages(records: list[dict[str, Any]], labels: dict[str, di
 
         # S4: prefer direct per-call model-visible telemetry (never infer visibility solely from final citations!)
         per_call = rec.get("actual_per_call_telemetry") or []
+        det_raw = rec.get("deterministic_selected_slot_ids") or {}
+        det_sids = list(det_raw.values()) if isinstance(det_raw, dict) else list(det_raw)
+        used_llm = bool(rec.get("used_llm") or int((rec.get("diagnostics") or {}).get("model_calls", 0)) > 0)
         vis_spans: list[tuple[str, int, int]] = []
         if per_call:
             for call in per_call:
                 for src in (call.get("presentation_to_source_map") or {}).values():
                     sp = src.get("source_span") or [0, 0]
                     vis_spans.append((src.get("document_version_id", ""), int(sp[0]), int(sp[1])))
-            # Also include deterministically resolved slots in hybrid mode
-            for det_sid in rec.get("deterministic_selected_slot_ids") or []:
+            for det_sid in det_sids:
                 vis_spans.extend(slot_by_id.get(det_sid, []))
-        elif rec.get("prompt_visible_ids"):
-            for ids in (rec.get("prompt_visible_ids") or {}).values():
+        elif rec.get("prompt_visible_ids") or (rec.get("diagnostics") or {}).get("prompt_visible_ids"):
+            pv = rec.get("prompt_visible_ids") or (rec.get("diagnostics") or {}).get("prompt_visible_ids") or {}
+            for ids in pv.values():
                 for sid in ids:
                     vis_spans.extend(slot_by_id.get(sid, []))
-            for det_sid in rec.get("deterministic_selected_slot_ids") or []:
+            for det_sid in det_sids:
                 vis_spans.extend(slot_by_id.get(det_sid, []))
-        elif not rec.get("used_llm"):
+        elif not used_llm:
             vis_spans = packed_spans
         s4 = bool(gold) and all(_gold_span_status(g, vis_spans)["union_complete_coverage"] for g in gold)
 
@@ -838,13 +855,13 @@ def evaluate_profile_corrected(
                     "partial_correct": partial_correct,
                     "false_abstention": is_safe_abstain,
                     "strict_decision_correct": strict_correct,
-                    "used_llm": bool(rec.get("used_llm")),
-                    "model_calls": int(rec.get("model_calls", 0)),
-                    "wall_ms": float(rec["timings_ms"]["wall_ms"]),
-                    "prompt_tokens_total": rec["tokens"].get("prompt_tokens_total") or 0,
-                    "parent_rss_mib": rec["resources"].get("parent_rss_mib") or 0.0,
-                    "worker_peak_rss_mib": rec["resources"].get("worker_peak_rss_mib") or 0.0,
-                    "swap_used_mib": rec["resources"].get("swap_used_mib") or 0.0,
+                    "used_llm": bool(rec.get("used_llm") or int((rec.get("diagnostics") or {}).get("model_calls", 0)) > 0),
+                    "model_calls": int(rec.get("model_calls") if rec.get("model_calls") is not None else (rec.get("diagnostics") or {}).get("model_calls", 0)),
+                    "wall_ms": float((rec.get("timings_ms") or {}).get("wall_ms") if rec.get("timings_ms") else ((rec.get("diagnostics") or {}).get("timings_ms") or {}).get("total_wall_ms", 0.0)),
+                    "prompt_tokens_total": int((rec.get("tokens") or {}).get("prompt_tokens_total") or (rec.get("diagnostics") or {}).get("prompt_tokens_total") or 0),
+                    "parent_rss_mib": float((rec.get("resources") or (rec.get("diagnostics") or {}).get("resources") or {}).get("parent_rss_mib") or 0.0),
+                    "worker_peak_rss_mib": float((rec.get("resources") or (rec.get("diagnostics") or {}).get("resources") or {}).get("worker_peak_rss_mib") or 0.0),
+                    "swap_used_mib": float((rec.get("resources") or (rec.get("diagnostics") or {}).get("resources") or {}).get("swap_used_mib") or 0.0),
                 }
             )
         else:
@@ -876,13 +893,13 @@ def evaluate_profile_corrected(
                     "claims_contradicted": sum(1 for cl in q_claims if cl["label"] == "CONTRADICTED"),
                     "claims_uncertain": sum(1 for cl in q_claims if cl["label"] == "UNCERTAIN"),
                     "strict_decision_correct": safe_abstained,
-                    "used_llm": bool(rec.get("used_llm")),
-                    "model_calls": int(rec.get("model_calls", 0)),
-                    "wall_ms": float(rec["timings_ms"]["wall_ms"]),
-                    "prompt_tokens_total": rec["tokens"].get("prompt_tokens_total") or 0,
-                    "parent_rss_mib": rec["resources"].get("parent_rss_mib") or 0.0,
-                    "worker_peak_rss_mib": rec["resources"].get("worker_peak_rss_mib") or 0.0,
-                    "swap_used_mib": rec["resources"].get("swap_used_mib") or 0.0,
+                    "used_llm": bool(rec.get("used_llm") or int((rec.get("diagnostics") or {}).get("model_calls", 0)) > 0),
+                    "model_calls": int(rec.get("model_calls") if rec.get("model_calls") is not None else (rec.get("diagnostics") or {}).get("model_calls", 0)),
+                    "wall_ms": float((rec.get("timings_ms") or {}).get("wall_ms") if rec.get("timings_ms") else ((rec.get("diagnostics") or {}).get("timings_ms") or {}).get("total_wall_ms", 0.0)),
+                    "prompt_tokens_total": int((rec.get("tokens") or {}).get("prompt_tokens_total") or (rec.get("diagnostics") or {}).get("prompt_tokens_total") or 0),
+                    "parent_rss_mib": float((rec.get("resources") or (rec.get("diagnostics") or {}).get("resources") or {}).get("parent_rss_mib") or 0.0),
+                    "worker_peak_rss_mib": float((rec.get("resources") or (rec.get("diagnostics") or {}).get("resources") or {}).get("worker_peak_rss_mib") or 0.0),
+                    "swap_used_mib": float((rec.get("resources") or (rec.get("diagnostics") or {}).get("resources") or {}).get("swap_used_mib") or 0.0),
                 }
             )
 
@@ -1318,8 +1335,8 @@ def generate_full_100q_human_review_package(
         "distinct_from_p09_27_hf_credential_revocation": True,
         "questions_covered": len(recs_a),
         "blinded_answers_total": len(recs_a) * 2,
-        "blinded_csv": csv_path.relative_to(REPO_ROOT).as_posix(),
-        "blinding_key_json": key_path.relative_to(REPO_ROOT).as_posix(),
+        "blinded_csv": csv_path.resolve().relative_to(REPO_ROOT).as_posix(),
+        "blinding_key_json": key_path.resolve().relative_to(REPO_ROOT).as_posix(),
     }
     _write_json(out_dir / f"{prefix}-human-review-package.json", pkg)
     return pkg
@@ -1407,10 +1424,10 @@ def main() -> int:
     args = parser.parse_args()
 
     res = evaluate_dataset_pair(
-        args.dataset,
-        args.profile_a,
-        args.profile_b,
-        args.out_dir,
+        args.dataset.resolve(),
+        args.profile_a.resolve(),
+        args.profile_b.resolve(),
+        args.out_dir.resolve(),
         as_of=args.as_of,
         provenance_label=args.provenance,
         prefix=args.prefix,

@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-12-06T15:55:28.702697+00:00",
+  "review_status": "BLOCKED_NOT_PERFORMED",
+  "fabricated_human_scores": false,
+  "distinct_from_p09_27_hf_credential_revocation": true,
+  "questions_covered": 100,
+  "blinded_answers_total": 200,
+  "blinded_csv": "evidence/targeted-remediation-part-10-1d/exposed-part-10-1c/eval/exposed-part-10-1c-human-review-all-100-blinded.csv",
+  "blinding_key_json": "evidence/targeted-remediation-part-10-1d/exposed-part-10-1c/eval/exposed-part-10-1c-human-review-blinding-key.json"
+}
