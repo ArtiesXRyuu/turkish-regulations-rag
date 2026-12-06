@@ -1,0 +1,134 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /FirstChar 32 /LastChar 255 /Widths [600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600] /Encoding 4 0 R /ToUnicode 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /Ccedilla 129 /Gbreve 130 /Idotaccent 131 /Odieresis 132 /Scedilla 133 /Udieresis 134 /ccedilla 135 /gbreve 136 /dotlessi 137 /odieresis 138 /scedilla 139 /udieresis 140 /acircumflex 141 /icircumflex 142 /ucircumflex 143 /Acircumflex 144 /emdash 145 /endash 146 /quotedblleft 147 /quotedblright 148 /quoteleft 149 /quoteright 150 /degree] >>
+endobj
+5 0 obj
+<< /Length 594 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TurkishPart101d def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+23 beginbfchar
+<80> <00C7>
+<81> <011E>
+<82> <0130>
+<83> <00D6>
+<84> <015E>
+<85> <00DC>
+<86> <00E7>
+<87> <011F>
+<88> <0131>
+<89> <00F6>
+<8A> <015F>
+<8B> <00FC>
+<8C> <00E2>
+<8D> <00EE>
+<8E> <00FB>
+<8F> <00C2>
+<90> <2014>
+<91> <2013>
+<92> <201C>
+<93> <201D>
+<94> <2018>
+<95> <2019>
+<96> <00B0>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2578 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(KURGUSAL TEST BELGES\202 \220 Ger\206ek bir kuruma ait de\207ildir.) Tj
+T* (Belediye \202tfaiye Yang\210n Denetim ve Uygunluk Y\211nergesi) Tj
+T* (Y\213r\213rl\213k Tarihi: 2025-05-01 | Kurum: \203rnek Kent \202tfaiye Dairesi Ba\212kanl\210\207\210) Tj
+T* (Madde 1 - Yang\210n S\211nd\213rme T\213p\213 Kontrol S\210kl\210\207\210) Tj
+T* (\202\212yerleri, toplu konut ortak alanlar\210 ve kamu hizmet binalar\210nda) Tj
+T* (bulundurulan ta\212\210nabilir yang\210n s\211nd\213rme cihazlar\210n\210n bas\210n\206 ve m\213h\213r) Tj
+T* (kontrolleri en az 6 ayda bir yetkili servislerce yap\210l\210r ve kontrol etiketi) Tj
+T* (g\211vdeye i\212lenir. Kuru kimyevi tozlu s\211nd\213rme t\213plerinin dolum yenileme) Tj
+T* (i\212lemi ise her 4 y\210lda bir eksiksiz olarak yenilenmek zorundad\210r.) Tj
+T* (Madde 2 - Sanayi Deposu Yang\210n Uygunluk Belgesi) Tj
+T* (Taban alan\210 500 metrekareyi a\212an sanayi depolar\210 ve yan\210c\210 madde saklama) Tj
+T* (tesisleri faaliyete ge\206meden \211nce \203rnek Kent \202tfaiye Dairesi Ba\212kanl\210\207\210ndan) Tj
+T* (Yang\210n G\213venli\207i Uygunluk Belgesi almakla y\213k\213ml\213d\213r. Bu belge, yerinde) Tj
+T* (yap\210lan fiziki denetimin ard\210ndan eksiklik bulunmamas\210 halinde 5 i\212 g\213n\213) Tj
+T* (i\206inde d\213zenlenir ve 2 y\210l s\213reyle ge\206erlidir.) Tj
+T* (Madde 3 - Acil \200\210k\210\212 Kap\210s\210 Engelleme Yasa\207\210 ve Bak\210m \202stisnas\210) Tj
+T* (Bina i\206indeki acil \206\210k\210\212 kap\210lar\210, yang\210n merdiveni sahanl\210klar\210 ve ka\206\210\212) Tj
+T* (koridorlar\210 hi\206bir e\212ya, raf veya kilit d\213zene\207i ile kapat\210lamaz ve d\210\212a) Tj
+T* (a\206\210l\210m\210 engellenemez. Ancak onayl\210 yap\210 bak\210m plan\210 kapsam\210nda en fazla 2) Tj
+T* (saat s\213ren kap\210 mente\212e veya kilit de\207i\212imi s\210ras\210nda, her iki y\211nde) Tj
+T* (reflekt\211rl\213 uyar\210 levhas\210 ve g\211revli yang\210n g\211zc\213s\213 bulundurulmas\210 \212art\210yla) Tj
+T* (ge\206ici \206al\210\212ma yap\210labilir.) Tj
+T* (Madde 4 - Yang\210n Hidrant\210 Eri\212im Kural\210) Tj
+T* (Cadde ve sokaklardaki yer \213st\213 ve yer alt\210 yang\210n hidrantlar\210n\210n \206evresinde) Tj
+T* (en az 5 metre yar\210\206ap\210nda ara\206 park edilmesi, in\212aat malzemesi y\210\207\210lmas\210) Tj
+T* (veya seyyar tezgah kurulmas\210 kesinlikle yasakt\210r. Hidrant kapa\207\210n\210n) Tj
+T* (g\211r\213n\213rl\213\207\213n\213 engelleyen unsurlar Zab\210ta ekipleri ile m\213\212tereken derhal) Tj
+T* (kald\210r\210l\210r.) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 548 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(Madde 5 - Eksiklik Giderme ve Yeniden Denetim S\213resi) Tj
+T* (\202lk yang\210n denetiminde orta dereceli uygunsuzluk tespit edilen i\212letmelere) Tj
+T* (eksiklikleri gidermeleri i\206in tutanak tebli\207 tarihinden itibaren en fazla 30) Tj
+T* (takvim g\213n\213 s\213re verilir. \202\212letme sahibi s\213renin bitiminden en az 3 i\212 g\213n\213) Tj
+T* (\211nce yeniden denetim talebinde bulunmak zorundad\210r; s\213re sonunda eksiklik) Tj
+T* (giderilmezse ge\206ici faaliyet durdurma raporu d\213zenlenir.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000001162 00000 n 
+0000001587 00000 n 
+0000002231 00000 n 
+0000002357 00000 n 
+0000004986 00000 n 
+0000005112 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+5710
+%%EOF

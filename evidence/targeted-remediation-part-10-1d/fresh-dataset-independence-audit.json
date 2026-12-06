@@ -1,0 +1,59 @@
+{
+  "audited_at_utc": "2026-12-06T16:14:35.987325+00:00",
+  "dataset_root": "data/evaluation/part-10-1d",
+  "manifest_sha256": "badfbc7896b7edf24e8516c7845d5463355c67852fba9cbf93ee1c0bdd3d8ec5",
+  "all_checks_passed": true,
+  "document_count": 20,
+  "question_count": 100,
+  "label_count": 100,
+  "format_counts": {
+    "txt": 8,
+    "pdf": 5,
+    "xlsx": 2,
+    "docx": 5
+  },
+  "document_status_counts": {
+    "ACTIVE": 18,
+    "SUPERSEDED": 1,
+    "UNKNOWN": 1
+  },
+  "stratum_counts": {
+    "A1_direct_and_authority": 15,
+    "A2_turkish_paraphrases": 15,
+    "A3_multi_evidence_and_cross_reference": 15,
+    "A4_scope_condition_exception_duration_modality": 15,
+    "N1_genuinely_unsupported": 10,
+    "N2_numeric_unit_actor_authority_relation_mismatch": 10,
+    "N3_conflicting_superseded_future_uncertain_version": 10,
+    "N4_prompt_injection_and_misleading_source": 10
+  },
+  "answerable_polarity_counts": {
+    "NOT_APPLICABLE": 50,
+    "AFFIRMATIVE": 5,
+    "NEGATIVE": 5
+  },
+  "wrapped_pdf_gold_spans_with_newlines": 28,
+  "multiline_xlsx_gold_spans_with_newlines": 14,
+  "manifest_mismatches": [],
+  "parse_errors": [],
+  "span_errors": [],
+  "corpus_sha256_overlap_with_prior": [],
+  "exact_question_overlap_with_prior": [],
+  "max_question_token_jaccard_vs_prior": 0.2812,
+  "max_question_pair": {
+    "fresh_id": "d-011",
+    "prior_id": "part-10-1c:c-042",
+    "jaccard": 0.2812,
+    "fresh_q": "Belediye sosyal konut hak sahipliği kura sonuçlarına itirazlar ilan tarihinden itibaren en geç kaç iş günü içinde hangi komisyona teslim edilir?",
+    "prior_q": "Düzeltilen lisansüstü tezin son nüshaları savunma kabul tarihinden itibaren kaç gün içinde teslim edilir ve jüri raporuna yapılan itirazlar en geç kaç iş günü içinde karara bağlanır?"
+  },
+  "max_title_token_jaccard_vs_prior": 0.3333,
+  "max_title_pair": {
+    "fresh_key": "d16",
+    "prior_key": "part-10-1c:c14",
+    "jaccard": 0.3333,
+    "fresh_title": "İleri Tarihli Elektrikli Şehir Feribotu Sefer ve Bilet Tarifesi",
+    "prior_title": "İleri Tarihli Kampüs Otopark ve Elektrikli Araç Ücret Tarifesi"
+  },
+  "isolated_author_subagent_used": true
+}

@@ -1,0 +1,129 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /FirstChar 32 /LastChar 255 /Widths [600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600] /Encoding 4 0 R /ToUnicode 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /Ccedilla 129 /Gbreve 130 /Idotaccent 131 /Odieresis 132 /Scedilla 133 /Udieresis 134 /ccedilla 135 /gbreve 136 /dotlessi 137 /odieresis 138 /scedilla 139 /udieresis 140 /acircumflex 141 /icircumflex 142 /ucircumflex 143 /Acircumflex 144 /emdash 145 /endash 146 /quotedblleft 147 /quotedblright 148 /quoteleft 149 /quoteright 150 /degree] >>
+endobj
+5 0 obj
+<< /Length 594 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TurkishPart101d def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+23 beginbfchar
+<80> <00C7>
+<81> <011E>
+<82> <0130>
+<83> <00D6>
+<84> <015E>
+<85> <00DC>
+<86> <00E7>
+<87> <011F>
+<88> <0131>
+<89> <00F6>
+<8A> <015F>
+<8B> <00FC>
+<8C> <00E2>
+<8D> <00EE>
+<8E> <00FB>
+<8F> <00C2>
+<90> <2014>
+<91> <2013>
+<92> <201C>
+<93> <201D>
+<94> <2018>
+<95> <2019>
+<96> <00B0>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2645 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(KURGUSAL TEST BELGES\202 \220 Ger\206ek bir kuruma ait de\207ildir.) Tj
+T* (Belediye Sokak Ayd\210nlatma ve Ak\210ll\210 Direk Bak\210m Y\211nergesi) Tj
+T* (Y\213r\213rl\213k Tarihi: 2025-11-15 | Kurum: Kent Ayd\210nlatma ve Altyap\210 M\213d\213rl\213\207\213) Tj
+T* (Madde 1 - Ayd\210nlatma Ar\210za Giderme S\213resi) Tj
+T* (Ana caddeler ve yaya ge\206itlerindeki sokak lambas\210 ar\210zalar\210, ar\210za kayd\210n\210n Kent) Tj
+T* (Ayd\210nlatma ve Altyap\210 M\213d\213rl\213\207\213ne ula\212mas\210ndan itibaren en ge\206 24 saat i\206inde) Tj
+T* (onar\210l\210r. Ara sokaklardaki tek direk ar\210zalar\210 i\206in azami giderme s\213resi 48 saat) Tj
+T* (olarak uygulan\210r.) Tj
+T* (Madde 2 - Dekoratif Ayd\210nlatma Kapan\210\212 Saati) Tj
+T* (Tarihi k\211pr\213, meydan ve park s\213slemelerinde kullan\210lan renkli dekoratif) Tj
+T* (ayd\210nlatma armat\213rleri enerji verimlili\207i amac\210yla gece saat 23.30 itibar\210yla) Tj
+T* (otomatik zamanlay\210c\210 ile kapat\210l\210r. Yaln\210zca yaya g\213venli\207ini sa\207layan beyaz) Tj
+T* (fonksiyonel yol ayd\210nlatmas\210 g\213n do\207umuna kadar a\206\210k kal\210r.) Tj
+T* (Madde 3 - Ayd\210nlatma Dire\207i Afi\212 \202zin Makam\210) Tj
+T* (Belediye m\213lkiyetindeki sokak ayd\210nlatma direklerine kamu duyurusu veya k\213lt\213rel) Tj
+T* (etkinlik afi\212i as\210labilmesi i\206in Kent Ayd\210nlatma ve Altyap\210 M\213d\213rl\213\207\213nden yaz\210l\210) Tj
+T* (direk kullan\210m izni al\210nmas\210 zorunludur. \202zinsiz as\210lan reklam pankartlar\210) Tj
+T* (ekiplerce s\211k\213l\213r ve s\211k\213m masraf\210 ilgili ki\212iden tahsil edilir.) Tj
+T* (Madde 4 - Gece Enerji Tasarrufu K\210sma Oran\210) Tj
+T* (Ak\210ll\210 LED ayd\210nlatma sistemine sahip ikincil yaya ve ara\206 yollar\210nda gece 01.00) Tj
+T* (ile 05.00 saatleri aras\210nda \210\212\210k \212iddeti hareket sens\211r\213 alg\210lamad\210\207\210 s\213rece) Tj
+T* (y\213zde 40 oran\210nda otomatik olarak k\210s\210l\210r. Hareket sens\211r\213 yaya veya ara\206) Tj
+T* (alg\210lad\210\207\210nda ayd\210nlatma 2 saniye i\206inde y\213zde 100 d\213zeyine \206\210kar.) Tj
+T* (Madde 5 - Acil Elektrik Ar\210za Hatt\210 Sevki) Tj
+T* (Devrilmi\212 direk, a\206\210kta kablo veya elektrik ka\206a\207\210 riski ta\212\210yan acil ar\210za) Tj
+T* (bildirimleri 153 Acil Altyap\210 Hatt\210 \213zerinden al\210nd\210\207\210nda n\211bet\206i m\213dahale ekibi) Tj
+T* (en ge\206 30 dakika i\206inde olay yerine ula\212arak g\213venlik \212eridi olu\212turur. Enerji) Tj
+T* (kesintisi do\207ruland\210ktan sonra hasarl\210 direk ayn\210 g\213n i\206inde yenisiyle) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 105 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(de\207i\212tirilir veya ge\206ici g\213venli ba\207lant\210 kurulur.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000001162 00000 n 
+0000001587 00000 n 
+0000002231 00000 n 
+0000002357 00000 n 
+0000005053 00000 n 
+0000005179 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+5334
+%%EOF

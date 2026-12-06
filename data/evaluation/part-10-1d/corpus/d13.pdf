@@ -1,0 +1,133 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /FirstChar 32 /LastChar 255 /Widths [600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600 600] /Encoding 4 0 R /ToUnicode 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [128 /Ccedilla 129 /Gbreve 130 /Idotaccent 131 /Odieresis 132 /Scedilla 133 /Udieresis 134 /ccedilla 135 /gbreve 136 /dotlessi 137 /odieresis 138 /scedilla 139 /udieresis 140 /acircumflex 141 /icircumflex 142 /ucircumflex 143 /Acircumflex 144 /emdash 145 /endash 146 /quotedblleft 147 /quotedblright 148 /quoteleft 149 /quoteright 150 /degree] >>
+endobj
+5 0 obj
+<< /Length 594 >>
+stream
+/CIDInit /ProcSet findresource begin
+12 dict begin
+begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /TurkishPart101d def
+/CMapType 2 def
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+23 beginbfchar
+<80> <00C7>
+<81> <011E>
+<82> <0130>
+<83> <00D6>
+<84> <015E>
+<85> <00DC>
+<86> <00E7>
+<87> <011F>
+<88> <0131>
+<89> <00F6>
+<8A> <015F>
+<8B> <00FC>
+<8C> <00E2>
+<8D> <00EE>
+<8E> <00FB>
+<8F> <00C2>
+<90> <2014>
+<91> <2013>
+<92> <201C>
+<93> <201D>
+<94> <2018>
+<95> <2019>
+<96> <00B0>
+endbfchar
+endcmap
+CMapName currentdict /CMap defineresource pop
+end
+end
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2482 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(KURGUSAL TEST BELGES\202 \220 Ger\206ek bir kuruma ait de\207ildir.) Tj
+T* (Sivil Savunma Afet Toplanma Alan\210 \202\212letme Y\211nergesi) Tj
+T* (Y\213r\213rl\213k Tarihi: 2025-09-15 | Kurum: Kent Sivil Savunma Koordinasyon Merkezi) Tj
+T* (Madde 1 - Toplanma Alan\210 Tabela Denetim S\210kl\210\207\210) Tj
+T* (Mahallelerde belirlenen t\213m afet ve acil durum toplanma alanlar\210n\210n) Tj
+T* (y\211nlendirme levhalar\210, karekod bilgi panolar\210 ve s\210n\210r i\212aretleri Kent Sivil) Tj
+T* (Savunma Koordinasyon Merkezi ekiplerince her 3 ayda bir yerinde denetlenir.) Tj
+T* (Hasarl\210, solmu\212 veya okunaks\210z hale gelmi\212 tabelalar tespit tarihinden) Tj
+T* (itibaren en ge\206 5 i\212 g\213n\213 i\206inde yenisiyle de\207i\212tirilir.) Tj
+T* (Madde 2 - Acil Durum Jenerat\211r\213 Test Aral\210\207\210) Tj
+T* (Birinci derece afet toplanma alanlar\210nda kurulu bulunan yedek elektrik) Tj
+T* (jenerat\211rleri, y\213k alt\210nda \206al\210\212ma kapasitesini korumak amac\210yla her 14 takvim) Tj
+T* (g\213n\213nde bir en az 30 dakika s\213reyle \206al\210\212t\210r\210larak test edilir. Her testin) Tj
+T* (yak\210t seviyesi, voltaj kararl\210l\210\207\210 ve \206al\210\212ma s\213resi dijital bak\210m defterine) Tj
+T* (sorumlu teknisyen taraf\210ndan kaydedilir.) Tj
+T* (Madde 3 - \200ad\210r Tahsis \203nceli\207i) Tj
+T* (Deprem veya sel sonras\210 ge\206ici bar\210nma \206ad\210rlar\210n\210n da\207\210t\210m\210nda enkaz veya) Tj
+T* (a\207\210r hasarl\210 konut sakinleri aras\210ndan s\210ras\210yla hamileler, 0-6 ya\212 aras\210) Tj
+T* (\206ocuklu aileler, engelli bireyler ve 65 ya\212 \213st\213 yaln\210z ya\212ayan vatanda\212lara) Tj
+T* (\211ncelik verilir. Tahsis kay\210tlar\210 alan amiri taraf\210ndan kimlik numaras\210) Tj
+T* (e\212le\212tirilerek merkezi afet sistemine girilir.) Tj
+T* (Madde 4 - \202zinsiz Ara\206 Park\210 Yasa\207\210 ve Kurtarma Arac\210 \202stisnas\210) Tj
+T* (Afet toplanma alan\210 olarak tescil edilen park, meydan ve ye\212il alan) Tj
+T* (giri\212lerine \211zel ara\206 park edilmesi, ticari malzeme depolanmas\210 veya hareketli) Tj
+T* (bariyerlerin kapat\210lmas\210 kesinlikle yasakt\210r. Ancak aktif m\213dahale veya) Tj
+T* (tatbikat g\211revindeki ambulans, itfaiye ve resmi arama kurtarma ara\206lar\210n\210n) Tj
+T* (toplanma alan\210 i\206ine giri\212i ve konu\212lanmas\210 bu yasa\207\210n d\210\212\210ndad\210r.) Tj
+T* (Madde 5 - \202\206me Suyu Rezerv Kapasitesi) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 480 >>
+stream
+BT
+/F1 8 Tf
+36 792 Td
+22 TL
+(Her mahalle afet toplanma alan\210ndaki yer alt\210 acil su deposunda, kay\210tl\210) Tj
+T* (mahalle n\213fusu baz al\210narak ki\212i ba\212\210na g\213nl\213k 4 litre hesab\210 \213zerinden en az) Tj
+T* (72 saatlik kesintisiz i\206me suyu rezervi haz\210r bulundurulur. Depo suyunun) Tj
+T* (mikrobiyolojik analizi ve klor seviyesi \211l\206\213m\213 her ay d\213zenli olarak halk) Tj
+T* (sa\207l\210\207\210 laboratuvar\210nca yap\210l\210r.) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000001162 00000 n 
+0000001587 00000 n 
+0000002231 00000 n 
+0000002357 00000 n 
+0000004890 00000 n 
+0000005016 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+5546
+%%EOF
