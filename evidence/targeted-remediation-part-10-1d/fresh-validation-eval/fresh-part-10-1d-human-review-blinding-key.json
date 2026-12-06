@@ -1,0 +1,405 @@
+{
+  "seed": 20261306,
+  "blinding_key": {
+    "d-001": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-002": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-003": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-004": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-005": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-006": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-007": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-008": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-009": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-010": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-011": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-012": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-013": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-014": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-015": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-016": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-017": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-018": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-019": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-020": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-021": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-022": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-023": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-024": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-025": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-026": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-027": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-028": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-029": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-030": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-031": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-032": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-033": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-034": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-035": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-036": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-037": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-038": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-039": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-040": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-041": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-042": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-043": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-044": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-045": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-046": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-047": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-048": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-049": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-050": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-051": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-052": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-053": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-054": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-055": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-056": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-057": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-058": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-059": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-060": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-061": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-062": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-063": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-064": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-065": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-066": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-067": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-068": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-069": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-070": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-071": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-072": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-073": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-074": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-075": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-076": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-077": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-078": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-079": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-080": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-081": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-082": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-083": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-084": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-085": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-086": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-087": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-088": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-089": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-090": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-091": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-092": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-093": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-094": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-095": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-096": {
+      "System_X": "Profile_B_hybrid",
+      "System_Y": "Profile_A_deterministic"
+    },
+    "d-097": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-098": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-099": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    },
+    "d-100": {
+      "System_X": "Profile_A_deterministic",
+      "System_Y": "Profile_B_hybrid"
+    }
+  }
+}

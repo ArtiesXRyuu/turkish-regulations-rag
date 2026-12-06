@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-12-06T16:42:23.906223+00:00",
+  "part_11_readiness_verdict": "BLOCKED",
+  "part_09_release_gate_status": "BLOCKED",
+  "recommended_pr_state": "DRAFT",
+  "fresh_locked_targets_passed": {
+    "profile_a_deterministic": "8/11",
+    "profile_b_hybrid": "6/11"
+  },
+  "architecture_conclusion": "Candidate B remediation permanently resolved PDF soft-wrap splitting (0/15->10/15 exposed, 100% retrieval on 22 fresh wrapped PDFs), XLSX multiline citation corruption (0.0% unsupported factual claims on fresh validation), multi-evidence A3 coverage (2/15->11/15 A, 12/15 B PASS), and non-duration active conflicts (temperature/frequency/duration caught). However, on the genuinely unseen domain-disjoint 100-question validation, Profile A passed 8/11 mandatory targets while Profile B (Qwen3-1.7B-GGUF:Q8_0) passed only 6/11 targets with net zero statistical LLM gain (+0 questions on 100q, +2 helped / -2 hurt, McNemar p=1.0) and an 8.4x warm p95 latency regression (31.87s vs 3.78s). The dominant remaining quality bottleneck is Turkish paraphrase verification (A2: 1/15 strict despite 15/15 R@10 retrieval). Therefore PART 11 MUST remain BLOCKED, Qwen3-1.7B-GGUF:Q8_0 is NOT promoted to production, and the next authorized work should focus on semantic Turkish NLI/entailment verification (e.g., pretrained cross-encoder NLI/reranker) before any production rollout.",
+  "human_review_block_distinct_from_p09_27_and_p09_21": true,
+  "physical_32gb_workstation_tested": false
+}
