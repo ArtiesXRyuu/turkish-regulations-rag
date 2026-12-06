@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-06T09:16:51.321268+00:00",
+  "status": "PASS",
+  "historical_questions_compared": 120,
+  "historical_documents_compared": 34,
+  "new_questions_count": 100,
+  "new_documents_count": 20,
+  "exact_question_overlaps": 0,
+  "normalized_question_overlaps": 0,
+  "exact_document_title_overlaps": 0,
+  "max_question_jaccard": 0.2143,
+  "max_question_trigram_jaccard": 0.0435,
+  "max_document_token_jaccard": 0.1311,
+  "closest_document_pair": {
+    "new_doc": "corpus/c15.txt",
+    "new_title": "Tarihsiz Taslak: Kısmi Yemekhane Destek Programı",
+    "hist_doc": "part-10/corpus/d13.txt",
+    "hist_title": "Kısmi devam affı tarihsiz taslak",
+    "token_jaccard": 0.1311
+  },
+  "closest_question_pairs_jaccard_ge_0_25": [],
+  "authoring_disclosure": "Authored by an isolated same-workflow AI subagent prohibited from inspecting src/rag_chatbot/{factual_verification,question_analysis,evidence_bundles,grounded/} or data/evaluation/part-10/. Independent external human review remains BLOCKED_NOT_PERFORMED."
+}
