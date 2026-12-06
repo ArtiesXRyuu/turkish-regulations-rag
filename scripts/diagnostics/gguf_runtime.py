@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import os
 import re
-import resource
 import shutil
 import subprocess
 import tarfile
@@ -19,6 +18,11 @@ import time
 import urllib.request
 from pathlib import Path
 from typing import Any
+
+try:
+    import resource
+except ImportError:
+    resource = None  # type: ignore[assignment]
 
 from rag_chatbot.worker_isolation import deny_worker_network
 
@@ -323,7 +327,11 @@ class ExperimentalLlamaRunner:
         if stdout_text.endswith("[end of text]"):
             stdout_text = stdout_text[: -len("[end of text]")].strip()
 
-        peak_rss_mib = round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024.0, 2)
+        peak_rss_mib = (
+            round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024.0, 2)
+            if resource is not None
+            else None
+        )
         metrics: dict[str, Any] = {
             "elapsed_ms": round(elapsed_ms, 2),
             "returncode": proc.returncode,

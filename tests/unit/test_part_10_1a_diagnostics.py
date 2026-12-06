@@ -210,7 +210,7 @@ def test_safe_extract_tar_blocks_traversal_and_unsafe_links(tmp_path: Path) -> N
 
     from scripts.diagnostics.gguf_runtime import _safe_extract_tar
 
-    # 1. Valid archive with regular file + in-root relative symlink succeeds
+    # 1. Valid archive with regular file (+ in-root relative symlink on POSIX) succeeds
     ok_tar = tmp_path / "ok.tar.gz"
     with tarfile.open(ok_tar, "w:gz") as tf:
         data = b"hello"
@@ -218,14 +218,16 @@ def test_safe_extract_tar_blocks_traversal_and_unsafe_links(tmp_path: Path) -> N
         info.size = len(data)
         info.mode = 0o755
         tf.addfile(info, io.BytesIO(data))
-        sym = tarfile.TarInfo("pkg/lib.so")
-        sym.type = tarfile.SYMTYPE
-        sym.linkname = "lib.so.1"
-        tf.addfile(sym)
+        if sys.platform != "win32":
+            sym = tarfile.TarInfo("pkg/lib.so")
+            sym.type = tarfile.SYMTYPE
+            sym.linkname = "lib.so.1"
+            tf.addfile(sym)
     out_ok = tmp_path / "out_ok"
     _safe_extract_tar(ok_tar, out_ok)
     assert (out_ok / "pkg/lib.so.1").read_bytes() == b"hello"
-    assert (out_ok / "pkg/lib.so").is_symlink()
+    if sys.platform != "win32":
+        assert (out_ok / "pkg/lib.so").is_symlink()
 
     # 2. Path traversal member is rejected
     bad_trav = tmp_path / "bad_trav.tar.gz"
