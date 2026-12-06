@@ -1,0 +1,134 @@
+{
+  "generated_at_utc": "2026-12-06T23:46:36.175754+00:00",
+  "part": "PART 11 — Final Technical Documentation, Reproducible Local Demonstration & Portfolio Preparation",
+  "classification": "EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE",
+  "production_release_gate": "BLOCKED",
+  "criteria": [
+    {
+      "id": "P11-01",
+      "requirement": "Verified repository, branch (part-11-documentation-demo from merged PR #13 cc6c0f4c), PRIVATE visibility, and version 0.9.0.dev0",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/repository-verification.json"
+    },
+    {
+      "id": "P11-02",
+      "requirement": "Consistent EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE classification with zero unqualified production-ready claims and PART 09 release gate kept BLOCKED",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/documentation-validation.json"
+    },
+    {
+      "id": "P11-03",
+      "requirement": "Comprehensive portfolio-grade README.md with actual rendered screenshots, exact deterministic CLI/UI quick-start, demo Q&A, research summary, limitations, docs index, and license scope",
+      "status": "PASS",
+      "evidence": "README.md"
+    },
+    {
+      "id": "P11-04",
+      "requirement": "Complete architecture guide (docs/architecture.md) with 5 valid Mermaid diagrams covering components, ingestion/indexing, Candidate B flow, deterministic vs hybrid modes, and security boundaries",
+      "status": "PASS",
+      "evidence": "docs/architecture.md"
+    },
+    {
+      "id": "P11-05",
+      "requirement": "Complete installation & reproducibility guide (docs/installation.md) with Linux/Windows compatibility, pinned model hashes, explicit --backend faiss --embedding-descriptor part-06.7-bert.json flags, optional hybrid guide, and troubleshooting",
+      "status": "PASS",
+      "evidence": "docs/installation.md"
+    },
+    {
+      "id": "P11-06",
+      "requirement": "Complete research & evaluation history (docs/research-evaluation-history.md) enforcing strict separation between dev, pre-patch unseen, post-patch regression, and demo results plus F-01..F-10 audit addendum",
+      "status": "PASS",
+      "evidence": "docs/research-evaluation-history.md"
+    },
+    {
+      "id": "P11-07",
+      "requirement": "Complete security & trust boundaries guide (docs/security-and-trust-boundaries.md) documenting local inference, prompt-injection controls, artifact pinning, libseccomp isolation, and unresolved P09-21/P09-27/D10D-28 boundaries",
+      "status": "PASS",
+      "evidence": "docs/security-and-trust-boundaries.md"
+    },
+    {
+      "id": "P11-08",
+      "requirement": "Complete testing & reproducibility guide (docs/testing-and-reproducibility.md) covering 214+150+2 baseline, explicit disclosure of 7 deselected tests, and Ubuntu/Windows CI",
+      "status": "PASS",
+      "evidence": "docs/testing-and-reproducibility.md"
+    },
+    {
+      "id": "P11-09",
+      "requirement": "Portfolio & CV materials (TR/EN) plus 22 accurate technical interview Q&A pairs in docs/portfolio-and-interview.md",
+      "status": "PASS",
+      "evidence": "docs/portfolio-and-interview.md"
+    },
+    {
+      "id": "P11-10",
+      "requirement": "Master technical booklet inventory (docs/technical-booklet-index.md) indexing all stages, PRs #1-#13, 60 modules, configs, pinned model hashes, evidence dirs, and screenshots",
+      "status": "PASS",
+      "evidence": "docs/technical-booklet-index.md"
+    },
+    {
+      "id": "P11-11",
+      "requirement": "Actual local bounded demonstration executed with real pinned Turkish BERT + native FAISS + DETERMINISTIC_EXTRACTIVE (0 generation-model calls) across 6 Turkish regulatory scenarios plus strict undated fail-closed control",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/demonstration-records.json"
+    },
+    {
+      "id": "P11-12",
+      "requirement": "Actual CLI answer command verified end-to-end with explicit --backend faiss --embedding-descriptor part-06.7-bert.json --allow-undated-fixtures --format json (exit 0, ANSWERED, 0 LLM calls)",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/cli-verification.json"
+    },
+    {
+      "id": "P11-13",
+      "requirement": "Actual loopback Gradio UI verified on 127.0.0.1 (0 external network requests, 0 JS page errors) with 6 crisp actual rendered PNG screenshots (desktop & mobile)",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/ui-verification.json"
+    },
+    {
+      "id": "P11-14",
+      "requirement": "ROADMAP.md and CHANGELOG.md updated honestly without creating v1.0 release tag or altering historical benchmark records",
+      "status": "PASS",
+      "evidence": "ROADMAP.md"
+    },
+    {
+      "id": "P11-15",
+      "requirement": "Historical evidence directories, evaluation datasets, LICENSE/LICENSE-SCOPE.md, and default configs remain 100% unmodified and SHA-256 verified",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/historical-evidence-integrity.json"
+    },
+    {
+      "id": "P11-16",
+      "requirement": "Automated documentation validation passes with 0 broken relative links, 0 missing repo paths, 0 absolute local paths, and valid Mermaid syntax across all 10 docs",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/documentation-validation.json"
+    },
+    {
+      "id": "P11-17",
+      "requirement": "Full deterministic Pytest suite (214 passed, 150 subtests, 7 disclosed deselected) and Linux libseccomp isolation suite (2 passed) pass after PART 11 changes",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/regression-summary.json"
+    },
+    {
+      "id": "P11-18",
+      "requirement": "Security checks pass: Bandit high severity = 0, scripts/check_repository_security.py --history = PASS with evidence/part-11-demo/ registered and evidence/final-safety-patch-part-10-1d/ frozen",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/security-summary.json"
+    },
+    {
+      "id": "P11-19",
+      "requirement": "Complete SHA-256 manifest covering every JSON artifact and all 6 rendered PNG screenshots under evidence/part-11-demo/",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/evidence-manifest-sha256.json"
+    },
+    {
+      "id": "P11-20",
+      "requirement": "Single PR targeting main opened on GitHub without auto-merge, Ubuntu + Windows Python 3.12 CI passing, repo kept PRIVATE",
+      "status": "PENDING_PR_AND_CI_EXECUTION",
+      "evidence": "Verified upon PR creation and GitHub Actions completion"
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "pass_local": 19,
+    "pending_remote_pr_ci": 1,
+    "fail": 0
+  }
+}

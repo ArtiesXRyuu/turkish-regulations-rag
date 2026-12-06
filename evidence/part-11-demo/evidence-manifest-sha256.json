@@ -1,0 +1,71 @@
+{
+  "generated_at_utc": "2026-12-06T23:47:24.070866+00:00",
+  "evidence_root": "evidence/part-11-demo",
+  "file_count": 16,
+  "files": {
+    "evidence/part-11-demo/acceptance-matrix-p11.json": {
+      "size_bytes": 6664,
+      "sha256": "ae4410778df20dd781806316ad0bbc185c76c52c3adb41c384b23c12e997f28d"
+    },
+    "evidence/part-11-demo/cli-verification.json": {
+      "size_bytes": 7101,
+      "sha256": "ffb0f1e5fea76ac73176a17fabb96027fe373503fc637369d4a254e49b359330"
+    },
+    "evidence/part-11-demo/demonstration-records.json": {
+      "size_bytes": 17801,
+      "sha256": "f1a054f2d6e448205bdf12297617167c858e36fb72bed895abc11e6d2b7efa8a"
+    },
+    "evidence/part-11-demo/documentation-inventory.json": {
+      "size_bytes": 2439,
+      "sha256": "3d59b7eb36713809ec1233135701c48f16b060565c874ad545ec35d8684f2e79"
+    },
+    "evidence/part-11-demo/documentation-validation.json": {
+      "size_bytes": 503,
+      "sha256": "32676ab08e15a49c6002f15b9cb760ab21b7fc9ff4adf52714242fcfd9d3b85d"
+    },
+    "evidence/part-11-demo/historical-evidence-integrity.json": {
+      "size_bytes": 937,
+      "sha256": "ae7cf4aff8e7a74a2fc882d6c4b97498b2749327b2f5cc1a97f4d53b5404cf89"
+    },
+    "evidence/part-11-demo/regression-summary.json": {
+      "size_bytes": 549,
+      "sha256": "001ef6971472dc8b6d0bc1d92268e0b10362ef6d5d008d148dc07769476dbe8f"
+    },
+    "evidence/part-11-demo/repository-verification.json": {
+      "size_bytes": 991,
+      "sha256": "b671e9c10c8dfc36452fa4458659b68db562c35be8d57be24b2d2dcc9a015a0e"
+    },
+    "evidence/part-11-demo/screenshots/desktop-abstention.png": {
+      "size_bytes": 142512,
+      "sha256": "bd1042e3ca3d3bf526c888ce9eb52d5eaddbf0dec05244a29b839b9ae5e9b41b"
+    },
+    "evidence/part-11-demo/screenshots/desktop-adversarial-refusal.png": {
+      "size_bytes": 141718,
+      "sha256": "74fd1adaf7546f76aa7aa1ef95fc69347ebc479fe560d46d82b09867234ea8cc"
+    },
+    "evidence/part-11-demo/screenshots/desktop-initial-health.png": {
+      "size_bytes": 137749,
+      "sha256": "e4d902f2d356dabb4817a19f4d3c8697e4871164ab41b388e44c86cf2afa80e9"
+    },
+    "evidence/part-11-demo/screenshots/desktop-multi-source.png": {
+      "size_bytes": 211656,
+      "sha256": "0a4cc44cee1cf5633d0d720eb8b3204fa3fd3f66dda1d9e4e5149d965aa4e332"
+    },
+    "evidence/part-11-demo/screenshots/desktop-supported.png": {
+      "size_bytes": 175057,
+      "sha256": "9a17debd53bec11cf59342a024aa215e5183646a0df2763f43d2e222ba2a6bf8"
+    },
+    "evidence/part-11-demo/screenshots/mobile-condition-supported.png": {
+      "size_bytes": 164593,
+      "sha256": "82f865ef51ac42b0e370f1a1c85f92247ac69bde6715422187b8cca0d5471c51"
+    },
+    "evidence/part-11-demo/security-summary.json": {
+      "size_bytes": 598,
+      "sha256": "2ada1e304d382d5a3f46d42c4e5367796e7104a1ba728360ae01efc6606e080d"
+    },
+    "evidence/part-11-demo/ui-verification.json": {
+      "size_bytes": 3421,
+      "sha256": "b3bcc784a40ad44dbe83b8e4572ffdd92783345692e5ed1850e866f1fec311fb"
+    }
+  }
+}

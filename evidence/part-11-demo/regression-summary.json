@@ -1,0 +1,14 @@
+{
+  "generated_at_utc": "2026-12-06T23:44:55.492381+00:00",
+  "status": "PASS",
+  "model_free_suite": {
+    "command": ".venv/bin/pytest -m \"model_free and not os_isolation\" --require-optional -q",
+    "exit_code": 0,
+    "summary_line": "214 passed, 7 deselected, 12 warnings, 150 subtests passed in 42.03s"
+  },
+  "os_isolation_suite": {
+    "command": ".venv/bin/pytest tests/security/test_worker_isolation.py -v",
+    "exit_code": 0,
+    "summary_line": "============================== 2 passed in 0.94s ==============================="
+  }
+}

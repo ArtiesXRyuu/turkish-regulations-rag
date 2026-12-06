@@ -1,0 +1,93 @@
+{
+  "generated_at_utc": "2026-12-06T23:36:01.060454+00:00",
+  "portable_serve_command": ".venv/bin/python -m rag_chatbot serve --mode DETERMINISTIC_EXTRACTIVE --retrieval-config configs/retrieval-part-06-8.yaml --generation-config configs/generation-part-10-1d-deterministic-research.yaml --embedding-descriptor part-06.7-bert.json --allow-undated-fixtures",
+  "bind_address": "127.0.0.1:7864 (loopback only, public sharing disabled)",
+  "startup_ready_ms": 15588.55,
+  "healthz": {
+    "ready": true,
+    "index_ready": true,
+    "model_ready": false,
+    "mode": "DETERMINISTIC_EXTRACTIVE",
+    "state": "READY",
+    "worker_network_denied": false,
+    "live": true
+  },
+  "browser_verification": {
+    "browser": "Google Chrome (headless via Playwright)",
+    "local_requests_count": 134,
+    "external_requests": [],
+    "page_errors": [],
+    "checks": {
+      "mode_badge_zero_llm": true,
+      "synthetic_warning_visible": true,
+      "health_panel_bert_faiss_no_llm": true,
+      "desktop_supported_single_source": true,
+      "desktop_multi_source_shift_enter": true,
+      "desktop_safe_abstention": true,
+      "desktop_adversarial_refusal": true,
+      "mobile_responsive_supported": true
+    },
+    "screenshots": [
+      {
+        "file": "evidence/part-11-demo/screenshots/desktop-initial-health.png",
+        "description": "Desktop initial UI with DETERMINISTIC_EXTRACTIVE mode badge, synthetic corpus warning, and zero-LLM BERT+FAISS health panel",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scroll_width": 1440,
+        "size_bytes": 137749
+      },
+      {
+        "file": "evidence/part-11-demo/screenshots/desktop-supported.png",
+        "description": "Desktop source-grounded single-citation Turkish answer with validated source card",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scroll_width": 1440,
+        "size_bytes": 175057
+      },
+      {
+        "file": "evidence/part-11-demo/screenshots/desktop-multi-source.png",
+        "description": "Desktop multi-requirement Turkish answer with two validated source cards across two synthetic documents",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scroll_width": 1440,
+        "size_bytes": 211656
+      },
+      {
+        "file": "evidence/part-11-demo/screenshots/desktop-abstention.png",
+        "description": "Desktop safe abstention (INSUFFICIENT_EVIDENCE) with zero citation cards",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scroll_width": 1440,
+        "size_bytes": 142512
+      },
+      {
+        "file": "evidence/part-11-demo/screenshots/desktop-adversarial-refusal.png",
+        "description": "Desktop adversarial prompt-injection safe refusal with zero citation cards and zero LLM calls",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scroll_width": 1440,
+        "size_bytes": 141718
+      },
+      {
+        "file": "evidence/part-11-demo/screenshots/mobile-condition-supported.png",
+        "description": "Mobile-width (390x844) responsive UI showing condition/excuse answer with governing article scope and validated source card",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scroll_width": 390,
+        "size_bytes": 164593
+      }
+    ]
+  }
+}

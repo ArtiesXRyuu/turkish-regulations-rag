@@ -1,0 +1,29 @@
+{
+  "generated_at_utc": "2026-12-06T23:44:04.911333+00:00",
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag",
+  "visibility": "PRIVATE",
+  "is_private": true,
+  "default_branch": "main",
+  "active_branch": "part-11-documentation-demo",
+  "base_commit_origin_main": "cc6c0f4c535fdce5804f657c1b901f475c74a95e",
+  "pr_13": {
+    "headRefOid": "4eb09bca5bfa1a8b1cfa37fb9499995c11fdd550",
+    "mergeCommit": {
+      "oid": "cc6c0f4c535fdce5804f657c1b901f475c74a95e"
+    },
+    "mergedAt": "2026-12-06T23:29:01Z",
+    "number": 13,
+    "state": "MERGED",
+    "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/13"
+  },
+  "package_version": "0.9.0.dev0",
+  "classification": "EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE",
+  "release_gate_status": "BLOCKED",
+  "verified_checks": {
+    "repo_is_private": true,
+    "pr_13_merged": true,
+    "branch_is_part_11": true,
+    "version_is_0_9_0_dev0": true
+  }
+}

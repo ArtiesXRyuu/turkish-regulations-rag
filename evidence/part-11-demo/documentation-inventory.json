@@ -1,0 +1,87 @@
+{
+  "generated_at_utc": "2026-12-06T23:46:36.175754+00:00",
+  "document_count": 10,
+  "total_mermaid_diagrams": 6,
+  "documents": [
+    {
+      "path": "README.md",
+      "exists": true,
+      "lines": 198,
+      "bytes": 16762,
+      "mermaid_diagrams": 1,
+      "sha256": "ea7f4b6adcb7478c16011eab0665097d83e936464fdf0de7e8e8bcef008cd6ed"
+    },
+    {
+      "path": "ROADMAP.md",
+      "exists": true,
+      "lines": 28,
+      "bytes": 6005,
+      "mermaid_diagrams": 0,
+      "sha256": "44b7c4dd93ea768354c5d2df00fd43bce75093404f7c0f0afa9312ce7962d9a9"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "exists": true,
+      "lines": 75,
+      "bytes": 10825,
+      "mermaid_diagrams": 0,
+      "sha256": "40e4c5d2ef7f2a4e1dc3a161a874be7977db989160bf31e27550a9af598ad76b"
+    },
+    {
+      "path": "docs/architecture.md",
+      "exists": true,
+      "lines": 253,
+      "bytes": 22013,
+      "mermaid_diagrams": 5,
+      "sha256": "0bfa6abbd3e7978f524643bec0f4e42f6bc467d111af6c19aa2a0b8143b225b3"
+    },
+    {
+      "path": "docs/installation.md",
+      "exists": true,
+      "lines": 248,
+      "bytes": 16061,
+      "mermaid_diagrams": 0,
+      "sha256": "5cff94b5ea6965244c98d512fb90426d91283d281be6f2b46c34661e1ac81d2d"
+    },
+    {
+      "path": "docs/research-evaluation-history.md",
+      "exists": true,
+      "lines": 63,
+      "bytes": 15310,
+      "mermaid_diagrams": 0,
+      "sha256": "10f7afb6f9e0ecddff01ef7a7c91ded1b69da9eae1865e1a6816a39071c967e6"
+    },
+    {
+      "path": "docs/security-and-trust-boundaries.md",
+      "exists": true,
+      "lines": 61,
+      "bytes": 9298,
+      "mermaid_diagrams": 0,
+      "sha256": "9923482428489ff56c0967d8ca7f92b8ec946333f9e735606b52186883f01e14"
+    },
+    {
+      "path": "docs/testing-and-reproducibility.md",
+      "exists": true,
+      "lines": 89,
+      "bytes": 5945,
+      "mermaid_diagrams": 0,
+      "sha256": "f3063cfb2096086b9d7c7fbbfdb8fc2f0e3e29185df92326df949da317833f32"
+    },
+    {
+      "path": "docs/portfolio-and-interview.md",
+      "exists": true,
+      "lines": 184,
+      "bytes": 32198,
+      "mermaid_diagrams": 0,
+      "sha256": "24159153127914ff9a3c3c73708de4f493da16bba8e173de26a9d7f74a1edd3c"
+    },
+    {
+      "path": "docs/technical-booklet-index.md",
+      "exists": true,
+      "lines": 139,
+      "bytes": 20102,
+      "mermaid_diagrams": 0,
+      "sha256": "f1c95f58af417dba2f4fa17b5c379afd7e3cb01f54932516b76a70b734a3681b"
+    }
+  ]
+}
