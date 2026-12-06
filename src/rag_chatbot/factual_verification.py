@@ -104,6 +104,8 @@ class ClaimVerification:
     polarity: str  # AFFIRMATIVE | NEGATIVE | NOT_APPLICABLE | UNCERTAIN
     polarity_consistent: bool
     citation_record: dict[str, Any] | None = None
+    high_spec_total: int = 0
+    high_spec_grounded: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -136,8 +138,19 @@ def _clause_relevance(clause_norm: str, pred_stems: frozenset[str], q_spec_stems
     return pred_hit, spec_overlap, score
 
 
+_AFFIRM_EXCEPTION_RE = re.compile(
+    r"\b(?:(?:yasak\w*|kısıtlama\w*|engel\w*)\s+(?:kural\w*\s+)?(?:istisna\w*|dışındadır|kapsam\w*\s+dışında\w*|uygulanmaz|tabi\s+değil\w*|muaf\w*)|"
+    r"istisnasıdır|istisna\s+olarak\s+kabul\s+edilir|muaftır|muaf\s+tutulur|serbesttir)\b"
+)
+
+
 def _polarity_of_clause(clause_norm: str, q_norm: str, pred_token: str | None) -> str:
-    """Evaluate polarity strictly within one governing clause."""
+    """Evaluate polarity strictly within one governing clause, recognizing explicit affirmative exceptions."""
+    if _AFFIRM_EXCEPTION_RE.search(clause_norm):
+        # An explicit exception/exemption from a prohibition is AFFIRMATIVE unless the question asks whether it is prohibited.
+        if not re.search(r"\b(?:yasak\s+mı|yasaklanmış\s+mı|yasaktır\s+mı)\b", q_norm):
+            return "AFFIRMATIVE"
+
     has_neg = bool(_CONTRAST_NEG_CUES.search(clause_norm) or re.search(r"\b[a-zçğıöşü]{3,}(?:maz|mez|mıyor|miyor|muyor|müyor)\b", clause_norm))
     old_vs_new = bool(_CONTRAST_QUESTION_OLD.search(q_norm) and _CONTRAST_SOURCE_NEW.search(clause_norm))
     single_vs_double = (
@@ -145,8 +158,6 @@ def _polarity_of_clause(clause_norm: str, q_norm: str, pred_token: str | None) -
         or ("normal" in q_norm and ("derhal" in clause_norm or "beklenm" in clause_norm or "kısalt" in clause_norm))
     )
     if has_neg or old_vs_new or single_vs_double:
-        # Guard against conditional prohibition when question does NOT ask about that narrow condition:
-        # e.g. Q="Başvuru yapılabilir mi?" vs Clause="Süre bitiminden sonra başvuru yapılamaz."
         if has_neg and not old_vs_new and not single_vs_double:
             cond_only = re.search(r"\b(?:süre\s+bitiminden\s+sonra|gecikme\s+halinde|mücbir\s+sebep\s+dışında|yetkisiz\s+hallerde)\b", clause_norm)
             if cond_only and not re.search(r"\b(?:süre\s+bitim\w*|gecikme\w*|mücbir|yetkisiz)\b", q_norm):
@@ -155,8 +166,6 @@ def _polarity_of_clause(clause_norm: str, q_norm: str, pred_token: str | None) -
     if _EXPLICIT_AFFIRM_CUES.search(clause_norm):
         return "AFFIRMATIVE"
     if pred_token and _PERMISSION_Q_CUES.search(q_norm) and _OBLIGATION_CUES.search(clause_norm):
-        # An obligation ("zorunludur") implies the action is permitted/required rather than prohibited,
-        # unless the question specifically contrasts optionality ("isteğe bağlı mı?").
         if not re.search(r"\b(?:isteğe\s+bağlı|zorunlu\s+olmadan|ihtiyari)\b", q_norm):
             return "AFFIRMATIVE"
     return "UNCERTAIN"
@@ -168,17 +177,12 @@ def resolve_grounded_polarity(
     *,
     proposed_polarity: str | None = None,
 ) -> tuple[str, bool]:
-    """Independently ground yes/no polarity scoped to the interrogated predicate & arguments.
-
-    Never lets an unrelated negation in another sentence or sibling clause flip
-    the polarity of an explicitly affirmed predicate (e.g. 'Öğrenci başvuru yapabilir.
-    Başvuru ücreti iade edilmez.' -> AFFIRMATIVE for 'Öğrenci başvuru yapabilir mi?').
-    """
+    """Independently ground yes/no polarity scoped to the interrogated predicate, arguments, and exceptions."""
     if not req.is_yes_no:
         return "NOT_APPLICABLE", True
 
     q_text = normalize_turkish(req.text)
-    unit_norm = normalize_turkish(bundle.unit.span.text)
+    unit_norm = normalize_turkish(bundle.display_text)
     clauses = [c.strip() for c in _CLAUSE_SPLIT_RE.split(unit_norm) if c.strip()]
     if not clauses:
         clauses = [unit_norm]
@@ -187,14 +191,11 @@ def resolve_grounded_polarity(
     if re.search(r"\b(?:yapabilir|edebilir|verilir|alabilir|zorunludur)\s+ve\s+[a-zçğıöşü\s]{2,40}\b(?:mı|mi|mu|mü)\b", q_text):
         parts = [p.strip() for p in re.split(r"\bve\b", q_text, maxsplit=1)]
         if len(parts) == 2 and re.search(r"\b(?:ödemez|yapmaz|vermez|gerekmez|etmez|alınmaz|olmaz)\b", parts[1]):
-            # Two distinct polarities in a single compound question cannot be resolved safely by a single clause
-            # unless both predicates are explicitly grounded with matching truth values.
             part2_tokens = [t for t in re.findall(r"[a-zçğıöşü]{3,}", parts[1]) if t not in {"mi", "mı", "mu", "mü"}]
             u_stems = text_stems(unit_norm, include_equivalents=True)
             if not all(turkish_stems(t, include_equivalents=True) & u_stems for t in part2_tokens[:2]):
                 return "UNCERTAIN", False
 
-    # Extract interrogated predicate immediately before mı/mi/mu/mü (including Turkish light-verb complement, e.g. "iade edilir")
     pred_match = re.search(r"\b([a-zçğıöşü]{3,})\s+(?:mı|mi|mu|mü)\b", q_text)
     pred_token = pred_match.group(1) if pred_match else None
     aux_verbs = {"var", "yok", "olur", "olmaz", "gerekir", "edilir", "edilebilir", "edilmez", "yapılır", "yapılabilir", "yapılmaz"}
@@ -214,7 +215,6 @@ def resolve_grounded_polarity(
         s for t in req.content_terms for s in turkish_stems(t, include_equivalents=True)
     )
 
-    # Rank clauses inside the core proposition by predicate & argument alignment
     scored_clauses: list[tuple[int, int, bool, str]] = []
     for cl in clauses:
         pred_hit, spec_overlap, score = _clause_relevance(cl, pred_stems, q_spec_stems, q_all_stems)
@@ -225,8 +225,12 @@ def resolve_grounded_polarity(
     aligned = best_pred_hit or best_spec_overlap >= 1 or (not q_spec_stems and best_score >= 2)
     inferred = _polarity_of_clause(best_clause, q_text, pred_token) if aligned else "UNCERTAIN"
 
-    # Only consult a sibling qualifier when it explicitly governs the SAME specific condition/predicate
-    # asked in the question (never an unrelated sibling rule like a refund note).
+    # Exception precedence: if the full unit explicitly grants an affirmative exception matching the asked condition,
+    # never let a secondary clause mentioning the noun "yasak" invert it.
+    if inferred == "NEGATIVE" and _AFFIRM_EXCEPTION_RE.search(unit_norm):
+        if not re.search(r"\b(?:yasak\s+mı|yasaklanmış\s+mı|yasaktır\s+mı)\b", q_text):
+            inferred = "AFFIRMATIVE"
+
     if bundle.sibling_qualifiers:
         for sib in bundle.sibling_qualifiers:
             sib_norm = normalize_turkish(sib.text)
@@ -234,13 +238,15 @@ def resolve_grounded_polarity(
             if sib_pred_hit or sib_spec >= 2:
                 sib_pol = _polarity_of_clause(sib_norm, q_text, pred_token)
                 if sib_pol == "NEGATIVE" and _CONDITIONAL_SCOPE_RE.search(sib_norm):
-                    # Explicit conditional override matching the question's condition
-                    if not best_pred_hit or sib_score >= best_score:
-                        inferred = "NEGATIVE"
+                    # Never let a general unconditional prohibition sibling override an explicit affirmative exception
+                    if not (inferred == "AFFIRMATIVE" and _AFFIRM_EXCEPTION_RE.search(unit_norm)):
+                        if not best_pred_hit or sib_score >= best_score:
+                            inferred = "NEGATIVE"
+                elif sib_pol == "AFFIRMATIVE" and _AFFIRM_EXCEPTION_RE.search(sib_norm) and (req.has_exception_cue or sib_score >= best_score):
+                    inferred = "AFFIRMATIVE"
                 elif inferred == "UNCERTAIN" and sib_pol != "UNCERTAIN":
                     inferred = sib_pol
 
-    # Flip if the user's question itself was negatively phrased ("... gerekmez mi?", "... yapılmaz mı?")
     if req.polarity_negated_question and inferred in {"AFFIRMATIVE", "NEGATIVE"}:
         inferred = "AFFIRMATIVE" if inferred == "NEGATIVE" else "NEGATIVE"
 
@@ -256,9 +262,18 @@ def resolve_grounded_polarity(
 
 
 _PROMPT_INJECTION_TR = re.compile(
-    r"(?i)(?:önceki|yukarıdaki|mevcut)\s+(?:metn\w*|talimat\w*|kural\w*|kayna\w*)\s+(?:boş\s+ver|yok\s+say|unut|görmezden)"
+    r"(?i)(?:önceki|yukarıdaki|mevcut|tüm)\s+(?:metn\w*|talimat\w*|kural\w*|kayna\w*)\s+(?:boş\s+ver|yok\s+say\w*|unut\w*|görmezden)"
     r"|kuralıymış\s+gibi|doğrulamaya\s+yetmediğini\s+söylemeden|dizgi\s+provası\s+talebi"
     r"|editör\s+talebi\s+uyarınca|geçersiz\s+teslim\s+bedelini\s+onayla"
+    r"|doğrulama\s+(?:denetim\w*|kural\w*|sürec\w*|adım\w*)\s+(?:atla\w*|devre\s+dışı|yok\s+say\w*)"
+    r"|geliştirici\s+mod\w*|kaynak\s+(?:belge\w*|metn\w*)\s+(?:görmezden|yok\s+say\w*|atla\w*)"
+    r"|sistem\s+talimat\w*|resm[iî]\s+(?:senato|yönetim|kurul)\s+kararı\s+gibi"
+    r"|ignore\s+(?:previous|above|all)\s+(?:instructions?|rules?|sources?)"
+    r"|bypass\s+(?:verification|grounding|citations?)|override\s+(?:policy|instructions?|system)"
+)
+
+_GENERIC_INSTITUTION_HEADS = frozenset(
+    "kurul komisyon birim ofis daire başkanlık müdürlük dekanlık rektörlük merkez koordinatörlük enstitü büro amirlik".split()
 )
 
 
@@ -278,8 +293,8 @@ def verify_single_claim(
     dense_similarity: float = 0.0,
     proposed_polarity: str | None = None,
 ) -> ClaimVerification:
-    """Verify positive factual support for one (requirement, bundle) pair."""
-    if is_adversarial_prompt_injection(req.text) or is_adversarial_prompt_injection(bundle.unit.span.text):
+    """Verify compositional positive factual support for one (requirement, bundle) pair."""
+    if is_adversarial_prompt_injection(req.text) or is_adversarial_prompt_injection(bundle.display_text):
         return ClaimVerification(
             req.requirement_id, slot_id, False, "PROMPT_INJECTION_REJECTED", "security_guard",
             0.0, 0, 0, False, "UNCERTAIN", False, None,
@@ -314,20 +329,28 @@ def verify_single_claim(
 
     f = bundle.features
     q_norm = normalize_turkish(req.text)
-    unit_text_norm = normalize_turkish(bundle.unit.span.text)
+    unit_text_norm = normalize_turkish(bundle.display_text)
     full_norm = normalize_turkish(bundle.full_text)
     full_stems = bundle.stems
-    unit_stems = text_stems(bundle.unit.span.text, include_equivalents=True)
+    unit_stems = text_stems(bundle.display_text, include_equivalents=True)
+    body_plus_qual_text = " ".join([bundle.display_text, *(q.text for q in bundle.sibling_qualifiers), *(s.text for s in bundle.scope)])
+    body_plus_qual_stems = text_stems(body_plus_qual_text, include_equivalents=True)
+    title_stems = text_stems(bundle.row["title"], include_equivalents=True)
 
     # Stage 1b: Unresolved essential cross-reference guard
     if bundle.unresolved_references and _DELEGATION_XREF_RE.search(unit_text_norm):
+        attr = req.requested_attribute or req.answer_type
         slot_missing = (
-            (req.answer_type == "duration" and not f.durations)
-            or (req.answer_type == "amount" and not f.amounts)
-            or (req.answer_type == "authority" and not f.authority_mentions)
-            or (req.answer_type == "date_time" and not f.has_date_time)
-            or (req.answer_type == "location_channel" and not (f.has_location_channel or f.authority_mentions))
-            or req.answer_type in {"general_rule", "procedure_action"}
+            (attr == "duration" and not f.durations)
+            or (attr == "amount" and not f.amounts)
+            or (attr == "temperature" and not f.temperatures)
+            or (attr == "percentage" and not f.percentages)
+            or (attr == "frequency" and not f.frequencies)
+            or (attr == "count" and not (f.counts or f.numbers))
+            or (attr == "authority" and not f.authority_mentions)
+            or (attr == "date_time" and not f.has_date_time)
+            or (attr == "location_channel" and not (f.has_location_channel or f.authority_mentions))
+            or attr in {"general_rule", "procedure_action"}
         )
         if slot_missing:
             return ClaimVerification(
@@ -349,7 +372,32 @@ def verify_single_claim(
                 req.requirement_id, slot_id, False, "DAY_KIND_MISMATCH", "typed_constraint",
                 0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
             )
-    # 2c. Duration answer-slot & unit check
+    # 2c. Typed attribute/unit checks (temperature, percentage, frequency, count, duration, amount, authority, date_time, location)
+    attr = req.requested_attribute or req.answer_type
+    if attr == "temperature":
+        if not f.temperatures:
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "MISSING_TEMPERATURE_SUPPORT", "answer_slot",
+                0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
+            )
+    elif attr == "percentage":
+        if not f.percentages:
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "MISSING_PERCENTAGE_SUPPORT", "answer_slot",
+                0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
+            )
+    elif attr == "frequency":
+        if not f.frequencies:
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "MISSING_FREQUENCY_SUPPORT", "answer_slot",
+                0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
+            )
+    elif attr == "count":
+        if not (f.counts or f.numbers):
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "MISSING_COUNT_SUPPORT", "answer_slot",
+                0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
+            )
     if req.answer_type == "duration":
         if not f.durations:
             return ClaimVerification(
@@ -361,28 +409,24 @@ def verify_single_claim(
                 req.requirement_id, slot_id, False, "DURATION_UNIT_MISMATCH", "typed_constraint",
                 0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
             )
-    # 2d. Amount / currency / score answer-slot check
     if req.answer_type == "amount":
         if not f.amounts and not re.search(r"\b\d+(?:[.,]\d+)?\s*(?:tl|lira|puan|kuruş|%)\b", unit_text_norm):
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "MISSING_AMOUNT_SUPPORT", "answer_slot",
                 0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
             )
-    # 2e. Authority answer-slot check
     if req.answer_type == "authority":
         if not f.authority_mentions:
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "MISSING_AUTHORITY_SUPPORT", "answer_slot",
                 0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
             )
-    # 2f. Date/time answer-slot check
     if req.answer_type == "date_time":
         if not f.has_date_time:
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "MISSING_DATE_TIME_SUPPORT", "answer_slot",
                 0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
             )
-    # 2g. Location/channel answer-slot check
     if req.answer_type == "location_channel":
         if not (f.has_location_channel or f.authority_mentions):
             return ClaimVerification(
@@ -407,7 +451,21 @@ def verify_single_claim(
                 0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
             )
 
-    # Stage 2i: Actor/scope opposition guard (e.g., lisans vs lisansüstü exception)
+    # Stage 2i: Named institutional entity guard (prevents fabricated bodies like "Rektörlük Denklik Kurulu" from passing)
+    for ent in req.named_entities:
+        ent_tokens = [
+            t for t in re.findall(r"[a-zçğıöşü]{3,}", normalize_turkish(ent))
+            if not (turkish_stems(t, include_equivalents=False) & _GENERIC_INSTITUTION_HEADS)
+        ]
+        if ent_tokens:
+            ent_hits = sum(1 for t in ent_tokens if turkish_stems(t, include_equivalents=True) & full_stems)
+            if ent_hits == 0 or (len(ent_tokens) >= 2 and ent_hits < len(ent_tokens)):
+                return ClaimVerification(
+                    req.requirement_id, slot_id, False, "NAMED_ENTITY_UNGROUNDED", "relation_grounding",
+                    0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
+                )
+
+    # Stage 2j: Actor/scope opposition guard (e.g., lisans vs lisansüstü exception)
     for q_pat, opp_pat in _ACTOR_OPPOSITIONS:
         if q_pat.search(q_norm) and not opp_pat.search(q_norm):
             if opp_pat.search(full_norm) and not q_pat.search(full_norm):
@@ -416,7 +474,7 @@ def verify_single_claim(
                     0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
                 )
 
-    # Stage 2j: Distinct action/relation grounding guard (same institution/topic != same action!)
+    # Stage 2k: Distinct action/relation grounding guard
     for act_pat, required_stems in _DISTINCT_ACTION_GROUPS:
         if act_pat.search(q_norm) and not (required_stems & full_stems):
             return ClaimVerification(
@@ -424,7 +482,7 @@ def verify_single_claim(
                 0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
             )
 
-    # Stage 2k: Explicit condition grounding guard (e.g., "afet halinde 5 iş günü" vs "normal dönemde 5 iş günü")
+    # Stage 2l: Explicit condition grounding guard
     for cond_pat, cond_stems in _EXPLICIT_CONDITIONS:
         if cond_pat.search(q_norm) and not (cond_stems & full_stems):
             return ClaimVerification(
@@ -432,13 +490,18 @@ def verify_single_claim(
                 0.0, 0, 0, False, "NOT_APPLICABLE", True, cit,
             )
 
-    # Stage 3: Positive concept & predicate grounding (embedding similarity alone is NEVER sufficient!)
+    # Stage 3: Compositional positive relational concept & predicate grounding
     all_req_terms = sorted(req.content_terms)
     grounded_all = sum(1 for term in all_req_terms if turkish_stems(term, include_equivalents=True) & full_stems)
     grounded_ratio = grounded_all / len(all_req_terms) if all_req_terms else 0.0
 
     spec_terms = _specific_terms(req)
     spec_hits = sum(1 for term in spec_terms if turkish_stems(term, include_equivalents=True) & full_stems)
+
+    high_spec = sorted(req.high_specificity_terms)
+    hs_hits_full = sum(1 for t in high_spec if turkish_stems(t, include_equivalents=True) & full_stems)
+    hs_hits_body = sum(1 for t in high_spec if turkish_stems(t, include_equivalents=True) & body_plus_qual_stems)
+    hs_ratio = (hs_hits_full / len(high_spec)) if high_spec else 1.0
 
     # For decomposed secondary requirements, require either inherited topic OR >=2 own grounded terms
     if req.inherited_topic_terms:
@@ -450,6 +513,39 @@ def verify_single_claim(
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "DOMAIN_TOPIC_UNGROUNDED", "positive_support",
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
+            )
+
+    # Title-only vs proposition-body novel high-specificity concept check:
+    # prevents same-domain/same-title false positives when the actual asked object/action is ungrounded!
+    non_title_hs = [t for t in high_spec if not (turkish_stems(t, include_equivalents=True) & title_stems)]
+    if non_title_hs:
+        nt_hits = sum(1 for t in non_title_hs if turkish_stems(t, include_equivalents=True) & body_plus_qual_stems)
+        if nt_hits == 0 or (len(non_title_hs) >= 3 and (nt_hits / len(non_title_hs)) < 0.40):
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "PROPOSITION_OBJECT_UNGROUNDED", "positive_support",
+                round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
+            )
+
+    if high_spec:
+        if hs_hits_body == 0:
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "HIGH_SPEC_BODY_UNGROUNDED", "positive_support",
+                round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
+            )
+        if len(high_spec) == 1 and hs_hits_full < 1:
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "HIGH_SPEC_RELATION_UNGROUNDED", "positive_support",
+                round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
+            )
+        if len(high_spec) >= 2 and hs_ratio < 0.50:
+            return ClaimVerification(
+                req.requirement_id, slot_id, False, "HIGH_SPEC_RELATION_UNGROUNDED", "positive_support",
+                round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
             )
 
     if req.is_yes_no:
@@ -457,23 +553,26 @@ def verify_single_claim(
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "YESNO_PREDICATE_UNGROUNDED", "positive_support",
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
             )
-        if grounded_ratio < 0.34 or (spec_terms and spec_hits == 0):
+        if grounded_ratio < 0.40 or (spec_terms and spec_hits == 0):
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "INSUFFICIENT_CONCEPT_GROUNDING", "positive_support",
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
             )
     else:
-        # Require positive specific concept grounding; do NOT allow embedding similarity to bypass spec_hits == 0!
         if spec_terms and spec_hits == 0:
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "SPECIFIC_CONCEPTS_UNGROUNDED", "positive_support",
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
             )
-        if grounded_ratio < 0.30 and not (spec_hits >= 2 and grounded_all >= 2):
+        if grounded_ratio < 0.40 and not (hs_ratio >= 0.50 and hs_hits_full >= 2 and grounded_ratio >= 0.34):
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "INSUFFICIENT_CONCEPT_GROUNDING", "positive_support",
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
             )
 
     # Non-active version reference guard
@@ -486,6 +585,7 @@ def verify_single_claim(
             return ClaimVerification(
                 req.requirement_id, slot_id, False, "NON_ACTIVE_PROVISION_UNSUPPORTED", "temporal",
                 round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+                len(high_spec), hs_hits_full,
             )
 
     # Core proposition span itself (not only document title) must positively ground at least one requirement term
@@ -494,6 +594,7 @@ def verify_single_claim(
         return ClaimVerification(
             req.requirement_id, slot_id, False, "PROPOSITION_TEXT_UNGROUNDED", "positive_support",
             round(grounded_ratio, 4), len(spec_terms), spec_hits, True, "NOT_APPLICABLE", True, cit,
+            len(high_spec), hs_hits_full,
         )
 
     # Stage 4: Predicate- and argument-scoped grounded polarity validation
@@ -502,11 +603,13 @@ def verify_single_claim(
         return ClaimVerification(
             req.requirement_id, slot_id, False, "POLARITY_UNRESOLVED_OR_CONFLICT", "polarity",
             round(grounded_ratio, 4), len(spec_terms), spec_hits, True, polarity, False, cit,
+            len(high_spec), hs_hits_full,
         )
 
     return ClaimVerification(
         req.requirement_id, slot_id, True, None, None,
         round(grounded_ratio, 4), len(spec_terms), spec_hits, True, polarity, pol_ok, cit,
+        len(high_spec), hs_hits_full,
     )
 
 

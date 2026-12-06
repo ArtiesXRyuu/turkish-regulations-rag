@@ -1,0 +1,61 @@
+{
+  "timestamp_utc": "2026-12-06T15:15:34.242071+00:00",
+  "stage": "post-fix",
+  "defects": {
+    "D1_pdf_soft_wrap_splitting": {
+      "question": "Marina yakıt ikmal pompalarındaki sızıntı en geç kaç saat içinde kime bildirilmelidir?",
+      "gold_span": [
+        95,
+        256
+      ],
+      "actual_status": "ANSWERED",
+      "actual_citation_span": [
+        99,
+        256
+      ],
+      "complete_span_contained": true,
+      "actual_answer": "Madde 2 - Yakıt ikmal arıza bildirimi — Marina yakıt ikmal pompalarında tespit edilen her türlü sızıntı veya basınç düşüşü en geç 2 saat içinde Liman İşletme Amirliğine yazılı tutanakla bildirilir. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır.",
+      "reproduced_defect": false
+    },
+    "D2_xlsx_multiline_citation_attachment": {
+      "question": "Kent müzelerinde yıllık abonelik kartı için emekli ziyaretçilere yüzde kaç indirim uygulanır?",
+      "actual_status": "ANSWERED",
+      "substantive_lines_count": 1,
+      "uncited_lines_count": 0,
+      "actual_answer": "Müze yıllık abonelik indirimi — Kent müzelerinde yıllık abonelik kartı için başvuran emekli ziyaretçilere yüzde 40 oranında indirim uygulanır ve kart gişeden teslim alınır. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır.",
+      "reproduced_defect": false
+    },
+    "D3_multi_requirement_and_false_duration_conflict": {
+      "question": "Botanik parkı üyelik iptali için dönem bitiminden önce kaç iş günü önceden dilekçe verilmesi gerekir ve iptal dosyasına eklenmesi gereken iki belge hangileridir?",
+      "detected_requirements": 2,
+      "secondary_probe_detected_requirements": 2,
+      "actual_status": "ANSWERED",
+      "actual_reason": null,
+      "citations_count": 2,
+      "actual_answer": "Madde 1 - Üyelik iptal bildirimi — Botanik parkı yıllık üyeliğini sonlandırmak isteyen kişi, dönem bitiminden en az 6 iş günü önce Park İdare Bürosuna dilekçe teslim etmelidir. [S1]\nMadde 2 - Depozito iade süresi ve ek belge Üyelik iptali onaylandığında anahtar depozitosu en geç 12 iş günü içinde üyenin hesabına aktarılır. — İptal dosyasına giriş kartı teslim tutanağı ile kimlik fotokopisinin eklenmesi zorunludur. [S2]\n\nBu yanıt kurgusal test kaynaklarına dayanır.",
+      "reproduced_defect": false
+    },
+    "D4_unsupported_negative_false_publication": {
+      "question": "Botanik parkı içinde ticari drone çekimi gerçekleştirmek için kaç iş günü önce izin başvurusu yapılmalıdır?",
+      "actual_status": "INSUFFICIENT_EVIDENCE",
+      "actual_reason": "INSUFFICIENT_COMPLETE_SUPPORT",
+      "actual_answer": "Mevcut kaynaklar sorunun tamamını güvenilir biçimde yanıtlamak için yeterli bilgi içermiyor.",
+      "reproduced_defect": false
+    },
+    "D5_missed_non_duration_active_conflict": {
+      "question": "Biyolojik aşı flakonları dağıtım öncesinde kaç derece sıcaklıktaki soğuk depoda muhafaza edilir?",
+      "actual_status": "CONFLICTING_EVIDENCE",
+      "actual_reason": "DISAGREEING_ACTIVE_TEMPERATURES",
+      "actual_answer": "İlgili kaynaklarda çelişkili hükümler bulunduğundan kesin bir yanıt verilemiyor.",
+      "reproduced_defect": false
+    },
+    "D6_affirmative_exception_polarity_flip": {
+      "question": "Resmi üniversite görevlendirmesi bulunan botanik araştırmacılarının hafta içi seraya rehbersiz girmesi serbest istisna olarak kabul edilir mi?",
+      "actual_status": "ANSWERED",
+      "actual_polarity": "AFFIRMATIVE",
+      "cites_exception_paragraph": true,
+      "actual_answer": "Evet. Madde 3 - Sera giriş yasağı ve araştırma istisnası Kapalı tropikal sera bölümlerine ziyaretçilerin rehbersiz girmesi kesinlikle yasaktır. — Resmi üniversite görevlendirmesi bulunan botanik araştırmacılarının hafta içi seraya rehbersiz girmesi bu yasağın istisnasıdır. [S1]\n\nBu yanıt kurgusal test kaynaklarına dayanır.",
+      "reproduced_defect": false
+    }
+  }
+}
