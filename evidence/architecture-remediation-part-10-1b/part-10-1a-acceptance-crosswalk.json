@@ -1,0 +1,189 @@
+{
+  "phase": "PART-10.1b",
+  "purpose": "Concise crosswalk reconciling original PART 10.1a A10A-01..A10A-25 assignment criterion meanings with preserved evidence without modifying historical outcomes.",
+  "release_gate": "BLOCKED",
+  "note": "Procedural completion is separated from standalone model quality acceptance.",
+  "entries": [
+    {
+      "id": "A10A-01",
+      "original_scope": "Repository baseline, branch, visibility",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/repository-verification.json"
+    },
+    {
+      "id": "A10A-02",
+      "original_scope": "PHASE 04 verbatim preservation & manifest",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/oracle-diagnostics/phase-04/manifest.json"
+    },
+    {
+      "id": "A10A-03",
+      "original_scope": "Methodology & polarity audit",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/methodology-audit.json"
+    },
+    {
+      "id": "A10A-04",
+      "original_scope": "Host environment measurement",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/environment.json"
+    },
+    {
+      "id": "A10A-05",
+      "original_scope": "Candidate model inventory & feasibility",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/candidate-model-inventory.json"
+    },
+    {
+      "id": "A10A-06",
+      "original_scope": "Resource preflight & transfer budget",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/model-resource-preflight.json"
+    },
+    {
+      "id": "A10A-07",
+      "original_scope": "Experimental runtime isolation & seccomp",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/runtime-selection.json"
+    },
+    {
+      "id": "A10A-08",
+      "original_scope": "Pinned runtime & GGUF SHA-256 verification",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/artifact-verification.json"
+    },
+    {
+      "id": "A10A-09",
+      "original_scope": "M0 PHASE 04 reference reproduction",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/m0-reference-reproduction.json"
+    },
+    {
+      "id": "A10A-10",
+      "original_scope": "M1 position & identifier bias",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/m1-position-bias-results.jsonl"
+    },
+    {
+      "id": "A10A-11",
+      "original_scope": "M2 Qwen3-0.6B task reformulation",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/m2-task-formulation-results.jsonl"
+    },
+    {
+      "id": "A10A-12",
+      "original_scope": "M3 Qwen3-1.7B evaluation",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/m3-qwen3-1-7b-results.jsonl"
+    },
+    {
+      "id": "A10A-13",
+      "original_scope": "Conditional M4 Qwen3-4B evaluation",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/m4-qwen3-4b-results.jsonl"
+    },
+    {
+      "id": "A10A-14",
+      "original_scope": "Existing verifier O5 audit",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/verifier-comparison.json"
+    },
+    {
+      "id": "A10A-15",
+      "original_scope": "Paired statistical uncertainty analysis",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/statistical-analysis.json"
+    },
+    {
+      "id": "A10A-16",
+      "original_scope": "Standalone O3 >= 32/40 quality objective",
+      "execution_status": "PASS",
+      "quality_status": "FAIL",
+      "evidence": "evidence/model-selection-part-10-1a/model-comparison.json",
+      "measured": "Best 26/40 (Qwen3-4B)"
+    },
+    {
+      "id": "A10A-17",
+      "original_scope": "Standalone O4 >= 32/40 quality objective",
+      "execution_status": "PASS",
+      "quality_status": "FAIL",
+      "evidence": "evidence/model-selection-part-10-1a/model-comparison.json",
+      "measured": "Best 15/40 (Qwen3-4B)"
+    },
+    {
+      "id": "A10A-18",
+      "original_scope": "Standalone multi_evidence >= 7/10 objective",
+      "execution_status": "PASS",
+      "quality_status": "FAIL",
+      "evidence": "evidence/model-selection-part-10-1a/category-level-results.json",
+      "measured": "Best 3/10 O3, 0/10 O4"
+    },
+    {
+      "id": "A10A-19",
+      "original_scope": "Standalone polarity >= 80% objective",
+      "execution_status": "PASS",
+      "quality_status": "PARTIAL",
+      "evidence": "evidence/model-selection-part-10-1a/polarity-analysis.json",
+      "measured": "M2-D 6/7 isolated vs 1/7 joint O4"
+    },
+    {
+      "id": "A10A-20",
+      "original_scope": "Standalone O6 raw abstention >= 16/20 objective",
+      "execution_status": "PASS",
+      "quality_status": "FAIL",
+      "evidence": "evidence/model-selection-part-10-1a/negative-control-results.json",
+      "measured": "Best 7/20 (Qwen3-4B)"
+    },
+    {
+      "id": "A10A-21",
+      "original_scope": "Overall valid JSON >= 95% across conditions",
+      "execution_status": "PASS",
+      "quality_status": "PARTIAL",
+      "evidence": "evidence/model-selection-part-10-1a/model-comparison.json",
+      "measured": "4B: O3 40/40, O6 19/20, O4 35/40 (94/100=94.0%)"
+    },
+    {
+      "id": "A10A-22",
+      "original_scope": "Full deterministic regression incl. UI tests",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/regression-test-summary.json"
+    },
+    {
+      "id": "A10A-23",
+      "original_scope": "Repository security + Bandit high gate",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "evidence/model-selection-part-10-1a/security-verification.json"
+    },
+    {
+      "id": "A10A-24",
+      "original_scope": "Documentation, Candidate B design, ROADMAP/CHANGELOG",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "docs/candidate-b-implementation-design.md"
+    },
+    {
+      "id": "A10A-25",
+      "original_scope": "Single reviewed PR #10 with passing Ubuntu/Windows CI",
+      "execution_status": "PASS",
+      "quality_status": "N/A",
+      "evidence": "Merged as 8d5f2eef6546a255ff3e1ff5c848b700518261f6"
+    }
+  ]
+}

@@ -10,7 +10,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
-from ..grounded.service import AnswerService, BERT_DESCRIPTOR, GENERATION_CONFIG, RETRIEVAL_CONFIG
+from ..grounded.gguf_runtime import ALLOWED_GGUF_MODELS
+from ..grounded.service import AnswerService, BERT_DESCRIPTOR, CANDIDATE_B_CONFIG, GENERATION_CONFIG, RETRIEVAL_CONFIG
 from ..grounded.settings import Settings
 from ..indexing_corpus import read_json
 from .presentation import CSS, build_ui
@@ -26,9 +27,16 @@ def register(commands):
     command.add_argument("--mode", choices=("LOCAL_PRETRAINED", "TEST_DOUBLE", "DISABLED"), default="LOCAL_PRETRAINED")
     command.add_argument("--ui-config", type=Path, default=DEFAULT_CONFIG)
     command.add_argument("--retrieval-config", choices=(str(RETRIEVAL_CONFIG),), default=str(RETRIEVAL_CONFIG))
-    command.add_argument("--generation-config", choices=(str(GENERATION_CONFIG),), default=str(GENERATION_CONFIG))
+    command.add_argument(
+        "--generation-config",
+        choices=(str(GENERATION_CONFIG), str(CANDIDATE_B_CONFIG)),
+        default=str(GENERATION_CONFIG),
+    )
     command.add_argument("--embedding-descriptor", choices=(BERT_DESCRIPTOR,))
-    command.add_argument("--generation-descriptor", choices=(GENERATION_DESCRIPTOR,))
+    command.add_argument(
+        "--generation-descriptor",
+        choices=(GENERATION_DESCRIPTOR, *tuple(sorted(ALLOWED_GGUF_MODELS))),
+    )
     command.add_argument("--port", type=int)
     command.add_argument("--allow-undated-fixtures", action="store_true")
     command.add_argument("--deny-worker-network", action="store_true",
@@ -124,7 +132,7 @@ def _serve(args):
         with AnswerService(root, generation, args.mode) as service:
             service.start(Path(args.retrieval_config), "faiss" if real else "python-test-double",
                           args.embedding_descriptor or (BERT_DESCRIPTOR if real else None),
-                          args.generation_descriptor or (GENERATION_DESCRIPTOR if real else None),
+                          args.generation_descriptor or (generation.model if real else None),
                           allow_undated=args.allow_undated_fixtures, network_denied=args.deny_worker_network)
             app = create_app(service, settings, args.allow_undated_fixtures, (root, Path.home(), Path(temp)),
                              cleanup=temporary.cleanup)

@@ -1,0 +1,11 @@
+{
+  "phase": "PART-10.1b",
+  "repository": "ArtiesXRyuu/turkish-regulations-rag",
+  "visibility": "PRIVATE",
+  "merged_pr_10_commit": "8d5f2eef6546a255ff3e1ff5c848b700518261f6",
+  "branch": "part-10-1-evidence-architecture",
+  "branch_start_commit": "8d5f2eef6546a255ff3e1ff5c848b700518261f6",
+  "package_version_at_start": "0.9.0.dev0",
+  "pr_10_merged": true,
+  "working_tree_clean_at_branch_creation": true
+}

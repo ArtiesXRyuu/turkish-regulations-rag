@@ -8,11 +8,14 @@ from ..document_input import checked_root
 from ..model_worker import ModelWorker
 from ..retrieval_cli import _snapshot, prepare_engine
 from ..worker_isolation import IsolationUnavailable
+from .candidate_b import CandidateBQA
+from .gguf_runtime import ALLOWED_GGUF_MODELS, LocalGGUFGeneration, resolve_local_gguf_artifacts
 from .local_model import LocalGeneration
 from .pipeline import GroundedQA, result
 
 RETRIEVAL_CONFIG = Path("configs/retrieval-part-06-8.yaml")
 GENERATION_CONFIG = Path("configs/generation-part-07.yaml")
+CANDIDATE_B_CONFIG = Path("configs/generation-part-10-1b-candidate-b.yaml")
 BERT_DESCRIPTOR = "part-06.7-bert.json"
 
 
@@ -68,13 +71,23 @@ class AnswerService:
         for item in filters:
             key, value = item.split("=", 1)
             self.filters[key] = value
+        is_candidate_b = self.settings.version == "candidate-b-v1"
         if self.mode == "LOCAL_PRETRAINED":
             started = perf_counter()
             try:
-                self.worker = self.resources.enter_context(ModelWorker(
-                    LocalGeneration, *_snapshot(self.root, generation_descriptor or self.settings.model),
-                    self.settings, load_timeout=self.settings.load_seconds, network_denied=network_denied,
-                ))
+                if is_candidate_b:
+                    runtime_dir, model_path, model_key = resolve_local_gguf_artifacts(
+                        self.root, generation_descriptor or self.settings.model
+                    )
+                    self.worker = self.resources.enter_context(ModelWorker(
+                        LocalGGUFGeneration, runtime_dir, model_path, model_key, self.settings,
+                        load_timeout=self.settings.load_seconds, network_denied=network_denied,
+                    ))
+                else:
+                    self.worker = self.resources.enter_context(ModelWorker(
+                        LocalGeneration, *_snapshot(self.root, generation_descriptor or self.settings.model),
+                        self.settings, load_timeout=self.settings.load_seconds, network_denied=network_denied,
+                    ))
             except IsolationUnavailable:
                 self._unavailable("MODEL_UNAVAILABLE", "WORKER_ISOLATION_UNAVAILABLE")
                 return self
@@ -85,8 +98,14 @@ class AnswerService:
                 self._unavailable("MODEL_UNAVAILABLE", "GENERATION_RUNTIME_UNAVAILABLE")
                 return self
             self.startup_ms["generation"] = (perf_counter() - started) * 1000
-        self.qa = GroundedQA(engine, profile, self.settings, self.mode, self.worker, path=path,
-                             allow_undated=allow_undated)
+        if is_candidate_b:
+            self.qa = CandidateBQA(
+                engine, profile, self.settings, self.mode, self.worker,
+                selection_strategy=self.settings.selection_strategy, allow_undated=allow_undated,
+            )
+        else:
+            self.qa = GroundedQA(engine, profile, self.settings, self.mode, self.worker, path=path,
+                                 allow_undated=allow_undated)
         self.state = "READY"
         return self
 
@@ -104,12 +123,20 @@ class AnswerService:
     def health(self):
         worker_ready = bool(self.worker and not self.worker.dead and self.worker.process.exitcode is None)
         state = "DEGRADED" if self.state == "READY" and self.worker and not worker_ready else self.state
+        generation_model = None
+        if worker_ready:
+            if self.settings.version == "candidate-b-v1":
+                spec = ALLOWED_GGUF_MODELS.get(self.settings.model)
+                generation_model = f"{spec['model_id']}:{spec['quantization']}" if spec else self.settings.model
+            else:
+                generation_model = "Qwen/Qwen3-0.6B"
         return {
             "ready": state == "READY", "state": state, "mode": self.mode,
+            "architecture": self.settings.version,
             "index_ready": self.index is not None, "model_ready": worker_ready,
             "backend": self.index.manifest["dense_backend"] if self.index else None,
             "embedding_model": self.index.spec.model_id if self.index else None,
-            "generation_model": "Qwen/Qwen3-0.6B" if worker_ready else None,
+            "generation_model": generation_model,
             "device": "cpu", "startup_ms": dict(self.startup_ms),
             "worker_network_denied": bool(worker_ready and getattr(self.worker, "network_denied", False)),
         }
