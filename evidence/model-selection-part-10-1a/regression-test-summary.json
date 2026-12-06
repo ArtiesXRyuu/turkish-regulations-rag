@@ -1,22 +1,27 @@
 {
   "phase": "PART-10.1a",
+  "approved_profiles_installed": [
+    "requirements-build-locked.txt",
+    "requirements-test.txt",
+    "requirements-documents-linux.txt",
+    "requirements-vector-linux.txt",
+    "requirements-ui-linux.txt",
+    "requirements-security-linux.txt"
+  ],
   "new_unit_tests": {
     "file": "tests/unit/test_part_10_1a_diagnostics.py",
-    "passed": 7,
-    "failed": 0
+    "passed": 8,
+    "failed": 0,
+    "notes": "Includes deterministic CWE-22/symlink/hardlink verification for _safe_extract_tar()."
   },
-  "regression_suite_model_free_non_ui": {
-    "command": ".venv/bin/python -I -m pytest -m \"model_free and not os_isolation\" --ignore=tests/ui/test_local_ui.py --require-optional -q",
-    "passed": 136,
+  "full_deterministic_regression_suite": {
+    "command": ".venv/bin/python -I -m pytest -m \"model_free and not os_isolation\" --require-optional -q",
+    "passed": 141,
     "subtests_passed": 123,
     "deselected": 7,
     "failed": 0,
+    "includes_gradio_ui_tests": true,
+    "gradio_ui_tests_passed": 4,
     "status": "PASS"
-  },
-  "ui_tests_note": {
-    "file": "tests/ui/test_local_ui.py",
-    "status": "SKIPPED_MISSING_OPTIONAL_UVICORN",
-    "count": 4,
-    "reason": "Optional Gradio/uvicorn UI profile was not installed in the CPU diagnostic virtual environment; no UI files were modified."
   }
 }

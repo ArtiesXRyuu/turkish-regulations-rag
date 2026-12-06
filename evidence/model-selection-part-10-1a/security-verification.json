@@ -1,10 +1,35 @@
 {
   "phase": "PART-10.1a",
-  "command": ".venv/bin/python -I scripts/check_repository_security.py --history",
-  "status": "PASS",
-  "findings": [],
-  "prohibited_files": [],
-  "changed_protected_files": [],
+  "repository_security_check": {
+    "command": ".venv/bin/python -I scripts/check_repository_security.py --history",
+    "status": "PASS",
+    "findings": [],
+    "prohibited_files": [],
+    "changed_protected_files": []
+  },
+  "bandit_high_severity_gate": {
+    "command": ".venv/bin/python -m bandit -q -lll -r src scripts",
+    "status": "PASS",
+    "high_severity_findings": 0,
+    "nosec_suppressions_added": 0,
+    "remediated_finding": {
+      "rule": "B202:tarfile_unsafe_members",
+      "cwe": "CWE-22",
+      "original_location": "scripts/diagnostics/gguf_runtime.py:109",
+      "fix": "Replaced tarfile.extractall() with _safe_extract_tar() using Path.is_relative_to(), rejecting absolute paths, '..', hardlinks, devices, FIFOs, and escaping symlinks before member-by-member extraction."
+    }
+  },
+  "check_repository_security_review": {
+    "historical_base_intact": true,
+    "part_09_evidence_frozen": true,
+    "part_10_benchmark_frozen_against_27613d4": true,
+    "credential_patterns_untouched": true,
+    "prohibited_artifact_patterns_untouched": true,
+    "only_new_part_10_1a_directories_added": [
+      "evidence/oracle-diagnostics/phase-04/",
+      "evidence/model-selection-part-10-1a/"
+    ]
+  },
   "controls_verified": {
     "repository_visibility": "PRIVATE",
     "production_safetensors_only_preserved": true,

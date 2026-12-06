@@ -14,6 +14,7 @@
     }
   },
   "recommended_development_target": {
+    "qualification_status": "PROVISIONAL_DEVELOPMENT_CANDIDATE_ONLY",
     "model_id": "Qwen/Qwen3-4B-GGUF",
     "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
     "filename": "Qwen3-4B-Q4_K_M.gguf",
@@ -49,6 +50,6 @@
     "multi_evidence_min_7_of_10": "UNMET (best: 3/10 on Qwen3-1.7B and Qwen3-4B; motivates per-requirement decomposition)",
     "polarity_min_80_pct": "MET_ISOLATED_ONLY (M2-D 6/7 = 85.7% on gold evidence; joint O4 1/7 due to wrong-source selection)",
     "o6_abstention_min_16_of_20": "UNMET_RAW_MODEL (best: 7/20 on Qwen3-4B; 0/20 verifier false positives proves hybrid verifier is mandatory)",
-    "valid_json_min_95_pct": "MET_ON_O3 (Qwen3-1.7B 38/40 = 95.0%, Qwen3-4B 40/40 = 100.0%)"
+    "valid_json_min_95_pct": "PARTIAL (Qwen3-4B: O3 40/40=100.0%, O6 19/20=95.0%, O4 35/40=87.5% -> combined 94/100=94.0% < 95%; Qwen3-1.7B: combined 92/100=92.0% < 95%)"
   }
 }

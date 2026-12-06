@@ -12,6 +12,7 @@ from __future__ import annotations
 import os
 import re
 import resource
+import shutil
 import subprocess
 import tarfile
 import time
@@ -80,6 +81,60 @@ def _download_file(url: str, dest: Path) -> int:
     return written
 
 
+def _safe_extract_tar(tarball: Path, install_dir: Path) -> None:
+    """Safely extract a SHA-256-verified tar.gz archive without tarfile.extractall().
+
+    Enforces strict CWE-22 containment using Path.is_relative_to(), rejects
+    hardlinks/devices/FIFOs, and allows only relative symlinks whose resolved
+    targets remain strictly inside install_dir.
+    """
+    root = install_dir.resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(tarball, "r:gz") as tf:
+        members = tf.getmembers()
+        # Pass 1: validate every member before writing anything to disk
+        for member in members:
+            rel = Path(member.name)
+            if rel.is_absolute() or ".." in rel.parts:
+                raise ValueError(f"Unsafe tar member path: {member.name}")
+            target = (root / rel).resolve()
+            if not target.is_relative_to(root):
+                raise ValueError(f"Tar member escapes destination: {member.name}")
+            if member.islnk() or member.isdev() or member.isfifo():
+                raise ValueError(f"Unsupported tar member type: {member.name}")
+            if member.issym():
+                link_target = Path(member.linkname)
+                if link_target.is_absolute() or ".." in link_target.parts:
+                    raise ValueError(f"Unsafe symlink target in tar: {member.name} -> {member.linkname}")
+                resolved_link = (target.parent / link_target).resolve()
+                if not resolved_link.is_relative_to(root):
+                    raise ValueError(f"Symlink escapes destination: {member.name} -> {member.linkname}")
+            elif not (member.isdir() or member.isfile()):
+                raise ValueError(f"Unsupported tar entry: {member.name}")
+
+        # Pass 2: extract directories and regular files first, then validated symlinks
+        symlinks: list[tuple[Path, str]] = []
+        for member in members:
+            target = (root / Path(member.name)).resolve()
+            if member.isdir():
+                target.mkdir(parents=True, exist_ok=True)
+            elif member.isfile():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                src = tf.extractfile(member)
+                if src is None:
+                    raise ValueError(f"Could not read regular tar member: {member.name}")
+                with src, target.open("wb") as dst:
+                    shutil.copyfileobj(src, dst)
+                os.chmod(target, 0o755 if (member.mode & 0o111) else 0o644)
+            elif member.issym():
+                symlinks.append((target, member.linkname))
+        for target, linkname in symlinks:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.exists() or target.is_symlink():
+                target.unlink()
+            os.symlink(linkname, target)
+
+
 def ensure_llama_cpp(models_root: Path | None = None) -> dict[str, Any]:
     """Download, SHA-256 verify, and extract official ggml-org/llama.cpp b13019."""
     root = models_root or (REPO_ROOT / ".rag-models")
@@ -100,13 +155,7 @@ def ensure_llama_cpp(models_root: Path | None = None) -> dict[str, Any]:
         )
 
     if not (bin_dir / "llama-completion").exists() and not (bin_dir / "llama-cli").exists():
-        with tarfile.open(tarball, "r:gz") as tf:
-            # Safe member check against path traversal
-            for member in tf.getmembers():
-                member_path = (install_dir / member.name).resolve()
-                if not str(member_path).startswith(str(install_dir.resolve())):
-                    raise ValueError(f"Unsafe tar member path: {member.name}")
-            tf.extractall(install_dir)
+        _safe_extract_tar(tarball, install_dir)
 
     # Locate binary (llama-completion preferred for deterministic single-turn non-interactive runs)
     candidates = [

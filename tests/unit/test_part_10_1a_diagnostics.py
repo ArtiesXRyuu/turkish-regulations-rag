@@ -202,3 +202,56 @@ def test_phase04_preservation_manifest_integrity() -> None:
         assert target.exists(), f"Missing preserved file: {rel_path}"
         assert target.stat().st_size == meta["bytes"]
         assert file_sha256(target) == meta["sha256"]
+
+
+def test_safe_extract_tar_blocks_traversal_and_unsafe_links(tmp_path: Path) -> None:
+    import io
+    import tarfile
+
+    from scripts.diagnostics.gguf_runtime import _safe_extract_tar
+
+    # 1. Valid archive with regular file + in-root relative symlink succeeds
+    ok_tar = tmp_path / "ok.tar.gz"
+    with tarfile.open(ok_tar, "w:gz") as tf:
+        data = b"hello"
+        info = tarfile.TarInfo("pkg/lib.so.1")
+        info.size = len(data)
+        info.mode = 0o755
+        tf.addfile(info, io.BytesIO(data))
+        sym = tarfile.TarInfo("pkg/lib.so")
+        sym.type = tarfile.SYMTYPE
+        sym.linkname = "lib.so.1"
+        tf.addfile(sym)
+    out_ok = tmp_path / "out_ok"
+    _safe_extract_tar(ok_tar, out_ok)
+    assert (out_ok / "pkg/lib.so.1").read_bytes() == b"hello"
+    assert (out_ok / "pkg/lib.so").is_symlink()
+
+    # 2. Path traversal member is rejected
+    bad_trav = tmp_path / "bad_trav.tar.gz"
+    with tarfile.open(bad_trav, "w:gz") as tf:
+        info = tarfile.TarInfo("../escape.txt")
+        info.size = 1
+        tf.addfile(info, io.BytesIO(b"x"))
+    with pytest.raises(ValueError, match="Unsafe tar member path"):
+        _safe_extract_tar(bad_trav, tmp_path / "out_trav")
+
+    # 3. Escaping symlink is rejected
+    bad_sym = tmp_path / "bad_sym.tar.gz"
+    with tarfile.open(bad_sym, "w:gz") as tf:
+        sym = tarfile.TarInfo("pkg/evil")
+        sym.type = tarfile.SYMTYPE
+        sym.linkname = "../../etc/passwd"
+        tf.addfile(sym)
+    with pytest.raises(ValueError, match="Unsafe symlink target"):
+        _safe_extract_tar(bad_sym, tmp_path / "out_sym")
+
+    # 4. Hardlink is rejected
+    bad_lnk = tmp_path / "bad_lnk.tar.gz"
+    with tarfile.open(bad_lnk, "w:gz") as tf:
+        lnk = tarfile.TarInfo("pkg/hard")
+        lnk.type = tarfile.LNKTYPE
+        lnk.linkname = "pkg/lib.so.1"
+        tf.addfile(lnk)
+    with pytest.raises(ValueError, match="Unsupported tar member type"):
+        _safe_extract_tar(bad_lnk, tmp_path / "out_lnk")
