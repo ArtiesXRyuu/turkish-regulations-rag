@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T22:52:47.068599+00:00",
+  "generated_at_utc": "2026-12-06T22:55:43.786623+00:00",
   "evidence_root": "evidence/final-safety-patch-part-10-1d",
   "file_count": 19,
   "files_sha256": {
@@ -19,7 +19,7 @@
     "evidence/final-safety-patch-part-10-1d/pre-fix-reproduction.json": "73bd03b556d09848f90706cd3bb10775d04bf6499abbb34c851454362b5927ab",
     "evidence/final-safety-patch-part-10-1d/regression-summary.json": "0dd661168cf2adc9bf5dbad1cbb6dfae9b6386288cfd8c73dcb81e1e5e6b2044",
     "evidence/final-safety-patch-part-10-1d/remaining-limitations.json": "325975e5ea804b4dd1b2652a481317beab46ee9a5978186c307b672a99750a05",
-    "evidence/final-safety-patch-part-10-1d/security-summary.json": "dd703b7f7f37ada168cf0ea0c3f3ef7a26aefce7acae7216acc7d7f3cbe71790",
+    "evidence/final-safety-patch-part-10-1d/security-summary.json": "2bbf36d386f7a33bd4fd489b91b0f619a9bc7a1027e9745b560623a5eea0457b",
     "evidence/final-safety-patch-part-10-1d/targeted-model-execution-budget.json": "f90f5a0cebe6f6a67f5f72aaee698f3fe77c65cc8dbfda15b7756780faca1988",
     "evidence/final-safety-patch-part-10-1d/targeted-model-smoke-results.json": "3e99d6fbaaa3f67b7f6733e74368c4a53a20af91f335ccbab67c9fd7c69a9ecb"
   }

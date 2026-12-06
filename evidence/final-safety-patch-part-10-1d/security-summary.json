@@ -11,11 +11,13 @@
     "repository_security_history": {
       "command": ".venv/bin/python scripts/check_repository_security.py --history",
       "exit_code": 0,
-      "tracked_files": 834,
-      "reachable_history_blobs": 1063,
+      "tracked_files": 860,
+      "json_count": 436,
+      "reachable_history_blobs": 1106,
       "findings": 0,
       "prohibited_files": 0,
       "changed_protected_files": 0,
+      "part_10_1d_pre_patch_immutability_guard": "bc4e0887c0c9d095f874250bd4ebd3f07c1d9398",
       "status": "PASS"
     },
     "worker_seccomp_isolation_unit": {
