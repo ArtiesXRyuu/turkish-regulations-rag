@@ -1,0 +1,93 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:08.836993+00:00",
+  "status": "PASS",
+  "document_count": 14,
+  "broken_links": [],
+  "absolute_path_hits": [],
+  "documents": [
+    {
+      "path": "README.md",
+      "lines": 199,
+      "bytes": 17115,
+      "sha256": "78069cc95b6742365be2c6ce8306cb897a444e845d728ea70538052f65fbef7b"
+    },
+    {
+      "path": "ROADMAP.md",
+      "lines": 28,
+      "bytes": 6259,
+      "sha256": "b7050ab3ee1cfa725f87bd27fad814964a061062b6ebfc4bab652244a420cd9b"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "lines": 76,
+      "bytes": 11665,
+      "sha256": "610edd96c959852bbaf5c313da15ea6f04b38e84c66d701c52c6dadac922141e"
+    },
+    {
+      "path": "docs/architecture.md",
+      "lines": 253,
+      "bytes": 22013,
+      "sha256": "0bfa6abbd3e7978f524643bec0f4e42f6bc467d111af6c19aa2a0b8143b225b3"
+    },
+    {
+      "path": "docs/installation.md",
+      "lines": 248,
+      "bytes": 16061,
+      "sha256": "5cff94b5ea6965244c98d512fb90426d91283d281be6f2b46c34661e1ac81d2d"
+    },
+    {
+      "path": "docs/research-evaluation-history.md",
+      "lines": 63,
+      "bytes": 15310,
+      "sha256": "10f7afb6f9e0ecddff01ef7a7c91ded1b69da9eae1865e1a6816a39071c967e6"
+    },
+    {
+      "path": "docs/security-and-trust-boundaries.md",
+      "lines": 61,
+      "bytes": 9298,
+      "sha256": "9923482428489ff56c0967d8ca7f92b8ec946333f9e735606b52186883f01e14"
+    },
+    {
+      "path": "docs/testing-and-reproducibility.md",
+      "lines": 89,
+      "bytes": 5945,
+      "sha256": "f3063cfb2096086b9d7c7fbbfdb8fc2f0e3e29185df92326df949da317833f32"
+    },
+    {
+      "path": "docs/portfolio-and-interview.md",
+      "lines": 184,
+      "bytes": 32198,
+      "sha256": "24159153127914ff9a3c3c73708de4f493da16bba8e173de26a9d7f74a1edd3c"
+    },
+    {
+      "path": "docs/technical-booklet-index.md",
+      "lines": 166,
+      "bytes": 23547,
+      "sha256": "cb0a26fac156c664524b84fa5f1ff9b5081abbdd9dac59a3151a9561a3ddeda4"
+    },
+    {
+      "path": "docs/final-delivery.md",
+      "lines": 98,
+      "bytes": 9578,
+      "sha256": "226928ce7d0ccdd61c378d0a9f58c0a7804ad139c3b5cd7a7bf36c99ed81bc77"
+    },
+    {
+      "path": "docs/final-release-checklist.md",
+      "lines": 61,
+      "bytes": 7739,
+      "sha256": "17966e1931e699797cd004e7b02af3a61021c51f678ef957ca0d96afa1e71f70"
+    },
+    {
+      "path": "docs/final-workstation-handoff.md",
+      "lines": 179,
+      "bytes": 8932,
+      "sha256": "7b378d9108350bfe8e08810dcef4ea19c1da76c1a81df6cae070b48a66320e59"
+    },
+    {
+      "path": "docs/research-prototype-release-notes.md",
+      "lines": 40,
+      "bytes": 4363,
+      "sha256": "516c61207c1be44deb40be6cfb31d49e3eee9c458832eab28df811f16bc3e093"
+    }
+  ]
+}

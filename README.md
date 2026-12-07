@@ -169,6 +169,7 @@ See [docs/security-and-trust-boundaries.md](docs/security-and-trust-boundaries.m
 - **Testing, CI & Reproducibility:** [docs/testing-and-reproducibility.md](docs/testing-and-reproducibility.md)
 - **Portfolio, CV & Technical Interview Guide (TR/EN):** [docs/portfolio-and-interview.md](docs/portfolio-and-interview.md)
 - **Technical Booklet Master Index:** [docs/technical-booklet-index.md](docs/technical-booklet-index.md)
+- **Final Private Prototype Delivery & Workstation Handoff (PART 12):** [docs/final-delivery.md](docs/final-delivery.md) · [docs/final-release-checklist.md](docs/final-release-checklist.md) · [docs/final-workstation-handoff.md](docs/final-workstation-handoff.md) · [docs/research-prototype-release-notes.md](docs/research-prototype-release-notes.md)
 - **Roadmap & Changelog:** [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ---

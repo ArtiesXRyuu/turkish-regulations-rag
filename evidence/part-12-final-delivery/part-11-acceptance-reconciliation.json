@@ -1,0 +1,149 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:08.836993+00:00",
+  "purpose": "Reconcile actual delivered PART 11 artifacts and completed remote PR #14 / CI 47718343011 against the original P11-01..P11-20 assignment contract without mutating evidence/part-11-demo/.",
+  "part_11_pr": {
+    "headRefOid": "b5ddf990bee6b59c11146d880d95aadf0e7b594a",
+    "mergeCommit": {
+      "oid": "9314472a1cee7f14effb9910bb6150afb16560a3"
+    },
+    "mergedAt": "2026-12-06T23:59:19Z",
+    "number": 14,
+    "state": "MERGED",
+    "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/14"
+  },
+  "part_11_ci_run": {
+    "run_id": 47718343011,
+    "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/actions/runs/47718343011",
+    "ubuntu_python_3_12": "success",
+    "windows_python_3_12": "success"
+  },
+  "reconciled_criteria": [
+    {
+      "id": "P11-01",
+      "original_criterion": "Repository baseline and authorized branch",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/repository-verification.json"
+    },
+    {
+      "id": "P11-02",
+      "original_criterion": "Accurate project classification and README",
+      "status": "PASS",
+      "evidence": "README.md"
+    },
+    {
+      "id": "P11-03",
+      "original_criterion": "Actual architecture and component documentation",
+      "status": "PASS",
+      "evidence": "docs/architecture.md"
+    },
+    {
+      "id": "P11-04",
+      "original_criterion": "Reproducible installation documentation",
+      "status": "PASS",
+      "evidence": "docs/installation.md"
+    },
+    {
+      "id": "P11-05",
+      "original_criterion": "Verified deterministic research execution instructions",
+      "status": "PASS",
+      "evidence": "README.md, docs/installation.md, evidence/part-11-demo/cli-verification.json"
+    },
+    {
+      "id": "P11-06",
+      "original_criterion": "Optional hybrid research execution documentation",
+      "status": "PASS",
+      "evidence": "docs/installation.md, docs/architecture.md"
+    },
+    {
+      "id": "P11-07",
+      "original_criterion": "Actual local demonstration",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/demonstration-records.json"
+    },
+    {
+      "id": "P11-08",
+      "original_criterion": "Actual UI verification and screenshot evidence",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/ui-verification.json, evidence/part-11-demo/screenshots/ (6 PNGs)"
+    },
+    {
+      "id": "P11-09",
+      "original_criterion": "Historical research and experiment documentation",
+      "status": "PASS",
+      "evidence": "docs/research-evaluation-history.md"
+    },
+    {
+      "id": "P11-10",
+      "original_criterion": "Accurate benchmark interpretation",
+      "status": "PASS",
+      "evidence": "docs/research-evaluation-history.md, README.md"
+    },
+    {
+      "id": "P11-11",
+      "original_criterion": "Security and privacy documentation",
+      "status": "PASS",
+      "evidence": "docs/security-and-trust-boundaries.md"
+    },
+    {
+      "id": "P11-12",
+      "original_criterion": "Known limitations and responsible-use documentation",
+      "status": "PASS",
+      "evidence": "docs/security-and-trust-boundaries.md, README.md"
+    },
+    {
+      "id": "P11-13",
+      "original_criterion": "Testing and reproducibility documentation",
+      "status": "PASS",
+      "evidence": "docs/testing-and-reproducibility.md"
+    },
+    {
+      "id": "P11-14",
+      "original_criterion": "Historical evidence preservation",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/historical-evidence-integrity.json"
+    },
+    {
+      "id": "P11-15",
+      "original_criterion": "Accurate CV and portfolio material",
+      "status": "PASS",
+      "evidence": "docs/portfolio-and-interview.md"
+    },
+    {
+      "id": "P11-16",
+      "original_criterion": "Technical interview preparation",
+      "status": "PASS",
+      "evidence": "docs/portfolio-and-interview.md"
+    },
+    {
+      "id": "P11-17",
+      "original_criterion": "Technical booklet source index",
+      "status": "PASS",
+      "evidence": "docs/technical-booklet-index.md"
+    },
+    {
+      "id": "P11-18",
+      "original_criterion": "Documentation consistency and link validation",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/documentation-validation.json",
+      "note": "Link, repo-path, absolute-path, and structural/header-level Mermaid checks passed; full external Mermaid JS parser execution was not claimed or run."
+    },
+    {
+      "id": "P11-19",
+      "original_criterion": "Applicable regression and security verification",
+      "status": "PASS",
+      "evidence": "evidence/part-11-demo/regression-summary.json, evidence/part-11-demo/security-summary.json"
+    },
+    {
+      "id": "P11-20",
+      "original_criterion": "GitHub delivery and verified CI",
+      "status": "PASS",
+      "evidence": "PR #14 MERGED (9314472a1cee7f14effb9910bb6150afb16560a3); CI run 47718343011 Ubuntu + Windows Python 3.12 success"
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "pass": 20,
+    "fail": 0,
+    "blocked": 0
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:08.836993+00:00",
+  "project_license": "MIT",
+  "license_file": "LICENSE",
+  "license_scope_file": "LICENSE-SCOPE.md",
+  "scope_summary": "Newly authored application code, synthetic fixtures, and original documentation only.",
+  "provenance_categories": [
+    {
+      "category": "Modernized application source code (src/rag_chatbot/, tests/, scripts/)",
+      "license": "MIT (owner-approved, 2026-12-02)",
+      "redistribution_status": "Covered by LICENSE-SCOPE.md"
+    },
+    {
+      "category": "Synthetic demonstration & benchmark fixtures (data/evaluation/)",
+      "license": "MIT (synthetic original material)",
+      "redistribution_status": "Covered by LICENSE-SCOPE.md"
+    },
+    {
+      "category": "Original academic snapshots (legacy/sanitized/)",
+      "license": "Unresolved / Excluded from MIT grant",
+      "redistribution_status": "Read-only archive; provenance must be resolved before any public redistribution"
+    },
+    {
+      "category": "Real university/institutional regulations",
+      "license": "Not in repository; third-party/public-sector rights & KVKK/privacy unassessed",
+      "redistribution_status": "Excluded; never assume public accessibility grants redistribution rights"
+    },
+    {
+      "category": "dbmdz/bert-base-turkish-cased (b6e1de16)",
+      "license": "MIT (upstream)",
+      "redistribution_status": "Outside Git (.rag-models/); upstream license applies"
+    },
+    {
+      "category": "Qwen/Qwen3-1.7B-GGUF, Qwen3-4B-GGUF, Qwen3-0.6B, Qwen3-Embedding-0.6B, BAAI/bge-reranker-v2-m3",
+      "license": "Apache-2.0 (upstream)",
+      "redistribution_status": "Outside Git (.rag-models/); upstream license applies"
+    },
+    {
+      "category": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli (8adb042d)",
+      "license": "MIT (upstream)",
+      "redistribution_status": "Outside Git (.rag-models/); upstream license applies"
+    },
+    {
+      "category": "ggml-org/llama.cpp b13019",
+      "license": "MIT (upstream)",
+      "redistribution_status": "Outside Git (.rag-models/); upstream license applies"
+    },
+    {
+      "category": "Third-party Python dependencies (PyPI hash-locked)",
+      "license": "Respective upstream open-source licenses",
+      "redistribution_status": "Installed from official PyPI via hash-locked requirements"
+    }
+  ],
+  "unresolved_rights_and_privacy": [
+    "Historical academic archive (legacy/sanitized/) provenance must be resolved before any public redistribution.",
+    "Real institutional regulatory corpora require formal usage-rights, effective-status, and KVKK/privacy clearance before ingestion or redistribution."
+  ]
+}

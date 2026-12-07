@@ -1,0 +1,12 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:08.836993+00:00",
+  "command": "git fsck --full",
+  "exit_code": 0,
+  "status": "PASS",
+  "output_lines": [
+    "dangling blob 9812ff30feb84a8c20e77f65a4ddbc03a2c179dc",
+    "dangling blob 87430b2bbf06d59ca701693b97be015fa1a4e84a"
+  ],
+  "corrupt_or_missing_objects": [],
+  "note": "Dangling local blobs are benign unreferenced working objects; zero corrupt, missing, or broken objects."
+}

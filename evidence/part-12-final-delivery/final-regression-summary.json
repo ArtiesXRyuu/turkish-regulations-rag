@@ -1,0 +1,23 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:08.836993+00:00",
+  "status": "PASS",
+  "model_free_deterministic_suite": {
+    "command": ".venv/bin/pytest -m \"model_free and not os_isolation\" --require-optional -q",
+    "exit_code": 0,
+    "summary_line": "214 passed, 7 deselected, 12 warnings, 150 subtests passed in 41.23s",
+    "independent_tests_passed": 214,
+    "subtests_passed": 150,
+    "deselected_tests": 7,
+    "note": "Deselected tests are NOT counted as passes; tests and subtests are reported separately."
+  },
+  "linux_os_isolation_suite": {
+    "command": ".venv/bin/pytest tests/security/test_worker_isolation.py -v",
+    "exit_code": 0,
+    "summary_line": "============================== 2 passed in 0.88s ===============================",
+    "tests_passed": 2
+  },
+  "not_rerun_in_part_12": {
+    "historical_actual_model_tests": 5,
+    "reason": "PART 12 is a repository closure assignment; actual-model benchmark inference is explicitly not rerun."
+  }
+}

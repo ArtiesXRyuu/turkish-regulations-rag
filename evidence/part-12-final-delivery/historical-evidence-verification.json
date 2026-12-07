@@ -1,0 +1,37 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:08.836993+00:00",
+  "status": "PASS",
+  "total_manifest_covered_files_verified": 137,
+  "manifests": [
+    {
+      "manifest": "evidence/architecture-remediation-part-10-1b/evidence-manifest-sha256.json",
+      "checked_files": 36,
+      "mismatches": [],
+      "status": "PASS"
+    },
+    {
+      "manifest": "evidence/fresh-benchmark-part-10-1c/evidence-manifest-sha256.json",
+      "checked_files": 28,
+      "mismatches": [],
+      "status": "PASS"
+    },
+    {
+      "manifest": "evidence/targeted-remediation-part-10-1d/evidence-manifest-sha256.json",
+      "checked_files": 38,
+      "mismatches": [],
+      "status": "PASS"
+    },
+    {
+      "manifest": "evidence/final-safety-patch-part-10-1d/evidence-manifest-sha256.json",
+      "checked_files": 19,
+      "mismatches": [],
+      "status": "PASS"
+    },
+    {
+      "manifest": "evidence/part-11-demo/evidence-manifest-sha256.json",
+      "checked_files": 16,
+      "mismatches": [],
+      "status": "PASS"
+    }
+  ]
+}

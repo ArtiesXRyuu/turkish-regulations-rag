@@ -1,0 +1,88 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:08.836993+00:00",
+  "production_public_release_gate": "BLOCKED",
+  "research_prototype_delivery_limitations": [
+    {
+      "id": "RB-01",
+      "title": "Turkish zero-lexical-overlap paraphrase (A2) verification limitation",
+      "detail": "1/15 on unseen PART 10.1d pre-patch A2 paraphrases under conservative deterministic verification.",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-02",
+      "title": "No post-patch full 100-question benchmark rerun",
+      "detail": "Path B safety patch (4eb09bca) verified via targeted regression and smoke checks rather than a new 100q benchmark.",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-03",
+      "title": "Residual rule-based prompt-injection detection limits",
+      "detail": "Adversarial refusal uses deterministic patterns; DETERMINISTIC_EXTRACTIVE removes generative prompt-following surface (0 LLM calls).",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-04",
+      "title": "Physical ~32 GB Linux workstation verification pending",
+      "detail": "Reproducible commands verified on remote Linux x86_64; not yet executed on user's separate physical workstation.",
+      "status": "PENDING_USER"
+    }
+  ],
+  "product_quality_acceptance_blockers": [
+    {
+      "id": "RB-05",
+      "title": "Unmet historical strict-answer correctness objectives",
+      "detail": "PART 10.1d pre-patch unseen strict accuracy: 32/60 (53.33%) deterministic, 34/60 (56.67%) hybrid.",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-06",
+      "title": "Unmet historical abstention-precision objectives",
+      "detail": "PART 10.1d pre-patch hybrid safe abstention 35/40 (87.50%); deterministic 37/40 (92.50%) with high A2 false abstentions.",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-07",
+      "title": "Unmet historical citation factual-support objectives",
+      "detail": "Zero narrow UNSUPPORTED claims does not prove complete factual safety when contradicted/uncertain/incomplete support exists.",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-08",
+      "title": "Historical hybrid CPU latency failure",
+      "detail": "Qwen3-1.7B-GGUF:Q8_0 p95 = 31.867 s (PART 10.1d pre-patch) and 15.72 s (PART 10.1b dev) > 8.0 s budget.",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-09",
+      "title": "Independent human annotation and answer review pending",
+      "detail": "Prepared 100-question blinded review packages remain BLOCKED_NOT_PERFORMED.",
+      "status": "OPEN"
+    }
+  ],
+  "production_public_release_blockers": [
+    {
+      "id": "RB-10",
+      "title": "P09-21 OS-level worker filesystem confinement",
+      "detail": "Linux libseccomp enforces network denial, but full OS-level filesystem confinement is not implemented.",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-11",
+      "title": "P09-27 historical Hugging Face credential revocation",
+      "detail": "External token revocation remains unverified outside Git; requires manual user check.",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-12",
+      "title": "Real-document rights, provenance & KVKK/privacy clearance",
+      "detail": "Only synthetic fixtures/corpora are cleared; legacy/sanitized/ and real regulations require rights/privacy review.",
+      "status": "OPEN"
+    },
+    {
+      "id": "RB-13",
+      "title": "Non-loopback deployment and browser CSP hardening",
+      "detail": "Gradio UI is loopback-only (127.0.0.1, share=False); multi-user auth, TLS, and strict CSP review are out of scope.",
+      "status": "OPEN"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:08.836993+00:00",
+  "project": "turkish-regulations-rag",
+  "package_version": "0.9.0.dev0",
+  "classification": "EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE",
+  "visibility": "PRIVATE",
+  "production_public_release_gate": "BLOCKED",
+  "preferred_demo_profile": {
+    "mode": "DETERMINISTIC_EXTRACTIVE",
+    "generation_config": "configs/generation-part-10-1d-deterministic-research.yaml",
+    "retrieval_config": "configs/retrieval-part-06-8.yaml",
+    "backend": "faiss",
+    "embedding_descriptor": "part-06.7-bert.json",
+    "embedding_model": "dbmdz/bert-base-turkish-cased",
+    "embedding_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "generation_model_calls": 0
+  },
+  "optional_hybrid_profile": {
+    "mode": "HYBRID_LLM",
+    "generation_config": "configs/generation-part-10-1b-candidate-b.yaml",
+    "model": "Qwen/Qwen3-1.7B-GGUF:Q8_0",
+    "revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+    "runtime": "ggml-org/llama.cpp b13019 (Linux libseccomp network-denied worker)"
+  },
+  "primary_documentation": [
+    "README.md",
+    "ROADMAP.md",
+    "CHANGELOG.md",
+    "docs/architecture.md",
+    "docs/installation.md",
+    "docs/research-evaluation-history.md",
+    "docs/security-and-trust-boundaries.md",
+    "docs/testing-and-reproducibility.md",
+    "docs/portfolio-and-interview.md",
+    "docs/technical-booklet-index.md",
+    "docs/final-delivery.md",
+    "docs/final-release-checklist.md",
+    "docs/final-workstation-handoff.md",
+    "docs/research-prototype-release-notes.md"
+  ],
+  "preserved_evidence_manifests": [
+    "evidence/architecture-remediation-part-10-1b/evidence-manifest-sha256.json",
+    "evidence/fresh-benchmark-part-10-1c/evidence-manifest-sha256.json",
+    "evidence/targeted-remediation-part-10-1d/evidence-manifest-sha256.json",
+    "evidence/final-safety-patch-part-10-1d/evidence-manifest-sha256.json",
+    "evidence/part-11-demo/evidence-manifest-sha256.json"
+  ],
+  "part_11_screenshots": [
+    "evidence/part-11-demo/screenshots/desktop-abstention.png",
+    "evidence/part-11-demo/screenshots/desktop-adversarial-refusal.png",
+    "evidence/part-11-demo/screenshots/desktop-initial-health.png",
+    "evidence/part-11-demo/screenshots/desktop-multi-source.png",
+    "evidence/part-11-demo/screenshots/desktop-supported.png",
+    "evidence/part-11-demo/screenshots/mobile-condition-supported.png"
+  ],
+  "pull_requests": [
+    {
+      "number": 1,
+      "state": "MERGED",
+      "merge_commit": "f9f0abaa06f3b5bde34cf4cdd7c79b14f5b5f64f",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/1"
+    },
+    {
+      "number": 2,
+      "state": "MERGED",
+      "merge_commit": "79ab6e7a92739d9119f4d6ddea0710811b90180b",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/2"
+    },
+    {
+      "number": 3,
+      "state": "MERGED",
+      "merge_commit": "9885b898df5f84ce7cee8abfcc9c3918c56ab9f1",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/3"
+    },
+    {
+      "number": 4,
+      "state": "MERGED",
+      "merge_commit": "526023944ec76ce9cbd2ff3075494676f9f1ae0a",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/4"
+    },
+    {
+      "number": 5,
+      "state": "MERGED",
+      "merge_commit": "733e8e4a80362b822f35099898f5a7ea628b918a",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/5"
+    },
+    {
+      "number": 6,
+      "state": "MERGED",
+      "merge_commit": "2f7e83a9763d37a2025d2fe232d8e870c62a307b",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/6"
+    },
+    {
+      "number": 7,
+      "state": "MERGED",
+      "merge_commit": "063cdf0d05e6f5618320594116e7c0a97d51ad30",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/7"
+    },
+    {
+      "number": 8,
+      "state": "MERGED",
+      "merge_commit": "b7c5cba600998fbd32bb89715dc9795b8654400b",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/8"
+    },
+    {
+      "number": 9,
+      "state": "MERGED",
+      "merge_commit": "27613d47d062adf76009ef42043309d21977e3ff",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/9"
+    },
+    {
+      "number": 10,
+      "state": "MERGED",
+      "merge_commit": "8d5f2eef6546a255ff3e1ff5c848b700518261f6",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/10"
+    },
+    {
+      "number": 11,
+      "state": "MERGED",
+      "merge_commit": "5ba12f4661b20ea4e7d8d263e85080e6db713817",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/11"
+    },
+    {
+      "number": 12,
+      "state": "MERGED",
+      "merge_commit": "0d4c8bc6a1c1907b102cd33426b45ab18501aa52",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/12"
+    },
+    {
+      "number": 13,
+      "state": "MERGED",
+      "merge_commit": "cc6c0f4c535fdce5804f657c1b901f475c74a95e",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/13"
+    },
+    {
+      "number": 14,
+      "state": "MERGED",
+      "merge_commit": "9314472a1cee7f14effb9910bb6150afb16560a3",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/14"
+    }
+  ],
+  "unavailable_records": [
+    "Turn-by-turn historical interactive prompt transcripts",
+    "Independent blinded 100-question human evaluation scores (BLOCKED_NOT_PERFORMED)",
+    "Post-patch full 100-question benchmark rerun",
+    "Physical ~32 GB Linux workstation execution logs",
+    "External Hugging Face P09-27 credential revocation confirmation",
+    "Final external PDF technical booklet (authored separately outside PART 12)"
+  ]
+}
