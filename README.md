@@ -2,7 +2,9 @@
 
 A local, CPU-first research prototype for answering Turkish regulatory questions with verifiable citations. It combines Turkish BERT, FAISS and BM25 retrieval with weighted Reciprocal Rank Fusion (RRF), structured evidence from TXT, PDF, DOCX and XLSX documents, and independent factual verification. The Turkish Gradio interface runs on loopback only.
 
-> **Project Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE` · **Version:** `0.9.0.dev0` · **Repository Visibility:** `PRIVATE` · **PART 09 Release Gate:** `BLOCKED`
+> **Project Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE` · **Version:** `0.9.0.dev0` · **Repository Visibility:** `PUBLIC` (current hosting; historical private prototype classification retained) · **PART 09 Release Gate:** `BLOCKED`
+>
+> Public hosting does not resolve the open rights, credential-revocation or deployment gates. The historical private prototype designation records the original acceptance scope; public redistribution remains unapproved pending review.
 > **Scope Notice:** This repository is a documented, reproducible local research prototype evaluated exclusively on approved synthetic fixtures and frozen synthetic regulatory corpora. It is **not** a production release, does **not** provide legal advice, and does **not** redistribute real institutional regulations or pretrained model weights.
 
 ---
@@ -169,7 +171,7 @@ See [docs/security-and-trust-boundaries.md](docs/security-and-trust-boundaries.m
 - **Testing, CI & Reproducibility:** [docs/testing-and-reproducibility.md](docs/testing-and-reproducibility.md)
 - **Portfolio, CV & Technical Interview Guide (TR/EN):** [docs/portfolio-and-interview.md](docs/portfolio-and-interview.md)
 - **Technical Booklet Master Index:** [docs/technical-booklet-index.md](docs/technical-booklet-index.md)
-- **Final Private Prototype Delivery & Workstation Handoff (PART 12):** [docs/final-delivery.md](docs/final-delivery.md) · [docs/final-release-checklist.md](docs/final-release-checklist.md) · [docs/final-workstation-handoff.md](docs/final-workstation-handoff.md) · [docs/research-prototype-release-notes.md](docs/research-prototype-release-notes.md)
+- **Historical Prototype Delivery & Workstation Handoff (PART 12):** [docs/final-delivery.md](docs/final-delivery.md) · [docs/final-release-checklist.md](docs/final-release-checklist.md) · [docs/final-workstation-handoff.md](docs/final-workstation-handoff.md) · [docs/research-prototype-release-notes.md](docs/research-prototype-release-notes.md)
 - **Historical development records (not current setup instructions):** [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) · [source provenance](docs/source-provenance.md)
 
 ---

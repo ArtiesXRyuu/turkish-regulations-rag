@@ -1,7 +1,7 @@
 # Technical Booklet Master Index
 
 > **Purpose:** Historical repository-relative inventory for preparing a standalone technical booklet, engineering monograph, or portfolio deep-dive covering the entire lifecycle of `turkish-regulations-rag` (`0.9.0.dev0`).
-> **Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE` (repository visibility: `PRIVATE`; PART 09 release gate: `BLOCKED`).
+> **Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE` (historical delivery visibility: `PRIVATE`; current GitHub hosting: `PUBLIC`; PART 09 release gate: `BLOCKED`).
 
 ---
 
@@ -17,7 +17,7 @@
 | PART 07 | Local grounded generation (`grounded-v1`, `Qwen/Qwen3-0.6B`) & claim verification | PR #5 | `733e8e4a80362b822f53099898f5a7ea628b918a` | `docs/generation-architecture.md`, `docs/grounded-generation.md`, `docs/claim-verification.md`, `docs/citation-validation.md`, `docs/local-model-selection.md` | `evidence/generation/` |
 | PART 08 | Loopback Turkish Gradio UI & operational security | PR #6 | `2f7e83a9763d37a2025d2fe232d8e870c62a307b` | `docs/gradio-architecture.md`, `docs/local-ui-quickstart.md`, `docs/operational-security.md` | `evidence/ui/` |
 | PART 09 | Automated testing, security hardening, `libseccomp` isolation & Ubuntu/Windows CI | PR #7 | `063cdf0d05e6f5618320594116e7c0a97d51ad30` | `docs/testing-strategy.md`, `docs/reproducible-installation.md`, `docs/runtime-isolation.md`, `docs/security-assessment.md`, `docs/security-release-gate.md`, `docs/continuous-integration.md`, `docs/software-supply-chain.md` | `evidence/testing-security/` |
-| PART 10 | 120-question synthetic Turkish regulatory benchmark & CPU performance | PR #8, PR #9 | `b7c5cba600998fbd32bb89715dc9795b8654400b`, `27613d47d062adf76009ef42043309d21977e3ff` | `docs/benchmark-part-10.md`, `docs/engineering-handoff-part-10.md` (historical revision `57785222a3de28f728770e95bcf543186a8d1714`), `docs/engineering-handoff-index.json` | `evidence/benchmark/` |
+| PART 10 | 120-question synthetic Turkish regulatory benchmark & CPU performance | PR #8, PR #9 | `b7c5cba600998fbd32bb89715dc9795b8654400b`, `27613d47d062adf76009ef42043309d21977e3ff` | `docs/benchmark-part-10.md`, `docs/engineering-handoff-part-10.md` (historical revision `57785222a3de28f728770e95bcf543186a8d1714`), `docs/engineering-handoff-index.json` (historical snapshot index) | `evidence/benchmark/` |
 | PHASE 04 & PART 10.1a | Oracle-Context diagnostics & controlled model selection (`Qwen3-0.6B`, `1.7B-Q8_0`, `4B-Q4_K_M`) | PR #10 | `8d5f2eef6546a255ff3e1ff5c848b700518261f6` | `docs/oracle-diagnostic-reproduction.md`, `docs/model-selection-part-10-1a.md`, `docs/candidate-b-implementation-design.md` | `evidence/oracle-diagnostics/`, `evidence/model-selection-part-10-1a/` |
 | PART 10.1b | Opt-in decoupled Candidate B (`candidate-b-v1`), positive-support verifier & persistent seccomp GGUF runtime | PR #11 | `5ba12f4661b20ea4e7d8d263e85080e6db713817` | `docs/candidate-b-part-10-1b.md` | `evidence/architecture-remediation-part-10-1b/` |
 | PART 10.1c | Frozen unseen 20-doc / 100-question generalization benchmark (Deterministic vs Hybrid `Qwen3-1.7B-Q8_0`) | PR #12 | `0d4c8bc6a1c1907b102cd33426b45ab18501aa52` | `docs/fresh-benchmark-part-10-1c.md` | `evidence/fresh-benchmark-part-10-1c/`, `data/evaluation/part-10-1c/` |

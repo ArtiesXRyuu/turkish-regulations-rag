@@ -1,7 +1,7 @@
 # Final Release Checklist & Unresolved Blocker Register
 
 > **Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE` (`0.9.0.dev0`)
-> **Private Research-Prototype Delivery:** Ready upon user review and merge of the PART 12 PR.
+> **Historical Private Research-Prototype Delivery:** PART 12 merged. The current repository is public; public hosting does not close the rights or release gates.
 > **Production / Public Release Gate (`v1.0.0` / `PUBLIC`):** **`BLOCKED`** — unresolved product-quality and security blockers remain open and are preserved without lowering thresholds.
 
 ---
@@ -39,7 +39,7 @@ Machine-readable source: `evidence/part-12-final-delivery/final-release-blocker-
 | `RB-08` | **Historical hybrid CPU latency failure:** `Qwen3-1.7B-GGUF:Q8_0` hybrid mode recorded `p95 = 31.867 s` (PART 10.1d pre-patch) and `p95 = 15.72 s` (PART 10.1b dev), exceeding the `8.0 s` interactive latency budget (`B10B-24 NOT_MET`) | Open | `docs/research-evaluation-history.md` |
 | `RB-09` | **Independent human annotation and answer review:** Prepared blinded 100-question review packages (PART 10.1c & PART 10.1d) remain `BLOCKED_NOT_PERFORMED` | Open | `evidence/targeted-remediation-part-10-1d/fresh-validation-eval/fresh-part-10-1d-human-review-package.json` |
 
-### Category C — Production & Public-Release Blockers (Hard Gates Keeping Release `BLOCKED` & Repo `PRIVATE`)
+### Category C — Production & Public-Release Blockers (Hard Gates Keeping Release and Public Redistribution `BLOCKED`)
 
 | ID | Blocker | Status | Reference |
 |---|---|---|---|
@@ -50,12 +50,12 @@ Machine-readable source: `evidence/part-12-final-delivery/final-release-blocker-
 
 ---
 
-## 3. Manual User Actions Required Outside Agent Scope
+## 3. Outstanding Verification and Governance Actions
 
-1. **Review and Merge PART 12 PR:** Inspect the pull request created from `part-12-final-delivery` targeting `main`, verify Ubuntu + Windows CI status, and merge manually if satisfied.
+1. **PART 12 delivery:** The PR was merged; subsequent source changes require their own CI review.
 2. **Manual `P09-27` Historical Credential-Revocation Verification (Outside Git):**
    - Sign in directly to your Hugging Face account (`https://huggingface.co/settings/tokens`) from your own browser (never share tokens in chat or Git).
    - Confirm that any legacy token previously used during the historical notebook phase has been revoked/deleted and does not appear as active.
    - If you wish to close `P09-27` in a future governance record, record only the revocation confirmation date and non-secret token status (never paste token values).
 3. **Optional Physical Linux Workstation Verification (~32 GB RAM):** Follow `docs/final-workstation-handoff.md` to clone/update the repo, verify `.rag-models/` SHA-256 digests, run the deterministic CLI smoke test, and launch the loopback Gradio UI on `127.0.0.1`.
-4. **Separate Explicit Authorization Before Any Future Action:** Keep repository `PRIVATE`, keep version `0.9.0.dev0`, and do not create a `v1.0.0` tag or GitHub Release unless all Category B and Category C blockers are resolved and separately authorized.
+4. **Separate Explicit Authorization Before Any Future Action:** Restore restricted repository access pending rights and credential verification. Keep version `0.9.0.dev0`; do not create a `v1.0.0` tag or GitHub Release unless all Category B and Category C blockers are resolved and separately authorized.

@@ -2,7 +2,8 @@
 
 > **Document Type:** Documentation-only closure notes (NOT a GitHub Release, NOT a Git version tag, NOT a `v1.0.0` stable release).
 > **Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE`
-> **Repository Visibility:** `PRIVATE`
+> **Repository Visibility at prototype delivery:** `PRIVATE`
+> **Current hosting:** `PUBLIC`; unresolved release and redistribution gates remain open.
 > **Production / Public Release Gate:** `BLOCKED`
 
 ---

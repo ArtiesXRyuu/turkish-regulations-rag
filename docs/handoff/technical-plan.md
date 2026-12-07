@@ -1,6 +1,6 @@
 # Repository-safe technical plan
 
-The original technical plan PDF was unavailable. This working plan reflects the documented roadmap, the staged prompts and verified local evidence. Remaining future stage criteria are operational targets, not a transcription of missing PDF text. The user supplies detailed future prompts.
+The original technical plan PDF was unavailable. This historical working plan reflects the documented roadmap, staged specifications and verified local evidence. Planned criteria are operational targets, not a transcription of missing PDF text.
 
 | Part | Work | Acceptance or planned evidence |
 |---|---|---|

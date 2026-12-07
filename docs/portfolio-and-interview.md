@@ -4,7 +4,7 @@
 > **Important Disclosure:** All metrics and descriptions in this document strictly separate historical pre-patch benchmark measurements, post-patch regression checks, and bounded local demonstrations. Do **not** describe this repository as production-ready, and do **not** present development-split scores (`36/40 = 90.0%` in PART 10.1b) or pre-patch benchmark totals (`69/100` in PART 10.1d) as patched unseen generalization accuracy.
 
 
-The following descriptions summarize the project's technical work. Adapt CV wording to the work personally performed, reviewed or validated; distinguish individual contributions from tool-assisted implementation. See the repository's development history and source provenance for the underlying records.
+The following descriptions summarize the project's technical work. Individual contributions and tool-assisted implementation are distinct from overall project capability. The development history and source provenance provide the underlying records.
 
 ---
 
