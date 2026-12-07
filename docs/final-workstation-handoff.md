@@ -1,7 +1,7 @@
-# Final Physical Linux Workstation Handoff Guide
+# Linux workstation setup and validation
 
 > **Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE` (`0.9.0.dev0`)
-> **Scope Notice:** The commands in this guide were verified on a remote Linux x86_64 CPython 3.12 environment. They have **not** been executed on the user's separate physical Linux workstation (~32 GB RAM). Treat physical-workstation execution as a pending manual user verification step. No GPU inference is required.
+> **Scope Notice:** The commands in this guide were verified on a remote Linux x86_64 CPython 3.12 environment. They have **not** been executed on the target physical Linux workstation (~32 GB RAM). Physical-workstation validation remains pending. No GPU inference is required.
 
 ---
 
@@ -17,7 +17,7 @@
 
 ## 2. Repository Clone or Update
 
-Clone the private repository (or update an existing local checkout) and check out `main` after merging the PART 12 PR (or the authorized branch `part-12-final-delivery`):
+Clone the private repository or update an existing local checkout. Use `main`, which contains the merged PART 12 delivery:
 
 ```bash
 # Fresh clone (requires authenticated GitHub access to the private repository)

@@ -1,11 +1,14 @@
-# Portfolio, CV Materials & Technical Interview Preparation
+# Project summary and technical interview reference
 
 > **Project Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE` (Version `0.9.0.dev0`).
 > **Important Disclosure:** All metrics and descriptions in this document strictly separate historical pre-patch benchmark measurements, post-patch regression checks, and bounded local demonstrations. Do **not** describe this repository as production-ready, and do **not** present development-split scores (`36/40 = 90.0%` in PART 10.1b) or pre-patch benchmark totals (`69/100` in PART 10.1d) as patched unseen generalization accuracy.
 
+
+The following descriptions summarize the project's technical work. Adapt CV wording to the work personally performed, reviewed or validated; distinguish individual contributions from tool-assisted implementation. See the repository's development history and source provenance for the underlying records.
+
 ---
 
-## 1. Portfolio & CV Descriptions — Turkish (Türkçe)
+## 1. Turkish project descriptions
 
 ### Kısa Proje Başlıkları (Önerilen Seçenekler)
 
@@ -34,7 +37,7 @@ Kilitli ve önceden görülmemiş iki ayrı 100 soruluk sentetik benchmark (PART
 
 ---
 
-## 2. Portfolio & CV Descriptions — English
+## 2. English project descriptions
 
 ### Concise Project Titles
 
