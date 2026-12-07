@@ -1,5 +1,7 @@
 # Development environment
 
+> Historical environment and verification log for the earlier development stages. For current dependency locks, supported profiles and installation commands, use [installation](installation.md).
+
 ## Runtime choice
 
 CPython 3.12 is the supported minor version for this foundation. The available local interpreter was 3.12.14. The branch is still supported upstream and provides all runtime and testing functionality needed here. Linux with CPython 3.12 is a portability target. Future binary wheel compatibility remains unverified. [Official Python support table](https://devguide.python.org/versions/)

@@ -1,4 +1,4 @@
-# Reproducible Installation, Deterministic Quick-Start, and Optional Hybrid Guide
+# Installation and local inference
 
 - **Project Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE`
 - **Supported Python Version:** CPython `3.12` (`>=3.12,<3.13`, verified on `3.12.16` Linux and `3.12.x` Windows CI)
@@ -20,7 +20,7 @@
 
 ## 2. Clean Clone and Staged Hash-Locked Installation
 
-### 2.1 Clone and Create Isolated CPython 3.12 Virtual Environment
+### 2.1 Clone and create a Python 3.12 virtual environment
 
 ```bash
 git clone https://github.com/ArtiesXRyuu/turkish-regulations-rag.git

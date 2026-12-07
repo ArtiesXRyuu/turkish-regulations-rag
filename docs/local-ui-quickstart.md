@@ -1,5 +1,7 @@
 # Local Gradio research interface
 
+> These instructions document the earlier PART 08 UI profiles. For the preferred current `DETERMINISTIC_EXTRACTIVE` demonstration, use the [README quick start](../README.md#4-quick-start-local-cpu-demonstration) or [installation guide](installation.md).
+
 Use CPython 3.12 from the repository root. Install the document, vector and CPU model profiles as appropriate for the demonstration. The optional Gradio profile is independently hash-locked for Linux x86_64. Install it last so its compatible `tomlkit` pin takes precedence over the historical CPU-only lock.
 
 ```sh

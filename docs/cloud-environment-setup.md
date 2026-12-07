@@ -1,5 +1,7 @@
 # Cloud environment setup
 
+> Historical migration setup instructions. The branch and environment requirements below describe the earlier cloud checkpoint. Use [installation](installation.md) for current setup.
+
 Select the private repository `ArtiesXRyuu/turkish-regulations-rag` and the verified migration branch `migration/part-06-cloud-handoff`. Select a Cloud environment that can access this repository and run CPython 3.12. Use the official PyPI index under the environment's network policy. CPU is sufficient for the model-free phase. No credential, live downloader, server or model download is part of setup.
 
 From the repository root:

@@ -1,5 +1,7 @@
 # Codex Cloud handoff — PART 01–06.6
 
+> Historical development record for version `0.5.3.dev0`; the branch and acceptance status below describe that checkpoint, not the current release. For current installation and validation, see [installation](installation.md) and [final delivery](final-delivery.md).
+
 ## Identity and boundary
 
 Current development version `0.5.3.dev0`. Repository: `ArtiesXRyuu/turkish-regulations-rag`. PART 06.7 branch: `part-06.7-model-validation`, based on merged PART 06.6 main commit `9885b898df5f84ce7cee8abfcc9c3918c56ab9f1`. Objective: grounded Turkish question answering for Kırıkkale University regulations and administrative documents. The university-era Colab notebook is historical evidence. The independent modernized package is a CPU-first, synthetic-verified Python RAG research baseline. No real document is approved for default indexing.

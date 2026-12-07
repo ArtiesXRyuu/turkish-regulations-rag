@@ -1,13 +1,13 @@
 # Turkish Regulations RAG (`turkish-regulations-rag`)
 
-**Source-grounded, CPU-first Turkish regulatory Retrieval-Augmented Generation (RAG) research prototype** combining pinned Turkish BERT dense retrieval, native FAISS, BM25, weighted Reciprocal Rank Fusion (RRF), format-independent evidence bundling (`TXT`/`PDF`/`DOCX`/`XLSX`), independent positive-support factual verification, and a loopback-only Turkish Gradio interface.
+A local, CPU-first research prototype for answering Turkish regulatory questions with verifiable citations. It combines Turkish BERT, FAISS and BM25 retrieval with weighted Reciprocal Rank Fusion (RRF), structured evidence from TXT, PDF, DOCX and XLSX documents, and independent factual verification. The Turkish Gradio interface runs on loopback only.
 
 > **Project Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE` · **Version:** `0.9.0.dev0` · **Repository Visibility:** `PRIVATE` · **PART 09 Release Gate:** `BLOCKED`
 > **Scope Notice:** This repository is a documented, reproducible local research prototype evaluated exclusively on approved synthetic fixtures and frozen synthetic regulatory corpora. It is **not** a production release, does **not** provide legal advice, and does **not** redistribute real institutional regulations or pretrained model weights.
 
 ---
 
-## 1. Key Capabilities & Research Focus
+## 1. Features
 
 - **Hybrid Turkish Regulatory Retrieval:** Combines pinned `dbmdz/bert-base-turkish-cased` dense embeddings, native CPU `FAISS`, exact-anchor `BM25`, and weighted RRF (`0.60` dense / `0.40` BM25) over Turkish legal structure (`BÖLÜM` / `MADDE` / `GEÇİCİ MADDE` / fıkra / bent).
 - **Decoupled Candidate B Evidence Architecture:** Separates Turkish question decomposition, format-independent logical evidence bundling (including PDF soft-wrap reassembly and XLSX row isolation), selection, independent positive-support & typed active-conflict verification, and deterministic citation rendering.
@@ -35,7 +35,7 @@ For full component, ingestion/indexing, Candidate B pipeline, deterministic-vs-h
 
 ---
 
-## 3. Live Local Turkish Interface (Actual Rendered Screenshots)
+## 3. Local interface
 
 Captured directly from the loopback Gradio server (`127.0.0.1`, `share=False`, `0` external network requests, `0` page errors) running `DETERMINISTIC_EXTRACTIVE` with real pinned `dbmdz/bert-base-turkish-cased` + native `FAISS` on the 7 approved synthetic fixtures (see [evidence/part-11-demo/ui-verification.json](evidence/part-11-demo/ui-verification.json)).
 
@@ -103,7 +103,7 @@ For optional `HYBRID_LLM` setup (`Qwen/Qwen3-1.7B-GGUF:Q8_0` + pinned `llama.cpp
 
 ---
 
-## 5. Verified Local Demonstration Examples
+## 5. Demonstration results
 
 All 7 scenarios below were executed directly on the approved 7-document synthetic corpus using real pinned Turkish BERT + native FAISS + `DETERMINISTIC_EXTRACTIVE` (`model_calls = 0`; cold service startup `11.26 s`, full outputs in [evidence/part-11-demo/demonstration-records.json](evidence/part-11-demo/demonstration-records.json)). These are **illustrative bounded demonstrations**, not a statistical benchmark.
 
@@ -119,7 +119,7 @@ All 7 scenarios below were executed directly on the approved 7-document syntheti
 
 ---
 
-## 6. Research & Evaluation Summary (Strict Provenance Separation)
+## 6. Research and evaluation
 
 Evaluation results are strictly separated by partition and code revision. Development-split metrics are **not** unseen generalization accuracy, and historical pre-patch benchmark scores are **not** post-patch benchmark reruns.
 
@@ -138,7 +138,7 @@ Full chronological history, metric definitions, audit findings (`F-01`–`F-10`)
 
 - **Artifact & Supply-Chain Integrity:** Pinned model revisions and SHA-256 verification (`safetensors` only, `trust_remote_code=False`, safe `tar` extraction, hash-locked Linux install, secret & protected-evidence history scanning via `scripts/check_repository_security.py`).
 - **Runtime Isolation:** Loopback-only UI (`127.0.0.1`), disabled uploads/file-routes/sharing/telemetry, and Linux `PR_SET_NO_NEW_PRIVS` + `libseccomp` network denial for local model workers (`worker_network_denied = True`).
-- **Honest Open Limitations (Why Release Gate Remains `BLOCKED`):**
+- **Open limitations (release gate: `BLOCKED`):**
   1. **Zero-lexical-overlap Turkish paraphrases (`A2`):** Conservative deterministic verification scored `1/15` on unseen `A2` paraphrases in PART 10.1d (pre-patch); semantic NLI verification remains an open research item.
   2. **Independent Human Review Pending:** Blinded 100-question human annotation review remains `BLOCKED_NOT_PERFORMED`.
   3. **Unresolved PART 09 Security Gate Items:** `P09-21` (full worker filesystem confinement beyond `libseccomp` network denial) and `P09-27` (external attestation of historical credential revocation outside Git).
@@ -148,7 +148,7 @@ See [docs/security-and-trust-boundaries.md](docs/security-and-trust-boundaries.m
 
 ---
 
-## 8. Repository Layout & Documentation Index
+## 8. Repository layout and documentation
 
 | Path | Description |
 |---|---|
@@ -170,7 +170,7 @@ See [docs/security-and-trust-boundaries.md](docs/security-and-trust-boundaries.m
 - **Portfolio, CV & Technical Interview Guide (TR/EN):** [docs/portfolio-and-interview.md](docs/portfolio-and-interview.md)
 - **Technical Booklet Master Index:** [docs/technical-booklet-index.md](docs/technical-booklet-index.md)
 - **Final Private Prototype Delivery & Workstation Handoff (PART 12):** [docs/final-delivery.md](docs/final-delivery.md) · [docs/final-release-checklist.md](docs/final-release-checklist.md) · [docs/final-workstation-handoff.md](docs/final-workstation-handoff.md) · [docs/research-prototype-release-notes.md](docs/research-prototype-release-notes.md)
-- **Roadmap & Changelog:** [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md)
+- **Historical development records (not current setup instructions):** [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) · [early cloud handoff](docs/cloud-handoff.md) · [benchmark engineering handoff](docs/engineering-handoff-part-10.md) · [source provenance](docs/source-provenance.md)
 
 ---
 
