@@ -1,5 +1,7 @@
 # PART 10 engineering handoff for Google Antigravity
 
+> Historical engineering handoff for PART 10, retained with its original environment and provenance details. For the current research prototype, see [final delivery](final-delivery.md) and [installation](installation.md).
+
 ## Baseline and custody
 
 The private repository is `ArtiesXRyuu/turkish-regulations-rag`. The verified application baseline is `main` at `b7c5cba600998fbd32bb89715dc9795b8654400b`, tree `41311cf5d980423fb872b8dc499af1daad9a1a0c`, version `0.9.0.dev0`. It contains all 583 tracked files at the time of this handoff. PR #8 merged the PART 10 branch ending at `e47d366636f59bfc0e08e8aa18745d649ef4e8fb`. The locked inference commit was `8b1fbbbac41d400f8354667d9814e8737e8f8dac`. These three identifiers represent the merged application, the final evidence branch and the exact experimental implementation respectively. [PART 10 pull request](https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/8), [locked freeze](../evidence/benchmark/final-freeze.json)

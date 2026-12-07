@@ -62,7 +62,7 @@ To enable real local `dbmdz/bert-base-turkish-cased` inference on CPU, also inst
 
 ```bash
 .venv/bin/python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes \
-  -r requirements-models-cpu-linux.txt
+  -r requirements-model-cpu-linux.txt
 .venv/bin/python -m pip check
 ```
 

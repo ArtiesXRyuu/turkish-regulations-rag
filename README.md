@@ -170,7 +170,7 @@ See [docs/security-and-trust-boundaries.md](docs/security-and-trust-boundaries.m
 - **Portfolio, CV & Technical Interview Guide (TR/EN):** [docs/portfolio-and-interview.md](docs/portfolio-and-interview.md)
 - **Technical Booklet Master Index:** [docs/technical-booklet-index.md](docs/technical-booklet-index.md)
 - **Final Private Prototype Delivery & Workstation Handoff (PART 12):** [docs/final-delivery.md](docs/final-delivery.md) · [docs/final-release-checklist.md](docs/final-release-checklist.md) · [docs/final-workstation-handoff.md](docs/final-workstation-handoff.md) · [docs/research-prototype-release-notes.md](docs/research-prototype-release-notes.md)
-- **Development history:** [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) · [early cloud handoff](docs/cloud-handoff.md) · [benchmark engineering handoff](docs/engineering-handoff-part-10.md) · [source provenance](docs/source-provenance.md)
+- **Historical development records (not current setup instructions):** [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) · [early cloud handoff](docs/cloud-handoff.md) · [benchmark engineering handoff](docs/engineering-handoff-part-10.md) · [source provenance](docs/source-provenance.md)
 
 ---
 
