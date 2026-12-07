@@ -1,0 +1,319 @@
+{
+  "generated_at_utc": "2026-12-07T00:03:08.836993+00:00",
+  "tracked_files_baseline_count": 884,
+  "source_modules_count": 60,
+  "source_modules": [
+    "src/rag_chatbot/__init__.py",
+    "src/rag_chatbot/__main__.py",
+    "src/rag_chatbot/acquisition.py",
+    "src/rag_chatbot/advanced_chunks.py",
+    "src/rag_chatbot/chunking.py",
+    "src/rag_chatbot/cli.py",
+    "src/rag_chatbot/config.py",
+    "src/rag_chatbot/corpus.py",
+    "src/rag_chatbot/development_eval.py",
+    "src/rag_chatbot/document_input.py",
+    "src/rag_chatbot/document_parsers.py",
+    "src/rag_chatbot/document_structure.py",
+    "src/rag_chatbot/embedding_providers.py",
+    "src/rag_chatbot/embeddings.py",
+    "src/rag_chatbot/evaluation/__init__.py",
+    "src/rag_chatbot/evaluation/metrics.py",
+    "src/rag_chatbot/evidence_assessment.py",
+    "src/rag_chatbot/evidence_bundles.py",
+    "src/rag_chatbot/factual_verification.py",
+    "src/rag_chatbot/generation.py",
+    "src/rag_chatbot/grounded/__init__.py",
+    "src/rag_chatbot/grounded/candidate_b.py",
+    "src/rag_chatbot/grounded/claims.py",
+    "src/rag_chatbot/grounded/cli.py",
+    "src/rag_chatbot/grounded/gguf_runtime.py",
+    "src/rag_chatbot/grounded/inventory.py",
+    "src/rag_chatbot/grounded/local_model.py",
+    "src/rag_chatbot/grounded/pipeline.py",
+    "src/rag_chatbot/grounded/prompts.py",
+    "src/rag_chatbot/grounded/service.py",
+    "src/rag_chatbot/grounded/settings.py",
+    "src/rag_chatbot/index_lifecycle.py",
+    "src/rag_chatbot/indexing_cli.py",
+    "src/rag_chatbot/indexing_corpus.py",
+    "src/rag_chatbot/ingestion.py",
+    "src/rag_chatbot/ingestion_cli.py",
+    "src/rag_chatbot/model_inventory.py",
+    "src/rag_chatbot/model_worker.py",
+    "src/rag_chatbot/pipeline.py",
+    "src/rag_chatbot/preprocessing.py",
+    "src/rag_chatbot/query_processing.py",
+    "src/rag_chatbot/question_analysis.py",
+    "src/rag_chatbot/ranking.py",
+    "src/rag_chatbot/reranking.py",
+    "src/rag_chatbot/retrieval.py",
+    "src/rag_chatbot/retrieval_cli.py",
+    "src/rag_chatbot/retrieval_engine.py",
+    "src/rag_chatbot/retrieval_evaluation.py",
+    "src/rag_chatbot/schemas.py",
+    "src/rag_chatbot/semantic_evidence.py",
+    "src/rag_chatbot/source_support.py",
+    "src/rag_chatbot/synthetic.py",
+    "src/rag_chatbot/ui/__init__.py",
+    "src/rag_chatbot/ui/presentation.py",
+    "src/rag_chatbot/ui/rendering.py",
+    "src/rag_chatbot/ui/security.py",
+    "src/rag_chatbot/ui/server.py",
+    "src/rag_chatbot/ui/settings.py",
+    "src/rag_chatbot/vectorstore.py",
+    "src/rag_chatbot/worker_isolation.py"
+  ],
+  "docs_files_count": 70,
+  "config_files_count": 17,
+  "config_files": [
+    "configs/baseline.yaml",
+    "configs/benchmark-part-10-development.yaml",
+    "configs/benchmark-part-10.yaml",
+    "configs/chunking.yaml",
+    "configs/embedding-evaluation.yaml",
+    "configs/generation-part-07.yaml",
+    "configs/generation-part-10-1b-candidate-b.yaml",
+    "configs/generation-part-10-1d-deterministic-research.yaml",
+    "configs/indexing.yaml",
+    "configs/ingestion.yaml",
+    "configs/reranking.yaml",
+    "configs/retrieval-part-06-6.yaml",
+    "configs/retrieval-part-06-7.yaml",
+    "configs/retrieval-part-06-8.yaml",
+    "configs/retrieval-remediation.yaml",
+    "configs/retrieval.yaml",
+    "configs/ui-part-08.yaml"
+  ],
+  "test_files_count": 35,
+  "test_files": [
+    "tests/integration/test_grounded_generation.py",
+    "tests/integration/test_indexing_flow.py",
+    "tests/integration/test_ingestion.py",
+    "tests/integration/test_native_remediation.py",
+    "tests/integration/test_part_10_1b_service.py",
+    "tests/integration/test_part_10_1c_corpus_spans.py",
+    "tests/integration/test_part_10_1d_corpus_spans.py",
+    "tests/integration/test_part_10_1d_deterministic_service.py",
+    "tests/integration/test_part_10_1d_format_invariance_and_metamorphic.py",
+    "tests/integration/test_part_10_dataset.py",
+    "tests/integration/test_pipeline.py",
+    "tests/integration/test_retrieval_stage_flow.py",
+    "tests/model_runtime/test_local_generation.py",
+    "tests/model_runtime/test_pretrained_snapshots.py",
+    "tests/security/test_defensive_boundaries.py",
+    "tests/security/test_worker_isolation.py",
+    "tests/ui/test_local_ui.py",
+    "tests/ui/test_part_10_1d_deterministic_ui.py",
+    "tests/unit/test_baseline.py",
+    "tests/unit/test_evidence_assessment.py",
+    "tests/unit/test_foundation.py",
+    "tests/unit/test_grounded_generation.py",
+    "tests/unit/test_indexing.py",
+    "tests/unit/test_ingestion_policy.py",
+    "tests/unit/test_part_06_8_acquisition.py",
+    "tests/unit/test_part_10_1a_diagnostics.py",
+    "tests/unit/test_part_10_1b_candidate_b.py",
+    "tests/unit/test_part_10_1c_benchmark.py",
+    "tests/unit/test_part_10_1d_remediation.py",
+    "tests/unit/test_part_10_1d_safety_patch.py",
+    "tests/unit/test_part_10_benchmark_contract.py",
+    "tests/unit/test_part_10_metrics.py",
+    "tests/unit/test_retrieval_stage.py",
+    "tests/unit/test_semantic_evidence.py",
+    "tests/unit/test_ui_policy.py"
+  ],
+  "evidence_directories": {
+    "evidence/architecture-remediation-part-10-1b/": 46,
+    "evidence/baseline/": 6,
+    "evidence/benchmark/": 130,
+    "evidence/final-safety-patch-part-10-1d/": 20,
+    "evidence/fresh-benchmark-part-10-1c/": 29,
+    "evidence/generation/": 23,
+    "evidence/indexing/": 14,
+    "evidence/ingestion/": 6,
+    "evidence/migration/": 1,
+    "evidence/model-selection-part-10-1a/": 29,
+    "evidence/oracle-diagnostics/": 17,
+    "evidence/part-11-demo/": 17,
+    "evidence/part-12-final-delivery/": 2,
+    "evidence/remediation/": 15,
+    "evidence/remediation-06-6/": 15,
+    "evidence/remediation-06-7/": 5,
+    "evidence/remediation-06-8/": 32,
+    "evidence/retrieval/": 11,
+    "evidence/targeted-remediation-part-10-1d/": 39,
+    "evidence/testing-security/": 28,
+    "evidence/ui/": 27
+  },
+  "synthetic_evaluation_datasets": {
+    "data/evaluation/fixtures/": 4,
+    "data/evaluation/part-06.8/": 3,
+    "data/evaluation/part-07/": 3,
+    "data/evaluation/part-10/": 48,
+    "data/evaluation/part-10-1c/": 26,
+    "data/evaluation/part-10-1d/": 24
+  },
+  "legacy_sanitized_files": [
+    "legacy/sanitized/deneme3-cell-2.txt",
+    "legacy/sanitized/deneme3-cell-3.txt",
+    "legacy/sanitized/deneme3-cell-6.txt"
+  ],
+  "pull_requests_count": 14,
+  "pull_requests": [
+    {
+      "headRefName": "migration/part-06-cloud-handoff",
+      "mergeCommit": {
+        "oid": "f9f0abaa06f3b5bde34cf4cdd7c79b14f5b5f64f"
+      },
+      "mergedAt": "2026-12-01T19:39:45Z",
+      "number": 1,
+      "state": "MERGED",
+      "title": "Migrate PART 01–06 RAG codebase and Cloud handoff",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/1"
+    },
+    {
+      "headRefName": "part-06.5-runtime-remediation",
+      "mergeCommit": {
+        "oid": "79ab6e7a92739d9119f4d6ddea0710811b90180b"
+      },
+      "mergedAt": "2026-12-01T19:39:44Z",
+      "number": 2,
+      "state": "MERGED",
+      "title": "Complete PART 06.5 runtime remediation",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/2"
+    },
+    {
+      "headRefName": "part-06.6-pretrained-validation",
+      "mergeCommit": {
+        "oid": "9885b898df5f84ce7cee8abfcc9c3918c56ab9f1"
+      },
+      "mergedAt": "2026-12-01T20:29:23Z",
+      "number": 3,
+      "state": "MERGED",
+      "title": "PART 06.6: Refine retrieval evidence assessment",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/3"
+    },
+    {
+      "headRefName": "part-06.7-model-validation",
+      "mergeCommit": {
+        "oid": "526023944ec76ce9cbd2ff3075494676f9f1ae0a"
+      },
+      "mergedAt": "2026-12-03T02:57:49Z",
+      "number": 4,
+      "state": "MERGED",
+      "title": "PART 06.8 CPU model validation and structured source evidence",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/4"
+    },
+    {
+      "headRefName": "part-07-grounded-generation",
+      "mergeCommit": {
+        "oid": "733e8e4a80362b822f35099898f5a7ea628b918a"
+      },
+      "mergedAt": "2026-12-04T21:11:15Z",
+      "number": 5,
+      "state": "MERGED",
+      "title": "PART 07: Local grounded Turkish generation and claim verification",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/5"
+    },
+    {
+      "headRefName": "part-08-gradio-operational-security",
+      "mergeCommit": {
+        "oid": "2f7e83a9763d37a2025d2fe232d8e870c62a307b"
+      },
+      "mergedAt": "2026-12-04T21:50:58Z",
+      "number": 6,
+      "state": "MERGED",
+      "title": "PART 08: Local Turkish Gradio UI and operational safeguards",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/6"
+    },
+    {
+      "headRefName": "part-09-automated-testing-security",
+      "mergeCommit": {
+        "oid": "063cdf0d05e6f5618320594116e7c0a97d51ad30"
+      },
+      "mergedAt": "2026-12-05T03:13:36Z",
+      "number": 7,
+      "state": "MERGED",
+      "title": "PART 09: Regression testing, local security hardening and CI",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/7"
+    },
+    {
+      "headRefName": "part-10-rag-benchmark-performance",
+      "mergeCommit": {
+        "oid": "b7c5cba600998fbd32bb89715dc9795b8654400b"
+      },
+      "mergedAt": "2026-12-05T04:02:44Z",
+      "number": 8,
+      "state": "MERGED",
+      "title": "PART 10: Benchmark Turkish regulatory RAG and CPU performance",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/8"
+    },
+    {
+      "headRefName": "handoff/part-10-antigravity",
+      "mergeCommit": {
+        "oid": "27613d47d062adf76009ef42043309d21977e3ff"
+      },
+      "mergedAt": "2026-12-05T07:14:26Z",
+      "number": 9,
+      "state": "MERGED",
+      "title": "docs: PART 10 engineering handoff for Antigravity",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/9"
+    },
+    {
+      "headRefName": "part-10-1-model-selection",
+      "mergeCommit": {
+        "oid": "8d5f2eef6546a255ff3e1ff5c848b700518261f6"
+      },
+      "mergedAt": "2026-12-06T02:37:51Z",
+      "number": 10,
+      "state": "MERGED",
+      "title": "PART 10.1a: Controlled Model Selection, Task Reformulation & Oracle Diagnostics",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/10"
+    },
+    {
+      "headRefName": "part-10-1-evidence-architecture",
+      "mergeCommit": {
+        "oid": "5ba12f4661b20ea4e7d8d263e85080e6db713817"
+      },
+      "mergedAt": "2026-12-06T08:45:43Z",
+      "number": 11,
+      "state": "MERGED",
+      "title": "PART 10.1b: Decoupled Candidate B Evidence Architecture, Positive-Support Verification & Persistent Seccomp GGUF Runtime",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/11"
+    },
+    {
+      "headRefName": "part-10-1-fresh-benchmark",
+      "mergeCommit": {
+        "oid": "0d4c8bc6a1c1907b102cd33426b45ab18501aa52"
+      },
+      "mergedAt": "2026-12-06T14:44:36Z",
+      "number": 12,
+      "state": "MERGED",
+      "title": "PART 10.1c: Frozen Unseen 100-Question Generalization Benchmark, Deterministic vs Local LLM Contribution & Option D Hold Decision",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/12"
+    },
+    {
+      "headRefName": "part-10-1d-targeted-remediation",
+      "mergeCommit": {
+        "oid": "cc6c0f4c535fdce5804f657c1b901f475c74a95e"
+      },
+      "mergedAt": "2026-12-06T23:29:01Z",
+      "number": 13,
+      "state": "MERGED",
+      "title": "PART 10.1d: Targeted Generalization Remediation, Format-Independent Evidence & Locked Fresh Validation (PART 11 BLOCKED)",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/13"
+    },
+    {
+      "headRefName": "part-11-documentation-demo",
+      "mergeCommit": {
+        "oid": "9314472a1cee7f14effb9910bb6150afb16560a3"
+      },
+      "mergedAt": "2026-12-06T23:59:19Z",
+      "number": 14,
+      "state": "MERGED",
+      "title": "PART 11: Final Technical Documentation, Reproducible Local Demonstration & Portfolio Preparation",
+      "url": "https://github.com/ArtiesXRyuu/turkish-regulations-rag/pull/14"
+    }
+  ]
+}

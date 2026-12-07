@@ -22,7 +22,8 @@
 | PART 10.1b | Opt-in decoupled Candidate B (`candidate-b-v1`), positive-support verifier & persistent seccomp GGUF runtime | PR #11 | `5ba12f4661b20ea4e7d8d263e85080e6db713817` | `docs/candidate-b-part-10-1b.md` | `evidence/architecture-remediation-part-10-1b/` |
 | PART 10.1c | Frozen unseen 20-doc / 100-question generalization benchmark (Deterministic vs Hybrid `Qwen3-1.7B-Q8_0`) | PR #12 | `0d4c8bc6a1c1907b102cd33426b45ab18501aa52` | `docs/fresh-benchmark-part-10-1c.md` | `evidence/fresh-benchmark-part-10-1c/`, `data/evaluation/part-10-1c/` |
 | PART 10.1d + Path B | Targeted generalization remediation, domain-disjoint 100q validation, independent audit & final safety patch (`4eb09bca`) | PR #13 | `cc6c0f4c535fdce5804f657c1b901f475c74a95e` | `docs/targeted-remediation-part-10-1d.md`, `docs/audit-summary-part-10-1d-pr13.md`, `docs/final-safety-patch-part-10-1d.md` | `evidence/targeted-remediation-part-10-1d/`, `evidence/final-safety-patch-part-10-1d/`, `data/evaluation/part-10-1d/` |
-| PART 11 | Final technical documentation, reproducible local demonstration, screenshots & portfolio preparation | Branch `part-11-documentation-demo` | Current PR | `README.md`, `docs/architecture.md`, `docs/installation.md`, `docs/research-evaluation-history.md`, `docs/security-and-trust-boundaries.md`, `docs/testing-and-reproducibility.md`, `docs/portfolio-and-interview.md`, `docs/technical-booklet-index.md` | `evidence/part-11-demo/` |
+| PART 11 | Final technical documentation, reproducible local demonstration, screenshots & portfolio preparation | PR #14 | `9314472a1cee7f14effb9910bb6150afb16560a3` | `README.md`, `docs/architecture.md`, `docs/installation.md`, `docs/research-evaluation-history.md`, `docs/security-and-trust-boundaries.md`, `docs/testing-and-reproducibility.md`, `docs/portfolio-and-interview.md`, `docs/technical-booklet-index.md` | `evidence/part-11-demo/` |
+| PART 12 | Final private research prototype delivery, repository integrity, blocker register & project closure | Branch `part-12-final-delivery` | Current PR | `docs/final-delivery.md`, `docs/final-release-checklist.md`, `docs/final-workstation-handoff.md`, `docs/research-prototype-release-notes.md` | `evidence/part-12-final-delivery/` |
 
 ---
 
@@ -137,3 +138,29 @@ All pretrained models and runtime binaries are stored outside Git (default `.rag
 | `evidence/part-11-demo/regression-summary.json` & `security-summary.json` | Fresh Pytest regression, Linux `libseccomp` isolation, `Bandit`, and repository security scanner outputs |
 | `evidence/part-11-demo/acceptance-matrix-p11.json` | Complete `P11-01`..`P11-20` acceptance verification matrix |
 | `evidence/part-11-demo/evidence-manifest-sha256.json` | Final SHA-256 digest manifest covering every file and screenshot in `evidence/part-11-demo/` |
+
+---
+
+## 9. PART 12 Final Delivery & Closure Evidence (`evidence/part-12-final-delivery/`)
+
+| Artifact | Purpose |
+|---|---|
+| `docs/final-delivery.md` | Consolidated private research prototype delivery summary, accepted architecture, mandatory CLI flags, and final evidence index |
+| `docs/final-release-checklist.md` | Original `REL01`–`REL03` contract, categorized unresolved blocker register (research vs product vs production/public), and manual user actions (`P09-27` credential revocation steps) |
+| `docs/final-workstation-handoff.md` | Reproducible setup and execution guide for the user's separate physical ~32 GB Linux workstation |
+| `docs/research-prototype-release-notes.md` | Documentation-only closure notes for `0.9.0.dev0` (not a GitHub Release or `v1.0.0` tag) |
+| `evidence/part-12-final-delivery/final-project-handoff-index.json` | Machine-readable master handoff index linking stages, PRs, configs, models, evidence manifests, and booklet source locations |
+| `evidence/part-12-final-delivery/part-11-acceptance-reconciliation.json` | Reconciliation of original `P11-01`–`P11-20` criteria plus merged PR #14 & CI run `47718343011` verification |
+| `evidence/part-12-final-delivery/final-release-blocker-register.json` | Machine-readable 3-category unresolved blocker register |
+| `evidence/part-12-final-delivery/final-acceptance-matrix.json` | Original `REL01`–`REL03` and `P12-01`–`P12-18` acceptance matrix |
+| `evidence/part-12-final-delivery/historical-evidence-verification.json` | SHA-256 verification of all 5 frozen historical manifests (PART 10.1b 36, 10.1c 28, 10.1d 38, safety patch 19, PART 11 demo 16 files) |
+| `evidence/part-12-final-delivery/evidence-manifest-sha256.json` | Final SHA-256 digest manifest covering every artifact under `evidence/part-12-final-delivery/` |
+
+### Explicitly Unavailable Records (Do Not Fabricate in Future Technical Booklet)
+
+1. **Historical Prompt Transcripts & Raw Interactive Chat Logs:** Full turn-by-turn historical prompt transcripts from earlier engineering sessions are not stored inside the repository.
+2. **Blinded Human Evaluation Scores:** Prepared 100-question blinded review packages exist in `evidence/fresh-benchmark-part-10-1c/` and `evidence/targeted-remediation-part-10-1d/`, but independent human scoring remains `BLOCKED_NOT_PERFORMED`.
+3. **Post-Patch Full 100-Question Benchmark:** The Path B safety patch (`4eb09bca`) was verified via targeted regression (`214` tests + `150` subtests + `2` seccomp) and actual-model smoke checks, not a new 100-question benchmark.
+4. **Physical 32 GB Workstation Execution Logs:** Commands in `docs/final-workstation-handoff.md` were verified on remote Linux x86_64; physical-workstation runs have not yet been executed.
+5. **External `P09-27` Credential Revocation Proof:** External Hugging Face account token status is outside repository visibility and requires manual user verification.
+6. **External Final PDF Technical Booklet:** To be authored separately outside PART 12 using this index and `evidence/part-12-final-delivery/final-project-handoff-index.json`.
