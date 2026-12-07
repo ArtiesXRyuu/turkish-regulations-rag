@@ -1,7 +1,7 @@
 # Security, Privacy, Trust Boundaries, and Responsible Use
 
 - **Project Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE`
-- **Repository Visibility:** `PRIVATE` (`ArtiesXRyuu/turkish-regulations-rag`)
+- **Historical repository visibility:** `PRIVATE` at prototype delivery; current GitHub hosting is `PUBLIC` (`ArtiesXRyuu/turkish-regulations-rag`). This does not authorize redistribution or production deployment.
 - **Production & Public-Release Security Gate:** **`BLOCKED`** (see `evidence/testing-security/release-security-gate.json`)
 
 ---

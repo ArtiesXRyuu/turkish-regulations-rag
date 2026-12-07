@@ -6,7 +6,7 @@ The original notebook parsed Turkish PDF, DOCX and spreadsheet inputs, used NFKC
 
 Security findings included a plaintext historical Hugging Face credential, public Gradio sharing, untrusted index deserialization, unsafe ZIP extraction, and identity-bearing notebook and document data. The credential value, notebooks, original native indexes, model artifacts, corpus, logs and backups are excluded. Token revocation remains unverified. Only the three reviewed source cell text snapshots from Part 01 are included. They are inert reference materials. Their release rights beyond this authorized private transfer remain unverified.
 
-The original source archives are read-only. Keep work in the designated project. Record actual tests and approvals at stage boundaries. Private repositories do not make secrets or raw corpora safe. Use rights-cleared or fictional fixtures and perform separate review before any external release.
+The original source archives are read-only. The governance policy requires actual test records, secret and corpus exclusion, rights-cleared or fictional fixtures, and separate review before external release.
 
 This is an English repository-safe summary of the original Stage 02 audit, RAG handoff and applicable source protection rules. It is not a byte copy. The technical project plan PDF was not found in the scoped local search.
 

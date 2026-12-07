@@ -1,4 +1,5 @@
 {
+  "snapshot_scope": "Historical PART 10 handoff snapshot, not a current checkout inventory. Listed paths and visibility describe the recorded revision; docs/engineering-handoff-part-10.md was later removed from main.",
   "repository": {
     "slug": "ArtiesXRyuu/turkish-regulations-rag",
     "visibility": "PRIVATE",

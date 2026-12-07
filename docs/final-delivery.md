@@ -3,7 +3,8 @@
 > **Project:** `turkish-regulations-rag`
 > **Package Version:** `0.9.0.dev0` (no `v1.0.0` release tag)
 > **Final Classification:** `EXPLICITLY_LIMITED_PRIVATE_RESEARCH_PROTOTYPE`
-> **Repository Visibility:** `PRIVATE`
+> **Repository Visibility at PART 12 delivery:** `PRIVATE`
+> **Current hosting:** `PUBLIC`; this change does not close the historical release, rights or credential gates.
 > **Production / Public Release Gate:** `BLOCKED` (separate from private research-prototype delivery)
 
 ---

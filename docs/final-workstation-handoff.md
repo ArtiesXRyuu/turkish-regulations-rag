@@ -17,10 +17,10 @@
 
 ## 2. Repository Clone or Update
 
-Clone the private repository or update an existing local checkout. Use `main`, which contains the merged PART 12 delivery:
+Clone the source repository or update an existing local checkout. Current public hosting does not establish public redistribution or production approval. Use `main`, which contains the merged PART 12 delivery:
 
 ```bash
-# Fresh clone (requires authenticated GitHub access to the private repository)
+# Fresh clone (use an authorized checkout; see the license scope)
 git clone https://github.com/ArtiesXRyuu/turkish-regulations-rag.git
 cd turkish-regulations-rag
 
